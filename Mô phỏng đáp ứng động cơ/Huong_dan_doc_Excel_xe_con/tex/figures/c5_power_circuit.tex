@@ -1,0 +1,52 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  blk/.style={
+    draw=#1!85!black, fill=#1!6, rounded corners=2.5pt, thick,
+    align=center, font=\sffamily\scriptsize, inner sep=4pt, minimum height=10mm
+  },
+  wire/.style={thick, hustblue!85}
+]
+  % Grid
+  \node[blk=gdgray, text width=1.6cm] (grid) {\textbf{Lưới 3 pha}\\$380\text{ V}$\\$50\text{ Hz}$};
+  % Fuse
+  \node[blk=srorange, text width=1.7cm, right=4mm of grid] (fuse) {\textbf{Cầu chì gG}\\\texttt{OFAF000H4}\\$4\text{ A}$};
+  % Contactor
+  \node[blk=srorange, text width=1.8cm, right=4mm of fuse] (km) {\textbf{Contactor}\\\texttt{ABB AF09}\\AC-3 $9\text{ A}$};
+
+  % Inverter enclosure
+  \node[blk=hustblue, text width=1.6cm, right=6mm of km] (rect) {\textbf{Chỉnh lưu}\\Diode 6 xung\\$\sim \to =$ };
+  \node[blk=hustteal, text width=1.8cm, right=4mm of rect] (dclink) {\textbf{DC-link \&}\\ \textbf{Chopper}\\$U_{chop}=700\text{ V}$};
+  \node[blk=hustblue, text width=1.6cm, right=4mm of dclink] (inv) {\textbf{Nghịch lưu}\\IGBT SVPWM\\$I_{Hd}=1.2\text{ A}$};
+
+  \begin{scope}[on background layer]
+    \node[draw=hustblue!70, dashed, rounded corners=4pt, fill=hustblue!3,
+          fit=(rect)(dclink)(inv), inner sep=6pt,
+          label={[font=\sffamily\scriptsize\bfseries, color=hustblue]above:Biến tần ABB \texttt{ACS380-04xS-01A8-4} ($P_{Hd}=0.37\text{ kW}$)}] (vfd) {};
+  \end{scope}
+
+  % Braking resistor below DC-link
+  \node[blk=cxlred, text width=2.5cm, below=7mm of dclink] (rh)
+    {\textbf{Điện trở hãm $R_h$}\\\texttt{Danotherm CBH 360}\\$210\,\Omega$ / $200\text{ W}$};
+
+  % Motor + Brake + Gearbox + Wheel
+  \node[blk=ttgreen, text width=2.1cm, right=6mm of inv] (mot)
+    {\textbf{Động cơ KĐB}\\\texttt{SEW DRN71M4}\\$0.37\text{ kW}$, $1.02\text{ A}$};
+  \node[blk=cxlred, text width=2.1cm, below=7mm of mot] (brk)
+    {\textbf{Phanh điện từ}\\\texttt{SEW BE1}\\$M_B = 5\text{ N}\cdot\text{m}$};
+  \node[blk=hustteal, text width=1.9cm, right=5mm of mot] (gb)
+    {\textbf{Hộp giảm tốc}\\\texttt{SEW R87}\\$i = 155.34$};
+  \node[blk=gdgray, text width=1.7cm, right=4mm of gb] (wh)
+    {\textbf{Bánh xe ray}\\$D_{bx} = 0.25\text{ m}$\\$4$ bánh / $2$ dẫn};
+
+  % Connections
+  \draw[wire, ->] (grid) -- (fuse);
+  \draw[wire, ->] (fuse) -- (km);
+  \draw[wire, ->] (km) -- (rect);
+  \draw[wire, ->] (rect) -- (dclink);
+  \draw[wire, ->] (dclink) -- (inv);
+  \draw[wire, ->] (inv) -- (mot);
+  \draw[wire, <->, cxlred] (dclink) -- (rh) node[midway, right=2pt, font=\scriptsize] {Xả áp};
+  \draw[line width=1.4pt, ttgreen!80!black, ->] (mot) -- (gb);
+  \draw[line width=1.4pt, gdgray, ->] (gb) -- (wh);
+  \draw[line width=1.2pt, cxlred, dashed] (mot) -- (brk) node[midway, right=2pt, font=\scriptsize] {Giữ trục};
+\end{tikzpicture}

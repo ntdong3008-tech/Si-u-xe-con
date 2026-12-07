@@ -1,0 +1,738 @@
+% Chương 4 — 14 tham số mô hình động cơ (chủ sở hữu: writer-3)
+\chapter[14 tham số mô hình động cơ]{14 tham số mô hình động cơ và hiệu chỉnh mạch thay thế}
+\label{ch:c4}
+
+\section{Chương này trả lời câu hỏi gì?}
+
+Ở Chương~3, chúng ta đã chọn được động cơ \textbf{SEW DRN71M4} (\qty{0.37}{kW}, $4$ cực) từ bảng thông số nhà sản xuất (catalogue). Tuy nhiên, nhãn máy và catalogue chỉ cung cấp các con số nhìn từ bên ngoài vỏ động cơ: điện áp $U_N$, dòng điện $I_N$, tốc độ $n_N$, hệ số công suất $\cos\varphi_N$, hiệu suất $\eta_{\text{đc}}$, mô-men $M_N$ và bội số quá tải $\lambda_K$.
+
+Nếu bạn muốn thiết kế bộ điều khiển vector (FOC --- điều khiển tách biệt từ thông và mô-men) hoặc dựng mô hình động cơ trên phần mềm mô phỏng để thử nghiệm trước khi lắp đặt thật, máy tính không thể chạy chỉ với mấy con số trên nhãn máy. Phần mềm cần biết các \textbf{tham số điện--từ bên trong lõi động cơ}: điện trở dây quấn stator $R_s$, điện trở rotor quy đổi $R_r'$, độ tự cảm rò $L_{\sigma s}, L_{\sigma r}'$ và hỗ cảm từ hóa $L_m$.
+
+Chương này giải thích toàn bộ nội dung của sheet \excel{Tham_so_DC} để trả lời ba câu hỏi lớn:
+\begin{enumerate}
+  \item Làm thế nào để \textbf{ước lượng} $14$ tham số bên trong động cơ chỉ từ $6$ con số trên nhãn máy (mà không cần tháo rời động cơ hay làm thí nghiệm không tải/ngắn mạch)?
+  \item Vì sao bộ $14$ công thức chuẩn trong bài giảng lại cho sai số tới $21.68\%$ khi áp dụng cho động cơ công suất nhỏ \qty{0.37}{kW}?
+  \item Làm thế nào \textbf{hiệu chỉnh} bằng phương pháp cân bằng tổn hao và công cụ Excel Solver để sai số đối chiếu với nhãn máy giảm xuống dưới $1.86\%$?
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/c4_flow}}
+  \caption{Luồng tính toán và kiểm chứng tham số động cơ trên sheet \excel{Tham_so_DC} (\ma{F-TS-01}..\ma{F-TS-40}).}
+  \label{fig:c4_flow}
+\end{figure}
+
+Trước khi bước vào từng công thức, hãy hình dung cấu tạo điện của một động cơ không đồng bộ 3 pha qua \textbf{mạch thay thế hình T một pha} (\Cref{fig:c4_t_circuit}). Bạn có thể coi động cơ như một ``máy biến áp quay'':
+\begin{itemize}
+  \item Phía trái là \textbf{cuộn dây stator} đứng yên trên vỏ máy, có điện trở dây đồng $R_s$ (gây tỏa nhiệt) và điện kháng rò $X_{\sigma s}$ (từ trường rò không móc vòng sang rotor).
+  \item Nhánh dọc ở giữa là \textbf{khe hở không khí} với điện kháng từ hóa $X_m$, nơi sinh ra từ trường quay xuyên qua khe hở giữa stator và rotor.
+  \item Phía phải là \textbf{lồng sóc rotor} đang quay (đã quy đổi về phía stator để vẽ chung một mạch), gồm điện kháng rò $X_{\sigma r}$ và điện trở giả lập $R_r'/s$. Trong đó, đại lượng $R_r'/s$ tách làm hai phần: phần $R_r'$ đốt nóng thanh dẫn rotor, còn phần $R_r'\frac{1-s}{s}$ đại diện cho phần điện năng biến thành \textbf{cơ năng quay trục}!
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.95\textwidth}{!}{\input{figures/c4_t_circuit}}
+  \caption{Mạch thay thế hình T một pha của động cơ không đồng bộ tại độ trượt $s$ và phép biến đổi Thevenin.}
+  \label{fig:c4_t_circuit}
+\end{figure}
+
+% ====================================================================
+\section{Thông số nhãn máy và quy đổi lưới điện (\ma{F-TS-01}--\ma{F-TS-03})}
+\label{sec:c4_nameplate}
+
+Mục A của sheet \excel{Tham_so_DC} gom toàn bộ dữ liệu gốc của động cơ \textbf{DRN71M4} từ \excel{Catalogue!H6:H14} và đổi hai đại lượng về chuẩn pha đấu sao ($Y$) và tốc độ quay đồng bộ.
+
+\subsection{Điện áp pha đấu sao và các thông số nhãn máy (\ma{F-TS-01})}
+
+\begin{ynghia}[Tại sao phải chia cho $\sqrt{3}$?]
+  Điện lưới công nghiệp 3 pha ghi ``\qty{400}{V}'' là \textbf{điện áp dây} $U_N$ đo giữa hai dây pha bất kỳ. Động cơ công suất nhỏ như DRN71M4 thường được đấu hình sao ($Y$): ba cuộn dây chụm một đầu vào điểm trung tính chung. Mỗi cuộn dây pha chỉ nhận một phần điện áp nhỏ hơn $\sqrt{3} \approx 1.732$ lần, gọi là \textbf{điện áp pha} $U_{ph}$. Mạch thay thế hình T vẽ cho \emph{một pha}, nên mọi phép tính trở kháng đều phải dùng $U_{ph}$ và dòng điện pha $I_{ph}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-01} --- Điện áp pha đấu Y và thông số nhãn máy]
+  \begin{equation}
+    U_{ph} = \frac{U_N}{\sqrt{3}}, \qquad I_{ph} = I_N \text{ (với đấu Y)}
+    \label{eq:F-TS-01}
+  \end{equation}
+  Trong đó: $U_N$ [\si{V}] là điện áp dây định mức của động cơ (\excel{Params!D34}); $U_{ph}$ [\si{V}] là điện áp pha hiệu dụng; $I_{ph} = I_N$ [\si{A}] là dòng điện pha hiệu dụng định mức; $N_n$ [\si{vg/ph}] là tốc độ quay định mức; $\cos\varphi$ [-] là hệ số công suất; $M_N$ [\si{N.m}] là mô-men định mức; $\lambda_K = M_K/M_N$ [-] là bội số mô-men tới hạn.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 9}{Công thức nền tảng mạch 3 pha đấu sao $Y$ dùng cho bước 1--2 ước lượng tham số; thông số nhãn lấy từ \texttt{SEW-DRN} tr.\,866.}
+
+\noindent\textbf{Vì sao dùng:} Mạch thay thế hình T mô hình hóa đúng một pha cân bằng của hệ thống 3 pha. Nếu đưa nhầm điện áp dây \qty{400}{V} thay cho điện áp pha \qty{230.94}{V}, toàn bộ trở kháng và điện cảm tính ra sẽ bị sai lệch gấp $\sqrt{3}$ hoặc $3$ lần.
+
+\begin{vidu}[\ma{F-TS-01} --- \excel{Tham_so_DC!D3:D9}]
+  Từ \excel{Params!D34} ($U_N = \qty{400}{V}$) và \excel{Catalogue!H6:H14} (ứng với \texttt{DRN71M4}):
+  \begin{align*}
+    U_{ph} &= \frac{400}{\sqrt{3}} = \qty{230.9401}{V} \quad (\text{Excel \excel{Tham_so_DC!D4}: } \texttt{230.9401}), \\
+    I_{ph} &= \qty{1.02}{A} \ (\excel{D5}), \quad N_n = \qty{1415}{vg/ph} \ (\excel{D6}), \quad \cos\varphi = 0.66 \ (\excel{D7}), \\
+    M_N &= \qty{2.5}{N.m} \ (\excel{D8}), \quad \lambda_K = 2.8 \ (\excel{D9}).
+  \end{align*}
+\end{vidu}
+
+\subsection{Tần số góc điện của nguồn (\ma{F-TS-02})}
+
+\begin{ynghia}[Chuyển từ ``số vòng mỗi giây'' sang ``rad/s'']
+  Tần số $f = \qty{50}{Hz}$ cho biết điện áp xoay chiều đảo chiều hoàn thành $50$ chu kỳ mỗi giây. Trong kỹ thuật điện, điện kháng của cuộn dây ($X = \omega_s L$) phải tính theo góc quay radian trên giây, nên ta nhân $f$ với $2\pi$ radian của một vòng tròn.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-02} --- Tần số góc nguồn]
+  \begin{equation}
+    \omega_s = 2\pi f
+    \label{eq:F-TS-02}
+  \end{equation}
+  Trong đó: $f$ [\si{Hz}] là tần số lưới điện (\excel{Params!D23}); $\omega_s$ [\si{rad/s}] là tần số góc điện của nguồn cấp.
+\end{congthuc}
+
+\nguon{TT}{QUANG-VEC-EN}{tr.\,207}{Định nghĩa $\omega_s = 2\pi f$ xuất hiện trong công thức (6.63) và (6.69) (ký hiệu $2\pi f_N$).}
+
+\noindent\textbf{Vì sao dùng:} Dùng để quy đổi giữa điện kháng $X$ [\si{\ohm}] và điện cảm $L$ [\si{H}] theo hệ thức $X = \omega_s L$, cũng như để tính tốc độ trượt điện ở bước \ma{F-TS-10}.
+
+\begin{vidu}[\ma{F-TS-02} --- \excel{Tham_so_DC!D10}]
+  Với $f = \qty{50}{Hz}$ (\excel{Params!D23}):
+  \[
+    \omega_s = 2\pi \times 50 = \qty{314.1593}{rad/s} \quad (\text{Excel \excel{Tham_so_DC!D10}: } \texttt{314.1593}).
+  \]
+\end{vidu}
+
+\subsection{Tốc độ đồng bộ của từ trường quay (\ma{F-TS-03})}
+
+\begin{ynghia}[Tốc độ của ``chiếc đu quay từ trường'']
+  Khi cấp điện $50$ chu kỳ mỗi giây vào cuộn dây stator có $p$ đôi cực từ (động cơ $4$ cực có $p = 2$ cặp Bắc--Nam), từ trường bên trong lõi thép quay tròn như một chiếc đu quay với tốc độ cố định gọi là \textbf{tốc độ đồng bộ} $N_s$. Trục rotor luôn quay chậm hơn $N_s$ một chút (ở đây là \qty{1415}{vg/ph} so với \qty{1500}{vg/ph}) để cắt qua đường sức từ và sinh mô-men kéo.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-03} --- Tốc độ đồng bộ]
+  \begin{equation}
+    N_s = \frac{60 f}{p}
+    \label{eq:F-TS-03}
+  \end{equation}
+  Trong đó: $f$ [\si{Hz}] là tần số lưới (\excel{Params!D23}); $p$ [-] là số đôi cực từ (\excel{Params!D35}); $N_s$ [\si{vg/ph}] là tốc độ quay đồng bộ của từ trường stator.
+\end{congthuc}
+
+\nguon{TT}{QUANG-TDD}{tr.\,178, CT\,(6.62)}{Công thức tốc độ đồng bộ $N_s = 60f/p$ (tương ứng $z_p n_N/60 = f_N$ khi không trượt; xem thêm \texttt{QUANG-VEC-EN} tr.\,207, CT\,(6.63)).}
+
+\noindent\textbf{Vì sao dùng:} Tốc độ đồng bộ $N_s$ là mốc so sánh bắt buộc để tính độ trượt định mức $s_n$ (\ma{F-TS-06}) và tốc độ góc cơ học đồng bộ $\omega_{\text{đb,cơ}} = 2\pi N_s / 60 = \omega_s/p = \qty{157.08}{rad/s}$ khi tính mô-men ở mục kiểm chứng.
+
+\begin{vidu}[\ma{F-TS-03} --- \excel{Tham_so_DC!D11}]
+  Với $f = \qty{50}{Hz}$ và $p = 2$ đôi cực (động cơ $4$ cực):
+  \[
+    N_s = \frac{60 \times 50}{2} = \qty{1500}{vg/ph} \quad (\text{Excel \excel{Tham_so_DC!D11}: } \texttt{1500}).
+  \]
+\end{vidu}
+
+% ====================================================================
+\section{14 công thức ước lượng tham số từ nhãn máy (\ma{F-TS-04}--\ma{F-TS-19})}
+\label{sec:c4_14formulas}
+
+Mục B của sheet \excel{Tham_so_DC} thực hiện tuần tự $14$ công thức theo bài giảng \texttt{Class\_3\_AC\_Motor\_Drive} (slide 9--11), bắt nguồn từ giáo trình điều khiển vector của Nguyễn Phùng Quang và Jörg-Andreas Dittrich \cite{QUANG-VEC-EN}. Tổng cộng mục này có $16$ dòng công thức (do công thức số 5 tách thành $5a, 5b$ và thêm bước phụ $L_s$ trước công thức 14).
+
+Để người đọc mới hiểu bản chất của hai dòng $I_{sd,n}, I_{sq,n}$ ở các công thức phía dưới, hãy nhìn vào \Cref{fig:c4_dq_vector}: thay vì theo dõi ba dòng sin dao động liên tục, ta đứng trên hệ trục tọa độ quay $d$--$q$ quay cùng từ trường rotor. Lúc này dòng điện stator trở thành một vector đứng yên $\vec{i}_s$ có độ dài bằng biên độ dòng pha ($\sqrt{2}\,I_{ph}$), chiếu lên hai trục vuông góc:
+\begin{itemize}
+  \item \textbf{Thành phần trục $d$ ($I_{sd,n}$):} tạo ra từ thông nam châm bên trong động cơ.
+  \item \textbf{Thành phần trục $q$ ($I_{sq,n}$):} vuông góc với từ thông để tạo lực đẩy quay rotor (sinh mô-men).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.92\textwidth}{!}{\input{figures/c4_dq_vector}}
+  \caption{Giản đồ vector điện áp và dòng điện stator trên hệ tọa độ quay $d$--$q$ ở chế độ xác lập (minh họa nguồn gốc \ma{F-TS-08}, \ma{F-TS-09}, \ma{F-TS-12}, \ma{F-TS-13}).}
+  \label{fig:c4_dq_vector}
+\end{figure}
+
+\subsection{Công thức 1: Công suất điện đầu vào (\ma{F-TS-04})}
+
+\begin{ynghia}[Phân biệt điện vào và cơ ra]
+  Tổng công suất điện thực sự (công suất tác dụng) mà động cơ rút từ lưới 3 pha bằng $3$ lần công suất của một pha. Hãy cẩn thận: đây là \textbf{công suất điện đầu vào} $P_{e,n}$, lớn hơn công suất cơ trên trục $P_N = \qty{370}{W}$ vì một phần điện năng biến thành nhiệt tỏa ra trên vỏ máy!
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-04} / \texttt{CT1} --- Công suất điện đầu vào]
+  \begin{equation}
+    P_{e,n} = 3\, U_{ph}\, I_{ph}\, \cos\varphi
+    \label{eq:F-TS-04}
+  \end{equation}
+  Trong đó: $U_{ph}$ [\si{V}] là điện áp pha; $I_{ph}$ [\si{A}] là dòng pha định mức; $\cos\varphi$ [-] là hệ số công suất; $P_{e,n}$ [\si{W}] là công suất điện tác dụng 3 pha đưa vào stator.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 9}{Công thức số 1 trên slide ghi $P_n = 3 U_{ph} I_{ph} \cos\varphi$; gốc là bước 1(1) mục 6.3.1 \texttt{QUANG-VEC-EN} tr.\,205.}
+
+\noindent\textbf{Vì sao dùng:} Là công thức mở đầu của chuỗi 14 công thức (dùng để kiểm tra tương quan công suất điện vào so với công suất cơ $P_N$ trên nhãn máy). File Excel ghi rõ ở \excel{Tham_so_DC!G13}: ``Công suất điện, không phải $P_N$ cơ'', tránh nhầm lẫn với slide \texttt{DINH-C3} vốn đặt tên $P_n$.
+
+\begin{vidu}[\ma{F-TS-04} --- \excel{Tham_so_DC!D13}]
+  \[
+    P_{e,n} = 3 \times 230.9401 \times 1.02 \times 0.66 = \qty{466.4066}{W} \quad (\text{Excel \excel{Tham_so_DC!D13}: } \texttt{466.4066}).
+  \]
+  So với công suất cơ định mức $P_N = \qty{370}{W}$, tỷ số $370/466.41 \approx 79.3\%$ (xấp xỉ hiệu suất $\eta_{\text{đc}} = 77.3\%$ ghi trong catalogue).
+\end{vidu}
+
+\subsection{Công thức 2: Tổng trở một pha (\ma{F-TS-05})}
+
+\begin{ynghia}[Định luật Ôm cho một pha xoay chiều]
+  Cũng giống như điện trở $R = U/I$ ở mạch một chiều, tỷ số giữa điện áp pha và dòng điện pha cho ta ``mức độ cản trở dòng điện tổng hợp'' (gồm cả điện trở và điện cảm) của một pha động cơ tại điểm làm việc định mức.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-05} / \texttt{CT2} --- Tổng trở pha]
+  \begin{equation}
+    Z_{ph} = \frac{U_{ph}}{I_{ph}}
+    \label{eq:F-TS-05}
+  \end{equation}
+  Trong đó: $U_{ph}$ [\si{V}] là điện áp pha; $I_{ph}$ [\si{A}] là dòng pha định mức; $Z_{ph}$ [\si{\ohm}] là mô-đun tổng trở một pha tại chế độ định mức.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 9}{Công thức số 2 ($Z_{ph} = U_{ph}/I_{ph}$); tương ứng bước 1(3) \texttt{QUANG-VEC-EN} tr.\,205.}
+
+\noindent\textbf{Vì sao dùng:} Là thước đo trở kháng chuẩn để suy ra điện trở rotor (\ma{F-TS-07}) và điện kháng tản tổng (\ma{F-TS-12}) ở các bước tiếp theo.
+
+\begin{vidu}[\ma{F-TS-05} --- \excel{Tham_so_DC!D14}]
+  \[
+    Z_{ph} = \frac{230.9401}{1.02} = \qty{226.4119}{\ohm} \quad (\text{Excel \excel{Tham_so_DC!D14}: } \texttt{226.4119}).
+  \]
+\end{vidu}
+
+\subsection{Công thức 3: Hệ số trượt định mức (\ma{F-TS-06})}
+
+\begin{ynghia}[Rotor ``tụt lại'' bao nhiêu phần trăm so với từ trường?]
+  Từ trường quay $1500$ vòng/phút, còn trục rotor chỉ quay $1415$ vòng/phút --- chậm hơn $85$ vòng/phút. Tỷ số phần trăm của độ tụt này so với tốc độ từ trường gọi là \textbf{hệ số trượt} $s_n$. Nếu $s_n = 0$ (rotor quay kịp từ trường), thanh dẫn rotor không cắt đường sức từ nên không sinh lực kéo nào cả!
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-06} / \texttt{CT3} --- Hệ số trượt định mức]
+  \begin{equation}
+    s_n = \frac{N_s - N_n}{N_s}
+    \label{eq:F-TS-06}
+  \end{equation}
+  Trong đó: $N_s$ [\si{vg/ph}] là tốc độ đồng bộ (\excel{Tham_so_DC!D11}); $N_n$ [\si{vg/ph}] là tốc độ quay định mức (\excel{D6}); $s_n$ [-] là hệ số trượt định mức (không thứ nguyên).
+\end{congthuc}
+
+\nguon{SR}{QUANG-TDD}{tr.\,159, 178}{Sửa lỗi đánh máy trên \texttt{DINH-C3} slide 9 (slide in nhầm mẫu số $N_n$); định nghĩa chuẩn $s_n = (N_s - N_n)/N_s$ có trong \texttt{QUANG-TDD} tr.\,159, 178 và \texttt{QUANG-VEC-EN} tr.\,206.}
+
+\noindent\textbf{Vì sao dùng:} Độ trượt $s_n$ quyết định phần thực nhánh rotor $R_r'/s_n$ trong mạch hình T (\Cref{fig:c4_t_circuit}), do đó dùng ngay để ước lượng $R_r$ ở bước sau và tính tổn hao đồng rotor ở mục hiệu chỉnh.
+
+\begin{vidu}[\ma{F-TS-06} --- \excel{Tham_so_DC!D15}]
+  \[
+    s_n = \frac{1500 - 1415}{1500} = \frac{85}{1500} = 0.056667 \ (5.67\%) \quad (\text{Excel \excel{Tham_so_DC!D15}: } \texttt{0.056667}).
+  \]
+\end{vidu}
+
+\subsection{Công thức 4: Ước lượng điện trở rotor (\ma{F-TS-07})}
+
+\begin{ynghia}[Suy điện trở rotor từ độ trượt và tổng trở pha]
+  Trong mạch thay thế hình T (\Cref{fig:c4_t_circuit}), khi máy chạy có tải bình thường, điện trở giả lập của nhánh rotor là $R_r'/s_n$. Nếu bỏ qua sụt áp stator và dòng nhánh từ hóa không quá lớn, tổng trở nhìn vào một pha $Z_{ph}$ xấp xỉ cỡ $R_r'/s_n$. Nhân $Z_{ph}$ với $s_n$ lập tức cho ước lượng nhanh điện trở rotor $R_r$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-07} / \texttt{CT4} --- Điện trở rotor ước lượng]
+  \begin{equation}
+    R_r \approx s_n \cdot Z_{ph}
+    \label{eq:F-TS-07}
+  \end{equation}
+  Trong đó: $s_n$ [-] là hệ số trượt định mức; $Z_{ph}$ [\si{\ohm}] là tổng trở pha; $R_r$ [\si{\ohm}] là điện trở rotor quy đổi về stator ước lượng ban đầu.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 9}{Công thức số 4 ($R_r \approx s_n Z_n$); gốc là bước 1(4) mục 6.3.1 \texttt{QUANG-VEC-EN} tr.\,206.}
+
+\noindent\textbf{Vì sao dùng:} Là phép xấp xỉ sơ bộ giúp ước lượng $L_r = T_r R_r$ ở \ma{F-TS-17}. Khi xuống đến động cơ nhỏ \qty{0.37}{kW} có $R_s$ và dòng từ hóa lớn, xấp xỉ $Z_{ph} \approx R_r'/s_n$ bị thiếu chính xác và sẽ được Excel Solver chỉnh lại ở \ma{F-TS-24}.
+
+\begin{vidu}[\ma{F-TS-07} --- \excel{Tham_so_DC!D16}]
+  \[
+    R_r = 0.056667 \times 226.4119 = \qty{12.8300}{\ohm} \quad (\text{Excel \excel{Tham_so_DC!D16}: } \texttt{12.8300}).
+  \]
+\end{vidu}
+
+\subsection{Công thức 5a và 5b: Dòng điện trục $d$ và trục $q$ định mức (\ma{F-TS-08}, \ma{F-TS-09})}
+
+\begin{ynghia}[Tách tổng dòng điện thành ``dòng tạo từ trường'' và ``dòng kéo tải'']
+  Hãy tưởng tượng dòng điện stator giống như lực kéo chéo: một phần tạo ra từ trường quay bên trong động cơ (trục $d$), phần vuông góc còn lại trực tiếp tạo mô-men xoay trục (trục $q$). Hai thành phần này ghép lại theo định lý Pytago cho ra biên độ dòng điện đỉnh $\sqrt{2}\,I_{ph}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-08} \& \ma{F-TS-09} / \texttt{CT5a, CT5b} --- Dòng định mức trục $d$ và trục $q$]
+  \begin{align}
+    I_{sd,n} &\approx \sqrt{2}\, I_{ph} \sqrt{1 - \cos\varphi} \label{eq:F-TS-08} \\
+    I_{sq,n} &= \sqrt{2\, I_{ph}^2 - I_{sd,n}^2} \label{eq:F-TS-09}
+  \end{align}
+  Trong đó: $I_{ph}$ [\si{A}] là dòng pha hiệu dụng định mức; $\cos\varphi$ [-] là hệ số công suất; $I_{sd,n}$ [\si{A}] là biên độ dòng từ hóa trục $d$; $I_{sq,n}$ [\si{A}] là biên độ dòng sinh mô-men trục $q$. (Hệ số $\sqrt{2}$ đổi từ giá trị hiệu dụng sang biên độ vector không gian trong hệ $d$--$q$ bảo toàn biên độ).
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 9}{Công thức 5a và 5b; chứng minh chi tiết qua các bước (1)--(8) tạo ra phương trình (6.61) và (6.62) trong \texttt{QUANG-VEC-EN} tr.\,206--207.}
+
+\noindent\textbf{Vì sao dùng:} Khi thế $P_N \approx 3U_{ph}I_{ph}\cos\varphi \approx \frac{3}{2} \frac{R_r}{s_n} I_{sq,n}^2$ cùng $R_r \approx s_n U_{ph}/I_{ph}$ vào định lý Pytago $I_{sd,n}^2 + I_{sq,n}^2 = 2I_{ph}^2$, tác giả \cite{QUANG-VEC-EN} rút gọn ra $I_{sq,n}^2 \approx 2I_{ph}^2 \cos\varphi$, từ đó có ngay \eqref{eq:F-TS-08} chỉ từ $I_{ph}$ và $\cos\varphi$! (Chú ý: biểu thức $\sqrt{1-\cos\varphi}$ ở đây \emph{không} phải lỗi gõ thiếu bình phương của $\sin\varphi = \sqrt{1-\cos^2\varphi}$, mà là xấp xỉ thực nghiệm giúp tách riêng dòng từ hóa khỏi dòng phản kháng tản --- nếu thay bằng $\sin\varphi$, công thức \texttt{CT8} sẽ cho $X_\sigma = 0$). Cặp dòng $(I_{sd,n}, I_{sq,n})$ là trục xương sống cho toàn bộ các công thức \texttt{CT7}--\texttt{CT12} và chính là giá trị đặt tham chiếu $I_{sd}^*$ trong điều khiển FOC.
+
+\begin{vidu}[\ma{F-TS-08}, \ma{F-TS-09} --- \excel{Tham_so_DC!D17:D18}]
+  Với $I_{ph} = \qty{1.02}{A}$ và $\cos\varphi = 0.66$:
+  \begin{align*}
+    I_{sd,n} &= \sqrt{2} \times 1.02 \times \sqrt{1 - 0.66} = 1.4425 \times 0.5831 = \qty{0.8411}{A} \quad (\text{Excel \excel{D17}: } \texttt{0.8411}), \\
+    I_{sq,n} &= \sqrt{2 \times 1.02^2 - 0.841114^2} = \sqrt{2.0808 - 0.7075} = \qty{1.1719}{A} \quad (\text{Excel \excel{D18}: } \texttt{1.1719}).
+  \end{align*}
+\end{vidu}
+
+\subsection{Công thức 6: Tốc độ trượt định mức (\ma{F-TS-10})}
+
+\begin{ynghia}[Độ lệch tốc độ quy ra tần số góc điện]
+  Nếu $N_s - N_n = \qty{85}{vg/ph}$ là độ tụt tính bằng vòng/phút cơ học, thì khi nhân với $p$ đôi cực và đổi sang radian/giây ta được \textbf{tốc độ trượt góc điện} $\omega_{sl,n}$. Nó chính là tần số góc của dòng điện cảm ứng chạy trong thanh dẫn rotor!
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-10} / \texttt{CT6} --- Tốc độ trượt]
+  \begin{equation}
+    \omega_{sl,n} = \omega_s - p \cdot \frac{2\pi N_n}{60}
+    \label{eq:F-TS-10}
+  \end{equation}
+  Trong đó: $\omega_s = 2\pi f$ [\si{rad/s}] là tần số góc nguồn (\excel{D10}); $p$ [-] là số đôi cực (\excel{Params!D35}); $N_n$ [\si{vg/ph}] là tốc độ định mức (\excel{D6}); $\omega_{sl,n}$ [\si{rad/s}] là tốc độ trượt góc điện định mức (còn ký hiệu là $\omega_r$ trong \cite{QUANG-VEC-EN}).
+\end{congthuc}
+
+\nguon{SR}{QUANG-VEC-EN}{tr.\,207}{Phương trình (6.63) dùng đúng $p N_n$; lưu ý slide 10 của \texttt{DINH-C3} bị gõ thiếu thừa số $p$, nhưng file Excel đã sửa đúng.}
+
+\noindent\textbf{Vì sao dùng:} Trong lý thuyết điều khiển định hướng từ thông rotor (RFOC), ở trạng thái xác lập tốc độ trượt $\omega_{sl}$ tỷ lệ thuận với $I_{sq}/(T_r I_{sd})$, nên biết $\omega_{sl,n}, I_{sd,n}, I_{sq,n}$ sẽ suy ngược ra hằng số thời gian rotor $T_r$ ở bước kế tiếp.
+
+\begin{vidu}[\ma{F-TS-10} --- \excel{Tham_so_DC!D19}]
+  Với $\omega_s = \qty{314.1593}{rad/s}$, $p = 2$, $N_n = \qty{1415}{vg/ph}$:
+  \begin{align*}
+    \omega_{sl,n} &= 314.1593 - 2 \times \frac{2\pi \times 1415}{60} = 314.1593 - 296.3569 \\
+                  &= \qty{17.8024}{rad/s} \quad (\text{Excel \excel{Tham_so_DC!D19}: } \texttt{17.8024}).
+  \end{align*}
+  (Nhận xét nhanh: $\omega_{sl,n} / \omega_s = 17.8024 / 314.1593 = 0.05667 = s_n$, khớp tuyệt đối với \ma{F-TS-06}).
+\end{vidu}
+
+\subsection{Công thức 7: Hằng số thời gian rotor (\ma{F-TS-11})}
+
+\begin{ynghia}[Rotor mất bao lâu để ``nạp đầy'' từ thông?]
+  Cuộn dây rotor vừa có điện cảm $L_r$ vừa có điện trở $R_r$, nên từ thông bên trong rotor không thể thay đổi tức thời mà tăng chậm theo đường cong hàm mũ với hằng số thời gian $T_r = L_r/R_r$. Sau khoảng $3T_r$ đến $4T_r$, từ thông đạt trên $95\%$ giá trị đặt --- đây chính là cơ sở để đặt thời gian nạp từ thông trước (pre-fluxing \qty{0.2}{s}) trước khi mở phanh cơ.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-11} / \texttt{CT7} --- Hằng số thời gian mạch rotor]
+  \begin{equation}
+    T_r = \frac{I_{sq,n}}{\omega_{sl,n} \cdot I_{sd,n}}
+    \label{eq:F-TS-11}
+  \end{equation}
+  Trong đó: $I_{sd,n}, I_{sq,n}$ [\si{A}] là hai thành phần dòng $d$--$q$; $\omega_{sl,n}$ [\si{rad/s}] là tốc độ trượt góc điện; $T_r$ [\si{s}] là hằng số thời gian điện từ của mạch rotor.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 10}{Công thức số 7; phương trình (6.64) trong \texttt{QUANG-VEC-EN} tr.\,207.}
+
+\noindent\textbf{Vì sao dùng:} Là một trong những tham số quan trọng nhất của bộ điều khiển RFOC (dùng trực tiếp để ước lượng góc từ thông rotor) và là bước đệm để suy ra điện cảm rotor $L_r = T_r R_r$ ở \ma{F-TS-17}.
+
+\begin{vidu}[\ma{F-TS-11} --- \excel{Tham_so_DC!D20}]
+  \[
+    T_r = \frac{1.171891}{17.802358 \times 0.841114} = \qty{0.078263}{s} \approx \qty{78.3}{ms} \quad (\text{Excel \excel{Tham_so_DC!D20}: } \texttt{0.078263}).
+  \]
+\end{vidu}
+
+\subsection{Công thức 8 và 9: Điện kháng tản tổng và điện kháng chính stator (\ma{F-TS-12}, \ma{F-TS-13})}
+
+\begin{ynghia}[Phân biệt ``từ thông có ích'' và ``từ thông bị rò rỉ'']
+  Không phải $100\%$ đường sức từ do cuộn stator tạo ra đều chạy sang kéo rotor. Một phần nhỏ đi vòng vèo quanh rãnh stator rồi quay về ngay (tương ứng \textbf{điện kháng tản tổng} $X_\sigma$, đại diện cho phần năng lượng bị ``rò''); phần chủ lực móc vòng qua khe hở nối stator với rotor ứng với \textbf{điện kháng chính stator} $X_s = \omega_s L_s$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-12} \& \ma{F-TS-13} / \texttt{CT8, CT9} --- Điện kháng tản tổng và điện kháng chính stator]
+  \begin{align}
+    X_\sigma &\approx \left(\sqrt{1 - \cos^2\varphi} - \cos\varphi \cdot \frac{I_{sd,n}}{I_{sq,n}}\right) Z_{ph} \label{eq:F-TS-12} \\
+    X_s &= \frac{\sqrt{2}\, U_{ph}}{I_{sd,n}} - X_\sigma \label{eq:F-TS-13}
+  \end{align}
+  Trong đó: $\sqrt{1-\cos^2\varphi} = \sin\varphi$ [-]; $Z_{ph} = U_{ph}/I_{ph}$ [\si{\ohm}]; $X_\sigma$ [\si{\ohm}] là điện kháng tản tổng quy về stator ($X_\sigma \approx \sigma X_s$); $X_s$ [\si{\ohm}] là điện kháng chính cuộn dây stator.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 10}{Công thức số 8 và 9; chứng minh bằng phép chiếu trên giản đồ vector (\Cref{fig:c4_dq_vector}) trong \texttt{QUANG-VEC-EN} tr.\,207--208, phương trình (6.65) và (6.66).}
+
+\noindent\textbf{Vì sao dùng:} Từ $X_\sigma$ và $X_s$, ta tính được ngay hệ số tản $\sigma$ (\ma{F-TS-15}), điện cảm stator $L_s$ (\ma{F-TS-18}) và điện trở stator $R_s$ (\ma{F-TS-14}).
+
+\begin{vidu}[\ma{F-TS-12}, \ma{F-TS-13} --- \excel{Tham_so_DC!D21:D22}]
+  Với $\cos\varphi = 0.66 \implies \sin\varphi = \sqrt{1 - 0.66^2} = 0.751266$:
+  \begin{align*}
+    X_\sigma &= \left(0.751266 - 0.66 \times \frac{0.841114}{1.171891}\right) \times 226.4119 \\
+             &= (0.751266 - 0.473717) \times 226.4119 = \qty{62.8422}{\ohm} \quad (\text{Excel \excel{D21}: } \texttt{62.8422}), \\
+    X_s &= \frac{\sqrt{2} \times 230.9401}{0.841114} - 62.8422 = 388.2932 - 62.8422 = \qty{325.4510}{\ohm} \quad (\text{Excel \excel{D22}: } \texttt{325.4510}).
+  \end{align*}
+\end{vidu}
+
+\subsection{Công thức 10: Điện trở stator (\ma{F-TS-14})}
+
+\begin{ynghia}[Ước lượng điện trở dây đồng stator]
+  Dây đồng quấn ở stator nóng lên và gây sụt áp tỷ lệ với dòng điện. Vì không có đồng hồ đo trực tiếp hai đầu cuộn dây, công thức 10 dùng một phép cân bằng khéo léo từ giả thiết điện trở stator gần bằng điện trở rotor quy đổi ($R_s \approx R_r$) kết hợp với cân bằng điện áp nội bộ.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-14} / \texttt{CT10} --- Điện trở stator ước lượng]
+  \begin{equation}
+    R_s = \frac{\omega_{sl,n}}{\omega_s} \cdot \frac{I_{sd,n}}{I_{sq,n}} \cdot X_s
+    \label{eq:F-TS-14}
+  \end{equation}
+  Trong đó: $\omega_{sl,n}$ [\si{rad/s}] là tốc độ trượt; $\omega_s$ [\si{rad/s}] là tần số góc nguồn; $I_{sd,n}, I_{sq,n}$ [\si{A}] là hai thành phần dòng $d$--$q$; $X_s$ [\si{\ohm}] là điện kháng chính stator; $R_s$ [\si{\ohm}] là điện trở stator ước lượng.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 11}{Công thức số 10; phương trình (6.67) trong \texttt{QUANG-VEC-EN} tr.\,208 xuất phát từ giả thiết $R_s \approx R_r$ và thế $\hat{e}_g$ vào biểu thức công suất rotor.}
+
+\noindent\textbf{Vì sao dùng:} Cung cấp giá trị $R_s$ ban đầu để tính hằng số thời gian stator $T_s$ (\ma{F-TS-16}) và điền vào cột D kiểm chứng mạch hình T. Nhìn kỹ về mặt đại số, vì $T_r = I_{sq,n}/(\omega_{sl,n} I_{sd,n})$, biểu thức \eqref{eq:F-TS-14} thực chất tương đương với $R_s = L_s / T_r = (L_s/L_r) R_r$.
+
+\begin{vidu}[\ma{F-TS-14} --- \excel{Tham_so_DC!D23}]
+  \[
+    R_s = \frac{17.802358}{314.159265} \times \frac{0.841114}{1.171891} \times 325.4510 = \qty{13.2367}{\ohm} \quad (\text{Excel \excel{Tham_so_DC!D23}: } \texttt{13.2367}).
+  \]
+\end{vidu}
+
+\subsection{Công thức 11 và 12: Hệ số tản và hằng số thời gian stator (\ma{F-TS-15}, \ma{F-TS-16})}
+
+\begin{ynghia}[Tỷ lệ từ thông bị thất thoát và độ trễ mạch stator]
+  Hệ số tản $\sigma$ là tỷ lệ giữa phần từ trường ``rò'' (không sinh công) và toàn bộ từ trường stator: $\sigma = 0.193$ nghĩa là khoảng $19.3\%$ cảm kháng tham gia vào rò, còn lại tạo hỗ cảm ghép nối sang rotor. Còn $T_s = L_s/R_s$ là hằng số thời gian điện từ của mạch stator.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-15} \& \ma{F-TS-16} / \texttt{CT11, CT12} --- Hệ số tản và hằng số thời gian stator]
+  \begin{align}
+    \sigma &= \frac{X_\sigma}{X_s} \label{eq:F-TS-15} \\
+    T_s &= \frac{X_s}{\omega_s R_s} \label{eq:F-TS-16}
+  \end{align}
+  Trong đó: $X_\sigma, X_s$ [\si{\ohm}] là điện kháng tản tổng và điện kháng chính; $\omega_s$ [\si{rad/s}]; $R_s$ [\si{\ohm}]; $\sigma$ [-] là hệ số tản tổng (không thứ nguyên); $T_s$ [\si{s}] là hằng số thời gian stator.
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 11}{Công thức số 11 và 12; tương ứng (6.68) và (6.69) trong \texttt{QUANG-VEC-EN} tr.\,208.}
+
+\noindent\textbf{Vì sao dùng:} Hệ số tản $\sigma$ là đầu vào trực tiếp để tính hỗ cảm $L_m$ ở \ma{F-TS-19} và hệ số thiết kế mạch vòng dòng điện FOC ($\sigma L_s$).
+
+\begin{vidu}[\ma{F-TS-15}, \ma{F-TS-16} --- \excel{Tham_so_DC!D24:D25}]
+  \begin{align*}
+    \sigma &= \frac{62.842160}{325.450994} = 0.193093 \quad (\text{Excel \excel{D24}: } \texttt{0.193093}), \\
+    T_s &= \frac{325.450994}{314.159265 \times 13.236731} = \qty{0.078263}{s} \quad (\text{Excel \excel{D25}: } \texttt{0.078263}).
+  \end{align*}
+\end{vidu}
+
+\begin{canxemlai}[Trùng lặp đại số $T_s \equiv T_r$ và ý nghĩa $X_\sigma$ trong bộ 14 công thức]
+  Trên bảng tính, \excel{Tham_so_DC!D25} cho $T_s = \qty{0.078263}{s}$ giống hệt $T_r$ tại \excel{D20}. Đây \textbf{không phải lỗi gõ nhầm công thức}, mà là hệ quả toán học tất yếu khi thay \texttt{CT10} ($R_s = \frac{\omega_{sl,n}}{\omega_s}\frac{I_{sd,n}}{I_{sq,n}}X_s$) vào \texttt{CT12} ($T_s = \frac{X_s}{\omega_s R_s}$): các thừa số $\omega_s$ và $X_s$ tự triệt tiêu, còn lại đúng $\frac{I_{sq,n}}{\omega_{sl,n} I_{sd,n}} = T_r$. Vì vậy hai con số này chỉ mang ý nghĩa kiểm tra chéo công thức; trong mô phỏng và thiết kế điều khiển thực tế phải dùng $T_s, T_r$ từ \textbf{bộ hiệu chỉnh Cột G} ($T_r = \qty{0.0565}{s}$).
+\end{canxemlai}
+
+\subsection{Công thức 13, bước phụ $L_s$ và Công thức 14: Ba điện cảm $L_r, L_s, L_m$ (\ma{F-TS-17}--\ma{F-TS-19})}
+
+\begin{ynghia}[Ba thông số điện cảm cho mô hình động cơ]
+  Để giải phương trình vi phân của động cơ trong mô phỏng, phần mềm cần ba hệ số điện cảm tính bằng Henry (\si{H}): điện cảm riêng của rotor $L_r$, điện cảm riêng của stator $L_s$ và hỗ cảm khe hở $L_m$ (mức độ ``cảm ứng chéo'' giữa hai cuộn dây).
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-17}, \ma{F-TS-18}, \ma{F-TS-19} / \texttt{CT13, Ls, CT14} --- Điện cảm rotor, stator và hỗ cảm]
+  \begin{align}
+    L_r &= T_r \cdot R_r \label{eq:F-TS-17} \\
+    L_s &= \frac{X_s}{\omega_s} \label{eq:F-TS-18} \\
+    L_m &= \sqrt{L_s \cdot L_r \cdot (1 - \sigma)} \label{eq:F-TS-19}
+  \end{align}
+  Trong đó: $T_r$ [\si{s}], $R_r$ [\si{\ohm}], $X_s$ [\si{\ohm}], $\omega_s$ [\si{rad/s}], $\sigma$ [-]; kết quả $L_r, L_s, L_m$ đều có đơn vị là Henry [\si{H}].
+\end{congthuc}
+
+\nguon{TT}{DINH-C3}{slide 11}{Công thức 13 ($L_r = T_r R_r$) và 14 ($L_m = \sqrt{L_s L_r (1-\sigma)}$); $L_s = X_s/\omega_s$ là bước trung gian từ công thức 9 trên slide 10.}
+
+\noindent\textbf{Vì sao dùng:} Ba đại lượng $L_s, L_r, L_m$ cùng với $R_s, R_r$ khép kín bộ $5$ tham số lõi của động cơ không đồng bộ. Từ đây ta cũng tách được điện cảm tản stator $L_{\sigma s} = L_s - L_m$ và điện cảm tản rotor $L_{\sigma r}' = L_r - L_m$ để lắp vào mạch hình T (\Cref{fig:c4_t_circuit}).
+
+\begin{vidu}[\ma{F-TS-17}--\ma{F-TS-19} --- \excel{Tham_so_DC!D26:D28}]
+  \begin{align*}
+    L_r &= 0.0782627 \times 12.830006 = \qty{1.004111}{H} \quad (\text{Excel \excel{D26}: } \texttt{1.004111}), \\
+    L_s &= \frac{325.450994}{314.159265} = \qty{1.035943}{H} \quad (\text{Excel \excel{D27}: } \texttt{1.035943}), \\
+    L_m &= \sqrt{1.035943 \times 1.004111 \times (1 - 0.193093)} = \qty{0.916159}{H} \quad (\text{Excel \excel{D28}: } \texttt{0.916159}).
+  \end{align*}
+\end{vidu}
+
+% ====================================================================
+\section{Vì sao cần hiệu chỉnh? Tách $R_s$ và tối ưu hóa Solver (\ma{F-TS-20}--\ma{F-TS-24})}
+\label{sec:c4_correction}
+
+Khi đưa bộ tham số 14 công thức (Cột D) vào kiểm chứng bằng mạch thay thế hình T ở Mục~\ref{sec:c4_t_verify}, ta thấy kết quả lệch rất mạnh so với nhãn máy DRN71M4: dòng định mức sai $+10.36\%$, mô-men định mức sai $+20.43\%$, bội số quá tải $\lambda_K$ hụt tới $-21.68\%$!
+
+\textbf{Nguyên nhân gốc rễ:} Ở bước suy diễn công thức 4, 5a và 8 trong \cite{QUANG-VEC-EN} (tr.\,206), tác giả đã giả thiết \emph{bỏ qua sụt áp và tổn hao trên điện trở stator $R_s$} và coi công suất cơ trên trục gần bằng công suất điện đầu vào. Giả thiết đó chỉ đẹp với động cơ công suất lớn (vài \si{kW} đến hàng trăm \si{kW}, hiệu suất $\eta > 90\%$). Với động cơ nhỏ \qty{0.37}{kW} như DRN71M4 ($\eta_{\text{đc}} = 77.3\%$), cuộn dây stator quấn rất nhiều vòng dây mảnh nên $R_s$ lên tới khoảng \qty{17}{\ohm}, tự nó ``ăn'' mất hơn $11\%$ tổng công suất điện đầu vào!
+
+Do đó, Mục C của sheet \excel{Tham_so_DC} thực hiện chiến lược \textbf{hiệu chỉnh 2 bước}: (1) tính chính xác $R_{s,\text{hc}}$ từ cân bằng công suất và hiệu suất catalogue, rồi (2) dùng Excel Solver chỉnh ba ẩn $(R_r', L_\sigma, L_m)$ cho khớp 4 chỉ tiêu nhãn máy.
+
+\subsection{Tách điện trở stator $R_{s,\text{hc}}$ từ cân bằng công suất (\ma{F-TS-20}--\ma{F-TS-23})}
+
+\begin{ynghia}[Lần theo dòng năng lượng để tìm điện trở dây đồng stator]
+  Hãy hình dung động cơ nhận $100$ phần điện năng từ lưới: chỉ có $77.3$ phần ra được đầu trục để kéo tải ($P_N = \qty{370}{W}$), còn $22.7$ phần biến thành nhiệt tổn hao ($\Sigma\Delta P$). Nhiệt đó chia làm $3$ túi:
+  \begin{enumerate}
+    \item Tổn hao lõi sắt, ma sát bạc đạn và tổn hao phụ (ước chừng $k_{Fe} = 30\%$ tổng tổn hao).
+    \item Tổn hao đồng trên thanh dẫn rotor $\Delta P_{Cu2}$, tỷ lệ chặt chẽ với độ trượt $s_n$.
+    \item Phần nhiệt còn lại chính là tổn hao đồng $\Delta P_{Cu1} = 3 I_{ph}^2 R_s$ trên 3 cuộn dây stator --- chia cho $3 I_{ph}^2$ là ra ngay $R_s$!
+  \end{enumerate}
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-20}--\ma{F-TS-23} --- Tách $R_{s,\text{hc}}$ từ cân bằng tổn hao]
+  \begin{align}
+    \Sigma\Delta P &= \frac{1000\, P_N}{\eta_{\text{đc}}} - 1000\, P_N \label{eq:F-TS-20} \\
+    \Delta P_{Cu2} &= \frac{s_n}{1 - s_n} \cdot 1000\, P_N \label{eq:F-TS-21} \\
+    \Delta P_{Cu1} &= \Sigma\Delta P \,(1 - k_{Fe}) - \Delta P_{Cu2} \label{eq:F-TS-22} \\
+    R_{s,\text{hc}} &= \frac{\Delta P_{Cu1}}{3\, I_{ph}^2} \label{eq:F-TS-23}
+  \end{align}
+  Trong đó: $P_N$ [\si{kW}] là công suất cơ định mức (\excel{Catalogue!H7}); $\eta_{\text{đc}}$ [-] là hiệu suất catalogue ở $100\%$ tải (\excel{Catalogue!H12}); $s_n$ [-] là hệ số trượt (\excel{D15}); $k_{Fe} = 0.3$ [-] là tỷ lệ giả định cho nhóm tổn hao sắt, cơ và phụ (\excel{Params!D40}); $\Sigma\Delta P, \Delta P_{Cu2}, \Delta P_{Cu1}$ [\si{W}] là tổng tổn hao, tổn hao đồng rotor và stator; $R_{s,\text{hc}}$ [\si{\ohm}] là điện trở stator hiệu chỉnh.
+\end{congthuc}
+
+\nguon{SR}{QUANG-TDD}{tr.\,159, CT\,(6.12)}{Suy từ giản đồ năng lượng động cơ không đồng bộ ($\Delta P_{Cu2} = s P_{\text{đt}} = \frac{s}{1-s} P_{\text{cơ}}$, $\Delta P_{Cu1} = 3 I_{ph}^2 R_s$). Tỷ lệ $k_{Fe} = 0.3$ là giả định nhóm \texttt{[GD]} (\excel{Params!D40}) phù hợp cho động cơ 4 cực công suất nhỏ.}
+
+\noindent\textbf{Vì sao dùng:} Khi giải tối ưu 3 biến bằng Solver ở \ma{F-TS-24}, nếu thả tự do cả 4 biến $(R_s, R_r', L_\sigma, L_m)$ cho 4 phương trình ràng buộc dễ rơi vào nghiệm phi vật lý. Khóa chặt $R_s$ trước bằng cân bằng công suất thực tế giúp bài toán Solver chỉ còn 3 ẩn và hội tụ rất ổn định.
+
+\begin{vidu}[\ma{F-TS-20}--\ma{F-TS-23} --- \excel{Tham_so_DC!D30:D33}]
+  Với $P_N = \qty{0.37}{kW}$, $\eta_{\text{đc}} = 0.773$, $s_n = 0.056667$, $k_{Fe} = 0.3$, $I_{ph} = \qty{1.02}{A}$:
+  \begin{align*}
+    \Sigma\Delta P &= \frac{370}{0.773} - 370 = 478.6546 - 370 = \qty{108.6546}{W} \quad (\text{\excel{D30}: } \texttt{108.6546}), \\
+    \Delta P_{Cu2} &= \frac{0.056667}{1 - 0.056667} \times 370 = \qty{22.2261}{W} \quad (\text{\excel{D31}: } \texttt{22.2261}), \\
+    \Delta P_{Cu1} &= 108.6546 \times 0.7 - 22.2261 = \qty{53.8321}{W} \quad (\text{\excel{D32}: } \texttt{53.8321}), \\
+    R_{s,\text{hc}} &= \frac{53.8321}{3 \times 1.02^2} = \frac{53.8321}{3.1212} = \qty{17.2472}{\ohm} \quad (\text{\excel{D33}: } \texttt{17.2472}).
+  \end{align*}
+\end{vidu}
+
+\begin{canxemlai}[Chênh lệch công suất đầu vào $12.25\text{ W}$ giữa \texttt{CT1} và hiệu suất catalogue; bỏ qua tổn hao cơ trong $\Delta P_{Cu2}$]
+  \begin{enumerate}
+    \item Tại \excel{Tham_so_DC!D13} (\ma{F-TS-04}), tính từ điện áp--dòng--$\cos\varphi$ cho $P_{e,n} = \qty{466.41}{W}$, trong khi tại \excel{D30} (\ma{F-TS-20}), lấy từ $P_N/\eta_{\text{đc}}$ lại ra $P_1 = \qty{478.65}{W}$ (chênh lệch $\qty{12.25}{W} \approx 2.6\%$). Nguyên nhân là số liệu catalogue làm tròn hai chữ số ở $\cos\varphi_N = 0.66$ và $I_N = \qty{1.02}{A}$.
+    \item Công thức \ma{F-TS-21} viết $\Delta P_{Cu2} = \frac{s_n}{1-s_n} P_N$ là phép xấp xỉ $P_{\text{cơ}} \approx P_N$ (bỏ qua tổn hao cơ + phụ trong $P_{\text{đt}}$). Đồng thời mạch thay thế hình T ở Mục D không có điện trở tổn hao sắt $R_{Fe}$, nên hiệu suất suy ra từ mô hình hình T cao hơn hiệu suất $77.3\%$ của catalogue. Mức sai số $\le 1.86\%$ sau hiệu chỉnh vẫn đủ tin cậy cho thiết kế điều khiển FOC.
+  \end{enumerate}
+\end{canxemlai}
+
+\subsection{Tối ưu hóa ba tham số còn lại bằng Excel Solver (\ma{F-TS-24})}
+
+\begin{ynghia}[Chỉnh 3 ``núm vặn'' cho mạch hình T khớp đúng nhãn máy]
+  Đã cố định được $R_{s,\text{hc}} = \qty{17.247}{\ohm}$, ta còn $3$ ẩn số khó đo gián tiếp: điện trở rotor $R_r'$, điện cảm tản $L_\sigma$ (giả thiết chia đều cho stator và rotor: $L_{\sigma s} = L_{\sigma r}' = L_\sigma$) và hỗ cảm $L_m$. Ta nhờ Excel Solver tự động xoay 3 thông số này sao cho khi lắp vào mạch thay thế hình T, mô hình cho ra $4$ kết quả ($I_s, \cos\varphi, M, \lambda_K$) khớp sát nhất với $4$ giá trị in trên nhãn máy DRN71M4.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-24} --- Bài toán tối ưu hóa Solver]
+  \begin{equation}
+    \min_{R_r',\, L_\sigma,\, L_m} \; SS(R_r', L_\sigma, L_m) = \varepsilon_I^2 + \varepsilon_{\cos}^2 + \varepsilon_M^2 + \varepsilon_\lambda^2,
+    \qquad \text{với } L_{\sigma s} = L_{\sigma r}' = L_\sigma
+    \label{eq:F-TS-24}
+  \end{equation}
+  Trong đó: $SS$ [-] là tổng bình phương sai số tương đối (\excel{Tham_so_DC!G66}); các biến quyết định $R_r'$ [\si{\ohm}], $L_\sigma$ [\si{H}], $L_m$ [\si{H}] được lưu cứng tại \excel{Tham_so_DC!D34:D36} sau khi chạy Solver cho \texttt{DRN71M4}.
+\end{congthuc}
+
+\nguon{GD}{QUANG-TDD}{tr.\,160}{Sách nêu giả thiết chuẩn $L_{r\sigma} = L_{s\sigma} = L_\sigma$ để nhận dạng tham số; Nhóm 8.5-EMG dùng Excel Solver tối thiểu hóa tổng bình phương 4 sai số (\texttt{CONTEXT} mục 4.2; ghi chú trong \excel{Tham_so_DC!F34:G36}: ``đổi động cơ phải giải lại'').}
+
+\noindent\textbf{Vì sao dùng:} Giúp mô hình động cơ vừa bảo toàn cân bằng nhiệt--công suất ($R_s$), vừa tái tạo đồng thời điểm định mức $(I_N, \cos\varphi_N, M_N)$ và điểm cực đại quá tải $(\lambda_K)$ trong phạm vi sai số cho phép $< 2\%$. Từ đây suy ra $L_s = L_m + L_\sigma = \qty{0.9780}{H}$, $L_r = L_m + L_\sigma = \qty{0.9780}{H}$, hằng số thời gian rotor thực tế $T_r = L_r/R_r' = 0.9780/17.312 = \qty{0.0565}{s}$ và hệ số tản $\sigma = 1 - L_m^2/(L_s L_r) = 0.1439$.
+
+\begin{vidu}[\ma{F-TS-24} --- \excel{Tham_so_DC!D34:D36}]
+  Nghiệm tìm được bởi Solver cho \textbf{SEW DRN71M4} (khi $R_{s,\text{hc}} = \qty{17.2472}{\ohm}$):
+  \[
+    R_{r,\text{hc}}' = \qty{17.312}{\ohm} \ (\excel{D34}), \qquad
+    L_{\sigma s} = L_{\sigma r}' = \qty{0.0731}{H} \ (\excel{D35}), \qquad
+    L_{m,\text{hc}} = \qty{0.9049}{H} \ (\excel{D36}).
+  \]
+\end{vidu}
+
+% ====================================================================
+\section{Kiểm chứng bằng mạch thay thế hình T tại $U_N, f_N, s_n$ (\ma{F-TS-25}--\ma{F-TS-40})}
+\label{sec:c4_t_verify}
+
+Mục D của sheet \excel{Tham_so_DC} dùng \textbf{cùng một chuỗi công thức mạch điện xoay chiều} áp dụng song song lên hai cột: \textbf{Cột D} kiểm chứng bộ 14 công thức, và \textbf{Cột G} kiểm chứng bộ hiệu chỉnh Solver. Dưới đây ta trình bày công thức tổng quát một lần và đối chiếu kết quả cả hai cột.
+
+\subsection{Quy đổi tham số $R, L$ sang điện kháng $X$ tại tần số lưới (\ma{F-TS-25}--\ma{F-TS-27})}
+
+\begin{ynghia}[Chuyển từ ``điện cảm'' sang ``cản trở dòng xoay chiều'']
+  Trong mạch hình T (\Cref{fig:c4_t_circuit}), điện cảm $L$ [\si{H}] gây ra cảm kháng $X = \omega_s L$ [\si{\ohm}] ở tần số \qty{50}{Hz}. Còn nhánh rotor tại tốc độ định mức có tổng điện trở hiệu dụng là $a_1 = R_r'/s_n$ --- vì $s_n = 0.0567$ nhỏ nên $a_1$ lớn gấp gần $18$ lần $R_r'$, cho thấy phần lớn năng lượng đi vào nhánh này được chuyển thành cơ năng quay trục chứ không đốt nóng rotor.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-25}--\ma{F-TS-27} --- Tham số đầu vào mạch T, điện kháng và điện trở quy đổi $a_1$]
+  Với bộ 14 công thức (Cột D), tách điện cảm tản theo định nghĩa $L_{\sigma s} = L_s - L_m$ và $L_{\sigma r}' = L_r - L_m$ (\ma{F-TS-25}); với bộ hiệu chỉnh (Cột G), lấy trực tiếp $R_{s,\text{hc}}, R_{r,\text{hc}}', L_{\sigma,\text{hc}}, L_{m,\text{hc}}$. Sau đó tính:
+  \begin{align}
+    X_m &= \omega_s L_m, \qquad X_{\sigma s} = \omega_s L_{\sigma s}, \qquad X_{\sigma r} = \omega_s L_{\sigma r}' \label{eq:F-TS-26} \\
+    a_1 &= \frac{R_r'}{s_n} \label{eq:F-TS-27}
+  \end{align}
+  Trong đó: $\omega_s$ [\si{rad/s}]; $X_m, X_{\sigma s}, X_{\sigma r}, a_1$ đều có đơn vị là Ôm [\si{\ohm}].
+\end{congthuc}
+
+\nguon{TT}{QUANG-TDD}{tr.\,159--160}{Hình 6.2 và Eq\,(6.11)--(6.12) về mạch thay thế hình T một pha động cơ KĐB tại độ trượt $s$ (đối chiếu thêm \texttt{DINH-B23} tr.\,3).}
+
+\noindent\textbf{Vì sao dùng:} Quy tất cả các phần tử của mạch hình T về cùng đơn vị Ôm [\si{\ohm}] tại tần số lưới $f = \qty{50}{Hz}$ để giải mạch song song--nối tiếp bằng số phức ở bước tiếp theo.
+
+\begin{vidu}[\ma{F-TS-25}--\ma{F-TS-27} --- \excel{Tham_so_DC!D38:G46}]
+  \begin{center}
+    \small
+    \begin{tabular}{llrrl}
+      \toprule
+      \textbf{Đại lượng} & \textbf{Ô Excel (D / G)} & \textbf{14 CT (Cột D)} & \textbf{Hiệu chỉnh (Cột G)} & \textbf{Đơn vị} \\
+      \midrule
+      $R_s$ & \excel{D38} / \excel{G38} & $13.2367$ & $17.2472$ & \si{\ohm} \\
+      $R_r'$ & \excel{D39} / \excel{G39} & $12.8300$ & $17.3120$ & \si{\ohm} \\
+      $L_{\sigma s}$ & \excel{D40} / \excel{G40} & $0.11978$ & $0.07310$ & \si{H} \\
+      $L_{\sigma r}'$ & \excel{D41} / \excel{G41} & $0.08795$ & $0.07310$ & \si{H} \\
+      $L_m$ & \excel{D42} / \excel{G42} & $0.91616$ & $0.90490$ & \si{H} \\
+      \midrule
+      $X_m$ & \excel{D43} / \excel{G43} & $287.8197$ & $284.2827$ & \si{\ohm} \\
+      $X_{\sigma s}$ & \excel{D44} / \excel{G44} & $37.6313$ & $22.9650$ & \si{\ohm} \\
+      $X_{\sigma r}$ & \excel{D45} / \excel{G45} & $27.6311$ & $22.9650$ & \si{\ohm} \\
+      $a_1 = R_r'/s_n$ & \excel{D46} / \excel{G46} & $226.4119$ & $305.5059$ & \si{\ohm} \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  (Lưu ý nhỏ: ở Cột D, $X_{\sigma s} + X_{\sigma r} = \qty{65.26}{\ohm}$ hơi khác $X_\sigma = \qty{62.84}{\ohm}$ ở \texttt{CT8} vì $X_\sigma \approx \sigma X_s$ là điện kháng tản quy đổi tương đương về stator chứ không phải tổng đại số $X_{\sigma s} + X_{\sigma r}$).
+\end{vidu}
+
+\subsection{Gộp nhánh song song và tính $I_s, \cos\varphi, I_r', M$ tại điểm định mức (\ma{F-TS-28}--\ma{F-TS-35})}
+
+\begin{ynghia}[Vì sao Excel phải tách $dd, R_p, X_p$ thay vì viết số phức?]
+  Ở \Cref{fig:c4_t_circuit}, nhánh rotor $Z_r = a_1 + j X_{\sigma r}$ mắc song song với nhánh từ hóa $Z_m = j X_m$. Trong giải tích mạch xoay chiều, tổng trở tương đương là $Z_p = \frac{Z_r Z_m}{Z_r + Z_m} = R_p + j X_p$. Để bảng tính Excel dùng toàn hàm số thực đơn giản (không phụ thuộc hàm phức \texttt{IMDIV}), tác giả tách riêng mẫu số bình phương $dd = |Z_r + Z_m|^2$, phần thực $R_p$ và phần ảo $X_p$, rồi cộng nối tiếp với $R_s + j X_{\sigma s}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-28}--\ma{F-TS-35} --- Giải mạch T tại độ trượt định mức $s_n$]
+  \begin{align}
+    dd &= a_1^2 + (X_{\sigma r} + X_m)^2 \label{eq:F-TS-28} \\
+    R_p &= \frac{a_1\, X_m^2}{dd}, \qquad X_p = \frac{X_m \left[a_1^2 + X_{\sigma r}(X_{\sigma r} + X_m)\right]}{dd} \label{eq:F-TS-29} \\
+    |Z| &= \sqrt{(R_s + R_p)^2 + (X_{\sigma s} + X_p)^2} \label{eq:F-TS-31} \\
+    I_s &= \frac{U_{ph}}{|Z|}, \qquad \cos\varphi_{\text{mô hình}} = \frac{R_s + R_p}{|Z|} \label{eq:F-TS-32} \\
+    I_r' &= I_s \cdot \frac{X_m}{\sqrt{dd}}, \qquad M = \frac{3\,(I_r')^2\, a_1}{\omega_{\text{đb,cơ}}}, \quad \omega_{\text{đb,cơ}} = \frac{2\pi N_s}{60} \label{eq:F-TS-34}
+  \end{align}
+  (Trong đó \eqref{eq:F-TS-29} ứng với \ma{F-TS-29} và \ma{F-TS-30}; \eqref{eq:F-TS-32} ứng với \ma{F-TS-32} và \ma{F-TS-33}; \eqref{eq:F-TS-34} ứng với \ma{F-TS-34} và \ma{F-TS-35}). Ký hiệu: $dd$ [\si{\ohm^2}]; $R_p, X_p, |Z|$ [\si{\ohm}]; $I_s, I_r'$ [\si{A}]; $M$ [\si{N.m}]; $\omega_{\text{đb,cơ}}$ [\si{rad/s}] là tốc độ góc \emph{cơ học} đồng bộ.
+\end{congthuc}
+
+\nguon{SR}{QUANG-TDD}{tr.\,159--160}{Hình 6.2b và đối chiếu \texttt{DINH-B23} tr.\,3--4; suy ra trực tiếp bằng đại số số phức từ $Z_p = \frac{(a_1 + jX_{\sigma r})(jX_m)}{a_1 + j(X_{\sigma r}+X_m)}$ và công thức mô-men điện từ $M = P_{\text{đt}}/\omega_{\text{đb,cơ}} = 3 (I_r')^2 (R_r'/s) / (\omega_s/p)$.}
+
+\noindent\textbf{Vì sao dùng:} Ba trong bốn chỉ tiêu đối chiếu nhãn máy ($I_N$, $\cos\varphi_N$, $M_N$) được tính ngay tại bước này. Hãy chú ý ở mẫu số công thức mô-men \eqref{eq:F-TS-34}: Excel viết \texttt{2*PI()*D11/60} tức $\omega_{\text{đb,cơ}} = \qty{157.08}{rad/s}$ (tốc độ góc \emph{cơ học} của từ trường), không được nhầm với tần số góc \emph{điện} $\omega_s = \qty{314.16}{rad/s}$ (nếu nhầm sẽ sai một nửa mô-men đối với động cơ 4 cực!).
+
+\begin{vidu}[\ma{F-TS-28}--\ma{F-TS-35} --- \excel{Tham_so_DC!D47:G54}]
+  \begin{center}
+    \small
+    \begin{tabular}{llrrl}
+      \toprule
+      \textbf{Đại lượng} & \textbf{Ô Excel (D / G)} & \textbf{14 CT (Cột D)} & \textbf{Hiệu chỉnh (Cột G)} & \textbf{Đơn vị} \\
+      \midrule
+      $dd$ & \excel{D47} / \excel{G47} & $150771.57$ & $187735.03$ & \si{\ohm^2} \\
+      $R_p$ & \excel{D48} / \excel{G48} & $124.4001$ & $131.5150$ & \si{\ohm} \\
+      $X_p$ & \excel{D49} / \excel{G49} & $114.4979$ & $152.0179$ & \si{\ohm} \\
+      $|Z|$ & \excel{D50} / \excel{G50} & $205.1516$ & $229.6720$ & \si{\ohm} \\
+      \midrule
+      $I_s$ (so $I_N = 1.02$) & \excel{D51} / \excel{G51} & $1.1257$ & $\mathbf{1.0055}$ & \si{A} \\
+      $\cos\varphi$ (so $0.66$) & \excel{D52} / \excel{G52} & $0.6709$ & $\mathbf{0.6477}$ & - \\
+      $I_r'$ & \excel{D53} / \excel{G53} & $0.8344$ & $0.6597$ & \si{A} \\
+      $M$ (so $M_N = 2.50$) & \excel{D54} / \excel{G54} & $3.0107$ & $\mathbf{2.5396}$ & \si{N.m} \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{vidu}
+
+\subsection{Biến đổi Thevenin và tính mô-men tới hạn $M_K, \lambda_K$ (\ma{F-TS-36}--\ma{F-TS-38})}
+
+\begin{ynghia}[Rút gọn toàn bộ lưới và stator thành một nguồn tương đương]
+  Nếu ta tạm ngắt nhánh rotor ra khỏi \Cref{fig:c4_t_circuit}, nhìn ngược về phía trái sẽ thấy một mạch chia áp gồm $(R_s + jX_{\sigma s})$ mắc nối tiếp với $j X_m$. Theo định lý Thevenin, cả cụm bên trái đó tương đương với một nguồn áp lý tưởng $U_{th}$ nối tiếp với trở kháng $R_{th} + jX_{th}$. Nhờ phép thu gọn này, bài toán tìm mô-men cực đại $M_K$ khi thay đổi độ trượt $s$ trở thành công thức đại số đóng cực gọn!
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-36}--\ma{F-TS-38} --- Tham số Thevenin và mô-men tới hạn]
+  \begin{align}
+    d_{th} &= R_s^2 + (X_{\sigma s} + X_m)^2, \qquad U_{th} = U_{ph} \frac{X_m}{\sqrt{d_{th}}} \label{eq:F-TS-36} \\
+    R_{th} &= \frac{R_s\, X_m^2}{d_{th}}, \qquad X_{th} = \frac{X_m \left[R_s^2 + X_{\sigma s}(X_{\sigma s} + X_m)\right]}{d_{th}} \label{eq:F-TS-37} \\
+    M_K &= \frac{3\, U_{th}^2}{2\, \omega_{\text{đb,cơ}} \left(R_{th} + \sqrt{R_{th}^2 + (X_{th} + X_{\sigma r})^2}\right)}, \qquad \lambda_{K,\text{mô hình}} = \frac{M_K}{M_N} \label{eq:F-TS-38}
+  \end{align}
+  Trong đó: $d_{th}$ [\si{\ohm^2}]; $U_{th}$ [\si{V}]; $R_{th}, X_{th}$ [\si{\ohm}]; $M_K$ [\si{N.m}] là mô-men tới hạn (cực đại) mà động cơ có thể phát ra trước khi bị ``chết tải''; $\lambda_{K,\text{mô hình}}$ [-] là bội số quá tải đối chiếu với $M_N$ nhãn máy.
+\end{congthuc}
+
+\nguon{SR}{DINH-B23}{tr.\,3--4}{Suy từ công thức mô-men tới hạn trong \texttt{DINH-B23} tr.\,4 (tài liệu dùng xấp xỉ mạch $\Gamma$) bằng phép biến đổi Thevenin chính xác giữ nguyên nhánh $X_m$ song song $R_s + jX_{\sigma s}$ của mạch hình T (\texttt{QUANG-TDD} tr.\,159--160, Hình 6.2b).}
+
+\noindent\textbf{Vì sao dùng:} Đây là chỉ tiêu kiểm chứng thứ 4 ($\lambda_K$). Một mô hình chỉ khớp dòng và mô-men tại $s_n$ chưa đủ: nó bắt buộc phải khớp cả đỉnh mô-men tới hạn $M_K$ thì mới đảm bảo đúng tổng điện cảm tản $L_{\sigma s} + L_{\sigma r}'$ (vì $M_K$ tỷ lệ nghịch với điện kháng tản!).
+
+\begin{vidu}[\ma{F-TS-36}--\ma{F-TS-38} --- \excel{Tham_so_DC!D55:G60}]
+  \begin{center}
+    \small
+    \begin{tabular}{llrrl}
+      \toprule
+      \textbf{Đại lượng} & \textbf{Ô Excel (D / G)} & \textbf{14 CT (Cột D)} & \textbf{Hiệu chỉnh (Cột G)} & \textbf{Đơn vị} \\
+      \midrule
+      $U_{th}$ & \excel{D55} / \excel{G55} & $204.0682$ & $213.3428$ & \si{V} \\
+      $d_{th}$ & \excel{D56} / \excel{G56} & $106093.56$ & $94698.65$ & \si{\ohm^2} \\
+      $R_{th}$ & \excel{D57} / \excel{G57} & $10.3355$ & $14.7189$ & \si{\ohm} \\
+      $X_{th}$ & \excel{D58} / \excel{G58} & $33.7004$ & $22.0748$ & \si{\ohm} \\
+      $M_K$ (so $2.8\times 2.5 = 7.00$) & \excel{D59} / \excel{G59} & $5.4827$ & $\mathbf{6.9987}$ & \si{N.m} \\
+      $\lambda_K$ (so $2.80$) & \excel{D60} / \excel{G60} & $2.1931$ & $\mathbf{2.7995}$ & - \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{vidu}
+
+\subsection{Đánh giá 4 sai số và hàm mục tiêu $SS$ (\ma{F-TS-39}--\ma{F-TS-40})}
+
+\begin{ynghia}[Chấm điểm mô hình bằng sai số phần trăm]
+  Để biết mô hình khớp nhãn máy tốt đến đâu, ta tính tỷ lệ lệch tương đối $\varepsilon = \frac{\text{Mô hình}}{\text{Nhãn}} - 1$ cho cả $4$ đại lượng: dòng điện, hệ số công suất, mô-men định mức và mô-men tới hạn. Lấy trị tuyệt đối lớn nhất trong $4$ sai số cho biết trường hợp tệ nhất ($\varepsilon_{\max}$), còn bình phương cộng lại cho ra hàm mục tiêu $SS$ để Solver cực tiểu hóa.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TS-39} \& \ma{F-TS-40} --- Sai số tương đối, sai số lớn nhất và tổng bình phương sai số]
+  \begin{align}
+    \varepsilon_I &= \frac{I_s}{I_{ph}} - 1, \quad
+    \varepsilon_{\cos} = \frac{\cos\varphi_{\text{mô hình}}}{\cos\varphi} - 1, \quad
+    \varepsilon_M = \frac{M}{M_N} - 1, \quad
+    \varepsilon_\lambda = \frac{\lambda_{K,\text{mô hình}}}{\lambda_K} - 1 \label{eq:F-TS-39} \\
+    \varepsilon_{\max} &= \max\!\left(|\varepsilon_I|,\; |\varepsilon_{\cos}|,\; |\varepsilon_M|,\; |\varepsilon_\lambda|\right), \qquad
+    SS = \varepsilon_I^2 + \varepsilon_{\cos}^2 + \varepsilon_M^2 + \varepsilon_\lambda^2 \label{eq:F-TS-40}
+  \end{align}
+  Các đại lượng đều không thứ nguyên (hiển thị dưới dạng phần trăm $\%$ cho $\varepsilon$); ngưỡng nghiệm thu của hệ thống tại \ma{F-KT-18} yêu cầu $\varepsilon_{\max} \le 5\%$.
+\end{congthuc}
+
+\nguon{GD}{CONTEXT}{mục 4.2}{Tiêu chí đánh giá sai số $< 5\%$ được thiết lập bởi Nhóm 8.5-EMG trong kiểm chứng mô hình động cơ (\texttt{SLIDE-NHOM} slide 26 và \excel{Kiem_tra!C19:D19}).}
+
+\noindent\textbf{Vì sao dùng:} Khép lại vòng lặp hiệu chỉnh bằng một con số định lượng duy nhất: $\varepsilon_{\max} \le 5\%$ chứng minh bộ tham số Cột G đủ chính xác để chuyển sang bước thiết kế mạch vòng điều khiển FOC và mô phỏng.
+
+\begin{vidu}[\ma{F-TS-39}, \ma{F-TS-40} --- \excel{Tham_so_DC!D61:G66}]
+  \begin{center}
+    \small
+    \begin{tabular}{llrrl}
+      \toprule
+      \textbf{Chỉ tiêu sai số} & \textbf{Ô Excel (D / G)} & \textbf{14 CT (Cột D)} & \textbf{Hiệu chỉnh (Cột G)} & \textbf{Đạt $\le 5\%$?} \\
+      \midrule
+      $\varepsilon_I$ (dòng $I_N$) & \excel{D61} / \excel{G61} & $+10.36\%$ & $\mathbf{-1.42\%}$ & ĐẠT \\
+      $\varepsilon_{\cos}$ ($\cos\varphi_N$) & \excel{D62} / \excel{G62} & $+1.65\%$ & $\mathbf{-1.86\%}$ & ĐẠT \\
+      $\varepsilon_M$ (mô-men $M_N$) & \excel{D63} / \excel{G63} & $+20.43\%$ & $\mathbf{+1.58\%}$ & ĐẠT \\
+      $\varepsilon_\lambda$ (bội số $\lambda_K$) & \excel{D64} / \excel{G64} & $-21.68\%$ & $\mathbf{-0.02\%}$ & ĐẠT \\
+      \midrule
+      $\varepsilon_{\max}$ & \excel{D65} / \excel{G65} & $21.68\%$ & $\mathbf{1.86\%}$ & \textbf{ĐẠT (\texttt{KT-18})} \\
+      $SS$ (hàm mục tiêu) & \excel{D66} / \excel{G66} & $0.09973$ & $\mathbf{0.000798}$ & Giảm $125\times$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{vidu}
+
+\Cref{fig:c4_torque_speed} trực quan hóa đường đặc tính cơ $M(n)$ từ tốc độ $0$ đến $1500\text{ vg/ph}$ cho cả hai bộ tham số. Đường nét đứt (14 công thức) vừa thấp đỉnh ($M_K = \qty{5.48}{N.m}$ so với $\qty{7.00}{N.m}$) vừa cắt qua $n_N = \qty{1415}{vg/ph}$ ở tận $\qty{3.01}{N.m}$, trong khi đường liền nét (bộ Solver) đi sát qua điểm nhãn máy $(1415;\; 2.50)$ và chạm đỉnh $\qty{7.00}{N.m}$. (Lưu ý thêm: tại $n = 0$, đường Solver cho mô-men khởi động $M(0) = \qty{4.93}{N.m}$ thấp hơn mức catalogue $M_A = 2.8 \times 2.5 = \qty{7.00}{N.m}$ vì trong động cơ lồng sóc thực tế, ở lúc đứng yên tần số dòng rotor bằng \qty{50}{Hz} nên có hiệu ứng bề mặt làm tăng $R_r'$ và giảm $L_{\sigma r}'$; còn khi chạy với biến tần FOC ở độ trượt nhỏ, các tham số vùng định mức của Cột G là chính xác).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c4_torque_speed}
+  \caption{So sánh đặc tính cơ $M(n)$ từ mạch thay thế hình T của bộ 14 công thức (Cột D) và bộ hiệu chỉnh Solver (Cột G) đối chiếu với điểm nhãn máy DRN71M4.}
+  \label{fig:c4_torque_speed}
+\end{figure}
+
+% ====================================================================
+\section{Tóm tắt Chương 4 và Bảng các đại lượng tính ra}
+\label{sec:c4_summary}
+
+Chương~4 đã đi từ $6$ thông số nhãn máy bên ngoài của động cơ \textbf{SEW DRN71M4} để dựng lại toàn bộ bộ tham số điện--từ bên trong phục vụ điều khiển vector FOC và mô phỏng:
+\begin{itemize}
+  \item Bộ \textbf{14 công thức ước lượng} (\ma{F-TS-04}--\ma{F-TS-19}) cung cấp điểm khởi tạo nhanh, nhưng do giả thiết bỏ qua sụt áp $R_s$ không phù hợp với động cơ công suất nhỏ \qty{0.37}{kW} nên sai số tới $21.68\%$.
+  \item \textbf{Bộ hiệu chỉnh 2 bước} (\ma{F-TS-20}--\ma{F-TS-24}) tách $R_{s,\text{hc}} = \qty{17.247}{\ohm}$ từ cân bằng tổn hao rồi dùng Excel Solver tinh chỉnh $(R_r', L_\sigma, L_m)$ đã kéo sai số lớn nhất xuống chỉ còn $\varepsilon_{\max} = \mathbf{1.86\%} \le 5\%$ (\texttt{KT-18}), giảm tổng bình phương sai số $125$ lần.
+  \item Bộ tham số ở \textbf{Cột G} ($R_s = \qty{17.247}{\ohm}$, $R_r' = \qty{17.312}{\ohm}$, $L_{\sigma s} = L_{\sigma r}' = \qty{0.0731}{H}$, $L_m = \qty{0.9049}{H}$, $T_r = \qty{0.0565}{s}$) là bộ tham số chuẩn dùng cho thiết kế mạch vòng điều khiển dòng điện, tốc độ và mô phỏng hệ thống.
+\end{itemize}
+
+\begin{center}
+  \small
+  \begin{longtable}{llllrl}
+    \caption{Tổng hợp các đại lượng tính ra trong Chương~4 (sheet \excel{Tham_so_DC}, $x = 2$).} \label{tab:c4_summary} \\
+    \toprule
+    \textbf{Mã CT} & \textbf{Tên đại lượng} & \textbf{Ký hiệu} & \textbf{Ô Excel} & \textbf{Giá trị} & \textbf{Đơn vị} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Mã CT} & \textbf{Tên đại lượng} & \textbf{Ký hiệu} & \textbf{Ô Excel} & \textbf{Giá trị} & \textbf{Đơn vị} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \ma{F-TS-01} & Điện áp pha (đấu Y) & $U_{ph}$ & \excel{Tham_so_DC!D4} & $230.9401$ & \si{V} \\
+    \ma{F-TS-02} & Tần số góc nguồn & $\omega_s$ & \excel{Tham_so_DC!D10} & $314.1593$ & \si{rad/s} \\
+    \ma{F-TS-03} & Tốc độ đồng bộ & $N_s$ & \excel{Tham_so_DC!D11} & $1500$ & \si{vg/ph} \\
+    \ma{F-TS-04} & Công suất điện đầu vào (\texttt{CT1}) & $P_{e,n}$ & \excel{Tham_so_DC!D13} & $466.4066$ & \si{W} \\
+    \ma{F-TS-05} & Tổng trở pha (\texttt{CT2}) & $Z_{ph}$ & \excel{Tham_so_DC!D14} & $226.4119$ & \si{\ohm} \\
+    \ma{F-TS-06} & Hệ số trượt định mức (\texttt{CT3}) & $s_n$ & \excel{Tham_so_DC!D15} & $0.05667$ & - \\
+    \ma{F-TS-07} & Điện trở rotor (\texttt{CT4}, 14 CT) & $R_r$ & \excel{Tham_so_DC!D16} & $12.8300$ & \si{\ohm} \\
+    \ma{F-TS-08} & Dòng trục $d$ định mức (\texttt{CT5a}) & $I_{sd,n}$ & \excel{Tham_so_DC!D17} & $0.8411$ & \si{A} \\
+    \ma{F-TS-09} & Dòng trục $q$ định mức (\texttt{CT5b}) & $I_{sq,n}$ & \excel{Tham_so_DC!D18} & $1.1719$ & \si{A} \\
+    \ma{F-TS-10} & Tốc độ trượt định mức (\texttt{CT6}) & $\omega_{sl,n}$ & \excel{Tham_so_DC!D19} & $17.8024$ & \si{rad/s} \\
+    \ma{F-TS-11} & Hằng số thời gian rotor (\texttt{CT7}, 14 CT) & $T_r$ & \excel{Tham_so_DC!D20} & $0.07826$ & \si{s} \\
+    \ma{F-TS-12} & Điện kháng tản tổng (\texttt{CT8}) & $X_\sigma$ & \excel{Tham_so_DC!D21} & $62.8422$ & \si{\ohm} \\
+    \ma{F-TS-13} & Điện kháng chính stator (\texttt{CT9}) & $X_s$ & \excel{Tham_so_DC!D22} & $325.4510$ & \si{\ohm} \\
+    \ma{F-TS-14} & Điện trở stator (\texttt{CT10}, 14 CT) & $R_s$ & \excel{Tham_so_DC!D23} & $13.2367$ & \si{\ohm} \\
+    \ma{F-TS-15} & Hệ số tản (\texttt{CT11}, 14 CT) & $\sigma$ & \excel{Tham_so_DC!D24} & $0.19309$ & - \\
+    \ma{F-TS-16} & Hằng số thời gian stator (\texttt{CT12}, 14 CT) & $T_s$ & \excel{Tham_so_DC!D25} & $0.07826$ & \si{s} \\
+    \ma{F-TS-17} & Điện cảm rotor (\texttt{CT13}, 14 CT) & $L_r$ & \excel{Tham_so_DC!D26} & $1.00411$ & \si{H} \\
+    \ma{F-TS-18} & Điện cảm stator (phụ, 14 CT) & $L_s$ & \excel{Tham_so_DC!D27} & $1.03594$ & \si{H} \\
+    \ma{F-TS-19} & Hỗ cảm (\texttt{CT14}, 14 CT) & $L_m$ & \excel{Tham_so_DC!D28} & $0.91616$ & \si{H} \\
+    \midrule
+    \ma{F-TS-20} & Tổng tổn hao định mức & $\Sigma\Delta P$ & \excel{Tham_so_DC!D30} & $108.6546$ & \si{W} \\
+    \ma{F-TS-21} & Tổn hao đồng rotor & $\Delta P_{Cu2}$ & \excel{Tham_so_DC!D31} & $22.2261$ & \si{W} \\
+    \ma{F-TS-22} & Tổn hao đồng stator & $\Delta P_{Cu1}$ & \excel{Tham_so_DC!D32} & $53.8321$ & \si{W} \\
+    \ma{F-TS-23} & Điện trở stator hiệu chỉnh & $R_{s,\text{hc}}$ & \excel{Tham_so_DC!D33} & $17.2472$ & \si{\ohm} \\
+    \ma{F-TS-24} & Điện trở rotor hiệu chỉnh (Solver) & $R_{r,\text{hc}}'$ & \excel{Tham_so_DC!D34} & $17.3120$ & \si{\ohm} \\
+    \ma{F-TS-24} & Điện cảm tản $L_{\sigma s}=L_{\sigma r}'$ (Solver) & $L_{\sigma,\text{hc}}$ & \excel{Tham_so_DC!D35} & $0.07310$ & \si{H} \\
+    \ma{F-TS-24} & Hỗ cảm hiệu chỉnh (Solver) & $L_{m,\text{hc}}$ & \excel{Tham_so_DC!D36} & $0.90490$ & \si{H} \\
+    \midrule
+    \ma{F-TS-32} & Dòng stator mạch T (Cột G) & $I_s$ & \excel{Tham_so_DC!G51} & $1.0055$ & \si{A} \\
+    \ma{F-TS-33} & Hệ số công suất mạch T (Cột G) & $\cos\varphi$ & \excel{Tham_so_DC!G52} & $0.6477$ & - \\
+    \ma{F-TS-35} & Mô-men tại $s_n$ mạch T (Cột G) & $M$ & \excel{Tham_so_DC!G54} & $2.5396$ & \si{N.m} \\
+    \ma{F-TS-38} & Mô-men tới hạn mạch T (Cột G) & $M_K$ & \excel{Tham_so_DC!G59} & $6.9987$ & \si{N.m} \\
+    \ma{F-TS-40} & Sai số lớn nhất (Cột G vs.\ D) & $\varepsilon_{\max}$ & \excel{Tham_so_DC!G65} & $1.86\%$ ($21.68\%$) & - \\
+  \end{longtable}
+\end{center}

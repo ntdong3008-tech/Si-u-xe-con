@@ -1,0 +1,74 @@
+STT	Họ và tên	MSSV
+1	Nguyễn Thanh An	20231889
+2	Phạm Quốc Anh	20231918
+3	Nguyễn Đức Anh	20231905
+4	Trần Thế Anh	20222209
+5	Lã Hồng Tuấn Anh	20231900
+6	Vũ Đức Anh	20222457
+7	Trần Quốc Anh	20231920
+8	Ngụy Quốc Anh	20231903
+9	Lại Quốc Bảo	20231933
+10	Vũ Duy Bảo	20231935
+11	Đặng Nguyên Bình	20231937
+12	Bùi Duy Cộng	20231950
+13	Nguyễn Duy Cương	20231951
+14	Lê Mạnh Cường	20210142
+15	Lê Minh Cường	20210137
+16	Nguyễn Hải Đăng	20222481
+17	Quách Quang Đạt	20231988
+18	Lường Hữu Thành Đạt	20231969
+19	Nguyễn Tiến Đạt	20231981
+20	Nguyễn Đình Diệu	20231995
+21	Đậu Lê Đình	20231996
+22	Nghiêm Trọng Đông	20232001
+23	Nguyễn Quý Duẩn	20222491
+24	Nguyễn Trung Đức	20232011
+25	Trương Lê Trí Dũng	20232031
+26	Vũ Tiến Dũng	20222246
+27	Nguyễn Thái Dương	20222250
+28	Vũ Tiến Duy	20212732
+29	Kiều Trung Hà	20191806
+30	Nguyễn Minh Hiếu	20232078
+31	Phạm Đức Hoàng	20232095
+32	Đặng Ngọc Hùng	20212825
+33	Thái Duy Hưng	20232111
+34	Nguyễn Bá Hưng	20232107
+35	Phạm Văn Hưng	20232109
+36	Nguyễn Chí Hướng	20232115
+37	Trần Thị Thu Hướng	20232114
+38	Trương Duy Huy	20232127
+39	Lưu Vũ Huy	20232119
+40	Nguyễn Quang Huy	20232121
+41	Trần Đỗ Khải	20232131
+42	Nguyễn Hoàng Khánh	20222564
+43	Nguyễn Ngọc Lâm	20232161
+44	Trần Bảo Long	20222328
+45	Nguyễn Thành Luân	20232170
+46	Vũ Thị Nguyên Mai	20232176
+47	Nguyễn Đức Mạnh	20222331
+48	Hồ Quang Minh	20232186
+49	Trần Công Minh	20222339
+50	Võ Thanh Nam	20232214
+51	Nguyễn Gia Ngọc	20232219
+52	Võ Phú Nguyên	20232224
+53	Nguyễn An Phong	20232235
+54	Vũ Hồng Phúc	20222363
+55	Nguyễn Minh Quân	20232253
+56	An Đăng Quang	20232256
+57	Nghiêm Tuấn Quang	(Bị khuất trong ảnh)
+58	Đặng Văn Quảng	20212930
+59	Nguyễn Sỹ Dũng Quyền	20232273
+60	Trần Đình Sâm	20232277
+61	Lê Hoài Sơn	20232282
+62	Đinh Nho Thái	20222394
+63	Nguyễn Xuân Thành	20232312
+64	Vương Đình Trọng	20232341
+65	Nguyễn Hải Trung	20232344
+66	Nguyễn Văn Trung	20213010
+67	Đặng Minh Tú	20222422
+68	Nguyễn Trọng Tuấn	20232358
+69	Phạm Thanh Tùng	20222194
+70	Nguyễn Đức Tùng	20222433
+71	Phạm Mạc Thanh Tùng	20232365
+72	Bùi Văn Vinh	20232371
+73	Trịnh Minh Vũ	20232382

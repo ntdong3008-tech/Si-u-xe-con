@@ -1,0 +1,29 @@
+Dưới đây là tóm tắt trạng thái phiên hôm nay và danh sách công việc còn lại theo đúng thứ tự ưu tiên đã chốt:
+
+### Đã hoàn thành trong phiên này (07/12)
+- Tổng hợp đầy đủ yêu cầu từ buổi trao đổi ngày 03/12 với TS. Nguyễn Duy Đỉnh và cập nhật lộ trình vào [context.md](file:///d:/Tài%20liệu%20học%20tập/Năm%204/Truyền%20động%20điện/Project/context.md).
+- Hoàn thiện cẩm nang hướng dẫn tự vẽ Stateflow tại [Huong_dan_tu_ve_Stateflow_Xe_con_cau_truc.pdf](file:///d:/Tài%20liệu%20học%20tập/Năm%204/Truyền%20động%20điện/Project/Mô%20phỏng%20đáp%20ứng%20động%20cơ/Workspace/Huong_dan_tu_ve_Stateflow_Xe_con_cau_truc.pdf).
+- Bạn đã **tự dựng và chạy xong mô phỏng Logic hoạt động (Stateflow 6 trạng thái)** trên MATLAB R2024a, kết quả trong [Họp 07_12.pptx](file:///d:/Tài%20liệu%20học%20tập/Năm%204/Truyền%20động%20điện/Project/Mô%20phỏng%20đáp%20ứng%20động%20cơ/Workspace/Họp%2007_12.pptx) đạt **6/6 tiêu chí kiểm chứng**.
+
+---
+
+### Các công việc còn lại (theo thứ tự ưu tiên)
+
+1. **Chốt phần Logic hoạt động (còn bước cuối):**
+   - Kiểm tra nhanh bản chất hoạt động + (tùy chọn) chạy thêm kịch bản liên động (bấm đồng thời `Cmd_Fwd`/`Cmd_Rev`, đảo chiều đột ngột) rồi đưa sơ đồ & đồ thị vào [Siêu-xe-con.pptx](file:///d:/Tài%20liệu%20học%20tập/Năm%204/Truyền%20động%20điện/Project/Mô%20phỏng%20đáp%20ứng%20động%20cơ/Siêu-xe-con.pptx).
+2. **Vướng mắc 1 — Slide đề xuất giả thiết bỏ lắc tải ($h = 12\text{ m}$):**
+   - Thêm 1 slide ngay sau Slide 7 trong [Siêu-xe-con.pptx](file:///d:/Tài%20liệu%20học%20tập/Năm%204/Truyền%20động%20điện/Project/Mô%20phỏng%20đáp%20ứng%20động%20cơ/Siêu-xe-con.pptx) theo khung 4 ý: *Giả thiết – Lý do/Rủi ro – Ảnh hưởng (nếu được duyệt / không được duyệt) – Biện pháp kiểm soát* để xin thầy phê duyệt.
+3. **Viết lại Báo cáo tiến độ (chuẩn hóa từ [Bao_cao_57_10_2026.pptx](file:///d:/Tài%20liệu%20học%20tập/Năm%204/Truyền%20động%20điện/Project/Mô%20phỏng%20đáp%20ứng%20động%20cơ/Workspace/Bao_cao_57_10_2026.pptx)):**
+   - Diễn đạt mục tiêu theo **SMART + Bloom's Taxonomy** (bỏ từ "hoàn thiện"), đối chiếu 1–1 mục tiêu với tiến độ, gắn **Verification Methods (IADT)**, **Root Cause Analysis** và mục **Đề xuất phê duyệt**.
+4. **Xây dựng bộ Test Cases & Kịch bản mô phỏng** *(sau khi bạn rà xong phương trình tải, mô hình hóa & bộ biến đổi)*:
+   - Lập đủ 3 nhóm **Normal / Worst-Case Analysis (WCA) / Abnormal – Single Fault Condition (SFC)** kèm điều kiện biên rõ ràng, cùng thứ nguyên, tách rõ độ giật tức thời vs trung bình và **Root Cause Analysis** cho case Fail để bàn giao thành viên chạy PSIM.
+5. **Nhóm tạm hoãn xử lý sau:**
+   - Dựng **P-Diagram** cho mạch vòng dòng điện & mô hình tải.
+   - Phân tích sai số tham số (tuyến tính hóa số gia nhỏ & 4 căn cứ nghiệm thu).
+   - Rà soát & thống nhất 2 điểm lệch hiện hành (S-curve 7 đoạn Excel vs Sine-Jerk Slide; tham số DRN80M4 Cột D vs Cột G) và các ghi chú mở trong vở ghi (kiểm chứng PSIM bằng MATLAB/Python).
+6. **Vùng đang 🔒 TẠM KHÓA** *(chỉ mở khi bạn yêu cầu)*:
+   - Soạn Báo cáo chi tiết nộp phòng thi cuối kỳ; mô hình động học con lắc chống lắc tải $h = 12\text{ m}$.
+
+---
+
+**Đề xuất cập nhật cuối phiên:** Bạn có muốn tôi ghi ngắn 1 dòng tiến độ vào [context.md](file:///d:/Tài%20liệu%20học%20tập/Năm%204/Truyền%20động%20điện/Project/context.md) (*đã chạy xong mô phỏng độc lập Stateflow tại `Họp 07_12.pptx`, đạt 6/6 tiêu chí — vẫn giữ Mức 2 chờ chốt hiểu bản chất & tích hợp slide*) để phiên sau mở lên nhớ ngay không? Nếu chưa cần sửa thì ta kết thúc phiên tại đây nhé.

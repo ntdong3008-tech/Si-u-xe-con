@@ -1,0 +1,58 @@
+% Hình C0.3: Đặc tính cơ động cơ không đồng bộ 3 pha (Kloss) ở U_N và sụt áp -10%
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=12.8cm,
+    height=7.2cm,
+    axis lines=left,
+    xlabel={Tốc độ quay $n$ (vg/ph)},
+    ylabel={Mô-men $M$ (\unit{N\cdot m})},
+    xmin=0, xmax=1600,
+    ymin=0, ymax=9.2,
+    xtick={0, 500, 1042, 1415, 1500},
+    xticklabels={$0$, $500$, $n_K$, $n_N$, $n_s$},
+    ytick={0, 1.874, 2.5, 5.12, 7.0},
+    yticklabels={$0$, $M_c$, $M_N$, $M_K(-10\%)$, $M_K$},
+    grid=major,
+    grid style={dashed, gray!25},
+    legend style={at={(0.03,0.16)}, anchor=south west, font=\footnotesize, fill=white, fill opacity=0.95},
+    clip=false
+  ]
+    % Vùng làm việc ổn định (từ n_K đến n_s) — vẽ trước để nằm dưới đường cong
+    \fill[ttgreen!8] (axis cs:1042,0) rectangle (axis cs:1500,8.7);
+
+    % Đường đặc tính tự nhiên U = 400 V
+    \addplot[domain=0:1500, samples=200, very thick, hustblue]
+      { (2 * 7.0) / ( ((1500 - x)/1500)/0.305 + 0.305/max(0.0001, (1500 - x)/1500) ) };
+    \addlegendentry{Đặc tính tự nhiên ($U_N = \qty{400}{V}$)}
+
+    % Đường sụt áp lưới -10% (380V - 10% = 342V): M giảm theo (342/400)^2 = 0.731
+    \addplot[domain=0:1500, samples=200, thick, dashed, srorange]
+      { 0.731025 * (2 * 7.0) / ( ((1500 - x)/1500)/0.305 + 0.305/max(0.0001, (1500 - x)/1500) ) };
+    \addlegendentry{Khi sụt áp lưới $-10\%$ ($U_{\min} = \qty{342}{V}$)}
+
+    % Đường mô-men cản tĩnh M_c = 1.874 N.m
+    \addplot[domain=0:1500, thick, dotted, ttgreen] {1.874};
+    \addlegendentry{Mô-men cản tĩnh $M_c = \qty{1.874}{N\cdot m}$}
+
+    \node[font=\scriptsize\bfseries\color{ttgreen!80!black}, align=center] at (axis cs:1285, 8.25)
+      {Vùng ổn định\\($0 < s < s_K$)};
+    \node[font=\scriptsize\color{cxlred}, align=center] at (axis cs:480, 8.25)
+      {Vùng không ổn định\\($s > s_K$, dễ kẹt trục)};
+
+    % Đánh dấu các điểm quan trọng
+    \fill[hustblue] (axis cs:1415, 2.5) circle (2.2pt)
+      node[above right, font=\scriptsize] {$(n_N, M_N)$};
+    \fill[hustblue] (axis cs:1042, 7.0) circle (2.2pt);
+    \node[font=\scriptsize\color{hustblue}, anchor=east] at (axis cs:1005, 7.15) {$M_K = \qty{7.0}{N\cdot m}$};
+
+    \fill[srorange] (axis cs:1042, 5.117) circle (2.2pt);
+    \node[font=\scriptsize\color{srorange!90!black}, align=center, anchor=north] (mk10) at (axis cs:1042, 3.95) {$M_K(-10\%)$\\$= \qty{5.12}{N\cdot m}$};
+    \draw[->, thin, srorange!80!black] (mk10.north) -- (axis cs:1042, 5.02);
+
+    \fill[ttgreen] (axis cs:1438, 1.874) circle (2.2pt);
+
+    % Đường gióng
+    \draw[thin, dashed, gray] (axis cs:1042,0) -- (axis cs:1042,7.0);
+    \draw[thin, dashed, gray] (axis cs:1415,0) -- (axis cs:1415,2.5);
+  \end{axis}
+\end{tikzpicture}

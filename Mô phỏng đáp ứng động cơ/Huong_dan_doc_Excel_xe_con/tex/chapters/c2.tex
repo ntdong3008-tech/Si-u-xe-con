@@ -1,0 +1,648 @@
+% Chương 2 — Phụ tải động và chu trình làm việc
+% Chủ sở hữu: writer-2 (theo CONVENTIONS.md)
+\chapter{Phụ tải động và chu trình làm việc}
+\label{ch:c2}
+
+Ở Chương~\ref{ch:c1}, chúng ta đã tính được lực cản lăn $F_c$ khi xe con chạy đều và quy đổi các đại lượng tĩnh ($M_c, M_{c,0}, \omega_m, J_{\text{tải}}$) về trục động cơ. Tuy nhiên, xe con cầu trục không thể \emph{tự nhiên} đang đứng yên mà nhảy vọt ngay lên tốc độ $v_{\max} = \qty{0.12}{m/s}$, cũng không chạy mãi không nghỉ.
+
+\textbf{Chương này trả lời ba câu hỏi cốt lõi:}
+\begin{enumerate}
+  \item Làm thế nào để xe con tăng tốc và giảm tốc êm dịu, không giật cục làm đung đưa cáp cẩu dài \qty{12}{m}? (Quỹ đạo \emph{S-curve 7 đoạn} trong \excel{Phu\_tai} mục~C).
+  \item Ngoài lực cản ma sát khi chạy đều, động cơ cần thêm bao nhiêu \emph{mô-men động} để thắng quán tính khi tăng tốc, và phải kéo hay hãm bao nhiêu khi giảm tốc? (\excel{Phu\_tai} mục~D).
+  \item Xe con làm việc gián đoạn theo chu trình S3--40\% (một lượt Tiến đầy tải, một lượt Lùi không tải, rồi nghỉ): làm sao quy đổi toàn bộ chu trình 600~giây đó thành \textbf{ba con số yêu cầu duy nhất} ($P_{N,\text{yc}}$, $M_{N,\text{yc}}$, $M_{K,\text{yc}}$) để sang Chương~\ref{ch:c3} chọn động cơ trong catalogue? (\excel{Phu\_tai} mục~E, F, G và bảng đồ thị cột \excel{I:M}).
+\end{enumerate}
+
+Hình~\ref{fig:c2_flow} tóm tắt luồng tính toán của Chương~\ref{ch:c2} trong sheet \excel{Phu\_tai}.
+
+\begin{figure}[htbp]
+  \input{figures/c2_flow}
+  \caption{Luồng tính toán phụ tải động và chu trình S3--40\% trong sheet \excel{Phu\_tai} (mục~C--G).}
+  \label{fig:c2_flow}
+\end{figure}
+
+% ====================================================================
+\section{Quỹ đạo S-curve 7 đoạn với lượng đặt \texorpdfstring{$a^*, \rho^*$}{a*, rho*} (mục C)}
+\label{sec:c2_scurve}
+% ====================================================================
+
+\subsection{Vì sao cần quỹ đạo S-curve thay vì tăng tốc bậc thang?}
+
+Nếu người vận hành ấn nút và bộ điều khiển bắt động cơ lập tức tạo ra gia tốc $a^*$ không đổi ngay tại $t = 0$ (tức tăng tốc bậc thang, đồ thị vận tốc hình thang), thì lực kéo tác dụng lên xe con tăng đột ngột từ $0$ lên giá trị cực đại trong nháy mắt. Với một cơ cấu có khe hở bánh răng trong hộp giảm tốc và một kiện hàng \qty{12,222}{kg} treo trên sợi cáp dài $h = \qty{12}{m}$ (chu kỳ dao động con lắc tự nhiên $T_p \approx \qty{6.95}{s}$ tính ở Chương~\ref{ch:c1}), cú ``giật'' ban đầu đó sẽ gây va đập cơ khí và làm hàng lắc lư dữ dội như quả lắc đồng hồ.
+
+Để khắc phục, người ta khống chế \textbf{độ giật} $\rho = \dfrac{\mathrm{d}a}{\mathrm{d}t}$ (tốc độ thay đổi của gia tốc, đơn vị $\text{m/s}^3$) ở một ngưỡng hữu hạn $\rho^*$. Khi gia tốc tăng dần đều rồi giảm dần đều thay vì nhảy cóc, đường cong vận tốc $v(t)$ có dạng uốn lượn mềm mại như chữ ``S'' --- gọi là \textbf{quỹ đạo S-curve}. Một hành trình hoàn chỉnh từ lúc đứng yên ($v = 0$) lên tốc độ tối đa ($v_{\max}$) rồi dừng lại ($v = 0$) được chia thành \textbf{7 đoạn liên tiếp}:
+\begin{itemize}
+  \item \textbf{Pha tăng tốc (đoạn 1--3):} (1) độ giật $+\rho^*$ giúp gia tốc tăng tuyến tính từ $0$ lên $a^*$ trong $T_j$; (2) giữ gia tốc không đổi $a^*$ trong $T_a$; (3) độ giật $-\rho^*$ đưa gia tốc giảm tuyến tính từ $a^*$ về $0$ trong $T_j$, đúng lúc vận tốc chạm $v_{\max}$.
+  \item \textbf{Pha chạy đều (đoạn 4):} gia tốc $a = 0$, độ giật $\rho = 0$, xe chạy ổn định ở $v_{\max}$ trong thời gian $t_{\text{đều}}$.
+  \item \textbf{Pha giảm tốc (đoạn 5--7):} đối xứng ngược lại với pha tăng tốc: (5) độ giật $-\rho^*$ đưa $a$ xuống $-a^*$ trong $T_j$; (6) giữ $a = -a^*$ trong $T_a$; (7) độ giật $+\rho^*$ đưa $a$ về $0$ trong $T_j$, xe dừng êm tại $v = 0$.
+\end{itemize}
+
+Hình~\ref{fig:c2_scurve} minh họa đầy đủ 7 đoạn của quỹ đạo S-curve với bộ thông số thiết kế của nhóm: $a^* = \qty{0.10}{m/s^2}$ (\ma{F-PA-23}, \excel{Params!D26}) và $\rho^* = \qty{0.40}{m/s^3}$ (\ma{F-PA-24}, \excel{Params!D27}).
+
+\begin{figure}[htbp]
+  \input{figures/c2_scurve}
+  \caption{Quỹ đạo S-curve 7 đoạn của xe con với $a^* = \qty{0.10}{m/s^2}$, $\rho^* = \qty{0.40}{m/s^3}$ và $v_{\max} = \qty{0.12}{m/s}$ (đoạn chạy đều được rút gọn còn $T_{\text{hiển thị}} = \qty{1.00}{s}$ để dễ quan sát hai đầu quá độ).}
+  \label{fig:c2_scurve}
+\end{figure}
+
+\subsection{Thời gian tăng/giảm độ giật \texorpdfstring{$T_j$}{Tj} — \ma{F-PT-18}}
+
+\begin{ynghia}
+Hãy tưởng tượng bạn đạp ga ô tô: thay vì đạp lút sàn ngay lập tức, bạn nhấn chân ga từ từ đều đặn trong một khoảng thời gian ngắn $T_j$ để gia tốc tăng dần từ $0$ đến mức mục tiêu $a^*$. Thời gian $T_j$ chính là khoảng thời gian cần thiết để gia tốc ``leo dốc'' đạt tới $a^*$ với độ dốc bằng $\rho^*$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-18} — Thời gian tăng/giảm độ giật]
+\begin{equation}
+  T_j = \frac{a^*}{\rho^*}
+  \label{eq:c2_Tj}
+\end{equation}
+Trong đó:
+\begin{itemize}
+  \item $T_j$: thời gian tăng (hoặc giảm) gia tốc tuyến tính ở mỗi đầu đoạn S-curve (\si{s});
+  \item $a^*$: gia tốc đặt vận hành cho pha tăng/giảm tốc (\si{m/s^2});
+  \item $\rho^*$: độ giật đặt vận hành cho phép gia tốc biến thiên (\si{m/s^3}).
+\end{itemize}
+\end{congthuc}
+
+\nguon{TT}{SCURVE-SIM}{PDF tr.~6 (tr.~12), CT~(45)}{Công thức $t_j = a_{\max}/J$ trong bộ tạo quỹ đạo S-curve 7 đoạn thời gian thực; được Excel trích dẫn mã \texttt{[R9-11]}.}
+
+\textbf{Vì sao dùng ở bước này:} $T_j$ là đơn vị thời gian nền tảng của hai đoạn uốn cong (đoạn 1, 3, 5, 7) trong quỹ đạo 7 đoạn; mọi mốc thời gian khác ($T_a$, $t_{\text{acc}}$, $f_2$) đều tính từ $T_j$.
+
+\begin{vidu}[\excel{Phu\_tai!D24}]
+Thay $a^* = \qty{0.10}{m/s^2}$ (\excel{Params!D26}) và $\rho^* = \qty{0.40}{m/s^3}$ (\excel{Params!D27}) vào~\eqref{eq:c2_Tj}:
+\[
+  T_j = \frac{0.10}{0.40} = \qty{0.25}{s}.
+\]
+Giá trị hiển thị tại \excel{Phu\_tai!D24}: \num{0.25}~\si{s}.
+\end{vidu}
+
+\subsection{Vận tốc ngưỡng \texorpdfstring{$v_{\lim}$}{vlim} để tồn tại đoạn gia tốc không đổi — \ma{F-PT-19}}
+
+\begin{ynghia}
+Trong khi ta tăng dần gia tốc từ $0$ lên $a^*$ (mất $T_j$) rồi lại giảm ngay từ $a^*$ về $0$ (mất thêm $T_j$, không có đoạn chạy đều gia tốc ở giữa), xe con đã tự tăng được một lượng vận tốc nhất định. Lượng vận tốc tối thiểu ấy chính là $v_{\lim}$. Nếu đích vận tốc $v_{\max}$ lớn hơn $v_{\lim}$, xe vẫn còn ``dư địa'' để giữ gia tốc bằng $a^*$ một lúc (tạo đoạn 2 ở giữa, tức đủ 7 đoạn). Ngược lại, nếu $v_{\max} \le v_{\lim}$, xe chạm $v_{\max}$ trước khi kịp đạt $a^*$ và quỹ đạo suy biến còn 5 đoạn.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-19} — Vận tốc ngưỡng $v_{\lim}$]
+Về mặt hình học trên đồ thị $a(t)$ (Hình~\ref{fig:c2_scurve}), khi $T_a = 0$, hai đoạn tăng và giảm độ giật ghép thành một tam giác cân đáy $2 T_j$ và chiều cao $a^*$. Tích phân diện tích tam giác này chính là độ biến thiên vận tốc:
+\begin{equation}
+  v_{\lim} = \frac{1}{2}\,(2 T_j)\,a^* = T_j\,a^* = \frac{(a^*)^2}{\rho^*}
+  \label{eq:c2_vlim}
+\end{equation}
+Điều kiện để quỹ đạo S-curve có đủ 7 đoạn là $v_{\lim} < v_{\max}$ (được kiểm tra ở tiêu chí \texttt{KT-01}).
+\end{congthuc}
+
+\nguon{TT}{SCURVE-SIM}{PDF tr.~6--7 (tr.~12--13), CT~(46), (50)}{Định nghĩa vận tốc ngưỡng $v_a = a_{\max}^2/J$ (ký hiệu $v_{\lim}$ trong Excel) để phân biệt chế độ có hay không có đoạn gia tốc hằng.}
+
+\textbf{Vì sao dùng ở bước này:} Phải kiểm tra $v_{\lim} < v_{\max}$ trước khi áp dụng công thức $T_a = v_{\max}/a^* - T_j$; nếu không kiểm tra, khi $v_{\lim} > v_{\max}$ công thức tính $T_a$ sẽ cho giá trị âm vô nghĩa.
+
+\begin{vidu}[\excel{Phu\_tai!D25}]
+Với $a^* = \qty{0.10}{m/s^2}$ và $\rho^* = \qty{0.40}{m/s^3}$:
+\[
+  v_{\lim} = \frac{0.10^2}{0.40} = \qty{0.025}{m/s}.
+\]
+So với $v_{\max} = \qty{0.12}{m/s}$, ta thấy $0.025 < 0.12$, nên xe con chắc chắn vận hành ở chế độ S-curve đủ 7 đoạn. Giá trị tại \excel{Phu\_tai!D25}: \num{0.025}~\si{m/s}.
+\end{vidu}
+
+\subsection{Thời gian gia tốc không đổi \texorpdfstring{$T_a$}{Ta} và tổng thời gian tăng tốc \texorpdfstring{$t_{\text{acc}}$}{tacc} — \ma{F-PT-20}, \ma{F-PT-21}}
+
+\begin{ynghia}
+Biết hai đầu S-curve đã đóng góp lượng vận tốc $v_{\lim}$, phần vận tốc còn thiếu là $v_{\max} - v_{\lim}$ phải do đoạn giữ gia tốc không đổi $a^*$ (đoạn~2) gánh vác. Chia phần vận tốc còn thiếu cho $a^*$ sẽ ra ngay thời gian $T_a$. Sau đó cộng hai đầu $T_j$ với phần giữa $T_a$ là được tổng thời gian tăng tốc $t_{\text{acc}}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-20} và \ma{F-PT-21} — Thời gian $T_a$ và $t_{\text{acc}}$]
+Vì tổng biến thiên vận tốc bằng diện tích hình thang trên đồ thị $a(t)$ có đáy lớn $t_{\text{acc}} = 2T_j + T_a$, đáy nhỏ $T_a$ và chiều cao $a^*$:
+\[
+  v_{\max} = \frac{(2T_j + T_a) + T_a}{2}\,a^* = (T_j + T_a)\,a^*
+\]
+Suy ra:
+\begin{align}
+  T_a &= \frac{v_{\max}}{a^*} - T_j \label{eq:c2_Ta} \\
+  t_{\text{acc}} &= 2 T_j + T_a \label{eq:c2_tacc}
+\end{align}
+Trong đó $T_a$ (\si{s}) là thời gian giữ gia tốc hằng $a^*$, còn $t_{\text{acc}}$ (\si{s}) là toàn bộ thời gian tăng tốc (và cũng bằng thời gian giảm tốc do quỹ đạo đối xứng).
+\end{congthuc}
+
+\nguon{SR}{SCURVE-SIM}{PDF tr.~4, 8 (tr.~10, 14), CT~(34)--(35), (58), (61)}{Suy trực tiếp từ tích phân hình thang của $a(t)$ trên các mốc $t_1 = T_j$, $t_2 = T_j + T_a$, $t_3 = 2T_j + T_a$ (với quy ước ký hiệu $T_a$ trong Excel là khoảng thời gian $t_2 - t_1$).}
+
+\textbf{Vì sao dùng ở bước này:} $t_{\text{acc}}$ quyết định cả quãng đường tăng tốc, thời gian chạy đều còn lại trong hành trình $120\text{ s}$, và độ rộng của các xung mô-men động khi tính phát nhiệt.
+
+\begin{vidu}[\excel{Phu\_tai!D26}, \excel{Phu\_tai!D27}]
+\begin{align*}
+  T_a &= \frac{0.12}{0.10} - 0.25 = 1.20 - 0.25 = \qty{0.95}{s}, \\
+  t_{\text{acc}} &= 2 \times 0.25 + 0.95 = \qty{1.45}{s}.
+\end{align*}
+Khớp chính xác với \excel{Phu\_tai!D26} (\num{0.95}~\si{s}) và \excel{Phu\_tai!D27} (\num{1.45}~\si{s}).
+\end{vidu}
+
+\subsection{Quãng đường tăng tốc \texorpdfstring{$s_{\text{acc}}$}{sacc} — \ma{F-PT-22}}
+
+\begin{ynghia}
+Trong suốt pha tăng tốc kéo dài $t_{\text{acc}}$, vận tốc đi từ $0$ lên $v_{\max}$ theo đường cong chữ S đối xứng qua điểm chính giữa $(t_{\text{acc}}/2,\; v_{\max}/2)$: phần diện tích bị ``hụt'' dưới đường thẳng nối $(0,0)$ với $(t_{\text{acc}}, v_{\max})$ ở nửa đầu đúng bằng phần diện tích ``dôi'' ra ở nửa sau. Do đó quãng đường đi được bằng đúng diện tích tam giác có trung bình vận tốc là $\frac{1}{2}v_{\max}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-22} — Quãng đường tăng tốc]
+\begin{equation}
+  s_{\text{acc}} = \frac{v_{\max} \cdot t_{\text{acc}}}{2}
+  \label{eq:c2_sacc}
+\end{equation}
+Trong đó $s_{\text{acc}}$ (\si{m}) là quãng đường xe con đi được trong pha tăng tốc (cũng bằng quãng đường phanh dừng trong pha giảm tốc).
+\end{congthuc}
+
+\nguon{TT}{SCURVE-SIM}{PDF tr.~5 (tr.~11), CT~(41)}{Chứng minh phần lồi và phần lõm của đồ thị $v(t)$ triệt tiêu nhau khi lấy tích phân, cho $\int_0^{t_{\text{acc}}} v(t)\,\mathrm{d}t = \frac{1}{2} v_{\max} t_{\text{acc}}$.}
+
+\textbf{Vì sao dùng ở bước này:} Cho biết xe chỉ mất chưa tới \qty{9}{cm} để tăng từ $0$ lên tốc độ định mức (rất nhỏ so với chiều dài dầm cầu), chứng tỏ gia tốc $a^* = \qty{0.10}{m/s^2}$ vẫn đạt năng suất di chuyển cao. Ô này dùng để báo cáo và suy ra $L_{\text{ht}}$ ở mục~E.
+
+\begin{vidu}[\excel{Phu\_tai!D28}]
+\[
+  s_{\text{acc}} = \frac{0.12 \times 1.45}{2} = \qty{0.087}{m} = \qty{8.7}{cm}.
+\]
+Khớp chính xác với \excel{Phu\_tai!D28} (\num{0.087}~\si{m}).
+\end{vidu}
+
+\subsection{Hệ số trung bình bình phương gia tốc \texorpdfstring{$f_2$}{f2} — \ma{F-PT-23}}
+
+\begin{ynghia}
+Nếu xe tăng tốc với gia tốc $a^*$ không đổi suốt $t_{\text{acc}}$ (hình chữ nhật), thì mức đóng góp vào tổn hao nhiệt của mô-men động sẽ tỉ lệ với $1 \cdot (a^*)^2 \cdot t_{\text{acc}}$. Nhưng vì S-curve vát chéo hai đầu $T_j$, gia tốc thực tế $a(t)$ nhỏ hơn $a^*$ ở hai đầu dốc, nên bình phương gia tốc trung bình chỉ bằng một phần $f_2 < 1$ so với hình chữ nhật. Nhờ tính trước hệ số $f_2$ này, lát nữa ta sẽ tính được tích phân phát nhiệt $\Sigma M^2 t$ bằng công thức đại số gọn nhẹ mà không cần cộng tay 230 ô đồ thị!
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-23} — Hệ số trung bình $a^2(t)/(a^*)^2$]
+Xét tỷ số $u(t) = a(t)/a^*$ trong khoảng $[0, t_{\text{acc}}]$:
+\begin{itemize}
+  \item Đoạn 1 ($0 \le t \le T_j$): $u(t) = \dfrac{t}{T_j} \implies \displaystyle\int_0^{T_j} u^2(t)\,\mathrm{d}t = \int_0^{T_j} \frac{t^2}{T_j^2}\,\mathrm{d}t = \left.\frac{t^3}{3 T_j^2}\right|_0^{T_j} = \frac{T_j}{3}$.
+  \item Đoạn 2 ($T_j \le t \le T_j + T_a$): $u(t) = 1 \implies \displaystyle\int_{T_j}^{T_j+T_a} 1^2\,\mathrm{d}t = T_a$.
+  \item Đoạn 3 ($T_j + T_a \le t \le 2T_j + T_a$): đối xứng với đoạn 1 nên tích phân cũng bằng $\dfrac{T_j}{3}$.
+\end{itemize}
+Cộng cả ba đoạn rồi chia cho $t_{\text{acc}}$, ta thu được:
+\begin{equation}
+  f_2 = \frac{1}{t_{\text{acc}}} \int_0^{t_{\text{acc}}} \left(\frac{a(t)}{a^*}\right)^2 \mathrm{d}t = \frac{\frac{2}{3} T_j + T_a}{t_{\text{acc}}}
+  \label{eq:c2_f2}
+\end{equation}
+Trong đó $f_2$ (không thứ nguyên) là hệ số trung bình của bình phương gia tốc chuẩn hóa trong pha tăng tốc (và giảm tốc).
+\end{congthuc}
+
+\nguon{SR}{SCURVE-SIM}{PDF tr.~3 (tr.~9), CT~(6), (10), (14)}{Suy giải tích chính xác bằng cách bình phương và tích phân hàm $a(t)$ bậc nhất từng đoạn của quỹ đạo S-curve 7 đoạn; khớp ghi chú ``Tích phân $a^2$ trên các đoạn tuyến tính'' trong \excel{Phu\_tai!G29}.}
+
+\textbf{Vì sao dùng ở bước này:} Là cầu nối giải tích giúp tính chính xác hoàn toàn $\Sigma M^2 t$ ở mục~E (\ma{F-PT-36}, \ma{F-PT-37}) mà không mắc sai số rời rạc hóa thời gian.
+
+\begin{vidu}[\excel{Phu\_tai!D29}]
+Thay $T_j = \qty{0.25}{s}$, $T_a = \qty{0.95}{s}$ và $t_{\text{acc}} = \qty{1.45}{s}$ vào~\eqref{eq:c2_f2}:
+\[
+  f_2 = \frac{\frac{2}{3}(0.25) + 0.95}{1.45} = \frac{0.166667 + 0.95}{1.45} = \frac{1.116667}{1.45} \approx 0.770115.
+\]
+Khớp chính xác với \excel{Phu\_tai!D29} (\num[group-digits=integer]{0.7701149425}).
+\end{vidu}
+
+\subsection{Góc lệch cáp tựa tĩnh \texorpdfstring{$\theta_0$}{theta0} — \ma{F-PT-24}}
+
+\begin{ynghia}
+Khi xe con chạy với gia tốc không đổi $a^*$ về phía trước, lực quán tính đẩy vật nặng về phía sau một góc $\theta_0$ giống như khi bạn đứng trên xe buýt đang tăng tốc và thấy dây tay nắm bị nghiêng về sau. Góc $\theta_0$ là góc nghiêng cân bằng tựa tĩnh tương ứng với $a^*$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-24} — Góc lệch cáp tựa tĩnh]
+Từ phương trình động lực học con lắc cầu trục $h\ddot{\theta} + g\sin\theta = \ddot{x}\cos\theta$, ở trạng thái cân bằng tựa tĩnh ($\ddot{\theta} = 0$, $\ddot{x} = a^*$):
+\[
+  g\sin\theta_0 = a^*\cos\theta_0 \implies \tan\theta_0 = \frac{a^*}{g}
+\]
+Suy ra (đổi sang độ để đọc trực quan):
+\begin{equation}
+  \theta_0 = \arctan\!\left(\frac{a^*}{g}\right)\cdot\frac{180^\circ}{\pi}
+  \label{eq:c2_theta0}
+\end{equation}
+Trong đó $\theta_0$ (độ, $^\circ$) là góc lệch cân bằng tựa tĩnh của dây cáp; $g = \qty{9.81}{m/s^2}$.
+\end{congthuc}
+
+\nguon{SR}{SCURVE}{tr.~2--3, CT~(2)--(3)}{Phương trình phi tuyến $l\ddot{\theta}+g\sin\theta = \ddot{x}\cos\theta$ (Excel ghi mã \texttt{[R9-01]}); đặt $\ddot{\theta}=0, \ddot{x}=a^*$ cho $\theta_0 = \arctan(a^*/g)$. Tương đương \textbf{CRANE-JP} tr.~3 Eq~(9)' ($\theta_0 = u_\alpha/g$ cho góc nhỏ).}
+
+\textbf{Vì sao dùng ở bước này:} Kiểm tra định tính mức độ lắc tải do $a^*$: nếu $\theta_0$ quá lớn (vài độ), tải $Q = \num{12.2}$~tấn sẽ dao động nguy hiểm và mô hình ``coi tải gắn cứng'' sẽ mất chính xác. Ở đây $\theta_0 < 0.6^\circ$, nghĩa là biên độ lắc cáp chỉ khoảng $12 \times \tan(0.584^\circ) \approx \qty{12}{cm}$ ngay cả khi không có bộ khử rung, hoàn toàn nhẹ nhàng.
+
+\begin{vidu}[\excel{Phu\_tai!D30}]
+\[
+  \theta_0 = \arctan\!\left(\frac{0.10}{9.81}\right)\cdot\frac{180^\circ}{\pi} \approx \qty[group-digits=integer]{0.5840}{\degree}.
+\]
+Khớp chính xác với \excel{Phu\_tai!D30} (\qty[group-digits=integer]{0.5840346}{\degree}).
+\end{vidu}
+
+% ====================================================================
+\section{Mô-men động và mô-men từng pha (mục D)}
+\label{sec:c2_dynamic_torque}
+% ====================================================================
+
+\subsection{Mô-men động đầy tải \texorpdfstring{$M_{\text{đg}}$}{Mdg} và không tải \texorpdfstring{$M_{\text{đg},0}$}{Mdg0} — \ma{F-PT-25}, \ma{F-PT-26}}
+
+\begin{ynghia}
+Khi xe con chạy đều, động cơ chỉ việc thắng lực cản ma sát ($M_c$). Nhưng khi tăng tốc với gia tốc $a^*$, động cơ còn phải cấp thêm một phần lực xoay gọi là \textbf{mô-men động} để làm hai việc cùng lúc:
+\begin{enumerate}
+  \item \emph{Đẩy khối lượng xe và hàng} ($\delta M_\Sigma$) tiến lên với gia tốc $a^*$. Vì lực này phải truyền từ trục động cơ đi qua hộp giảm tốc hiệu suất $\eta = 0.90$ mới tới bánh xe, động cơ phải bù thêm phần hao hụt nên xuất hiện phép chia cho $\eta$.
+  \item \emph{Tăng tốc bản thân rotor động cơ và tang phanh} ($J_{BMot}$) quay nhanh dần theo gia tốc góc $\varepsilon_m = \dfrac{a^*}{k_{\text{qđ}}}$. Vì rotor và phanh gắn trực tiếp trên trục động cơ (trước hộp giảm tốc), phần này \emph{không} đi qua hộp giảm tốc nên không chia cho $\eta$.
+\end{enumerate}
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-25} và \ma{F-PT-26} — Mô-men động đầy tải và không tải]
+\begin{align}
+  M_{\text{đg}} &= \frac{\delta \cdot M_\Sigma \cdot a^* \cdot k_{\text{qđ}}}{\eta} + \frac{J_{BMot} \cdot a^*}{k_{\text{qđ}}} \label{eq:c2_Mdg} \\
+  M_{\text{đg},0} &= \frac{\delta \cdot m_0 \cdot a^* \cdot k_{\text{qđ}}}{\eta} + \frac{J_{BMot} \cdot a^*}{k_{\text{qđ}}} \label{eq:c2_Mdg0}
+\end{align}
+Trong đó:
+\begin{itemize}
+  \item $M_{\text{đg}}, M_{\text{đg},0}$: mô-men động quy về trục động cơ tại $a^*$ khi đầy tải và không tải (\si{N.m});
+  \item $\delta = 1.15$: hệ số kể quán tính quay của hộp số, khớp nối, bánh xe quy đổi kèm tải (\ma{F-PA-25});
+  \item $M_\Sigma = \qty{14,244}{kg}$, $m_0 = \qty{2,022}{kg}$: tổng khối lượng đầy tải và không tải (\ma{F-PA-04}, \ma{F-PA-05});
+  \item $k_{\text{qđ}} = \dfrac{D_{bx}}{2i_{\text{thực}}} = \qty[group-digits=integer]{8.04686e-4}{m/rad}$: hệ số quy đổi tịnh tiến--quay (\ma{F-PT-11});
+  \item $\eta = 0.90$: hiệu suất truyền động cơ khí (\ma{F-PA-16});
+  \item $J_{BMot} = \qty[group-digits=integer]{0.00262}{kg.m^2}$: mô-men quán tính rotor kèm tang phanh lấy từ \excel{Catalogue!H15} (\ma{F-CA-02}).
+\end{itemize}
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~7}{Phương trình $M(t) = M_c(t) + J\,\mathrm{d}\omega/\mathrm{d}t$ (cũng phù hợp nguyên tắc bảo toàn công suất quy đổi trong \textbf{DINH-B3} tr.~5--6 và \textbf{SHEVCHENKO} tr.~33, 36). Riêng $J_{BMot}$ lấy từ \excel{Catalogue!H15} (xem Mục~\ref{sec:c3_catalogue}).}
+
+\textbf{Vì sao dùng ở bước này:} Cần tách riêng $M_{\text{đg}}$ để cộng/trừ vào mô-men cản tĩnh $M_c$ nhằm tìm mô-men đỉnh khi tăng tốc và mô-men cực tiểu (hoặc hãm) khi giảm tốc. Chú ý ở đây có một \emph{vòng lặp thiết kế} nhẹ: \excel{Phu\_tai!D32} tham chiếu trước giá trị $J_{BMot}$ của động cơ ở \excel{Catalogue!H15}; sau khi Chương~\ref{ch:c3} chọn xong động cơ, ta giữ đúng $J_{BMot}$ đó (ở đây dùng cận trên bảo thủ chung cho cả 4 ứng viên nên không cần lặp lại).
+
+\begin{vidu}[\excel{Phu\_tai!D32}, \excel{Phu\_tai!D33}]
+\begin{itemize}
+  \item Thành phần quán tính tải (đầy tải):
+  \[
+    \frac{1.15 \times 14{,}244 \times 0.10 \times 0.0008046865}{0.90} = \qty[group-digits=integer]{1.46458}{N.m}.
+  \]
+  \item Thành phần quán tính tải (không tải):
+  \[
+    \frac{1.15 \times 2{,}022 \times 0.10 \times 0.0008046865}{0.90} = \qty[group-digits=integer]{0.20790}{N.m}.
+  \]
+  \item Thành phần quán tính rotor + phanh (như nhau cho cả hai trường hợp):
+  \[
+    \frac{0.00262 \times 0.10}{0.0008046865} = \qty[group-digits=integer]{0.32559}{N.m}.
+  \]
+  \item Cộng lại:
+  \begin{align*}
+    M_{\text{đg}} &= 1.46458 + 0.32559 = \qty[group-digits=integer]{1.79018}{N.m} \quad (\text{Excel: } \num[group-digits=integer]{1.7901757}), \\
+    M_{\text{đg},0} &= 0.20790 + 0.32559 = \qty[group-digits=integer]{0.53350}{N.m} \quad (\text{Excel: } \num[group-digits=integer]{0.5334968}).
+  \end{align*}
+\end{itemize}
+\emph{Nhận xét thú vị:} Khi không tải, chính cụm rotor và tang phanh nhỏ bé ($J_{BMot} = \qty[group-digits=integer]{0.00262}{kg.m^2}$) quay ở tốc độ cao tới \qty{1424}{vg/ph} lại chiếm tới $0.3256/0.5335 \approx \mathbf{61\%}$ tổng mô-men động!
+\end{vidu}
+
+\begin{canxemlai}[Ô chết $J_{\text{tải}}$ (\excel{Phu\_tai!D21:D22}) và sai khác với \texttt{context.md}]
+Ở Chương~\ref{ch:c1}, ô \excel{Phu\_tai!D21} (\ma{F-PT-16}) tính $J_{\text{tải}} = \delta M_\Sigma k_{\text{qđ}}^2 = \qty[group-digits=integer]{0.010607}{kg.m^2}$ \emph{không chia cho $\eta$} — điều này \textbf{đúng theo định nghĩa bảo toàn động năng} ($\frac{1}{2}J\omega_m^2 = \delta\frac{1}{2}M_\Sigma v^2$). Khi tính mô-men kéo tăng tốc ở \excel{Phu\_tai!D32} (\ma{F-PT-25}), Excel \emph{chia số hạng quán tính tải cho $\eta = 0.90$} để bù tổn hao truyền công suất xuôi qua hộp số (tương đương quán tính hiệu dụng $J_{\text{tải}}/\eta + J_{BMot} = \qty[group-digits=integer]{0.01441}{kg.m^2}$). Hai điểm cần lưu ý là: (1) ô \excel{Phu\_tai!D21:D22} không được công thức nào khác tham chiếu (ô chết); và (2) tài liệu bối cảnh \texttt{context.md} (dòng~104--105) viết công thức có chia $\eta$ nhưng lại ghi giá trị $\qty[group-digits=integer]{0.0132}{kg.m^2}$ ($= 0.01061 + 0.00262$, chưa chia $\eta$). Khi dựng mô phỏng, phải giữ đúng $J_{\text{tải}} = \qty[group-digits=integer]{0.01061}{kg.m^2}$ (không chia $\eta$ hai lần).
+\end{canxemlai}
+
+\subsection{Mô-men từng pha khi tăng tốc và giảm tốc — \ma{F-PT-27} đến \ma{F-PT-30}}
+
+\begin{ynghia}
+Khi xe \textbf{tăng tốc}, động cơ phải đồng thời thắng ma sát và đẩy quán tính nên mô-men đạt đỉnh: $M_c + M_{\text{đg}}$. Ngược lại, khi xe \textbf{giảm tốc}, quán tính có xu hướng đẩy xe trôi tiếp về phía trước, giúp phụ tải tự giảm tốc nên động cơ chỉ cần cấp $M_c - M_{\text{đg}}$ (hoặc thậm chí phải \emph{kéo ngược lại} để hãm nếu kết quả ra số âm!).
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-27}--\ma{F-PT-30} — Mô-men đỉnh và mô-men giảm tốc]
+\begin{align}
+  M_{\max} &= M_c + M_{\text{đg}} \label{eq:c2_Mmax} \\
+  M_h &= M_c - M_{\text{đg}} \label{eq:c2_Mh} \\
+  M_{\max,0} &= M_{c,0} + M_{\text{đg},0} \label{eq:c2_Mmax0} \\
+  M_{h,0} &= M_{c,0} - M_{\text{đg},0} \label{eq:c2_Mh0}
+\end{align}
+Trong đó: $M_{\max}, M_{\max,0}$ (\si{N.m}) là mô-men đỉnh trong đoạn tăng tốc có gia tốc $a^*$; $M_h, M_{h,0}$ (\si{N.m}) là mô-men nhỏ nhất trong đoạn giảm tốc có gia tốc $-a^*$.
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~7}{Biểu thức $M(t) = M_c + J\,\mathrm{d}\omega/\mathrm{d}t$ áp dụng cho pha tăng tốc ($+a^*$) và pha giảm tốc ($-a^*$).}
+
+\textbf{Vì sao dùng ở bước này:}
+\begin{itemize}
+  \item $M_{\max}$ quyết định trực tiếp \textbf{Điều kiện 3 (quá tải mô-men)} để chọn động cơ: động cơ không được phép ``hụt hơi'' (vượt quá mô-men tới hạn) tại đỉnh $M_{\max}$ ngay cả khi lưới điện bị sụt áp.
+  \item Dấu của $M_h$ và $M_{h,0}$ cho biết xe có phát sinh \textbf{hãm tái sinh} (trả năng lượng về biến tần) hay không.
+\end{itemize}
+
+\begin{vidu}[\excel{Phu\_tai!D34}--\excel{Phu\_tai!D37}]
+Với $M_c = \qty[group-digits=integer]{1.87403}{N.m}$ (\ma{F-PT-14}) và $M_{c,0} = \qty[group-digits=integer]{0.26603}{N.m}$ (\ma{F-PT-15}):
+\begin{align*}
+  M_{\max} &= 1.87403 + 1.79018 = \qty[group-digits=integer]{3.66421}{N.m} \quad (\text{\excel{D34}: }\num[group-digits=integer]{3.6642053}), \\
+  M_h &= 1.87403 - 1.79018 = \qty[group-digits=integer]{+0.08385}{N.m} > 0 \quad (\text{\excel{D35}: }\num[group-digits=integer]{0.0838538}), \\
+  M_{\max,0} &= 0.26603 + 0.53350 = \qty[group-digits=integer]{0.79952}{N.m} \quad (\text{\excel{D36}: }\num[group-digits=integer]{0.7995237}), \\
+  M_{h,0} &= 0.26603 - 0.53350 = \qty[group-digits=integer]{-0.26747}{N.m} < 0 \quad (\text{\excel{D37}: }\num[group-digits=integer]{-0.2674699}).
+\end{align*}
+\end{vidu}
+
+\textbf{Diễn giải vật lý hai kết quả giảm tốc:}
+\begin{itemize}
+  \item \textbf{Khi đầy tải ($M_h = \qty[group-digits=integer]{+0.0839}{N.m} > 0$):} Mô-men vẫn mang dấu dương! Nghĩa là ma sát lăn của khối hàng \num{14.24}~tấn tự nó đã gần như đủ để hãm xe chậm lại ở mức $a^* = \qty{0.10}{m/s^2}$; động cơ vẫn phải kéo nhẹ về phía trước (làm việc ở góc phần tư I) chứ \emph{không hề có hãm tái sinh}.
+  \item \textbf{Khi không tải ($M_{h,0} = \qty[group-digits=integer]{-0.2675}{N.m} < 0$):} Dù phần ma sát không tải ($M_{c,0} = \qty{0.266}{N.m}$) thực tế vẫn lớn hơn quán tính tịnh tiến của xe không tải ($0.208\text{ N}\cdot\text{m}$), nhưng chính cụm rotor và tang phanh $J_{BMot}$ trên trục động cơ lại cần tới $\qty{0.326}{N.m}$ để hãm chính nó chậm lại! Kết quả là mô-men trên trục động cơ đảo dấu sang âm (góc phần tư II nếu chạy tiến, hoặc góc phần tư IV nếu chạy lùi), tạo ra một dòng hãm tái sinh nhỏ đổ về tụ DC-link của biến tần và được tiêu tán qua điện trở xả $R_h$.
+\end{itemize}
+
+\textbf{Lưu ý phạm vi đúng của công thức giảm tốc $M_h$ và $M_{h,0}$:}
+Khi nhìn công thức $M_c - M_{\text{đg}}$ ở~\eqref{eq:c2_Mh} và~\eqref{eq:c2_Mh0}, nhiều người dễ băn khoăn vì sao vẫn dùng $M_{\text{đg}}$ có thừa số $1/\eta$ trong pha giảm tốc. Theo quy tắc dòng công suất (\textbf{DINH-B3} tr.~18), chỉ khi tải đẩy ngược hộp số về động cơ mới phải đổi $\eta$ lên tử số. Nhưng gia tốc tự trôi của xe con do ma sát lăn là:
+\[
+  a_{\text{trôi}} = \frac{w_0\,g}{\delta} = \frac{0.015 \times 9.81}{1.15} = \qty[group-digits=integer]{0.1280}{m/s^2} > a^* = \qty{0.10}{m/s^2}.
+\]
+Vì $a^* < a_{\text{trôi}}$, lực ma sát lăn $F_c$ lớn hơn lực quán tính giảm tốc $\delta M a^*$ ở \emph{cả đầy tải lẫn không tải} ($F_c - \delta M_\Sigma a^* = \qty{+457.9}{N}$ khi đầy tải; $F_{c,0} - \delta m_0 a^* = \qty{+65.0}{N}$ khi không tải). Nghĩa là hộp số vẫn đang nhận công suất xuôi chiều từ trục động cơ đẩy bánh xe tiến tới để xe không dừng gắt hơn $\qty{0.10}{m/s^2}$ --- do đó chia cho $\eta$ tại $a^* = \qty{0.10}{m/s^2}$ là \textbf{chính xác về vật lý}. Sở dĩ $M_{h,0} = \qty[group-digits=integer]{-0.2675}{N.m} < 0$ là vì bản thân cụm rotor + phanh $J_{BMot}$ (nằm trước hộp số) tự xả động năng ($\qty[group-digits=integer]{0.3256}{N.m}$): phần $\qty[group-digits=integer]{0.0581}{N.m}$ đẩy vào hộp số thắng phần dư ma sát, còn $\qty[group-digits=integer]{0.2675}{N.m}$ phát tái sinh về stator. Công thức $M_c - M_{\text{đg}}$ chỉ sai chiều hiệu suất nếu đặt $a^* > \qty[group-digits=integer]{0.1280}{m/s^2}$ (chẳng hạn tại $a_{\max} = \qty{0.5}{m/s^2}$ ở Chương~\ref{ch:c5}).
+
+% ====================================================================
+\section{Chu trình S3--40\%, mô-men và công suất đẳng trị (mục E \& G)}
+\label{sec:c2_s3_rms}
+% ====================================================================
+
+\subsection{Vì sao phải tính mô-men đẳng trị và vì sao chia cho \texorpdfstring{$\Sigma t_{\text{lv}}$}{Sigma tlv}?}
+
+Trong nhà xưởng, xe con cầu trục hoạt động theo \textbf{chế độ ngắn hạn lặp lại S3--40\%} (theo tiêu chuẩn IEC~60034-1): mỗi chu kỳ chuẩn $T_{\text{ck}} = \qty{600}{s}$ (\num{10}~phút), xe chỉ đóng điện làm việc $CD = 40\%$ thời gian ($\Sigma t_{\text{lv}} = \qty{240}{s}$, gồm 1 lượt đi đầy tải và 1 lượt về không tải để đón mẻ hàng mới), còn $60\%$ thời gian còn lại ($\Sigma t_0 = \qty{360}{s}$) xe đứng kẹp phanh nghỉ để cẩu móc và tháo dỡ hàng.
+
+Động cơ bị nóng lên chủ yếu do tổn hao đồng trên cuộn dây: $\Delta P_{Cu} \propto I^2 R$. Trong vùng làm việc bình thường của động cơ không đồng bộ, dòng điện tạo mô-men $I_q$ gần tỉ lệ thuận với mô-men $M$, nên \textbf{nhiệt lượng sinh ra trong một khoảng thời gian tỉ lệ với $M^2 t$}. Nếu thay thế cả chu trình mô-men lên xuống phức tạp đó bằng một \emph{mô-men không đổi tương đương} gọi là \textbf{mô-men đẳng trị nhiệt} $M_{\text{đt}}$ sao cho tổng nhiệt lượng sinh ra trong thời gian làm việc $\Sigma t_{\text{lv}}$ là như nhau, thì:
+\[
+  M_{\text{đt}}^2 \cdot \Sigma t_{\text{lv}} = \int_{\Sigma t_{\text{lv}}} M^2(t)\,\mathrm{d}t \implies M_{\text{đt}} = \sqrt{\frac{\int_{\Sigma t_{\text{lv}}} M^2(t)\,\mathrm{d}t}{\Sigma t_{\text{lv}}}}.
+\]
+
+\emph{Tại sao mẫu số là $\Sigma t_{\text{lv}} = \qty{240}{s}$ chứ không phải $T_{\text{ck}} = \qty{600}{s}$?} Vì trong thực tế kỹ thuật, khi động cơ dừng nghỉ (quạt gió gắn trên trục rotor ngừng quay), khả năng tản nhiệt bị giảm đi so với lúc đang chạy. Quy chuẩn thiết kế S3 coi hệ số tản nhiệt trong $\qty{360}{s}$ nghỉ bằng $0$, quy đổi phần có điện về mức đẳng trị trên tổng thời gian làm việc $\Sigma t_{\text{lv}}$ (khiến $M_{\text{đt}}$ lớn hơn $\sqrt{1/0.4} \approx 1.58$ lần so với chia $T_{\text{ck}}$), rồi đem so với định mức S1 liên tục của catalogue nên rất an toàn về nhiệt.
+
+\subsection{Phân chia thời gian và chiều dài hành trình — \ma{F-PT-31} đến \ma{F-PT-35}}
+
+\begin{congthuc}[\ma{F-PT-31}--\ma{F-PT-35} — Thời gian và quãng đường chu trình S3--40\%]
+\begin{align}
+  \Sigma t_{\text{lv}} &= CD \cdot T_{\text{ck}} \label{eq:c2_tlv} \\
+  \Sigma t_0 &= T_{\text{ck}} - \Sigma t_{\text{lv}} \label{eq:c2_t0} \\
+  t_{\text{ht}} &= \frac{\Sigma t_{\text{lv}}}{n_{\text{ht}}} \label{eq:c2_tht} \\
+  t_{\text{đều}} &= t_{\text{ht}} - 2\,t_{\text{acc}} \label{eq:c2_tdeu} \\
+  L_{\text{ht}} &= v_{\max}\cdot (t_{\text{đều}} + t_{\text{acc}}) \label{eq:c2_Lht}
+\end{align}
+Trong đó:
+\begin{itemize}
+  \item $CD = 0.40$ (\ma{F-PA-17}), $T_{\text{ck}} = \qty{600}{s}$ (\ma{F-PA-18}): hệ số đóng điện và chu kỳ chuẩn S3;
+  \item $n_{\text{ht}} = 2$ (\ma{F-PA-27}): số hành trình trong một chu kỳ (1 lượt Tiến đầy tải + 1 lượt Lùi không tải);
+  \item $\Sigma t_{\text{lv}}, \Sigma t_0$: tổng thời gian đóng điện và tổng thời gian nghỉ (\si{s});
+  \item $t_{\text{ht}}, t_{\text{đều}}$: thời gian một hành trình và thời gian chạy đều trong một hành trình (\si{s});
+  \item $L_{\text{ht}}$: chiều dài mỗi hành trình suy ra (\si{m}), bằng $2 s_{\text{acc}} + v_{\max} t_{\text{đều}} = v_{\max}(t_{\text{acc}} + t_{\text{đều}})$.
+\end{itemize}
+\end{congthuc}
+
+\nguon{TT}{DINH-TC}{tr.~23}{Định nghĩa chế độ vận hành gián đoạn theo chu kỳ S3 (IEC~60034-1); các tham số $CD = 0.40, T_{\text{ck}} = \qty{600}{s}, n_{\text{ht}} = 2$ là giả định chuẩn của bài toán (\excel{Params!D19, D20, D30}).}
+
+\begin{vidu}[\excel{Phu\_tai!D39}--\excel{Phu\_tai!D43}]
+\begin{align*}
+  \Sigma t_{\text{lv}} &= 0.40 \times 600 = \qty{240}{s} \quad (\text{\excel{D39}}), \\
+  \Sigma t_0 &= 600 - 240 = \qty{360}{s} \quad (\text{\excel{D40}}), \\
+  t_{\text{ht}} &= \frac{240}{2} = \qty{120}{s} \quad (\text{\excel{D41}}), \\
+  t_{\text{đều}} &= 120 - 2 \times 1.45 = \qty{117.1}{s} \quad (\text{\excel{D42}}), \\
+  L_{\text{ht}} &= 0.12 \times (117.1 + 1.45) = 0.12 \times 118.55 = \qty{14.226}{m} \quad (\text{\excel{D43}}).
+\end{align*}
+\end{vidu}
+
+\subsection{Bảng 7 bước chu trình S3--40\% và góc phần tư làm việc — \ma{F-PT-43}}
+
+Sheet \excel{Phu\_tai} mục~G (\excel{A63:F71}) ghép các thời khoảng và mô-men ở trên thành một chu kỳ chuẩn \qty{600}{s} gồm 7 bước như trình bày trong Bảng~\ref{tab:c2_s3_steps} và minh họa trên Hình~\ref{fig:c2_s3_cycle}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tổng hợp 7 bước trong một chu kỳ S3--40\% (\excel{Phu\_tai!A63:F71}, mã \ma{F-PT-43}).}
+  \label{tab:c2_s3_steps}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{clccrc}
+    \toprule
+    \textbf{Bước} & \textbf{Pha vận hành} & \textbf{Góc phần tư} & \textbf{$t$ (\si{s})} & \textbf{$M$ (\si{N.m})} & \textbf{Ô Excel} \\
+    \midrule
+    1 & Hành trình 1 (Tiến, đầy tải): tăng tốc & I & $1.45$ & $3.6642$ ($M_{\max}$) & \excel{C64:E64} \\
+    2 & Hành trình 1: chạy đều & I & $117.10$ & $1.8740$ ($M_c$) & \excel{C65:E65} \\
+    3 & Hành trình 1: giảm tốc & \texttt{IF(D35<0,"II","I")}$\to$I & $1.45$ & $+0.0839$ ($M_h$) & \excel{C66:E66} \\
+    4 & Hành trình 2 (Lùi, không tải): tăng tốc & III & $1.45$ & $0.7995$ ($M_{\max,0}$) & \excel{C67:E67} \\
+    5 & Hành trình 2: chạy đều & III & $117.10$ & $0.2660$ ($M_{c,0}$) & \excel{C68:E68} \\
+    6 & Hành trình 2: giảm tốc & \texttt{IF(D37<0,"IV","III")}$\to$IV & $1.45$ & $-0.2675$ ($M_{h,0}$) & \excel{C69:E69} \\
+    7 & Nghỉ (phanh kẹp, ĐC không điện) & --- & $360.00$ & $0.0000$ & \excel{C70:E70} \\
+    \midrule
+    \multicolumn{3}{r}{\textbf{Tổng thời gian chu kỳ (\texttt{=SUM(D64:D70)}):}} & \textbf{600.00} & \multicolumn{2}{l}{($= T_{\text{ck}}$ — \excel{D71})} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Giải thích logic chọn góc phần tư trong cột \excel{C}:} Khi chạy Tiến ($\omega_m > 0$), nếu $M \ge 0$ thì động cơ kéo tải (góc phần tư~I), còn nếu $M < 0$ (ô \excel{D35 < 0}) thì động cơ hãm tái sinh (góc phần tư~II). Tương tự, khi chạy Lùi ($\omega_m < 0$), kéo tải nằm ở góc phần tư~III còn hãm tái sinh (ô \excel{D37 < 0}) nằm ở góc phần tư~IV. Lưu ý trong cột \excel{E67:E69}, Excel lưu giá trị \emph{theo quy ước cùng chiều chuyển động} ($+0.800, +0.266, -0.267\text{ N}\cdot\text{m}$) để so sánh trực tiếp dấu kéo/hãm với hành trình Tiến.
+
+\begin{figure}[htbp]
+  \input{figures/c2_s3_cycle}
+  \caption{Diễn biến vận tốc và mô-men quy ước theo pha trong chu trình S3--40\% ($T_{\text{ck}} = \qty{600}{s}$).}
+  \label{fig:c2_s3_cycle}
+\end{figure}
+
+\subsection{Tích phân \texorpdfstring{$\Sigma M^2 t$}{Sigma M2 t}, mô-men đẳng trị \texorpdfstring{$M_{\text{đt}}$}{Mdt} và công suất đẳng trị \texorpdfstring{$P_{\text{đt}}$}{Pdt} — \ma{F-PT-36} đến \ma{F-PT-39}}
+
+\begin{ynghia}
+Để tính $M_{\text{đt}}$, ta cần cộng tổng $\int M^2(t)\,\mathrm{d}t$ cho cả hành trình đầy tải ($\Sigma M^2 t$) và hành trình không tải ($\Sigma M^2 t_{,0}$). Điều kỳ diệu của quỹ đạo đối xứng là: phần năng lượng tăng thêm lúc tăng tốc ($+2 M_c M_{\text{đg}} \int \dots$) và phần giảm bớt lúc giảm tốc ($-2 M_c M_{\text{đg}} \int \dots$) \textbf{triệt tiêu nhau vừa khít bằng 0}! Nhờ vậy công thức tính tích phân trở nên cực kỳ đơn giản.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-36}--\ma{F-PT-39} — Tích phân $\Sigma M^2 t$, $M_{\text{đt}}$ và $P_{\text{đt}}$]
+Xét một hành trình (gồm pha tăng tốc $t_{\text{acc}}$, chạy đều $t_{\text{đều}}$, giảm tốc $t_{\text{acc}}$ với $t_{\text{ht}} = 2t_{\text{acc}} + t_{\text{đều}}$). Gọi $u(t) = a(t)/a^* \in [0, 1]$ trên pha tăng tốc (và $-u$ trên pha giảm tốc đối xứng):
+\begin{align*}
+  \int_0^{t_{\text{ht}}} M^2(t)\,\mathrm{d}t
+  &= \int_0^{t_{\text{acc}}} \!\bigl(M_c + M_{\text{đg}}\,u(t)\bigr)^2 \mathrm{d}t
+   + M_c^2\,t_{\text{đều}}
+   + \int_0^{t_{\text{acc}}} \!\bigl(M_c - M_{\text{đg}}\,u(t)\bigr)^2 \mathrm{d}t \\
+  &= M_c^2\,(2t_{\text{acc}} + t_{\text{đều}})
+   + 2\,M_{\text{đg}}^2 \int_0^{t_{\text{acc}}} u^2(t)\,\mathrm{d}t \\
+  &\quad + \underbrace{2M_c M_{\text{đg}}\!\int_0^{t_{\text{acc}}} u(t)\,\mathrm{d}t - 2M_c M_{\text{đg}}\!\int_0^{t_{\text{acc}}} u(t)\,\mathrm{d}t}_{=\,0} \\
+  &= M_c^2\,t_{\text{ht}} + 2\,t_{\text{acc}}\,M_{\text{đg}}^2\,f_2.
+\end{align*}
+Áp dụng cho hành trình đầy tải và không tải, rồi lấy căn trung bình bình phương trên toàn thời gian đóng điện $\Sigma t_{\text{lv}}$:
+\begin{align}
+  \Sigma M^2 t &= M_c^2 \cdot t_{\text{ht}} + 2\,t_{\text{acc}} \cdot M_{\text{đg}}^2 \cdot f_2 \label{eq:c2_S1} \\
+  \Sigma M^2 t_{,0} &= M_{c,0}^2 \cdot t_{\text{ht}} + 2\,t_{\text{acc}} \cdot M_{\text{đg},0}^2 \cdot f_2 \label{eq:c2_S0} \\
+  M_{\text{đt}} &= \sqrt{\frac{\Sigma M^2 t + \Sigma M^2 t_{,0}}{\Sigma t_{\text{lv}}}} \label{eq:c2_Mdt} \\
+  P_{\text{đt}} &= M_{\text{đt}} \cdot \omega_m \label{eq:c2_Pdt}
+\end{align}
+Trong đó:
+\begin{itemize}
+  \item $\Sigma M^2 t,\; \Sigma M^2 t_{,0}$: tích phân bình phương mô-men của hành trình đầy tải và không tải (\si{N^2.m^2.s});
+  \item $M_{\text{đt}}$: mô-men đẳng trị nhiệt (\si{N.m});
+  \item $P_{\text{đt}}$: công suất đẳng trị (\si{W});
+  \item $\omega_m = \qty[group-digits=integer]{149.1264}{rad/s}$: tốc độ góc trục động cơ khi xe chạy $v_{\max}$ (\ma{F-PT-12}, \excel{Phu\_tai!D17}).
+\end{itemize}
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~7, 10}{Phương pháp đẳng trị bình phương mô-men $M_{\text{đt}} = \sqrt{\sum M_i^2 t_i / \Sigma t_{\text{lv}}}$ và $P_{\text{đt}} = M_{\text{đt}}\omega_m$ (cũng khớp \textbf{SHEVCHENKO} tr.~34 CT~(2.15), (2.17)). Biểu thức giải tích với $f_2$ là biến đổi đại số chính xác cho S-curve đối xứng.}
+
+\textbf{Vì sao dùng $\omega_m$ trong $P_{\text{đt}}$:} Ở bước này ta \emph{chưa chọn động cơ cụ thể}, nên chưa biết tốc độ định mức $\omega_N$ của động cơ nào. Việc nhân $M_{\text{đt}}$ với $\omega_m = v_{\max}/k_{\text{qđ}}$ (tốc độ động cơ thực tế do hộp số R87 quy định) cho ra công suất đẳng trị khách quan, độc lập với động cơ ứng viên.
+
+\begin{vidu}[\excel{Phu\_tai!D44}--\excel{Phu\_tai!D47}]
+\begin{align*}
+  \Sigma M^2 t &= (1.87403)^2 \times 120 + 2 \times 1.45 \times (1.79018)^2 \times 0.770115 \\
+               &= 421.4384 + 7.1572 = \qty[group-digits=integer]{428.5956}{N^2.m^2.s} \quad (\text{\excel{D44}}), \\
+  \Sigma M^2 t_{,0} &= (0.26603)^2 \times 120 + 2 \times 1.45 \times (0.53350)^2 \times 0.770115 \\
+                   &= 8.4924 + 0.6357 = \qty[group-digits=integer]{9.1281}{N^2.m^2.s} \quad (\text{\excel{D45}}), \\
+  M_{\text{đt}} &= \sqrt{\frac{428.5956 + 9.1281}{240}} = \sqrt{1.82385} = \qty[group-digits=integer]{1.35050}{N.m} \quad (\text{\excel{D46}: }\num[group-digits=integer]{1.3504995}), \\
+  P_{\text{đt}} &= 1.3504995 \times 149.1264 = \qty{201.395}{W} \quad (\text{\excel{D47}: }\num[group-digits=integer]{201.39513}).
+\end{align*}
+\emph{Nhận xét:} Hành trình không tải chỉ đóng góp $9.13/(428.60 + 9.13) \approx \mathbf{2.1\%}$ tổng nhiệt lượng, và hai đoạn tăng/giảm tốc đóng góp $7.16/428.60 \approx \mathbf{1.7\%}$ nhiệt lượng hành trình đầy tải! Vì hành trình chạy đều kéo dài tới \qty{117.1}{s}, chính $M_c$ và thời gian chạy đều mới quyết định công suất nhiệt $P_{\text{đt}}$.
+\end{vidu}
+
+% ====================================================================
+\section{Ba giá trị yêu cầu để chọn động cơ (mục F)}
+\label{sec:c2_requirements}
+% ====================================================================
+
+Từ toàn bộ phân tích phụ tải trên, sheet \excel{Phu\_tai} mục~F đúc kết thành \textbf{ba ngưỡng tối thiểu} (ba ô tô màu xanh lá \excel{D49:D51}) để gửi sang sheet \excel{Chon\_DC} so sánh các động cơ trong catalogue.
+
+\subsection{Công suất định mức yêu cầu \texorpdfstring{$P_{N,\text{yc}}$}{PNyc} — \ma{F-PT-40}}
+
+\begin{ynghia}
+Động cơ ngoài đời thực phải chịu sai số chế tạo, bụi bẩn làm giảm tản nhiệt và nhiệt độ nhà xưởng cao hơn chuẩn phòng thí nghiệm. Vì thế không chọn động cơ có công suất $P_N$ vừa sát nút $P_{\text{đt}}$, mà phải nhân thêm hệ số dự trữ nhiệt $k_{\text{dt},\min} = 1.2$ (dự phòng ít nhất 20\%).
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-40} — Công suất định mức yêu cầu]
+\begin{equation}
+  P_{N,\text{yc}} = \frac{k_{\text{dt},\min} \cdot P_{\text{đt}}}{1000}
+  \label{eq:c2_PNyc}
+\end{equation}
+Trong đó: $P_{N,\text{yc}}$ (\si{kW}) là công suất định mức tối thiểu yêu cầu; $k_{\text{dt},\min} = 1.2$ (\ma{F-PA-29}, \excel{Params!D32}); phép chia \num{1000} đổi từ \si{W} sang \si{kW} để khớp đơn vị catalogue.
+\end{congthuc}
+
+\nguon{SR}{DINH-B4}{tr.~11}{Nguyên tắc chọn công suất $P_{\text{chọn}} \ge (1.05\text{--}1.15)\,P_{\text{tt}}$; nhóm nâng lên $k_{\text{dt},\min} = 1.2$ theo yêu cầu thiết kế bảo thủ \texttt{SRS-PERM-04} (\excel{Params!G32}).}
+
+\begin{vidu}[\excel{Phu\_tai!D49}]
+\[
+  P_{N,\text{yc}} = \frac{1.2 \times 201.39513}{1000} = \qty[group-digits=integer]{0.24167}{kW} \quad (\text{Excel: }\num[group-digits=integer]{0.2416742}).
+\]
+\end{vidu}
+
+\subsection{Mô-men định mức yêu cầu \texorpdfstring{$M_{N,\text{yc}}$}{MNyc} — \ma{F-PT-41}}
+
+\begin{ynghia}
+Ở trên ta thấy vì một nửa thời gian làm việc là lượt Lùi không tải ($M_{c,0} = \qty{0.266}{N.m}$), giá trị trung bình $M_{\text{đt}} = \qty[group-digits=integer]{1.3505}{N.m}$ bị kéo xuống thấp hơn nhiều so với mô-men chạy đều đầy tải $M_c = \qty{1.874}{N.m}$. Nếu chỉ nhìn $P_{N,\text{yc}}$ mà chọn một động cơ có mô-men định mức $M_N < M_c$, thì suốt gần 2~phút chạy đều đầy tải ($t_{\text{đều}} = \qty{117.1}{s}$), động cơ sẽ luôn phải làm việc trên định mức. Do đó ta đặt thêm điều kiện mô-men định mức không nhỏ hơn $M_c$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-41} — Mô-men định mức yêu cầu]
+\begin{equation}
+  M_{N,\text{yc}} = M_c
+  \label{eq:c2_MNyc}
+\end{equation}
+Trong đó $M_{N,\text{yc}}$ (\si{N.m}) là mô-men định mức tối thiểu mà động cơ phải đạt để chạy đều \qty{117.1}{s} không quá tải.
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~12}{Tiêu chí kiểm tra động cơ đã chọn: ``Phù hợp về mô-men và tốc độ định mức (công suất)'' khi vận hành ổn định dài hạn.}
+
+\begin{vidu}[\excel{Phu\_tai!D50}]
+\[
+  M_{N,\text{yc}} = M_c = \qty[group-digits=integer]{1.87403}{N.m} \quad (\text{Excel: }\num[group-digits=integer]{1.8740295}).
+\]
+\end{vidu}
+
+\subsection{Mô-men tới hạn yêu cầu \texorpdfstring{$M_{K,\text{yc}}$}{MKyc} — \ma{F-PT-42}}
+
+\begin{ynghia}
+Mỗi động cơ không đồng bộ có một ``trần sức mạnh'' gọi là mô-men tới hạn $M_K$: nếu tải đòi hỏi mô-men vượt quá $M_K$, động cơ sẽ bị trượt lết và chết máy (bị kéo ngược hoặc dừng khựng). Vì pha tăng tốc đầy tải đòi hỏi mô-men đỉnh $M_{\max} = \qty{3.664}{N.m}$, ta đòi hỏi khả năng mô-men tới hạn (kể cả khi lưới sụt áp $-10\%$) phải dư tối thiểu $20\%$ so với $M_{\max}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-42} — Mô-men tới hạn yêu cầu]
+\begin{equation}
+  M_{K,\text{yc}} = k_{\lambda,\min} \cdot M_{\max}
+  \label{eq:c2_MKyc}
+\end{equation}
+Trong đó $M_{K,\text{yc}}$ (\si{N.m}) là mô-men tới hạn tối thiểu yêu cầu ở điều kiện điện áp thấp nhất; $k_{\lambda,\min} = 1.2$ (\ma{F-PA-30}, \excel{Params!D33}). Ô \excel{Phu\_tai!D52} đồng thời hiển thị lại $i_{\text{thực}} = 155.34$ (\ma{F-PA-39}) để tiện tra cứu khi chuyển sang chọn động cơ.
+\end{congthuc}
+
+\nguon{SR}{DINH-B4}{tr.~12}{Suy từ tiêu chí kiểm tra khả năng quá tải mở máy (cũng khớp \textbf{SHEVCHENKO} tr.~39); hệ số an toàn $k_{\lambda,\min} = 1.2$ là giả định thiết kế của nhóm \texttt{[GD]} tại \excel{Params!D33} (\texttt{SRS Baseline A §4 \#7}).}
+
+\begin{vidu}[\excel{Phu\_tai!D51}]
+\[
+  M_{K,\text{yc}} = 1.2 \times 3.664205 = \qty[group-digits=integer]{4.39705}{N.m} \quad (\text{Excel: }\num[group-digits=integer]{4.3970463}).
+\]
+\end{vidu}
+
+% ====================================================================
+\section{Giải thích bảng số liệu vẽ đồ thị phụ tải (cột \texorpdfstring{\texttt{I:M}}{I:M})}
+\label{sec:c2_load_table}
+% ====================================================================
+
+Để vẽ ba đồ thị $a(t)$, $v(t)$ và $M(t)$ trên sheet \excel{Phu\_tai}, bảng số liệu bên phải (\excel{I2:M231}) chia kịch bản một hành trình Tiến thành \textbf{230 bước thời gian} với bước $\Delta t = \qty{0.02}{s}$ (\excel{Phu\_tai!D60}). Để đồ thị không bị kéo dài lê thê bởi \qty{117.1}{s} chạy đều (vốn là đường nằm ngang không có gì thay đổi), đoạn chạy đều được nén lại còn $T_{\text{hiển thị}} = \qty{1.00}{s}$ (\excel{Phu\_tai!D61}).
+
+Thay vì chép lại 230 dòng giống hệt nhau, ta chỉ cần hiểu cấu trúc \textbf{một dòng tiêu biểu thứ $r$} ($r = 2, 3, \dots, 231$, tương ứng chỉ số bước thời gian $k = r - 2 = 0, 1, \dots, 229$):
+
+\begin{enumerate}
+  \item \textbf{Cột \excel{I} — Thời gian $t_k$ (\ma{F-PT-44}):}
+  Ô \excel{I2} bằng $0$; từ \excel{I3} trở đi tính theo $t_k = k \cdot \Delta t = (r - 2) \cdot \text{\excel{\$D\$60}}$, trải dài từ $\qty{0}{s}$ đến $\qty{4.58}{s}$.
+
+  \item \textbf{Cột \excel{J} — Gia tốc tức thời $a(t_k)$ (\ma{F-PT-45}):}
+  Công thức ghép tổng của hai hàm \texttt{IF} lồng nhau:
+  \begin{itemize}
+    \item \emph{Vế thứ nhất} tạo pha tăng tốc trên $[0,\; t_{\text{acc}})$:
+    \[
+      a_{\text{ramp}}(t) =
+      \begin{cases}
+        \rho^* t, & 0 \le t < T_j \quad (\text{tăng tuyến tính } 0 \to 0.10), \\
+        a^*, & T_j \le t < T_j + T_a \quad (\text{giữ hằng } 0.10), \\
+        a^* - \rho^*(t - T_j - T_a), & T_j + T_a \le t < t_{\text{acc}} \quad (\text{giảm } 0.10 \to 0), \\
+        0, & t \ge t_{\text{acc}}.
+      \end{cases}
+    \]
+    \item \emph{Vế thứ hai} dùng biến thời gian trễ $\tau = t - (t_{\text{acc}} + T_{\text{hiển thị}}) = t - 2.45\text{ s}$. Khi điều kiện \texttt{AND}$(\tau \ge 0,\; \tau < t_{\text{acc}})$ đúng (tức $t \in [2.45,\; 3.90)\text{ s}$), vế này lấy dấu trừ $-a_{\text{ramp}}(\tau)$ để tạo pha giảm tốc đối xứng âm từ $0 \to -0.10 \to 0$; ngoài khoảng đó trả về $0$.
+  \end{itemize}
+
+  \item \textbf{Cột \excel{K} — Vận tốc tức thời $v(t_k)$ (\ma{F-PT-46}):}
+  Ô \excel{K2} bằng $0$; từ dòng $r = 3$ trở đi áp dụng \textbf{tích phân hình thang} từ cột gia tốc \excel{J}:
+  \[
+    v(t_k) = \max\!\left(0,\; v(t_{k-1}) + \frac{a(t_k) + a(t_{k-1})}{2}\,\Delta t\right).
+  \]
+  Hàm \texttt{MAX(0, ...)} chặn dưới nhằm loại bỏ khả năng vận tốc bị âm do sai số làm tròn dấu phẩy động ở cuối pha phanh (tại $t = \qty{3.90}{s}$, \excel{K197} cho \num[group-digits=integer]{1.31e-17}~\si{m/s} $\approx 0$).
+
+  \item \textbf{Cột \excel{L} và \excel{M} — Mô-men đầy tải $M_{\text{đầy}}(t_k)$ và không tải $M_0(t_k)$ (\ma{F-PT-47}, \ma{F-PT-48}):}
+  Ở dòng $r$, công thức có cấu trúc:
+  \[
+    M(t_k) =
+    \begin{cases}
+      0, & \text{nếu } v(t_k) < 10^{-4} \text{ VÀ } a(t_k) = 0 \text{ VÀ } t_k > 0, \\
+      M_c + M_{\text{đg}}\dfrac{a(t_k)}{a^*}, & \text{ngược lại}.
+    \end{cases}
+  \]
+  \emph{Ý nghĩa tinh tế của điều kiện \texttt{AND}:} Tại $t = 0$ (\excel{I2 = 0}), điều kiện $t_k > 0$ sai nên mô-men khởi điểm bằng $M_c = \qty{1.874}{N.m}$ (phanh vừa nhả, động cơ bắt đầu kéo). Còn tại $t \ge \qty{3.90}{s}$ (dòng $r \ge 197$), xe đã dừng ($v < 10^{-4}\text{ m/s}$ và $a = 0$) với $t_k > 0$, nên công thức trả về $0$ để phản ánh đúng thời điểm \textbf{phanh cơ đóng kẹp giữ xe, động cơ ngắt điện}. Cột \excel{M} dùng cùng quy ước chiều dương với $M_{c,0}, M_{\text{đg},0}$ để vẽ chồng lên cùng trục so sánh như Hình~\ref{fig:c2_load_plot}.
+
+  \emph{Giải thích ``gai nhọn'' tăng mô-men ở cuối đoạn giảm tốc $[3.65,\; 3.90)\text{ s}$ trên Hình~\ref{fig:c2_load_plot}:} Khi bước vào đoạn~7 của S-curve, gia tốc âm $a(t)$ thu dần từ $\qty{-0.10}{m/s^2}$ về $0$, làm thành phần mô-men động âm triệt tiêu dần; trong khi đó xe vẫn còn nhích tiến ($v > 0$) nên lực cản ma sát lăn $M_c = \qty{1.874}{N.m}$ vẫn tác dụng đầy đủ. Kết quả là mô-men động cơ vọt ngược từ $+\qty{0.084}{N.m}$ lên lại gần $M_c = \qty{1.874}{N.m}$ để dìu xe dừng êm đúng mốc $\qty{3.90}{s}$, rồi mới sập thẳng đứng về $0$ ngay khi phanh cơ kẹp giữ.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \input{figures/c2_load_plot}
+  \caption{Đồ thị phụ tải mô-men trục động cơ trích từ bảng \excel{Phu\_tai!I2:M231} ($\Delta t = \qty{0.02}{s}$, $T_{\text{hiển thị}} = \qty{1.00}{s}$).}
+  \label{fig:c2_load_plot}
+\end{figure}
+
+\nguon{SR}{ABB-ACS880-CRANE}{tr.~353}{Rời rạc hóa tín hiệu theo \textbf{QUANG-DKS} tr.~3--5 (\ma{F-PT-44}), tạo gia tốc S-curve 7 đoạn đối xứng (\ma{F-PT-45}), tích phân hình thang chuẩn (\ma{F-PT-46}) và ngắt mô-men về 0 khi phanh cơ kẹp (\ma{F-PT-47}, \ma{F-PT-48}; \textbf{SHEVCHENKO} tr.~33).}
+
+% ====================================================================
+\section{Tóm tắt chương và bảng đại lượng tính ra}
+\label{sec:c2_summary}
+% ====================================================================
+
+Chương~\ref{ch:c2} đã hoàn tất bước chuyển từ mô tả chuyển động sang các con số đặt hàng động cơ:
+\begin{itemize}
+  \item Quỹ đạo S-curve 7 đoạn với $a^* = \qty{0.10}{m/s^2}, \rho^* = \qty{0.40}{m/s^3}$ đạt $v_{\lim} = \qty{0.025}{m/s} < v_{\max}$, tăng tốc hết $t_{\text{acc}} = \qty{1.45}{s}$ trên quãng đường chỉ \qty{8.7}{cm} và giữ góc lệch cáp $\theta_0 \approx 0.58^\circ$.
+  \item Mô-men đỉnh khi tăng tốc đầy tải là $M_{\max} = \qty{3.664}{N.m}$. Khi giảm tốc, đầy tải vẫn dương ($+\qty{0.084}{N.m}$), còn không tải âm nhẹ ($-\qty{0.267}{N.m}$) do hãm quán tính rotor + tang phanh $J_{BMot}$.
+  \item Tổng hợp cả chu trình S3--40\% (\qty{600}{s}) cho mô-men đẳng trị $M_{\text{đt}} = \qty{1.350}{N.m}$ và công suất đẳng trị $P_{\text{đt}} = \qty{201.40}{W}$.
+  \item Ba giá trị yêu cầu đầu ra là $P_{N,\text{yc}} = \qty[group-digits=integer]{0.2417}{kW}$, $M_{N,\text{yc}} = \qty[group-digits=integer]{1.8740}{N.m}$, và $M_{K,\text{yc}} = \qty[group-digits=integer]{4.3970}{N.m}$.
+\end{itemize}
+
+Bảng~\ref{tab:c2_outputs} liệt kê đầy đủ các đại lượng tính toán trong Chương~\ref{ch:c2} để đối chiếu khi dựng lại sheet \excel{Phu\_tai}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tổng hợp các đại lượng tính ra trong Chương~\ref{ch:c2} ($x = 2$, sheet \excel{Phu\_tai}).}
+  \label{tab:c2_outputs}
+  \small
+  \begin{tabular}{llllrr}
+    \toprule
+    \textbf{Mã} & \textbf{Đại lượng} & \textbf{Ký hiệu} & \textbf{Ô Excel} & \textbf{Giá trị ($x=2$)} & \textbf{Đơn vị} \\
+    \midrule
+    \ma{F-PT-18} & Thời gian tăng/giảm độ giật & $T_j$ & \excel{Phu\_tai!D24} & \num{0.25} & \si{s} \\
+    \ma{F-PT-19} & Vận tốc ngưỡng 7 đoạn & $v_{\lim}$ & \excel{Phu\_tai!D25} & \num{0.025} & \si{m/s} \\
+    \ma{F-PT-20} & Thời gian gia tốc không đổi & $T_a$ & \excel{Phu\_tai!D26} & \num{0.95} & \si{s} \\
+    \ma{F-PT-21} & Thời gian tăng/giảm tốc & $t_{\text{acc}}$ & \excel{Phu\_tai!D27} & \num{1.45} & \si{s} \\
+    \ma{F-PT-22} & Quãng đường tăng tốc & $s_{\text{acc}}$ & \excel{Phu\_tai!D28} & \num{0.087} & \si{m} \\
+    \ma{F-PT-23} & Hệ số tích phân $a^2/(a^*)^2$ & $f_2$ & \excel{Phu\_tai!D29} & \num[group-digits=integer]{0.7701} & --- \\
+    \ma{F-PT-24} & Góc lệch cáp tựa tĩnh & $\theta_0$ & \excel{Phu\_tai!D30} & \num[group-digits=integer]{0.5840} & \si{\degree} \\
+    \ma{F-PT-25} & Mô-men động đầy tải & $M_{\text{đg}}$ & \excel{Phu\_tai!D32} & \num[group-digits=integer]{1.7902} & \si{N.m} \\
+    \ma{F-PT-26} & Mô-men động không tải & $M_{\text{đg},0}$ & \excel{Phu\_tai!D33} & \num[group-digits=integer]{0.5335} & \si{N.m} \\
+    \ma{F-PT-27} & Mô-men đỉnh tăng tốc đầy tải & $M_{\max}$ & \excel{Phu\_tai!D34} & \num[group-digits=integer]{3.6642} & \si{N.m} \\
+    \ma{F-PT-28} & Mô-men giảm tốc đầy tải & $M_h$ & \excel{Phu\_tai!D35} & \num[group-digits=integer]{0.0839} & \si{N.m} \\
+    \ma{F-PT-29} & Mô-men đỉnh tăng tốc không tải & $M_{\max,0}$ & \excel{Phu\_tai!D36} & \num[group-digits=integer]{0.7995} & \si{N.m} \\
+    \ma{F-PT-30} & Mô-men giảm tốc không tải & $M_{h,0}$ & \excel{Phu\_tai!D37} & \num[group-digits=integer]{-0.2675} & \si{N.m} \\
+    \ma{F-PT-31} & Tổng thời gian đóng điện & $\Sigma t_{\text{lv}}$ & \excel{Phu\_tai!D39} & \num{240} & \si{s} \\
+    \ma{F-PT-32} & Tổng thời gian nghỉ & $\Sigma t_0$ & \excel{Phu\_tai!D40} & \num{360} & \si{s} \\
+    \ma{F-PT-33} & Thời gian một hành trình & $t_{\text{ht}}$ & \excel{Phu\_tai!D41} & \num{120} & \si{s} \\
+    \ma{F-PT-34} & Thời gian chạy đều mỗi hành trình & $t_{\text{đều}}$ & \excel{Phu\_tai!D42} & \num{117.1} & \si{s} \\
+    \ma{F-PT-35} & Chiều dài hành trình suy ra & $L_{\text{ht}}$ & \excel{Phu\_tai!D43} & \num{14.226} & \si{m} \\
+    \ma{F-PT-36} & $\Sigma M^2 t$ đầy tải & $\Sigma M^2 t$ & \excel{Phu\_tai!D44} & \num[group-digits=integer]{428.5956} & \si{N^2.m^2.s} \\
+    \ma{F-PT-37} & $\Sigma M^2 t$ không tải & $\Sigma M^2 t_{,0}$ & \excel{Phu\_tai!D45} & \num[group-digits=integer]{9.1281} & \si{N^2.m^2.s} \\
+    \ma{F-PT-38} & Mô-men đẳng trị nhiệt & $M_{\text{đt}}$ & \excel{Phu\_tai!D46} & \num[group-digits=integer]{1.3505} & \si{N.m} \\
+    \ma{F-PT-39} & Công suất đẳng trị & $P_{\text{đt}}$ & \excel{Phu\_tai!D47} & \num{201.395} & \si{W} \\
+    \ma{F-PT-40} & Công suất định mức yêu cầu & $P_{N,\text{yc}}$ & \excel{Phu\_tai!D49} & \num[group-digits=integer]{0.2417} & \si{kW} \\
+    \ma{F-PT-41} & Mô-men định mức yêu cầu & $M_{N,\text{yc}}$ & \excel{Phu\_tai!D50} & \num[group-digits=integer]{1.8740} & \si{N.m} \\
+    \ma{F-PT-42} & Mô-men tới hạn yêu cầu & $M_{K,\text{yc}}$ & \excel{Phu\_tai!D51} & \num[group-digits=integer]{4.3970} & \si{N.m} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

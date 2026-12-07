@@ -1,0 +1,112 @@
+% Quỹ đạo S-curve 7 đoạn: độ giật rho(t), gia tốc a(t), vận tốc v(t)
+% Chuẩn hóa theo thời gian hiển thị T_hien_thi = 1.00 s (thực tế t_đều = 117.1 s)
+\begin{center}
+\begin{tikzpicture}
+  % 1. Độ giật rho(t)
+  \begin{axis}[
+    name=ax1,
+    width=0.92\textwidth, height=3.2cm,
+    xmin=0, xmax=3.95, ymin=-0.55, ymax=0.58,
+    xtick={0,0.25,1.20,1.45,2.45,2.70,3.65,3.90},
+    xticklabels={},
+    ytick={-0.4, 0, 0.4},
+    ylabel={$\rho\ (\text{m/s}^3)$},
+    ylabel style={font=\small},
+    yticklabel style={font=\footnotesize},
+    grid=both, grid style={dotted, gray!40},
+    axis lines=left,
+    clip=false
+  ]
+    \addplot[const plot, very thick, cxlred] coordinates {
+      (0, 0.4) (0.25, 0) (1.20, -0.4) (1.45, 0)
+      (2.45, -0.4) (2.70, 0) (3.65, 0.4) (3.90, 0)
+    };
+    \draw[dashed, gray!60] (axis cs:0.25,-0.55) -- (axis cs:0.25,0.55);
+    \draw[dashed, gray!60] (axis cs:1.20,-0.55) -- (axis cs:1.20,0.55);
+    \draw[dashed, gray!60] (axis cs:1.45,-0.55) -- (axis cs:1.45,0.55);
+    \draw[dashed, gray!60] (axis cs:2.45,-0.55) -- (axis cs:2.45,0.55);
+    \draw[dashed, gray!60] (axis cs:2.70,-0.55) -- (axis cs:2.70,0.55);
+    \draw[dashed, gray!60] (axis cs:3.65,-0.55) -- (axis cs:3.65,0.55);
+    \draw[dashed, gray!60] (axis cs:3.90,-0.55) -- (axis cs:3.90,0.55);
+
+    % Nhãn 7 đoạn ở trên cùng
+    \node[font=\scriptsize\bfseries, hustblue] at (axis cs:0.125,0.52) {(1)};
+    \node[font=\scriptsize\bfseries, hustblue] at (axis cs:0.725,0.52) {(2)};
+    \node[font=\scriptsize\bfseries, hustblue] at (axis cs:1.325,0.52) {(3)};
+    \node[font=\scriptsize\bfseries, ttgreen]  at (axis cs:1.95, 0.52) {(4) Chạy đều ($1.00\text{ s}$)};
+    \node[font=\scriptsize\bfseries, hustblue] at (axis cs:2.575,0.52) {(5)};
+    \node[font=\scriptsize\bfseries, hustblue] at (axis cs:3.175,0.52) {(6)};
+    \node[font=\scriptsize\bfseries, hustblue] at (axis cs:3.775,0.52) {(7)};
+  \end{axis}
+
+  % 2. Gia tốc a(t)
+  \begin{axis}[
+    name=ax2,
+    at={(ax1.south)}, anchor=north, yshift=-4mm,
+    width=0.92\textwidth, height=3.4cm,
+    xmin=0, xmax=3.95, ymin=-0.13, ymax=0.13,
+    xtick={0,0.25,1.20,1.45,2.45,2.70,3.65,3.90},
+    xticklabels={},
+    ytick={-0.10, 0, 0.10},
+    ylabel={$a\ (\text{m/s}^2)$},
+    ylabel style={font=\small},
+    yticklabel style={font=\footnotesize},
+    grid=both, grid style={dotted, gray!40},
+    axis lines=left,
+    clip=false
+  ]
+    \addplot[very thick, srorange, fill=srorange!12, fill opacity=0.7] coordinates {
+      (0,0) (0.25,0.10) (1.20,0.10) (1.45,0)
+      (2.45,0) (2.70,-0.10) (3.65,-0.10) (3.90,0)
+    } -- cycle;
+    \draw[dashed, gray!60] (axis cs:0.25,-0.13) -- (axis cs:0.25,0.13);
+    \draw[dashed, gray!60] (axis cs:1.20,-0.13) -- (axis cs:1.20,0.13);
+    \draw[dashed, gray!60] (axis cs:1.45,-0.13) -- (axis cs:1.45,0.13);
+    \draw[dashed, gray!60] (axis cs:2.45,-0.13) -- (axis cs:2.45,0.13);
+    \draw[dashed, gray!60] (axis cs:2.70,-0.13) -- (axis cs:2.70,0.13);
+    \draw[dashed, gray!60] (axis cs:3.65,-0.13) -- (axis cs:3.65,0.13);
+    \draw[dashed, gray!60] (axis cs:3.90,-0.13) -- (axis cs:3.90,0.13);
+
+    % Chú thích T_j, T_a, t_acc
+    \draw[<->, >=Stealth, thin, hustblue] (axis cs:0,-0.04) -- node[below, font=\scriptsize]{$T_j$} (axis cs:0.25,-0.04);
+    \draw[<->, >=Stealth, thin, hustblue] (axis cs:0.25,-0.04) -- node[below, font=\scriptsize]{$T_a=0.95\text{ s}$} (axis cs:1.20,-0.04);
+    \draw[<->, >=Stealth, thin, hustblue] (axis cs:1.20,-0.04) -- node[below, font=\scriptsize]{$T_j$} (axis cs:1.45,-0.04);
+    \draw[<->, >=Stealth, semithick, hustteal] (axis cs:0,-0.11) -- node[below, font=\scriptsize]{$t_{\text{acc}}=1.45\text{ s}$} (axis cs:1.45,-0.11);
+  \end{axis}
+
+  % 3. Vận tốc v(t)
+  \begin{axis}[
+    name=ax3,
+    at={(ax2.south)}, anchor=north, yshift=-5mm,
+    width=0.92\textwidth, height=3.8cm,
+    xmin=0, xmax=3.95, ymin=0, ymax=0.14,
+    xtick={0,0.25,1.20,1.45,2.45,2.70,3.65,3.90},
+    xticklabels={$0$, $0.25$, $1.20$, $1.45$, $2.45$, $2.70$, $3.65$, $3.90$},
+    xticklabel style={font=\scriptsize, rotate=35, anchor=east},
+    ytick={0, 0.06, 0.12},
+    yticklabels={$0$, $0.06$, $0.12$},
+    xlabel={Thời gian $t\ (\text{s})$ (đoạn chạy đều rút gọn còn $1.00\text{ s}$)},
+    ylabel={$v\ (\text{m/s})$},
+    xlabel style={font=\small}, ylabel style={font=\small},
+    yticklabel style={font=\footnotesize},
+    grid=both, grid style={dotted, gray!40},
+    axis lines=left,
+    clip=false
+  ]
+    % Đường cong chính xác từng đoạn
+    \addplot[very thick, hustblue, domain=0:0.25, samples=15] {0.2*x^2};
+    \addplot[very thick, hustblue, domain=0.25:1.20, samples=5] {0.0125 + 0.1*(x-0.25)};
+    \addplot[very thick, hustblue, domain=1.20:1.45, samples=15] {0.1075 + 0.1*(x-1.20) - 0.2*(x-1.20)^2};
+    \addplot[very thick, hustblue] coordinates {(1.45,0.12) (2.45,0.12)};
+    \addplot[very thick, hustblue, domain=2.45:2.70, samples=15] {0.12 - 0.2*(x-2.45)^2};
+    \addplot[very thick, hustblue, domain=2.70:3.65, samples=5] {0.1075 - 0.1*(x-2.70)};
+    \addplot[very thick, hustblue, domain=3.65:3.90, samples=15] {0.0125 - 0.1*(x-3.65) + 0.2*(x-3.65)^2};
+
+    % Đánh dấu v_lim/2 = 0.0125 và v_max - v_lim/2 = 0.1075
+    \draw[dashed, hustteal] (axis cs:0,0.0125) -- (axis cs:0.25,0.0125);
+    \draw[->, >=Stealth, thin, hustteal] (axis cs:0.42,0.020) -- (axis cs:0.26,0.013);
+    \node[font=\scriptsize, hustteal, right] at (axis cs:0.42,0.022) {$\frac{1}{2}v_{\lim}=0.0125\text{ m/s}$};
+    \node[font=\scriptsize, hustblue, above] at (axis cs:1.95,0.122) {$v_{\max}=0.12\text{ m/s}$};
+  \end{axis}
+\end{tikzpicture}
+\end{center}

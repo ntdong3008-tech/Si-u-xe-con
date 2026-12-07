@@ -1,0 +1,34 @@
+\begin{tikzpicture}[
+  node distance=6mm and 7mm,
+  box/.style={
+    draw=#1!80!black, fill=#1!6, rounded corners=3pt,
+    thick, align=center, font=\sffamily\footnotesize,
+    minimum height=11mm, inner sep=5pt
+  },
+  arr/.style={-{Stealth[length=5pt]}, thick, color=hustblue!80}
+]
+  \node[box=hustblue, text width=4.0cm] (n1)
+    {\textbf{1. Nhãn máy ĐC}\\{\scriptsize \ma{F-TS-01..03}}\\
+     $U_{ph}, I_{ph}, N_n, \cos\varphi, M_N, \lambda_K$\\$\omega_s, N_s$};
+
+  \node[box=hustteal, text width=4.1cm, right=of n1] (n2)
+    {\textbf{2. 14 công thức xấp xỉ}\\{\scriptsize \ma{F-TS-04..19} (Cột D)}\\
+     $P_{e,n}, Z_{ph}, s_n, R_r, I_{sd}, I_{sq}$\\$\omega_{sl}, T_r, X_\sigma, X_s, R_s, \sigma, L_r, L_m$};
+
+  \node[box=srorange, text width=3.3cm, right=of n2] (n3)
+    {\textbf{3. Bộ hiệu chỉnh}\\{\scriptsize \ma{F-TS-20..24} (Cột G)}\\
+     Tách $R_{s,\text{hc}}$ từ $\Sigma\Delta P$\\Solver tìm $(R_r', L_\sigma, L_m)$};
+
+  \node[box=ttgreen, text width=3.6cm, right=of n3] (n4)
+    {\textbf{4. Kiểm chứng mạch T}\\{\scriptsize \ma{F-TS-25..40} \& \ma{F-KT-18}}\\
+     Tính $I_s, \cos\varphi, M, \lambda_K$\\$\varepsilon_{\max} = 1{,}86\% \le 5\%$ (ĐẠT)};
+
+  \draw[arr] (n1) -- (n2);
+  \draw[arr] (n2) -- (n3);
+  \draw[arr] (n3) -- (n4);
+  \draw[arr, dashed, color=srorange!80]
+    let \p1=(n2.south), \p2=(n4.south) in
+    (n2.south) -- (\x1, \y2-5mm) -| (n4.south)
+    node[pos=0.25, below, font=\sffamily\scriptsize, color=srorange!90!black]
+    {So sánh song song: Cột D ($\varepsilon_{\max}=21{,}68\%$) vs.\ Cột G ($\varepsilon_{\max}=1{,}86\%$)};
+\end{tikzpicture}

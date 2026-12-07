@@ -1,0 +1,1392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" version="24.0.0" pages="10">
+  <diagram id="tab1_evlep003" name="1. Lưu đồ 6 Khối 7 Cổng (EVLEP003)">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="1320" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0E2841;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="20" width="1810" height="1280"/>
+        </mxCell>
+        <mxCell id="v_12" value="&lt;b&gt;EVLEP003_HBK — CHI TIẾT LUỒNG PRE-A → EVT: TỪ KHỞI ĐỘNG ĐẾN CỔNG SAR-EVT&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;6 nhóm công việc cốt lõi (đọc độc lập) · 7 cổng soát xét · tra cứu HBK §/Bảng/Phụ lục A khi cần tiêu chí định lượng và biểu mẫu&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="35" width="1180" height="65"/>
+        </mxCell>
+        <mxCell id="v_13" value="&lt;b&gt;QUY CHUẨN BẢN VẼ KỸ THUẬT (ISO)&lt;/b&gt;&lt;br&gt;NÉT VẼ: ISO 128-2:2020 · CHỮ: ISO 3098&lt;br&gt;KHUNG &amp;amp; LƯỚI VÙNG: ISO 5457 · KHUNG TÊN: ISO 7200" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F8;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1240" y="35" width="570" height="65"/>
+        </mxCell>
+        <mxCell id="v_start" value="&lt;b&gt;KHỞI ĐỘNG&lt;/b&gt;&lt;br&gt;Nhu cầu thị trường" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#196F3D;strokeWidth=2;fontColor=#145A32;fontStyle=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="190" width="160" height="80"/>
+        </mxCell>
+        <mxCell id="v_k0" value="&lt;b&gt;0 · TIỀN KHẢ THI (Pre-A) — §4.2, §4.3, §5.1&lt;/b&gt;&lt;hr&gt;• Đăng ký mã dự án · CTO ký quyết định lập CFT&lt;br&gt;• Lập BCA sơ bộ kèm TRL và tuyên bố khả thi SX kèm MRL&lt;br&gt;• Soạn PRD dự thảo · Điều lệ &amp;amp; SOW có mục tiêu QCD đo được&lt;br&gt;• Ghi tối thiểu 5 rủi ro kỹ thuật / tiến độ vào sổ RRM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="340" y="145" width="390" height="170"/>
+        </mxCell>
+        <mxCell id="g_mcr" value="&lt;b&gt;MCR (CTO)&lt;/b&gt;&lt;br&gt;Bài toán KD có&lt;br&gt;đáng đầu tư?&lt;br&gt;&lt;b&gt;→ Điều lệ hiệu lực&lt;/b&gt;&lt;br&gt;&lt;font color='#666666'&gt;(TRL 1–2)&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#C00000;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="155" width="220" height="150"/>
+        </mxCell>
+        <mxCell id="v_k1" value="&lt;b&gt;1 · EVT — YÊU CẦU HỆ THỐNG — §5.2&lt;/b&gt;&lt;hr&gt;• Viết SRS baseline A — mọi yêu cầu phải đo được&lt;br&gt;• Khóa PRD trước khi đóng băng SRS; truy xuất SRS → PRD&lt;br&gt;• Lập DVP&amp;amp;R L0 + RTM ánh xạ 100 % yêu cầu&lt;br&gt;• Dựng sơ đồ biên &amp;amp; P-Diagram; chốt sơ bộ CTQ / CTS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1320" y="145" width="410" height="170"/>
+        </mxCell>
+        <mxCell id="e_14" value="I: RFQ · SOR · VOC&lt;br&gt;hoặc ý tưởng nội bộ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="v_start" target="v_k0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="v_k0" target="g_mcr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="ĐẠT hoặc ĐẠT CÓ ĐIỀU KIỆN&lt;br&gt;— Điều lệ có hiệu lực" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="g_mcr" target="v_k1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="KHÔNG ĐẠT — cập nhật BCA / Điều lệ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="g_mcr" target="v_k0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="345"/>
+              <mxPoint x="535" y="345"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g_srr" value="&lt;b&gt;SRR-EVT (SE Lead)&lt;/b&gt;&lt;br&gt;Yêu cầu đã đủ &amp;amp;&lt;br&gt;đo được chưa?&lt;br&gt;&lt;b&gt;→ Đóng băng SRS&lt;/b&gt;&lt;br&gt;&lt;font color='#666666'&gt;(TRL 3)&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#C00000;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1415" y="410" width="220" height="150"/>
+        </mxCell>
+        <mxCell id="v_k2" value="&lt;b&gt;2 · EVT — KIẾN TRÚC — §5.3&lt;/b&gt;&lt;hr&gt;• Lập SAD + ICD thể hiện đủ 7 sơ đồ kỹ thuật cốt lõi&lt;br&gt;• Dựng BOM sơ bộ 3 cấp; chốt linh kiện độc cung, đặt long-lead&lt;br&gt;• Chạy DFMEA L1 — xử lý hết hạng mục AP = Cao&lt;br&gt;• Phân tích trade-off kiến trúc và Creepage / Clearance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="830" y="400" width="390" height="170"/>
+        </mxCell>
+        <mxCell id="g_pdr" value="&lt;b&gt;PDR-EVT (SE Lead)&lt;/b&gt;&lt;br&gt;Kiến trúc đã chốt&lt;br&gt;&amp;amp; khả thi chưa?&lt;br&gt;&lt;b&gt;→ Đóng băng SAD/ICD&lt;/b&gt;&lt;br&gt;&lt;font color='#666666'&gt;(TRL 3–4)&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#C00000;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="480" y="410" width="220" height="150"/>
+        </mxCell>
+        <mxCell id="v_k3" value="&lt;b&gt;3 · EVT — THIẾT KẾ CHI TIẾT — §5.4&lt;/b&gt;&lt;hr&gt;• Ra Schematic, Gerber, 3D vỏ &amp;amp; đồ gá, SDD, HSI&lt;br&gt;• Chứng minh biên an toàn: WCCA, SI/PI, mô phỏng nhiệt&lt;br&gt;• Hạ DFMEA và DVP&amp;amp;R xuống cấp phân hệ; RTM bao phủ 100 %&lt;br&gt;• Nộp bảng ánh xạ V-Model: mỗi khối có phép thử đối xứng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="400" width="350" height="170"/>
+        </mxCell>
+        <mxCell id="e_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_k1" target="g_srr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="KHÔNG ĐẠT — sửa SRS / RTM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="g_srr" target="v_k1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1790" y="485"/>
+              <mxPoint x="1790" y="230"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="ĐẠT hoặc&lt;br&gt;ĐẠT CÓ ĐIỀU KIỆN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="g_srr" target="v_k2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="v_k2" target="g_pdr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="KHÔNG ĐẠT — sửa kiến trúc / tối ưu BOM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="g_pdr" target="v_k2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="600"/>
+              <mxPoint x="1025" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" value="ĐẠT hoặc&lt;br&gt;ĐẠT CÓ ĐIỀU KIỆN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="g_pdr" target="v_k3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_cdr" value="&lt;b&gt;CDR-EVT (PE Lead)&lt;/b&gt;&lt;br&gt;Đủ chín để đặt&lt;br&gt;chế tạo mẫu chưa?&lt;br&gt;&lt;b&gt;→ Đóng băng TK chi tiết&lt;/b&gt;&lt;br&gt;&lt;font color='#666666'&gt;(TRL 4)&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#C00000;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="115" y="670" width="220" height="150"/>
+        </mxCell>
+        <mxCell id="v_k4" value="&lt;b&gt;4 · EVT — CHUẨN BỊ THỬ NGHIỆM — §5.5&lt;/b&gt;&lt;hr&gt;• Lập kế hoạch thử chi tiết; hiệu chuẩn toàn bộ thiết bị đo&lt;br&gt;• Nghiệm thu đồ gá và kiểm kê đủ số lượng mẫu thử&lt;br&gt;• Đánh giá rủi ro thử nghiệm + kế hoạch dự phòng sự cố&lt;br&gt;• PE Lead ký xác nhận cấu hình mẫu đúng baseline đã khóa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="520" y="660" width="390" height="170"/>
+        </mxCell>
+        <mxCell id="g_trr" value="&lt;b&gt;TRR-EVT (QE Lead)&lt;/b&gt;&lt;br&gt;Đủ điều kiện an toàn&lt;br&gt;để bắt đầu đo?&lt;br&gt;&lt;b&gt;→ Cấp quyền đo kiểm&lt;/b&gt;&lt;br&gt;&lt;font color='#666666'&gt;(TRL 4)&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#C00000;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="990" y="670" width="220" height="150"/>
+        </mxCell>
+        <mxCell id="v_k5" value="&lt;b&gt;5 · EVT — TÍCH HỢP &amp;amp; THỬ NGHIỆM — §5.6&lt;/b&gt;&lt;hr&gt;• Chế tạo, tích hợp mẫu EVT; chạy bench test theo DVP&amp;amp;R&lt;br&gt;• Chạy liên tục không lỗi ≥ T_min giờ; đo hotspots thực tế&lt;br&gt;• Tiền kiểm SFC và EMC pre-scan đạt biên ≥ 6 dB&lt;br&gt;• Đóng hết NCR trọng yếu chu kỳ A; cập nhật RTM, ICD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1360" y="660" width="380" height="170"/>
+        </mxCell>
+        <mxCell id="e_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_k3" target="g_cdr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_25" value="KHÔNG ĐẠT — sửa TK chi tiết" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.15;entryY=1;" edge="1" parent="1" source="g_cdr" target="v_k3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="60" y="745"/>
+              <mxPoint x="60" y="610"/>
+              <mxPoint x="102" y="610"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" value="ĐẠT hoặc&lt;br&gt;ĐẠT CÓ ĐIỀU KIỆN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="g_cdr" target="v_k4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="v_k4" target="g_trr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_28" value="KHÔNG ĐẠT — hiệu chuẩn lại, bổ sung đồ gá" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="g_trr" target="v_k4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="865"/>
+              <mxPoint x="715" y="865"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_29" value="ĐẠT — được phép&lt;br&gt;bắt đầu đo kiểm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="g_trr" target="v_k5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_sir" value="&lt;b&gt;SIR-EVT (PM)&lt;/b&gt;&lt;br&gt;Tích hợp đã đạt&lt;br&gt;tiền kiểm chưa?&lt;br&gt;&lt;font color='#666666'&gt;(TRL 4–5)&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#C00000;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="920" width="220" height="145"/>
+        </mxCell>
+        <mxCell id="g_sar" value="&lt;b&gt;SAR-EVT (CTO)&lt;/b&gt;&lt;br&gt;Nghiệm thu EVT,&lt;br&gt;cho sang DVT?&lt;br&gt;&lt;font color='#666666'&gt;(TRL 5)&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#C00000;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="920" width="220" height="145"/>
+        </mxCell>
+        <mxCell id="v_dvt" value="&lt;b&gt;GIAI ĐOẠN DVT&lt;/b&gt;&lt;br&gt;Mẫu chu kỳ B" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#0E2841;strokeWidth=2.5;fontColor=#0E2841;fontStyle=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="420" y="945" width="220" height="95"/>
+        </mxCell>
+        <mxCell id="v_cancel" value="&lt;b&gt;TẠM DỪNG / HỦY DỰ ÁN&lt;/b&gt;&lt;br&gt;§8.3 · §8.4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#C00000;strokeWidth=2;fontColor=#78281F;fontStyle=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="945" width="230" height="95"/>
+        </mxCell>
+        <mxCell id="e_30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_k5" target="g_sir">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_31" value="KHÔNG ĐẠT — sửa mạch / FW,&lt;br&gt;tích hợp và tiền kiểm lại" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="g_sir" target="v_k5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1790" y="992"/>
+              <mxPoint x="1790" y="745"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_32" value="ĐẠT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="g_sir" target="g_sar">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_33" value="ĐẠT — nghiệm thu&lt;br&gt;mẫu EVT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="g_sar" target="v_dvt">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_34" value="KHÔNG ĐẠT — sửa thiết kế, chế tạo lại mẫu, đo lại từ TRR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.75;entryY=1;jumpStyle=arc;jumpSize=12;" edge="1" parent="1" source="g_sar" target="v_k3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="890"/>
+              <mxPoint x="380" y="890"/>
+              <mxPoint x="380" y="610"/>
+              <mxPoint x="312" y="610"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_35" value="HỦY DỰ ÁN — CTO quyết định" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="g_sar" target="v_cancel">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="1095"/>
+              <mxPoint x="195" y="1095"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_36" value="&lt;b&gt;CHÚ GIẢI — QUY ƯỚC NÉT (ISO 128-2:2020) [F1–F2]&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;01.2 · liền đậm 0,5 mm:&lt;/b&gt; dòng quy trình chính (ĐẠT)&lt;br&gt;• &lt;b&gt;02.1 · đứt mảnh 0,25 mm:&lt;/b&gt; vòng lặp KHÔNG ĐẠT / Hủy&lt;br&gt;• &lt;b&gt;04.1 · gạch–chấm mảnh:&lt;/b&gt; khung ghi chú, tham chiếu&lt;br&gt;• &lt;b&gt;Giao cắt không nối:&lt;/b&gt; cung vượt (line jump)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="1125" width="410" height="155"/>
+        </mxCell>
+        <mxCell id="v_37" value="&lt;b&gt;GHI CHÚ — TRA CỨU THÊM (không bắt buộc để vận hành) [F3–F5]&lt;/b&gt;&lt;hr&gt;&lt;b&gt;(1)&lt;/b&gt; Bảng 7 quy định 4 kết quả cổng: Thông qua · Thông qua có điều kiện · KHÔNG ĐẠT (soát xét lại, §8.2) · Hủy dự án (§8.4). Nhánh Hủy áp dụng tại mọi cổng do CTO quyết định; bản vẽ chỉ thể hiện tại SAR-EVT để giữ độ rõ.&lt;br&gt;&lt;b&gt;(2)&lt;/b&gt; Thẩm quyền ghi trong hình lấy theo Bảng 5. Lưu ý §5.2.2(d) và §5.3.2(h) còn quy định chữ ký CTO tại SRR-EVT / PDR-EVT — cần đối chiếu khi ký biên bản.&lt;br&gt;&lt;b&gt;(3)&lt;/b&gt; Vòng lặp mẫu EVT ≤ 2 (Bảng 2); mỗi vòng mới phải mở ECR trình CCB (§9). Vượt ngưỡng, CTO đánh giá lại tính khả thi (§4.1.5c).&lt;br&gt;&lt;b&gt;(4)&lt;/b&gt; TRL theo cổng: MCR 1–2 → SRR 3 → PDR 3–4 → CDR/TRR 4 → SIR 4–5 → SAR-EVT 5. Danh mục kiểm tra chi tiết: Phụ lục A." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="1125" width="790" height="155"/>
+        </mxCell>
+        <mxCell id="v_38" value="&lt;b&gt;KHUNG TÊN (TITLE BLOCK — ISO 7200) [F6–F8]&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Đơn vị:&lt;/b&gt; EVSELab JSC / Bộ phận Kỹ thuật | &lt;b&gt;Bảo mật:&lt;/b&gt; Nội bộ (Internal)&lt;br&gt;• &lt;b&gt;Mã tài liệu:&lt;/b&gt; EVLEP003_HBK | &lt;b&gt;Phiên bản:&lt;/b&gt; v1.8.2 — Chờ duyệt&lt;br&gt;• &lt;b&gt;Tên bản vẽ:&lt;/b&gt; SƠ ĐỒ CHI TIẾT PRE-A → EVT (MCR → SRR → PDR → CDR → TRR → SIR → SAR-EVT)&lt;br&gt;• &lt;b&gt;Soạn thảo:&lt;/b&gt; N. D. Đỉnh | &lt;b&gt;Soát xét:&lt;/b&gt; QE Lead [chờ ký] | &lt;b&gt;Phê duyệt:&lt;/b&gt; CTO [chờ ký]&lt;br&gt;• &lt;b&gt;Ngày phát hành:&lt;/b&gt; 24.08.2026 | &lt;b&gt;Khổ giấy:&lt;/b&gt; A3 (ngang) | &lt;b&gt;Tỷ lệ:&lt;/b&gt; N/A | &lt;b&gt;Trang:&lt;/b&gt; 1/1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F8;strokeColor=#0E2841;strokeWidth=2;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1280" y="1125" width="530" height="155"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab2_vmodel" name="2. Chuỗi Truy xuất &amp; V-Model">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ CHUỖI TRUY XUẤT HỒ SƠ KỸ THUẬT &amp;amp; ÁNH XẠ ĐỐI XỨNG TRÊN MÔ HÌNH CHỮ V (V-MODEL)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: FLOW_PHAN_TICH.md (Mục 3A, 3B) &amp;amp; CAM_NANG_RTM.md — Nhóm 8.5-EMG (Đề x = 2: Q = 12,222 kg)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1590" height="55"/>
+        </mxCell>
+        <mxCell id="v_12" value="PHẦN A. LƯU ĐỒ CHUỖI TRUY XUẤT HỒ SƠ KỸ THUẬT (NÉT LIỀN = TỪ LƯU ĐỒ EVLEP003_HBK | NÉT ĐỨT = QUAN HỆ KẾ THỪA / PHÁI SINH)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8F9FA;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#333333;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="90" width="1590" height="410"/>
+        </mxCell>
+        <mxCell id="n_in" value="&lt;b&gt;RFQ / SOR / VOC&lt;/b&gt;&lt;br&gt;Đề bài gốc x = 2&lt;br&gt;&amp;amp; TCVN 4244:2005" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="160" width="170" height="65"/>
+        </mxCell>
+        <mxCell id="n_prd" value="&lt;b&gt;PRD (Dự thảo K0, Khóa K1)&lt;/b&gt;&lt;br&gt;PRD-8.5EMG-TROLLEY-v3.0&lt;br&gt;(8 mã FUNC + PERM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="290" y="160" width="195" height="65"/>
+        </mxCell>
+        <mxCell id="n_sow" value="&lt;b&gt;Điều lệ / SOW (QCD)&lt;/b&gt;&lt;br&gt;SOW-8.5EMG-TROLLEY-v1.0&lt;br&gt;(18 WBS, 5 CDRL, 7 QCD)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="290" y="270" width="195" height="65"/>
+        </mxCell>
+        <mxCell id="n_srs" value="&lt;b&gt;SRS Baseline A (Khối 1)&lt;/b&gt;&lt;br&gt;14 Yêu cầu Nguyên tử&lt;br&gt;(7 FUNC + 7 PERM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="555" y="160" width="210" height="65"/>
+        </mxCell>
+        <mxCell id="n_ctq" value="&lt;b&gt;Sơ đồ Biên &amp;amp; P-Diagram&lt;/b&gt;&lt;br&gt;8 CTQ-01..08 &amp;amp; 5 CTS-01..05&lt;br&gt;(Nhiễu N1..N4, CF1..CF6)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="555" y="270" width="210" height="65"/>
+        </mxCell>
+        <mxCell id="n_rtm" value="&lt;b&gt;Ma trận Truy xuất RTM&lt;/b&gt;&lt;br&gt;Ánh xạ 2 chiều 100%&lt;br&gt;(0 Orphan / 0 Gold-plating)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="555" y="380" width="210" height="65"/>
+        </mxCell>
+        <mxCell id="n_sad" value="&lt;b&gt;SAD + ICD (Khối 2)&lt;/b&gt;&lt;br&gt;Kiến trúc PDS IEC 61800-2&lt;br&gt;&amp;amp; 10 Giao diện [P/E/I/M]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="140" width="200" height="65"/>
+        </mxCell>
+        <mxCell id="n_df1" value="&lt;b&gt;DFMEA Level 1 (Khối 2)&lt;/b&gt;&lt;br&gt;Xử lý hết AP = Cao" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="240" width="200" height="60"/>
+        </mxCell>
+        <mxCell id="n_dvp0" value="&lt;b&gt;DVP&amp;amp;R Level 0 (Khối 1)&lt;/b&gt;&lt;br&gt;14 Bài đo DVP-L0-01..14&lt;br&gt;&amp;amp; 4 Kịch bản TS-01..04" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="380" width="200" height="65"/>
+        </mxCell>
+        <mxCell id="n_tk" value="&lt;b&gt;Thiết kế Chi tiết (Khối 3)&lt;/b&gt;&lt;br&gt;Mạch lực 380V, 14 tham số ĐC,&lt;br&gt;PI (MO/SO), S-Curve 7 đoạn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1110" y="140" width="210" height="65"/>
+        </mxCell>
+        <mxCell id="n_df2" value="&lt;b&gt;DFMEA Phân hệ (Khối 3)&lt;/b&gt;&lt;br&gt;WCCA, SI/PI, Kiểm nghiệm nhiệt S3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1110" y="240" width="210" height="60"/>
+        </mxCell>
+        <mxCell id="n_dvp1" value="&lt;b&gt;DVP&amp;amp;R Phân hệ (Khối 3)&lt;/b&gt;&lt;br&gt;Test riêng vòng dòng, tốc độ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1110" y="340" width="210" height="60"/>
+        </mxCell>
+        <mxCell id="n_res" value="&lt;b&gt;Kết quả Thử Khối 5&lt;/b&gt;&lt;br&gt;Mô phỏng Simulink TS-01..04&lt;br&gt;Chạy liên tục S3, SFC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1385" y="235" width="205" height="70"/>
+        </mxCell>
+        <mxCell id="n_ncr" value="&lt;b&gt;NCR (Báo cáo Không phù hợp)&lt;/b&gt;&lt;br&gt;Đóng hết NCR chu kỳ A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1385" y="345" width="205" height="55"/>
+        </mxCell>
+        <mxCell id="n_ecr" value="&lt;b&gt;ECR → Hội đồng CCB (§9)&lt;/b&gt;&lt;br&gt;Kiểm soát thay đổi (≤ 2 vòng)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1385" y="425" width="205" height="55"/>
+        </mxCell>
+        <mxCell id="n_icd2" value="&lt;b&gt;ICD &amp;amp; RTM (Cập nhật K5)&lt;/b&gt;&lt;br&gt;Đóng gói 5 bộ CDRL-01..05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1110" y="425" width="210" height="55"/>
+        </mxCell>
+        <mxCell id="e_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_in" target="n_prd">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_prd" target="n_sow">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="SRS → PRD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_srs" target="n_prd">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_srs" target="n_ctq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="ánh xạ 100% YC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0;entryY=0.75;" edge="1" parent="1" source="n_rtm" target="n_srs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="522" y="412"/>
+              <mxPoint x="522" y="209"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_rtm" target="n_dvp0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_srs" target="n_sad">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_sad" target="n_tk">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_sad" target="n_df1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="hạ cấp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_df1" target="n_df2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_23" value="hạ cấp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_dvp0" target="n_dvp1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_df2" target="n_dvp1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_25" value="bench test theo DVP&amp;R" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.75;" edge="1" parent="1" source="n_dvp0" target="n_res">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="488"/>
+              <mxPoint x="1352" y="488"/>
+              <mxPoint x="1352" y="288"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_dvp1" target="n_res">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_res" target="n_ncr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ncr" target="n_ecr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_29" value="cập nhật" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.25;entryX=1;entryY=0.5;" edge="1" parent="1" source="n_res" target="n_icd2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1365" y="252"/>
+              <mxPoint x="1365" y="452"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_30" value="cập nhật kết quả" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_res" target="n_rtm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1487" y="118"/>
+              <mxPoint x="508" y="118"/>
+              <mxPoint x="508" y="395"/>
+              <mxPoint x="555" y="395"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_31" value="PHẦN B. ÁNH XẠ ĐỐI XỨNG TRÊN MÔ HÌNH CHỮ V (V-MODEL SYMMETRIC MAPPING — NASA SP-2007-6105 &amp;amp; ISO/IEC/IEEE 29148)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="520" width="1590" height="595"/>
+        </mxCell>
+        <mxCell id="v_32" value="&lt;b&gt;NHÁNH TRÁI CHỮ V: PHÂN RÃ &amp;amp; THIẾT KẾ (DECOMPOSITION)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2F2;strokeColor=#C00000;fontColor=#C00000;fontStyle=1;fontSize=12;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="565" width="420" height="40"/>
+        </mxCell>
+        <mxCell id="v_33" value="&lt;b&gt;NHÁNH PHẢI CHỮ V: TÍCH HỢP &amp;amp; KIỂM CHỨNG (V&amp;amp;V)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2F2;strokeColor=#C00000;fontColor=#C00000;fontStyle=1;fontSize=12;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1160" y="565" width="420" height="40"/>
+        </mxCell>
+        <mxCell id="v_l0" value="&lt;b&gt;CẤP 0: NHU CẦU KINH DOANH &amp;amp; ĐẦU BÀI (KHỐI 0 — MCR)&lt;/b&gt;&lt;hr&gt;• Đề bài x = 2 (Q = 12,222 kg, m_nh = 222 kg, h = 12 m, v = 0.12 m/s)&lt;br&gt;• PRD v3.0 (Frozen), SOW v1.0 (7 chỉ tiêu QCD), BCA/QFD/HoQ (Solution C)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="625" width="430" height="90"/>
+        </mxCell>
+        <mxCell id="v_l1" value="&lt;b&gt;CẤP 1: YÊU CẦU KỸ THUẬT HỆ THỐNG (KHỐI 1 — SRR-EVT)&lt;/b&gt;&lt;hr&gt;• SRS Baseline A: 14 yêu cầu nguyên tử (SRS-FUNC-01..07, PERM-01..07)&lt;br&gt;• Sơ đồ Biên (Boundary), P-Diagram (N1..N4), 8 CTQ &amp;amp; 5 CTS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="140" y="745" width="430" height="90"/>
+        </mxCell>
+        <mxCell id="v_l2" value="&lt;b&gt;CẤP 2: KIẾN TRÚC HỆ THỐNG &amp;amp; GIAO DIỆN (KHỐI 2 — PDR-EVT)&lt;/b&gt;&lt;hr&gt;• SAD + ICD (Kiến trúc PDS IEC 61800-2, giao diện Cơ - Điện - Tín hiệu)&lt;br&gt;• BOM sơ bộ 3 cấp, DFMEA L1 (hạ AP = Cao bằng Chopper R_h &amp;amp; S-Curve)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="210" y="865" width="430" height="90"/>
+        </mxCell>
+        <mxCell id="v_l3" value="&lt;b&gt;CẤP 3: THIẾT KẾ CHI TIẾT PHÂN HỆ (KHỐI 3 — CDR-EVT)&lt;/b&gt;&lt;hr&gt;• Phần cứng: Chọn ĐC KĐB S3-40%, Biến tần 4Q, R_h, kiểm nghiệm nhiệt&lt;br&gt;• Điều khiển (SDD): 14 tham số ĐC, PI dòng (MO), PI tốc độ (SO), S-Curve" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="240" y="995" width="420" height="95"/>
+        </mxCell>
+        <mxCell id="v_bot" value="&lt;b&gt;ĐÁY CHỮ V (KHỐI 4 — TRR-EVT)&lt;/b&gt;&lt;hr&gt;• Ghép nối Simulink (.slx), Ts ≤ 10⁻⁴ s&lt;br&gt;• Lọc G_d(s) đo Jerk ρ(t), khóa Baseline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="730" y="1005" width="230" height="90"/>
+        </mxCell>
+        <mxCell id="v_r3" value="&lt;b&gt;KIỂM CHỨNG CẤP PHÂN HỆ (UNIT / SUBSYSTEM TEST — KHỐI 5)&lt;/b&gt;&lt;hr&gt;• Test đáp ứng bậc thang mạch vòng dòng điện i_sd, i_sq (Tối ưu Module)&lt;br&gt;• Test mạch vòng tốc độ ω (Tối ưu Đối xứng) &amp;amp; khối phát S-Curve 7 đoạn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1030" y="995" width="420" height="95"/>
+        </mxCell>
+        <mxCell id="v_r2" value="&lt;b&gt;KIỂM CHỨNG TÍCH HỢP &amp;amp; GIAO DIỆN (INTEGRATION — SIR-EVT)&lt;/b&gt;&lt;hr&gt;• Kiểm tra phối hợp Mô-men giữ 0 rpm &amp;amp; Phanh cơ (0 m trôi tải)&lt;br&gt;• Kiểm tra nhánh xả hãm Braking Chopper R_h (U_dc &amp;lt; 780 V DC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1050" y="865" width="430" height="90"/>
+        </mxCell>
+        <mxCell id="v_r1" value="&lt;b&gt;KIỂM CHỨNG CẤP HỆ THỐNG (SYSTEM VERIFICATION — DVP&amp;amp;R L0)&lt;/b&gt;&lt;hr&gt;• Chạy 4 kịch bản TS-01..04 nghiệm thu 14 bài đo DVP-L0-01..14&lt;br&gt;• Đạt v_max=0.12 m/s, e_xl≤5%, M_p≤10%, |a|≤0.5 m/s², |ρ|≤2.0 m/s³" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1120" y="745" width="430" height="90"/>
+        </mxCell>
+        <mxCell id="v_r0" value="&lt;b&gt;THẨM ĐỊNH &amp;amp; NGHIỆM THU MẪU EVT (VALIDATION — SAR-EVT)&lt;/b&gt;&lt;hr&gt;• Đóng sạch NCR, hoàn tất 5 bộ hồ sơ bàn giao CDRL-01..05&lt;br&gt;• CTO / GVHD nghiệm thu mẫu EVT (TRL 5) → Chuyển sang DVT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1190" y="625" width="400" height="90"/>
+        </mxCell>
+        <mxCell id="e_34" value="Phân rã YC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_l0" target="v_l1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_35" value="TK kiến trúc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_l1" target="v_l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_36" value="TK chi tiết" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_l2" target="v_l3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_37" value="CDR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" edge="1" parent="1" source="v_l3" target="v_bot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_38" value="TRR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" edge="1" parent="1" source="v_bot" target="v_r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_39" value="Tích hợp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_r3" target="v_r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_40" value="SIR-EVT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_r2" target="v_r1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_41" value="SAR-EVT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_r1" target="v_r0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_42" value="Thẩm định Mục tiêu QCD &amp;amp; PRD (Validation)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="v_l0" target="v_r0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_43" value="Ma trận RTM ánh xạ 100% (14 SRS ↔ 14 DVP-L0)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;strokeColor=#C00000;fontColor=#C00000;" edge="1" parent="1" source="v_l1" target="v_r1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_44" value="Kiểm chứng Giao diện ICD &amp;amp; An toàn DFMEA L1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="v_l2" target="v_r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_45" value="Kiểm chứng Tham số Thiết kế &amp;amp; DVP&amp;amp;R Phân hệ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;exitX=0.88;exitY=0;entryX=0.12;entryY=0;" edge="1" parent="1" source="v_l3" target="v_r3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="972"/>
+              <mxPoint x="1080" y="972"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab3_iec61800" name="3. Kiến trúc PDS (IEC 61800-2)">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ PHÂN LỚP KIẾN TRÚC HỆ THỐNG TRUYỀN ĐỘNG ĐIỆN THEO TIÊU CHUẨN QUỐC TẾ IEC 61800-2 (PDS ARCHITECTURE — SOLUTION C)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: bao_cao_case_study_qfd_hoq_ice_xe_con_x2_nhom_8_5_emg.md (Mục 8.1) &amp;amp; Slide 13 Khối 0 (MCR) — Nhóm 8.5-EMG (Đề x = 2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1540" height="55"/>
+        </mxCell>
+        <mxCell id="v_12" value="RANH GIỚI HỆ THỐNG TRUYỀN ĐỘNG ĐIỆN (PDS — POWER DRIVE SYSTEM THEO CHUẨN IEC 61800-2)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="95" width="1540" height="595"/>
+        </mxCell>
+        <mxCell id="v_13" value="MÔ-ĐUN TRUYỀN ĐỘNG HOÀN CHỈNH (CDM — Complete Drive Module)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8F9FA;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#333333;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="140" width="1030" height="520"/>
+        </mxCell>
+        <mxCell id="v_grid" value="&lt;b&gt;[Nguồn lưới 3 Pha]&lt;/b&gt;&lt;br&gt;380V AC ±10%, 50Hz&lt;br&gt;(Cáp dẹt sâu đo dọc dầm)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="195" width="200" height="75"/>
+        </mxCell>
+        <mxCell id="v_mccb" value="&lt;b&gt;Khí cụ Đóng cắt &amp;amp; Bảo vệ&lt;/b&gt;&lt;hr&gt;Aptomat MCCB, Contactor MC,&lt;br&gt;Bộ lọc nhiễu EMC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="315" width="200" height="95"/>
+        </mxCell>
+        <mxCell id="v_rh" value="&lt;b&gt;Điện trở Xả hãm (R_h)&lt;/b&gt;&lt;hr&gt;Tiêu tán năng lượng hãm&lt;br&gt;tái sinh ra nhiệt (S3-40%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="445" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="v_cmd" value="&lt;b&gt;[Lệnh Vận hành Công nghệ]&lt;/b&gt;&lt;hr&gt;• Tiến / Lùi (Fwd / Rev)&lt;br&gt;• Chạy nhanh (0.12) / Bò&lt;br&gt;• Dừng chu trình (Stop)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="555" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="v_14" value="MÔ-ĐUN BIẾN ĐỔI CƠ BẢN (BDM — Basic Drive Module / Biến tần 4 Góc phần tư)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#FEF9E7;strokeColor=#B7950B;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=12;fontColor=#7D6608;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="340" y="185" width="720" height="345"/>
+        </mxCell>
+        <mxCell id="v_rect" value="&lt;b&gt;Chỉnh lưu Cầu 3 Pha&lt;/b&gt;&lt;hr&gt;Biến đổi xoay chiều&lt;br&gt;380V AC → DC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="370" y="235" width="185" height="85"/>
+        </mxCell>
+        <mxCell id="v_dclink" value="&lt;b&gt;Thanh cái DC-Link (Tụ C)&lt;/b&gt;&lt;hr&gt;San phẳng áp một chiều&lt;br&gt;U_dc_đm ≈ 513 V DC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="605" y="235" width="185" height="85"/>
+        </mxCell>
+        <mxCell id="v_inv" value="&lt;b&gt;Nghịch lưu IGBT VSI&lt;/b&gt;&lt;hr&gt;Điều chế Vector SVPWM&lt;br&gt;Làm việc 4 Góc (I, II, III, IV)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="235" width="195" height="85"/>
+        </mxCell>
+        <mxCell id="v_chopper" value="&lt;b&gt;Bộ Băm Xung Áp (Braking Chopper)&lt;/b&gt;&lt;hr&gt;IGBT Hãm tái sinh (Góc II &amp;amp; IV)&lt;br&gt;Kẹp đỉnh áp U_dc(t) &amp;lt; 780 V DC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="580" y="385" width="235" height="95"/>
+        </mxCell>
+        <mxCell id="v_cu" value="&lt;b&gt;KHỐI ĐIỀU KHIỂN TRUNG TÂM (CU — Control Unit)&lt;/b&gt;&lt;hr&gt;• Khối Logic Trạng thái 4 Góc phần tư, Khóa chéo cấm đảo chiều khi v ≠ 0 &amp;amp; Đồng bộ mở/đóng phanh tại 0 rpm&lt;br&gt;• Bộ tạo quỹ đạo S-Curve 7 đoạn (|a(t)| ≤ 0.5 m/s², |ρ(t)| ≤ 2.0 m/s³) | Mạch vòng PI Tốc độ (SO) &amp;amp; 2 vòng PI Dòng i_sd, i_sq (MO)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="340" y="545" width="720" height="100"/>
+        </mxCell>
+        <mxCell id="v_15" value="CỤM ĐỘNG CƠ &amp;amp; ĐO LƯỜNG (MOTOR &amp;amp; SENSOR)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EAFAF1;strokeColor=#196F3D;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#145A32;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1130" y="140" width="410" height="520"/>
+        </mxCell>
+        <mxCell id="v_motor" value="&lt;b&gt;Động cơ KĐB 3 Pha Rô-to Lồng sóc&lt;/b&gt;&lt;hr&gt;• Chế độ ngắn hạn lặp lại S3 (CD = 40%)&lt;br&gt;• Hệ số dự trữ nhiệt k_dt ∈ [1.20; 1.50]&lt;br&gt;• Bội số quá tải mô-men λ_max ≥ 2.0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1170" y="220" width="330" height="120"/>
+        </mxCell>
+        <mxCell id="v_enc" value="&lt;b&gt;Cảm biến Encoder Xung (01 Pulse Encoder)&lt;/b&gt;&lt;hr&gt;• Gắn đồng trục động cơ KĐB&lt;br&gt;• Đo tốc độ góc thực tế ω(t) vòng kín&lt;br&gt;• Không lắp cảm biến góc lắc trên cáp treo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1170" y="425" width="330" height="110"/>
+        </mxCell>
+        <mxCell id="v_16" value="THIẾT BỊ CÔNG TÁC ĐƯỢC DẪN ĐỘNG (DRIVEN EQUIPMENT — CƠ CẤU DI CHUYỂN NGANG XE CON CẦU TRỤC)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#F5EEF8;strokeColor=#7D3C98;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#4A235A;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="745" width="1540" height="195"/>
+        </mxCell>
+        <mxCell id="v_brake" value="&lt;b&gt;1. Phanh cơ Điện từ Thường đóng&lt;/b&gt;&lt;hr&gt;• Nguyên lý Fail-safe (Mất điện tự khóa)&lt;br&gt;• Chỉ mở khi M_hold ∈ [100%; 150%] M_đm tại 0 rpm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="800" width="310" height="105"/>
+        </mxCell>
+        <mxCell id="v_gear" value="&lt;b&gt;2. Hộp giảm tốc 3 Cấp &amp;amp; Khớp nối&lt;/b&gt;&lt;hr&gt;• Tổng hiệu suất cơ khí η = 0.96&lt;br&gt;• Khuếch đại mô-men truyền ra trục bánh xe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="450" y="800" width="310" height="105"/>
+        </mxCell>
+        <mxCell id="v_wheel" value="&lt;b&gt;3. Cụm Bánh xe con &amp;amp; Khung xe&lt;/b&gt;&lt;hr&gt;• Đường kính bánh xe d = 0.25 m (μ = 0.20)&lt;br&gt;• Tự trọng khung xe con m_xc = 1,800 kg&lt;br&gt;• Vận tốc dài v_max = 0.12 m/s (7.2 m/phút)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="830" y="800" width="320" height="105"/>
+        </mxCell>
+        <mxCell id="v_load" value="&lt;b&gt;4. Tải treo Cáp &amp;amp; Cơ cấu Nâng hạ&lt;/b&gt;&lt;hr&gt;• Tải nâng Q = 12,222 kg + m_nh = 222 kg&lt;br&gt;• Tổng khối lượng M_Σ = 14,244 kg (gấp 7.04×)&lt;br&gt;• Chiều dài cáp h = 12 m (ω_p ≈ 0.904 rad/s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1220" y="800" width="320" height="105"/>
+        </mxCell>
+        <mxCell id="v_17" value="&lt;b&gt;CHÚ GIẢI LUỒNG TƯƠNG TÁC TRÊN SƠ ĐỒ IEC 61800-2:&lt;/b&gt; &amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;font color='#C00000'&gt;&lt;b&gt;━━━► Luồng Công suất Điện (Electrical Power)&lt;/b&gt;&lt;/font&gt; &amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp; &lt;font color='#1F618D'&gt;&lt;b&gt;═══► Luồng Cơ học &amp;amp; Mô-men (Mechanical Power)&lt;/b&gt;&lt;/font&gt; &amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp; &lt;font color='#145A32'&gt;&lt;b&gt;- - -► Luồng Tín hiệu Điều khiển &amp;amp; Phản hồi (Control &amp;amp; Feedback Signals)&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="960" width="1540" height="60"/>
+        </mxCell>
+        <mxCell id="e_18" value="3 Pha 380V" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_grid" target="v_mccb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="Nguồn 3~" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_mccb" target="v_rect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="DC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_rect" target="v_dclink">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="U_dc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_dclink" target="v_inv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="3 Pha PWM (Biến tần)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_inv" target="v_motor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_23" value="Hãm Góc II &amp; IV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_dclink" target="v_chopper">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_24" value="Xả dòng hãm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_chopper" target="v_rh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_25" value="Lệnh công nghệ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_cmd" target="v_cu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_26" value="Xung kích SVPWM (6 IGBT)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.82;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="v_cu" target="v_inv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="Trục ĐC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_motor" target="v_enc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_28" value="Phản hồi ω(t) vòng kín thực tế" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="v_enc" target="v_cu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1335" y="595"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_29" value="Lệnh Đóng/Mở Phanh cơ (Đồng bộ 0 rpm)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_cu" target="v_brake">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="715"/>
+              <mxPoint x="225" y="715"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_30" value="Mô-men cơ học M_đc, ω_đc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="v_motor" target="v_gear">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1520" y="280"/>
+              <mxPoint x="1520" y="715"/>
+              <mxPoint x="605" y="715"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_31" value="Khóa/Mở trục" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_brake" target="v_gear">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_32" value="Truyền lực&lt;br&gt;(η = 0.96)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_gear" target="v_wheel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_33" value="Kéo ngang&lt;br&gt;(Cáp h = 12 m)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_wheel" target="v_load">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab4_rfoc" name="4. Sơ đồ Điều khiển RFOC + S-Curve">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ CẤU TRÚC MẠCH VÒNG ĐIỀU KHIỂN VECTOR TỰA TỪ THÔNG ROTOR (RFOC) + ENCODER + QUỸ ĐẠO S-CURVE 7 ĐOẠN&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: bao_cao_case_study_qfd_hoq_ice_xe_con_x2_nhom_8_5_emg.md (Mục 8.2 — Kế thừa CS-06 Shevchenko KPI 2024) — Nhóm 8.5-EMG (Đề x = 2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1690" height="55"/>
+        </mxCell>
+        <mxCell id="v_12" value="CẤU TRÚC ĐIỀU KHIỂN NHIỀU MẠCH VÒNG LỒNG NHAU (CASCADED CONTROL LOOPS TRÊN HỆ TỌA ĐỘ TỰA TỪ THÔNG ROTOR d-q)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8F9FA;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#333333;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="90" width="1690" height="880"/>
+        </mxCell>
+        <mxCell id="v_in" value="&lt;b&gt;[Lệnh Vận hành]&lt;/b&gt;&lt;hr&gt;• Tiến / Lùi&lt;br&gt;• Nhanh (0.12 m/s)&lt;br&gt;• Bò (0.030..0.036)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="220" width="155" height="85"/>
+        </mxCell>
+        <mxCell id="v_logic" value="&lt;b&gt;KHỐI LOGIC VẬN HÀNH &amp;amp;&lt;br&gt;PHỐI HỢP PHANH (SOW-3.4)&lt;/b&gt;&lt;hr&gt;• Kiểm tra khóa chéo Tiến/Lùi&lt;br&gt;  (chỉ đảo chiều khi v = 0)&lt;br&gt;• Tạo mô-men giữ tại 0 rpm&lt;br&gt;  trước khi mở phanh (PRD-FUNC-04)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="205" width="230" height="115"/>
+        </mxCell>
+        <mxCell id="v_brake_out" value="&lt;b&gt;[Lệnh Đóng/Mở Phanh Cơ]&lt;/b&gt;&lt;br&gt;Thường đóng Fail-safe (Tại 0 rpm)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="115" width="230" height="55"/>
+        </mxCell>
+        <mxCell id="v_scurve" value="&lt;b&gt;BỘ TẠO QUỸ ĐẠO S-CURVE&lt;br&gt;GIỚI HẠN ĐỘ GIẬT (SOW-3.3)&lt;/b&gt;&lt;hr&gt;• Giới hạn Jerk: |ρ(t)| ≤ 2.0 m/s³&lt;br&gt;• Giới hạn Gia tốc: |a(t)| ≤ 0.5 m/s²&lt;br&gt;• Đầu ra quỹ đạo mượt ω*(t)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="525" y="205" width="235" height="115"/>
+        </mxCell>
+        <mxCell id="sum_w" value="&lt;b&gt;+&lt;/b&gt;&lt;br&gt;&lt;b&gt;−&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="242" width="40" height="40"/>
+        </mxCell>
+        <mxCell id="v_pi_w" value="&lt;b&gt;BỘ ĐIỀU KHIỂN PI&lt;br&gt;MẠCH VÒNG TỐC ĐỘ&lt;/b&gt;&lt;hr&gt;Tổng hợp theo chuẩn&lt;br&gt;&lt;b&gt;Tối ưu Đối xứng (SO)&lt;/b&gt;&lt;br&gt;(e_xl ≤ 5%, M_p ≤ 10%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="900" y="215" width="185" height="95"/>
+        </mxCell>
+        <mxCell id="sum_iq" value="&lt;b&gt;+&lt;/b&gt;&lt;br&gt;&lt;b&gt;−&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1140" y="242" width="40" height="40"/>
+        </mxCell>
+        <mxCell id="v_pi_iq" value="&lt;b&gt;BỘ ĐIỀU KHIỂN PI&lt;br&gt;DÒNG MÔ-MEN i_sq&lt;/b&gt;&lt;hr&gt;Tổng hợp theo chuẩn&lt;br&gt;&lt;b&gt;Tối ưu Module (MO)&lt;/b&gt;&lt;br&gt;(Đáp ứng &amp;lt; 10 ms)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1225" y="215" width="175" height="95"/>
+        </mxCell>
+        <mxCell id="v_flux_ref" value="&lt;b&gt;[Từ thông đặt Ψ_r*]&lt;/b&gt;&lt;hr&gt;Từ thông rô-to&lt;br&gt;định mức không đổi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="415" width="155" height="70"/>
+        </mxCell>
+        <mxCell id="v_calc_id" value="&lt;b&gt;TÍNH DÒNG TỪ HÓA&lt;/b&gt;&lt;hr&gt;&lt;b&gt;i_sd* = Ψ_r* / L_m&lt;/b&gt;&lt;br&gt;(Kênh từ thông độc lập)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="410" width="195" height="80"/>
+        </mxCell>
+        <mxCell id="sum_id" value="&lt;b&gt;+&lt;/b&gt;&lt;br&gt;&lt;b&gt;−&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1140" y="430" width="40" height="40"/>
+        </mxCell>
+        <mxCell id="v_pi_id" value="&lt;b&gt;BỘ ĐIỀU KHIỂN PI&lt;br&gt;DÒNG TỪ HÓA i_sd&lt;/b&gt;&lt;hr&gt;Tổng hợp theo chuẩn&lt;br&gt;&lt;b&gt;Tối ưu Module (MO)&lt;/b&gt;&lt;br&gt;(Giữ cứng từ thông Ψ_r)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1225" y="402" width="175" height="95"/>
+        </mxCell>
+        <mxCell id="v_svpwm" value="&lt;b&gt;BIẾN ĐỔI NGƯỢC PARK&lt;br&gt;(dq → αβ / abc) &amp;amp;&lt;br&gt;ĐIỀU CHẾ XUNG SVPWM&lt;/b&gt;&lt;hr&gt;Tạo 6 xung kích IGBT&lt;br&gt;biến tần nguồn áp VSI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1465" y="290" width="225" height="130"/>
+        </mxCell>
+        <mxCell id="v_vfd" value="&lt;b&gt;BIẾN TẦN 4 GÓC PHẦN TƯ +&lt;br&gt;BRAKING CHOPPER &amp;amp; R_h&lt;/b&gt;&lt;hr&gt;• Cấp nguồn 3 pha PWM&lt;br&gt;• Xả hãm tái sinh Góc II &amp;amp; IV&lt;br&gt;  giữ U_dc(t) &amp;lt; 780 V DC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1465" y="500" width="225" height="115"/>
+        </mxCell>
+        <mxCell id="v_plant" value="&lt;b&gt;ĐỘNG CƠ KĐB 3 PHA CHẾ ĐỘ S3-40%&lt;br&gt;+ HỘP SỐ + XE CON &amp;amp; TẢI (h = 12 m)&lt;/b&gt;&lt;hr&gt;• Đầy tải M_Σ = 14,244 kg | Không tải 2,022 kg&lt;br&gt;• Bánh xe d = 0.25 m, μ = 0.20, η = 0.96&lt;br&gt;• Nhiễu con lắc cáp h = 12 m (ω_p ≈ 0.904 rad/s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1390" y="720" width="300" height="135"/>
+        </mxCell>
+        <mxCell id="v_clarke" value="&lt;b&gt;BIẾN ĐỔI THUẬN CLARKE / PARK&lt;br&gt;(abc → αβ → dq)&lt;/b&gt;&lt;hr&gt;• Đo dòng stato 3 pha i_a, i_b, i_c&lt;br&gt;• Chiếu lên hệ tọa độ quay theo góc θ_e" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1020" y="560" width="260" height="105"/>
+        </mxCell>
+        <mxCell id="v_enc_fb" value="&lt;b&gt;CẢM BIẾN ENCODER XUNG&lt;br&gt;(VÒNG KÍN ĐO THỰC TẾ)&lt;/b&gt;&lt;hr&gt;• Phản hồi tốc độ góc thực ω(t)&lt;br&gt;• Tính góc vị trí từ thông rô-to θ_e" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="735" width="290" height="105"/>
+        </mxCell>
+        <mxCell id="v_13" value="&lt;b&gt;TÓM TẮT NGUYÊN LÝ TÁCH KÊNH &amp;amp; CHỈ TIÊU CHẤT LƯỢNG ĐẠT ĐƯỢC (SOLUTION C — KHỐI 0 &amp;amp; KHỐI 1):&lt;/b&gt;&lt;hr&gt;1. &lt;b&gt;Tách kênh hoàn toàn trên hệ tọa độ d-q (RFOC):&lt;/b&gt;&lt;br&gt;   • Kênh dọc trục (d): Giữ dòng từ hóa &lt;b&gt;i_sd = const&lt;/b&gt; → Từ thông rô-to Ψ_r không đổi trên toàn dải tốc độ.&lt;br&gt;   • Kênh ngang trục (q): Điều khiển dòng mô-men &lt;b&gt;i_sq&lt;/b&gt; → Mô-men điện từ &lt;b&gt;M_e = (3/2)·p·(L_m/L_r)·Ψ_r·i_sq&lt;/b&gt; tuyến tính như ĐC một chiều.&lt;br&gt;&lt;br&gt;2. &lt;b&gt;Tổng hợp Bộ điều khiển Chuẩn Giải tích (SOW-3.3 — Trần Đỗ Khải):&lt;/b&gt;&lt;br&gt;   • &lt;b&gt;2 Mạch vòng dòng điện trong (i_sd, i_sq):&lt;/b&gt; Tổng hợp theo tiêu chuẩn &lt;b&gt;Tối ưu Module (MO — Modulus Optimum)&lt;/b&gt; bù hằng số thời gian nhỏ.&lt;br&gt;   • &lt;b&gt;Mạch vòng tốc độ ngoài (ω):&lt;/b&gt; Tổng hợp theo tiêu chuẩn &lt;b&gt;Tối ưu Đối xứng (SO — Symmetrical Optimum)&lt;/b&gt; kháng nhiễu tải N1 thay đổi 7.04 lần.&lt;br&gt;&lt;br&gt;3. &lt;b&gt;Làm mềm Quỹ đạo &amp;amp; Bảo vệ Năng lượng (SOW-3.3, SOW-3.4 — Nguyễn Bá Hưng &amp;amp; Đặng Nguyên Bình):&lt;/b&gt;&lt;br&gt;   • &lt;b&gt;Bộ tạo S-Curve 7 đoạn:&lt;/b&gt; Chặn đứng đạo hàm gia tốc &lt;b&gt;|ρ(t)| ≤ 2.0 m/s³&lt;/b&gt; và gia tốc &lt;b&gt;|a(t)| ≤ 0.5 m/s²&lt;/b&gt; → Chống lắc tải cáp h = 12 m.&lt;br&gt;   • &lt;b&gt;Braking Chopper + R_h:&lt;/b&gt; Xả công suất hãm tái sinh ở Góc II &amp;amp; IV, kẹp áp &lt;b&gt;U_dc(t) &amp;lt; 780 V DC&lt;/b&gt;." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="560" width="690" height="295"/>
+        </mxCell>
+        <mxCell id="e_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_in" target="v_logic">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="Đồng bộ tại 0 rpm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_logic" target="v_brake_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="±v_max / ±v_creep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_logic" target="v_scurve">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="ω*(t)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_scurve" target="sum_w">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_18" value="e_ω" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sum_w" target="v_pi_w">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="i_sq*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_pi_w" target="sum_iq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="e_iq" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sum_iq" target="v_pi_iq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="u_sq*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="v_pi_iq" target="v_svpwm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="262"/>
+              <mxPoint x="1430" y="329"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" value="Ψ_r*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_flux_ref" target="v_calc_id">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_23" value="i_sd*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_calc_id" target="sum_id">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_24" value="e_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sum_id" target="v_pi_id">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_25" value="u_sd*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="v_pi_id" target="v_svpwm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="450"/>
+              <mxPoint x="1430" y="381"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" value="Xung kích 6 IGBT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_svpwm" target="v_vfd">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="Nguồn 3 pha PWM (i_a, i_b, i_c)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_vfd" target="v_plant">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_28" value="Đo dòng i_a, i_b, i_c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;entryX=1;entryY=0.35;" edge="1" parent="1" source="v_vfd" target="v_clarke">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="586"/>
+              <mxPoint x="1360" y="597"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_29" value="i_sq phản hồi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.28;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="v_clarke" target="sum_iq">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1093" y="342"/>
+              <mxPoint x="1160" y="342"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_30" value="i_sd phản hồi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.68;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="v_clarke" target="sum_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1197" y="515"/>
+              <mxPoint x="1160" y="515"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_31" value="Trục cơ khí ĐC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_plant" target="v_enc_fb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_32" value="Góc từ thông θ_e" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="v_enc_fb" target="v_clarke">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1052" y="700"/>
+              <mxPoint x="1150" y="700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_33" value="Góc θ_e" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.92;exitY=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="v_enc_fb" target="v_svpwm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1087" y="685"/>
+              <mxPoint x="1410" y="685"/>
+              <mxPoint x="1410" y="450"/>
+              <mxPoint x="1510" y="450"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_34" value="Phản hồi tốc độ thực ω(t)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.25;entryX=0.5;entryY=1;" edge="1" parent="1" source="v_enc_fb" target="sum_w">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="761"/>
+              <mxPoint x="650" y="355"/>
+              <mxPoint x="835" y="355"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab5_boundary_srs" name="5. Boundary Diagram (SRS Baseline A)">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ RANH GIỚI HỆ THỐNG (SYSTEM BOUNDARY DIAGRAM — CHUẨN HÓA THEO IEC 61800-2 &amp;amp; PHẠM VI FUNC + PERM)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: srs_xe_con_cau_truc_x2_nhom_8_5_emg (1).md (Mục 2.1.B — Gói SOW-1.1) — Nhóm 8.5-EMG (Phụ trách: Nghiêm Trọng Đông — Đề x = 2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1590" height="55"/>
+        </mxCell>
+        <mxCell id="v_12" value="CÁC THỰC THỂ BÊN NGOÀI RANH GIỚI THIẾT KẾ (EXTERNAL ENTITIES — OUT-OF-SCOPE SOW)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8F9FA;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#333333;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="90" width="1590" height="215"/>
+        </mxCell>
+        <mxCell id="ext_grid" value="&lt;b&gt;1. LƯỚI ĐIỆN NHÀ XƯỞNG (EXTERNAL POWER GRID)&lt;/b&gt;&lt;hr&gt;• Nguồn xoay chiều 3 pha: &lt;b&gt;380V AC ±10% (342V ÷ 418V AC), 50Hz&lt;/b&gt;&lt;br&gt;• Cấp điện qua hệ cáp dẹt sâu đo (Festoon cable) dọc dầm chính&lt;br&gt;• &lt;i&gt;[Nguồn: PRD ASM-04, Catalogue Sungdo CS-08]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="130" width="450" height="150"/>
+        </mxCell>
+        <mxCell id="ext_op" value="&lt;b&gt;2. NGƯỜI VẬN HÀNH / BỘ PHÁT LỆNH CHU TRÌNH (OPERATOR)&lt;/b&gt;&lt;hr&gt;• Lệnh chọn chiều di chuyển: &lt;b&gt;Tiến (Forward) / Lùi (Reverse)&lt;/b&gt;&lt;br&gt;• Lệnh chọn 2 cấp tốc độ: &lt;b&gt;Chạy nhanh (v = 0.12 m/s)&lt;/b&gt; &amp;amp; &lt;b&gt;Chạy bò (25% ÷ 30% v_max)&lt;/b&gt;&lt;br&gt;• Lệnh dừng chu trình chủ động (Stop) — &lt;i&gt;[Nguồn: PRD ConOps, CS-09]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="575" y="130" width="460" height="150"/>
+        </mxCell>
+        <mxCell id="ext_load" value="&lt;b&gt;3. CƠ CẤU NÂNG HẠ, TẢI TREO &amp;amp; RAY DẦM CHÍNH (BOUNDARY)&lt;/b&gt;&lt;hr&gt;• Tải nâng định mức: &lt;b&gt;Q = 12,222 kg&lt;/b&gt; | Cơ cấu nâng hạ: &lt;b&gt;m_nh = 222 kg&lt;/b&gt;&lt;br&gt;• Chiều dài cáp treo: &lt;b&gt;h = l ≤ 12 m (ω_p = √(g/l) ≈ 0.904 rad/s, T_p ≈ 6.95 s)&lt;/b&gt;&lt;br&gt;• Hai ray thép trên dầm chính: &lt;b&gt;μ = 0.20&lt;/b&gt; — &lt;i&gt;[Nguồn: TCVN 4244:2005, CS-01]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1095" y="130" width="490" height="150"/>
+        </mxCell>
+        <mxCell id="v_13" value="RANH GIỚI HỆ THỐNG TRUYỀN ĐỘNG ĐIỆN XE CON (IN-BOUNDARY / IN-SCOPE SOW: CHỈ LÀM FUNC &amp;amp; PERM — CẤU TRÚC SOLUTION C ĐÃ KHÓA TẠI CỔNG MCR)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="365" width="1590" height="560"/>
+        </mxCell>
+        <mxCell id="v_14" value="PHÂN HỆ BIẾN ĐỔI CÔNG SUẤT &amp;amp; ĐIỀU KHIỂN (CDM — INVERTER MODULE)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#FEF9E7;strokeColor=#B7950B;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=12;fontColor=#7D6608;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="415" width="920" height="485"/>
+        </mxCell>
+        <mxCell id="in_mccb" value="&lt;b&gt;Khí cụ Đóng cắt&lt;br&gt;Mạch lực (MCCB, MC)&lt;/b&gt;&lt;hr&gt;Đóng cắt &amp;amp; bảo vệ&lt;br&gt;đầu vào tủ biến tần" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="465" width="225" height="105"/>
+        </mxCell>
+        <mxCell id="in_dc" value="&lt;b&gt;Chỉnh lưu Cầu 3 Pha &amp;amp;&lt;br&gt;Thanh cái DC (DC-Link C)&lt;/b&gt;&lt;hr&gt;San phẳng điện áp DC&lt;br&gt;(U_dc_đm ≈ 513 V DC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="375" y="465" width="235" height="105"/>
+        </mxCell>
+        <mxCell id="in_vsi" value="&lt;b&gt;Nghịch lưu Nguồn áp&lt;br&gt;IGBT VSI Điều chế SVPWM&lt;/b&gt;&lt;hr&gt;Làm việc 4 Góc phần tư (I, II, III, IV)&lt;br&gt;Biến đổi DC → 3 Pha PWM biến thiên" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="670" y="465" width="280" height="105"/>
+        </mxCell>
+        <mxCell id="in_chopper" value="&lt;b&gt;Bộ Băm Xung Áp&lt;br&gt;Braking Chopper&lt;/b&gt;&lt;hr&gt;Kích hoạt khi hãm tái sinh&lt;br&gt;Góc II &amp;amp; IV, giữ &lt;b&gt;U_dc &amp;lt; 780 V DC&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="375" y="610" width="235" height="110"/>
+        </mxCell>
+        <mxCell id="in_rh" value="&lt;b&gt;Điện trở Xả năng lượng&lt;br&gt;hãm tái sinh (R_h)&lt;/b&gt;&lt;hr&gt;Tiêu tán công suất hãm dư&lt;br&gt;ra nhiệt năng (Chế độ S3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="610" width="225" height="110"/>
+        </mxCell>
+        <mxCell id="in_cu" value="&lt;b&gt;KHỐI ĐIỀU KHIỂN TRUNG TÂM (CU — CONTROL UNIT)&lt;/b&gt;&lt;hr&gt;• Logic 4 góc phần tư &amp;amp; Khóa chéo cấm đảo chiều khi v ≠ 0 (SRS-FUNC-03)&lt;br&gt;• Đồng bộ Mô-men giữ (100%..150% M_đm tại 0 rpm) &amp;amp; Mở/Đóng phanh cơ (SRS-FUNC-04)&lt;br&gt;• Bộ tạo quỹ đạo S-Curve 7 đoạn (|a| ≤ 0.5, |ρ| ≤ 2.0) &amp;amp; Điều khiển Vector RFOC tách kênh i_sd, i_sq" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="375" y="755" width="575" height="125"/>
+        </mxCell>
+        <mxCell id="ext_thm" value="&lt;b&gt;[Môi trường Nhà xưởng]&lt;/b&gt;&lt;hr&gt;Nhận nhiệt lượng tỏa ra từ R_h&lt;br&gt;&amp;amp; Động cơ ở chế độ S3-40%" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F5F5F5;strokeColor=#D35400;strokeWidth=1.5;fontColor=#A04000;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="90" y="775" width="225" height="85"/>
+        </mxCell>
+        <mxCell id="v_15" value="PHÂN HỆ CHẤP HÀNH ĐIỆN - CƠ (MOTOR, SENSOR &amp;amp; DRIVEN MECH)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EAFAF1;strokeColor=#196F3D;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#145A32;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1020" y="415" width="570" height="485"/>
+        </mxCell>
+        <mxCell id="in_motor" value="&lt;b&gt;Động cơ KĐB 3 Pha Rô-to Lồng sóc Chế độ S3&lt;/b&gt;&lt;hr&gt;• Chu kỳ làm việc ngắn hạn lặp lại &lt;b&gt;S3 (CD = 40%)&lt;/b&gt;&lt;br&gt;• Hệ số dự trữ phát nhiệt &lt;b&gt;k_dt ∈ [1.20; 1.50]&lt;/b&gt; | Quá tải &lt;b&gt;λ_max ≥ 2.0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1060" y="465" width="490" height="110"/>
+        </mxCell>
+        <mxCell id="in_mech" value="&lt;b&gt;Phanh cơ Điện từ Thường đóng + Hộp số 3 Cấp + Bánh xe&lt;/b&gt;&lt;hr&gt;• Phanh cơ Fail-safe khóa cứng trục tại v = 0 m/s (0 m trôi tải)&lt;br&gt;• Hộp giảm tốc 3 cấp &lt;b&gt;η = 0.96&lt;/b&gt; | Bánh xe &lt;b&gt;d = 0.25 m&lt;/b&gt; | Khung xe &lt;b&gt;m_xc = 1,800 kg&lt;/b&gt;&lt;br&gt;• Tổng khối lượng dịch chuyển: &lt;b&gt;M_Σ = 14,244 kg (đầy tải) / m_tĩnh = 2,022 kg&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1060" y="610" width="490" height="120"/>
+        </mxCell>
+        <mxCell id="in_enc" value="&lt;b&gt;Cảm biến Encoder Xung (01 Pulse Encoder)&lt;/b&gt;&lt;hr&gt;• Gắn trực tiếp trên trục động cơ KĐB 3 pha&lt;br&gt;• Phản hồi tốc độ thực tế &lt;b&gt;ω(t)&lt;/b&gt; khép kín vòng điều khiển tốc độ &amp;amp; vị trí từ thông&lt;br&gt;• &lt;i&gt;[Nguồn: Đồ án Shevchenko KPI 2024 CS-06 &amp;amp; Catalogue Demag DR CS-07]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1060" y="765" width="490" height="110"/>
+        </mxCell>
+        <mxCell id="out_kin" value="&lt;b&gt;ĐẦU RA CHUYỂN ĐỘNG NGANG CỦA XE CON TRÊN RAY DẦM CHÍNH (SYSTEM OUTPUTS — ĐÁP ỨNG CTQ)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Vận tốc dài định mức:&lt;/b&gt; v_max = 0.12 m/s (7.2 m/phút) với sai lệch tĩnh &lt;b&gt;e_xl ≤ 5%&lt;/b&gt;, quá điều chỉnh &lt;b&gt;M_p ≤ 10%&lt;/b&gt; (SRS-PERM-02, 03, 04)&lt;br&gt;• &lt;b&gt;Vận tốc bò định vị (Creep speed):&lt;/b&gt; v_creep = 25% ÷ 30% v_max (0.030 ÷ 0.036 m/s), dải điều chỉnh &lt;b&gt;D ≥ 10:1&lt;/b&gt; (SRS-FUNC-02)&lt;br&gt;• &lt;b&gt;Giới hạn động học chống lắc tải &amp;amp; chống trượt bánh:&lt;/b&gt; Gia tốc ngang &lt;b&gt;|a(t)| ≤ 0.50 m/s²&lt;/b&gt; (k_bám ≈ 3.92) &amp;amp; Độ giật ngang &lt;b&gt;|ρ(t)| ≤ 2.00 m/s³&lt;/b&gt; (SRS-PERM-05, 06)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#F5EEF8;strokeColor=#7D3C98;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#4A235A;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="990" width="950" height="145"/>
+        </mxCell>
+        <mxCell id="e_16" value="IF-PWR [E]: 3 Pha 380V±10%, 50Hz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_grid" target="in_mccb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="IF-CMD [I]: Lệnh Tiến/Lùi, Nhanh/Bò, Dừng" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.72;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="ext_op" target="in_cu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="906" y="332"/>
+              <mxPoint x="345" y="332"/>
+              <mxPoint x="345" y="817"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" value="IF-MECH-IN [P]: M_Σ=14,244kg, F_c=27,947N, Cáp h=12m" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.15;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="ext_load" target="in_mech">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1168" y="332"/>
+              <mxPoint x="1605" y="332"/>
+              <mxPoint x="1605" y="670"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" value="[E]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_mccb" target="in_dc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="[E] DC-Link" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_dc" target="in_vsi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="[E] 3 Pha PWM (SVPWM)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_vsi" target="in_motor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="[E] Hãm Góc II, IV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_dc" target="in_chopper">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_23" value="[E] Xả dòng hãm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_chopper" target="in_rh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_24" value="IF-THM [M]: Tản nhiệt S3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=4 4;strokeWidth=1.8;strokeColor=#D35400;endArrow=classic;fontColor=#A04000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_rh" target="ext_thm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_25" value="[I] Xung kích 6 IGBT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="in_cu" target="in_vsi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_26" value="[P] Trục ĐC (Mô-men M_đc, ω_đc)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_motor" target="in_mech">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="[P] Đồng trục" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in_mech" target="in_enc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_28" value="[I] Phản hồi ω(t) vòng kín" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.65;" edge="1" parent="1" source="in_enc" target="in_cu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_29" value="[I] Lệnh Phanh cơ (v=0)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;entryX=0;entryY=0.75;" edge="1" parent="1" source="in_cu" target="in_mech">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="780"/>
+              <mxPoint x="995" y="700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_30" value="IF-OUT [P]: Đáp ứng Động học (v, a, ρ, s)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.18;entryY=0;" edge="1" parent="1" source="in_mech" target="out_kin">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1305" y="745"/>
+              <mxPoint x="1002" y="745"/>
+              <mxPoint x="1002" y="955"/>
+              <mxPoint x="521" y="955"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab6_boundary_10if" name="6. Boundary 10 Giao diện [P-E-I-M]">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ BIÊN HỆ THỐNG CHI TIẾT 7 PHẦN TỬ IN-SCOPE &amp;amp; ĐẶC TẢ CÁC LUỒNG VẬT LÝ [P], [E], [I], [M]&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: CAM_NANG_boundary_v_p_diagram.md (Phần I Mục 2 &amp;amp; Mục 3) &amp;amp; Slide 04 Khối 1 (SRR-EVT) — Nhóm 8.5-EMG (Đề x = 2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1540" height="55"/>
+        </mxCell>
+        <mxCell id="ext_op2" value="&lt;b&gt;[NGƯỜI VẬN HÀNH (OPERATOR)] (Out-of-Scope)&lt;/b&gt;&lt;hr&gt;Tay bấm điều khiển / Bộ phát lệnh chu trình công nghệ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="180" y="100" width="420" height="85"/>
+        </mxCell>
+        <mxCell id="ext_grid2" value="&lt;b&gt;[LƯỚI ĐIỆN CÔNG NGHIỆP 3 PHA] (Out-of-Scope)&lt;/b&gt;&lt;hr&gt;Nguồn xoay chiều 3 pha 380V / 50Hz ± 10% (342V ÷ 418V AC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="960" y="100" width="440" height="85"/>
+        </mxCell>
+        <mxCell id="v_12" value="ĐƯỜNG BIÊN HỆ THỐNG (SYSTEM BOUNDARY: HỆ TRUYỀN ĐỘNG ĐIỆN XE CON CẦU TRỤC — IN-SCOPE 7 PHẦN TỬ)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="240" width="1480" height="550"/>
+        </mxCell>
+        <mxCell id="b1" value="&lt;b&gt;1. KHỐI LOGIC AN TOÀN &amp;amp;&lt;br&gt;TẠO QUỸ ĐẠO MỀM (S-CURVE)&lt;/b&gt;&lt;hr&gt;• Khóa chéo Tiến/Lùi tại v = 0 &amp;amp; phối hợp phanh&lt;br&gt;• Quỹ đạo S-Curve 7 đoạn (|a| ≤ 0.5, |ρ| ≤ 2.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="140" y="300" width="380" height="110"/>
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;2. BIẾN TẦN AC 4 GÓC PHẦN TƯ&lt;br&gt;(MẠCH LỰC + ĐIỀU KHIỂN VECTOR FOC)&lt;/b&gt;&lt;hr&gt;• Chỉnh lưu + DC-Link + Nghịch lưu IGBT SVPWM&lt;br&gt;• Tách kênh dòng từ hóa i_sd &amp;amp; dòng mô-men i_sq" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="880" y="300" width="420" height="110"/>
+        </mxCell>
+        <mxCell id="b7" value="&lt;b&gt;7. CÔNG TẮC HÀNH TRÌNH&lt;br&gt;(LIMIT SWITCH)&lt;/b&gt;&lt;hr&gt;Giới hạn cữ hành trình&lt;br&gt;hai đầu dầm chính" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="485" width="230" height="100"/>
+        </mxCell>
+        <mxCell id="b5" value="&lt;b&gt;5. PHANH CƠ ĐIỆN TỪ&lt;br&gt;(ELECTROMAGNETIC BRAKE)&lt;/b&gt;&lt;hr&gt;Thường đóng (Fail-safe)&lt;br&gt;Đồng bộ mở/khóa tại tốc độ 0 rpm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="410" y="485" width="280" height="100"/>
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;3. ĐỘNG CƠ KĐB 3 PHA RÔ-TO LỒNG SÓC&lt;br&gt;+ CẢM BIẾN TỐC ĐỘ ENCODER&lt;/b&gt;&lt;hr&gt;• Chế độ S3-40% (k_dt = 1.2..1.5, λ_max ≥ 2.0)&lt;br&gt;• Encoder gắn đồng trục đo ω(t) vòng kín" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="485" width="360" height="105"/>
+        </mxCell>
+        <mxCell id="b6" value="&lt;b&gt;6. MẠCH CHOPPER &amp;amp;&lt;br&gt;ĐIỆN TRỞ XẢ HÃM R_h&lt;/b&gt;&lt;hr&gt;Xả công suất hãm tái sinh&lt;br&gt;Giữ U_dc(t) &amp;lt; 780 V DC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1270" y="485" width="220" height="105"/>
+        </mxCell>
+        <mxCell id="b4" value="&lt;b&gt;4. HỘP GIẢM TỐC 3 CẤP &amp;amp;&lt;br&gt;CỤM BÁNH XE DI CHUYỂN&lt;/b&gt;&lt;hr&gt;• Tỷ số truyền i ≈ 100, hiệu suất η = 0.96&lt;br&gt;• Bánh xe d = 0.25 m, khung xe m_xc = 1,800 kg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="655" width="360" height="105"/>
+        </mxCell>
+        <mxCell id="ext_rail" value="&lt;b&gt;[DẦM CHÍNH CẦU TRỤC &amp;amp; ĐƯỜNG RAY] (Out-of-Scope)&lt;/b&gt;&lt;hr&gt;• Hai ray thép đặt trên dầm chính cầu trục&lt;br&gt;• Hệ số cản quy đổi μ = 0.20 (biên ma sát 0.15 ÷ 0.25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F8;strokeColor=#666666;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="860" width="420" height="105"/>
+        </mxCell>
+        <mxCell id="ext_hoist" value="&lt;b&gt;[CƠ CẤU NÂNG HẠ (m_nh = 222 kg, h = 12 m) &amp;amp; TẢI TRỌNG NÂNG (Q = 12,222 kg)]&lt;/b&gt;&lt;hr&gt;• Out-of-Scope thiết kế động cơ nâng; đóng vai trò tạo tải trọng &amp;amp; quán tính M_Σ = 14,244 kg&lt;br&gt;• Cáp treo dài h = 12 m tạo nhiễu dao động con lắc đơn ω_p = √(g/h) ≈ 0.904 rad/s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="540" y="860" width="640" height="105"/>
+        </mxCell>
+        <mxCell id="ext_env" value="&lt;b&gt;[MÔI TRƯỜNG NHÀ XƯỞNG] (Out-of-Scope)&lt;/b&gt;&lt;hr&gt;• Tiếp nhận nhiệt lượng tổn hao ΔP tỏa ra&lt;br&gt;  từ R_h và Động cơ trong chu kỳ S3-40%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1240" y="860" width="300" height="105"/>
+        </mxCell>
+        <mxCell id="v_13" value="&lt;b&gt;QUY CHUẨN 4 LOẠI ĐƯỜNG TƯƠNG TÁC VẬT LÝ TRÊN SƠ ĐỒ BIÊN (CAM_NANG_boundary_v_p_diagram.md Mục I.2):&lt;/b&gt;&lt;br&gt;• &lt;font color='#1F618D'&gt;&lt;b&gt;[P] — Physical / Mechanical (Cơ học / Kết cấu):&lt;/b&gt;&lt;/font&gt; Mô-men xoắn M, lực kéo F_k, lực cản F_c, liên kết cơ khí, tiếp xúc lăn [P1..P4] &amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp; • &lt;font color='#C00000'&gt;&lt;b&gt;[E] — Energy / Electrical Power (Điện năng):&lt;/b&gt;&lt;/font&gt; Nguồn 3 pha 380V, dòng stato, năng lượng xả hãm [E1..E3]&lt;br&gt;• &lt;font color='#145A32'&gt;&lt;b&gt;[I] — Information / Signal (Tín hiệu điều khiển):&lt;/b&gt;&lt;/font&gt; Lệnh đặt v_ref, Tiến/Lùi, E-Stop, Limit Switch, xung phản hồi Encoder [I1..I5] &amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp; • &lt;font color='#A04000'&gt;&lt;b&gt;[M] — Material / Thermal (Nhiệt lượng / Môi trường):&lt;/b&gt;&lt;/font&gt; Nhiệt lượng tổn hao ΔP tỏa ra môi trường [M1]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="985" width="1480" height="80"/>
+        </mxCell>
+        <mxCell id="e_14" value="[I1]: Lệnh tốc độ v_ref, Tiến/Lùi, E-Stop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_op2" target="b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="[E1]: Nguồn 3 pha 380VAC ±10%, 50Hz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ext_grid2" target="b2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="[I3]: Lệnh điều khiển quỹ đạo ω*(t) &amp;amp; trạng thái" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="[I2]: Ngắt hành trình" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="b7" target="b1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_18" value="[I4]: Đóng/nhả phanh (0 rpm)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b1" target="b5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="463" y="445"/>
+              <mxPoint x="550" y="445"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" value="[P1]: Mô-men hãm cơ khí" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b5" target="b3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="[E2]: Áp 3 pha PWM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.18;exitY=1;entryX=0.28;entryY=0;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="445"/>
+              <mxPoint x="920" y="445"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" value="[I5]: Xung Encoder ω(t)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;entryX=0.55;entryY=1;" edge="1" parent="1" source="b3" target="b2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="445"/>
+              <mxPoint x="1111" y="445"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" value="[E3]: Xả hãm qua Chopper" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.92;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b2" target="b6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1266" y="445"/>
+              <mxPoint x="1380" y="445"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" value="[P2]: Mô-men quay trục động cơ M_đc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_24" value="[P4]: Chạm cữ hai đầu dầm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="ext_rail" target="b7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="207" y="700"/>
+              <mxPoint x="215" y="700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" value="[P3]: Lực kéo F_k, Ma sát ray μ=0.20, Lực cản F_c &amp;amp; Nhiễu lắc tải h=12m" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#1F618D;endArrow=block;endFill=1;fontColor=#1F618D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b4" target="ext_hoist">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="815"/>
+              <mxPoint x="860" y="815"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" value="[M1]: Tỏa nhiệt lượng xả hãm S3 ra môi trường" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=4 4;strokeWidth=1.8;strokeColor=#D35400;endArrow=classic;fontColor=#A04000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b6" target="ext_env">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab7_pdiagram" name="7. P-Diagram (Six Sigma SRS)">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1120" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ THAM SỐ HỆ THỐNG (PARAMETER DIAGRAM / P-DIAGRAM THEO CHUẨN SIX SIGMA — GÓI SOW-1.1)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: srs_xe_con_cau_truc_x2_nhom_8_5_emg (1).md (Mục 2.2.B) &amp;amp; tien_do_cap_nhat_khoi_0_mcr (1).md (Mục 3.2) — Nhóm 8.5-EMG (Đề x = 2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1640" height="55"/>
+        </mxCell>
+        <mxCell id="v_noise" value="&lt;b&gt;4 YẾU TỐ NHIỄU TÁC ĐỘNG QUA BIÊN (NOISE FACTORS N1..N4 — SOW-1.1)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;N1 (Nhiễu biến thiên tải trọng):&lt;/b&gt; Khối lượng dịch chuyển thay đổi &lt;b&gt;7.04 lần&lt;/b&gt; từ không tải (&lt;b&gt;m_tĩnh = 2,022 kg&lt;/b&gt;, F_c = 3,967 N) đến đầy tải (&lt;b&gt;M_Σ = 14,244 kg&lt;/b&gt;, F_c = 27,947 N) &lt;i&gt;[Nguồn: PRD-PERM-01, CS-08]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;N2 (Nhiễu con lắc cáp treo):&lt;/b&gt; Dao động lắc ngang của tải &lt;b&gt;Q = 12,222 kg&lt;/b&gt; treo trên cáp dài &lt;b&gt;h ≤ 12 m&lt;/b&gt; (tần số góc riêng &lt;b&gt;ω_p = √(g/h) ≈ 0.904 rad/s&lt;/b&gt;, chu kỳ &lt;b&gt;T_p ≈ 6.95 s&lt;/b&gt;) &lt;i&gt;[Nguồn: CS-01 Mita 1979, CS-04 IEEE 2024]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;N3 (Nhiễu điện áp lưới):&lt;/b&gt; Dao động áp lưới xoay chiều 3 pha &lt;b&gt;380V ±10% (342V ÷ 418V AC)&lt;/b&gt;, tần số 50Hz &lt;i&gt;[Nguồn: PRD ASM-04, CS-08]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;N4 (Nhiễu nhiệt chu kỳ S3):&lt;/b&gt; Phát nhiệt cuộn dây trong chu kỳ ngắn hạn lặp lại &lt;b&gt;S3 (CD = 40%)&lt;/b&gt; làm tăng điện trở rô-to &lt;b&gt;R_2 (+25%)&lt;/b&gt; gây trôi đặc tính cơ &lt;i&gt;[Nguồn: PRD-PERM-04, IEC 60034-1]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="395" y="95" width="760" height="195"/>
+        </mxCell>
+        <mxCell id="v_input" value="&lt;b&gt;TÍN HIỆU ĐẦU VÀO ĐIỀU KHIỂN&lt;br&gt;(INPUT SIGNALS — SOW-1.1)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Lệnh vận hành chiều chuyển động:&lt;/b&gt;&lt;br&gt;  Tiến (Forward) / Lùi (Reverse)&lt;br&gt;&lt;br&gt;• &lt;b&gt;Lệnh chọn 2 cấp tốc độ công nghệ:&lt;/b&gt;&lt;br&gt;  + Chạy nhanh: &lt;b&gt;v_max = 0.12 m/s&lt;/b&gt; (7.2 m/phút)&lt;br&gt;  + Chạy bò định vị: &lt;b&gt;v_creep = 25% ÷ 30% v_max&lt;/b&gt;&lt;br&gt;    (0.030 ÷ 0.036 m/s, dải điều chỉnh D ≥ 10:1)&lt;br&gt;&lt;br&gt;• &lt;b&gt;Lệnh dừng chu trình &amp;amp; Quỹ đạo đặt ω*(t)&lt;/b&gt;&lt;br&gt;  &lt;i&gt;[Nguồn: PRD ConOps, CS-06, CS-09]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="365" width="340" height="260"/>
+        </mxCell>
+        <mxCell id="v_sys" value="&lt;b&gt;HỆ TRUYỀN ĐỘNG ĐIỆN XE CON CẦU TRỤC&lt;br&gt;(SYSTEM TRANSFER FUNCTION — ĐỀ x = 2)&lt;/b&gt;&lt;hr&gt;Biến đổi điện năng 3 pha 380V/50Hz và lệnh vận hành công nghệ thành chuyển động ngang có kiểm soát của xe con trên &lt;b&gt;4 góc phần tư (I, II, III, IV)&lt;/b&gt; với bộ thông số cơ học cố định:&lt;br&gt;&lt;br&gt;• Đường kính bánh xe: &lt;b&gt;d = 0.25 m&lt;/b&gt; (ω_bx = 0.96 rad/s ≈ 9.17 rpm)&lt;br&gt;• Hệ số cản lăn &amp;amp; ma sát gờ ray quy đổi: &lt;b&gt;μ = 0.20&lt;/b&gt;&lt;br&gt;• Hiệu suất hộp giảm tốc 3 cấp: &lt;b&gt;η = 0.96&lt;/b&gt;&lt;br&gt;• Tự trọng bản thân khung xe con dầm đôi: &lt;b&gt;m_xc = 1,800 kg&lt;/b&gt;&lt;br&gt;• Cấu trúc phần cứng &amp;amp; thuật toán: &lt;b&gt;Phương án Solution C (812/1000 điểm ICE)&lt;/b&gt;&lt;br&gt;  &lt;i&gt;[Nguồn: Báo cáo BCA-QFD-8.5EMG-TROLLEY-v1.0 Mục 7 &amp;amp; Mục 8]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#F5EEF8;strokeColor=#7D3C98;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#4A235A;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="365" width="620" height="260"/>
+        </mxCell>
+        <mxCell id="v_control" value="&lt;b&gt;CÁC YẾU TỐ ĐIỀU KHIỂN CỦA HỆ THỐNG (CONTROL FACTORS CF1..CF6 — SOW-1.1)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;CF1:&lt;/b&gt; Cấu trúc tách kênh từ thông – mô-men &lt;b&gt;Vector RFOC + Phản hồi 01 Pulse Encoder vòng kín&lt;/b&gt; (tách độc lập i_sd, i_sq)&lt;br&gt;• &lt;b&gt;CF2:&lt;/b&gt; Bộ tham số &lt;b&gt;PI dòng điện (K_pi, K_ii theo Tối ưu Module — MO)&lt;/b&gt; &amp;amp; &lt;b&gt;PI tốc độ (K_pω, K_iω theo Tối ưu Đối xứng — SO)&lt;/b&gt; &lt;i&gt;[Nguồn: CS-06 KPI 2024]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;CF3:&lt;/b&gt; Giới hạn bộ tạo &lt;b&gt;Quỹ đạo S-Curve 7 đoạn&lt;/b&gt; (kẹp cứng &lt;b&gt;a_max = 0.50 m/s²&lt;/b&gt;, &lt;b&gt;ρ_max = 2.00 m/s³&lt;/b&gt;, thời gian vát góc t_j = 0.25 s) &lt;i&gt;[Nguồn: EC-04]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;CF4:&lt;/b&gt; Ngưỡng đóng/mở &lt;b&gt;Braking Chopper&lt;/b&gt; &amp;amp; công suất &lt;b&gt;Điện trở xả hãm R_h&lt;/b&gt; giữ áp thanh cái &lt;b&gt;U_dc(t) &amp;lt; 780 V DC&lt;/b&gt; &lt;i&gt;[Nguồn: CS-07 Demag DR, EC-05]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;CF5:&lt;/b&gt; Logic &lt;b&gt;khóa chéo Tiến/Lùi tại v = 0&lt;/b&gt; &amp;amp; đồng bộ &lt;b&gt;mô-men giữ (100%..150% M_đm tại 0 rpm)&lt;/b&gt; trước khi mở phanh cơ &lt;i&gt;[Nguồn: TCVN 4244:2005, EC-03]&lt;/i&gt;&lt;br&gt;• &lt;b&gt;CF6:&lt;/b&gt; Định cỡ công suất động cơ KĐB chế độ &lt;b&gt;S3 (CD = 40%, k_dt ∈ [1.20; 1.50], λ_max ≥ 2.0)&lt;/b&gt; &lt;i&gt;[Nguồn: EC-06]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="395" y="705" width="760" height="235"/>
+        </mxCell>
+        <mxCell id="v_ctq" value="&lt;b&gt;ĐÁP ỨNG LÝ TƯỞNG &amp;amp; CHỈ TIÊU CTQ&lt;br&gt;(IDEAL RESPONSE &amp;amp; SYSTEM CTQs — CTQ-01..08)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;CTQ-01 (SRS-PERM-01):&lt;/b&gt; Kéo ổn định đầy tải &lt;b&gt;M_Σ = 14,244 kg&lt;/b&gt; (F_c = 27,947 N) và không tải &lt;b&gt;m_tĩnh = 2,022 kg&lt;/b&gt;&lt;br&gt;• &lt;b&gt;CTQ-02 (SRS-PERM-02, FUNC-02):&lt;/b&gt; Đạt &lt;b&gt;v_max = 0.12 m/s&lt;/b&gt; và cấp tốc độ bò &lt;b&gt;v_creep = 25% ÷ 30% v_max&lt;/b&gt; (D ≥ 10:1)&lt;br&gt;• &lt;b&gt;CTQ-03 (SRS-PERM-03):&lt;/b&gt; Sai lệch tốc độ xác lập &lt;b&gt;e_xl ≤ 5.0%&lt;/b&gt;&lt;br&gt;• &lt;b&gt;CTQ-04 (SRS-PERM-04):&lt;/b&gt; Độ quá điều chỉnh tốc độ &lt;b&gt;M_p ≤ 10.0%&lt;/b&gt;&lt;br&gt;• &lt;b&gt;CTQ-05 (SRS-PERM-05):&lt;/b&gt; Gia tốc ngang &lt;b&gt;|a(t)| ≤ 0.50 m/s²&lt;/b&gt; (hệ số an toàn bám ray k_bám ≈ 3.92 &amp;gt;&amp;gt; 1.0)&lt;br&gt;• &lt;b&gt;CTQ-06 (SRS-PERM-06):&lt;/b&gt; Độ giật ngang &lt;b&gt;|ρ(t)| ≤ 2.00 m/s³&lt;/b&gt;&lt;br&gt;• &lt;b&gt;CTQ-07 (SRS-FUNC-04, 06):&lt;/b&gt; Điện áp &lt;b&gt;U_dc(t) &amp;lt; 780 V DC&lt;/b&gt; &amp;amp; &lt;b&gt;0 m trôi tải&lt;/b&gt; khi đóng/mở phanh cơ tại 0 rpm&lt;br&gt;• &lt;b&gt;CTQ-08 (SRS-PERM-07):&lt;/b&gt; Dự trữ nhiệt &lt;b&gt;k_dt ∈ [1.20; 1.50]&lt;/b&gt; ở chế độ S3 (CD = 40%) &amp;amp; &lt;b&gt;λ_max ≥ 2.0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1215" y="260" width="455" height="310"/>
+        </mxCell>
+        <mxCell id="v_err" value="&lt;b&gt;CÁC TRẠNG THÁI LỖI CẦN TRIỆT TIÊU&lt;br&gt;(ERROR STATES E1..E4 — ÁNH XẠ RRM-01..04)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;E1 (RRM-01):&lt;/b&gt; Văng lắc tải mạnh trên cáp dài h = 12 m khi khởi động/dừng hoặc sốc cơ khí vỡ răng hộp giảm tốc (nếu |a| &amp;gt; 0.5 hoặc |ρ| &amp;gt; 2.0)&lt;br&gt;• &lt;b&gt;E2 (RRM-02):&lt;/b&gt; Quá áp thanh cái DC-Link (&lt;b&gt;U_dc &amp;gt; 780 V DC&lt;/b&gt;) làm nổ tụ / trip biến tần khi hãm tái sinh tải nặng 14,244 kg&lt;br&gt;• &lt;b&gt;E3 (RRM-03):&lt;/b&gt; Sụt tốc độ &amp;gt; 5% ở vùng bò chậm, vọt lố &amp;gt; 10% hoặc giật/trôi xe con khi mở/đóng phanh cơ&lt;br&gt;• &lt;b&gt;E4 (RRM-04):&lt;/b&gt; Quá nhiệt cháy cuộn dây động cơ ở chế độ S3-40% (k_dt &amp;lt; 1.20) hoặc chọn dư công suất gây lãng phí (k_dt &amp;gt; 1.50)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1215" y="615" width="455" height="255"/>
+        </mxCell>
+        <mxCell id="v_12" value="&lt;b&gt;BẢNG GIẢI TRÌNH VAI TRÒ CỦA P-DIAGRAM TRONG CHUỖI TRUY XUẤT KHỐI 1 (SRS BASELINE A &amp;amp; DVP&amp;amp;R L0):&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Tín hiệu đầu vào (Inputs) + Yếu tố điều khiển (CF1..CF6)&lt;/b&gt; → Chuyển hóa trực tiếp thành &lt;b&gt;7 Yêu cầu Chức năng &amp;amp; Logic (SRS-FUNC-01..07)&lt;/b&gt;.&lt;br&gt;• &lt;b&gt;4 Yếu tố Nhiễu (N1..N4)&lt;/b&gt; → Đưa vào vế &lt;i&gt;[Điều kiện vận hành / Trạng thái biên]&lt;/i&gt; của toàn bộ &lt;b&gt;14 câu lệnh Shall Statements&lt;/b&gt; và tiêm trực tiếp vào &lt;b&gt;4 kịch bản mô phỏng TS-01..04&lt;/b&gt;.&lt;br&gt;• &lt;b&gt;8 Chỉ tiêu CTQ (CTQ-01..08) &amp;amp; 4 Trạng thái lỗi (E1..E4)&lt;/b&gt; → Khóa cứng thành ngưỡng &lt;b&gt;PASS / FAIL tuyệt đối&lt;/b&gt; cho &lt;b&gt;14 bài kiểm chứng DVP-L0-01..14&lt;/b&gt;." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="965" width="1630" height="120"/>
+        </mxCell>
+        <mxCell id="e_13" value="Tác động gây nhiễu lên quá trình biến đổi năng lượng" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;strokeWidth=2.5;dashed=0;" edge="1" parent="1" source="v_noise" target="v_sys">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_14" value="Tham số thiết kế kháng nhiễu (Robust Control Factors)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_control" target="v_sys">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="Tín hiệu đặt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_input" target="v_sys">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="Đáp ứng lý tưởng&lt;br&gt;(CTQ-01..08)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="v_sys" target="v_ctq">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="430"/>
+              <mxPoint x="1150" y="415"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" value="Phát sinh lỗi&lt;br&gt;(Nếu mất kiểm soát)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.5;strokeColor=#C00000;endArrow=classic;fontColor=#C00000;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="v_sys" target="v_err">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="560"/>
+              <mxPoint x="1150" y="742"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab8_slide_flows" name="8. Lưu đồ Kịch bản Khối 0 &amp; Khối 1">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;LƯU ĐỒ CẤU TRÚC KỊCH BẢN SLIDE KHỐI 0 (MCR) &amp;amp; LUỒNG PHƯƠNG PHÁP LUẬN CHUYỂN HÓA TỪ KHỐI 0 SANG KHỐI 1 (WBS 1.0)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: BAO_CAO_SLIDE_PPTX_BLOCK_0_MCR.md (Mermaid Flowchart) &amp;amp; BAO_CAO_SLIDE_PPTX_BLOCK_1_SRR.md (Slide 02)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1590" height="55"/>
+        </mxCell>
+        <mxCell id="v_12" value="SƠ ĐỒ 1: TỔNG QUAN CẤU TRÚC BỘ SLIDE KHỐI 0 (CỔNG 1: MCR) — CẤU TRÚC 2 TẦNG (21 SLIDES = 15 MAIN + 6 BACKUP)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8F9FA;strokeColor=#666666;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#333333;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="90" width="1590" height="480"/>
+        </mxCell>
+        <mxCell id="v_13" value="HỒI 1: BÌA ĐHBKHN &amp;amp; TỔ CHỨC (Slides 1–3)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="135" width="350" height="395"/>
+        </mxCell>
+        <mxCell id="s01" value="&lt;b&gt;Slide 01: Trang bìa ĐHBKHN&lt;/b&gt;&lt;br&gt;(Clone 100% Slide 1 gốc — Nhóm 8.5-EMG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="185" width="300" height="80"/>
+        </mxCell>
+        <mxCell id="s02" value="&lt;b&gt;Slide 02: Nội dung chính &amp;amp; BLUF WBS 0.0&lt;/b&gt;&lt;br&gt;(Định vị Cổng MCR &amp;amp; 6 phần báo cáo DMAIC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="295" width="300" height="80"/>
+        </mxCell>
+        <mxCell id="s03" value="&lt;b&gt;Slide 03: SOW-0.1 Tổ chức CFT &amp;amp; RACI&lt;/b&gt;&lt;br&gt;(6 thành viên / 3 tiểu ban chuyên môn)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="405" width="300" height="80"/>
+        </mxCell>
+        <mxCell id="e_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s01" target="s02">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s02" target="s03">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_16" value="HỒI 2: PRD, CASE STUDY &amp;amp; CÔNG NGHỆ (Slides 4–9)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#FEF9E7;strokeColor=#B7950B;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=12;fontColor=#7D6608;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="435" y="135" width="450" height="395"/>
+        </mxCell>
+        <mxCell id="s04" value="&lt;b&gt;Slide 04: 1. PRD — Tổng quan&lt;/b&gt;&lt;br&gt;Cấu tạo, An toàn &amp;amp; Giải mã đề x=2 (Q=12,222kg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="455" y="180" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="s05" value="&lt;b&gt;Slide 05: 1. PRD — Pha M&lt;/b&gt;&lt;br&gt;Truy ngược vật lý &amp;amp; Khóa 6 giả định 3 hãng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="180" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="s06" value="&lt;b&gt;Slide 06: 1. PRD — 8 Mã YC&lt;/b&gt;&lt;br&gt;Khóa 4 FUNC + 4 PERM (Loại trừ 11 mã ngoài scope)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="295" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="s07" value="&lt;b&gt;Slide 07: 2. Case Study&lt;/b&gt;&lt;br&gt;3 câu hỏi CQ1–CQ3 &amp;amp; 9 hồ sơ (Nhật, Indo, KPI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="455" y="295" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="s08" value="&lt;b&gt;Slide 08: 3. Công nghệ&lt;/b&gt;&lt;br&gt;Chuỗi động học con lắc h=12m, S-Curve &amp;amp; 4Q" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="455" y="410" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="s09" value="&lt;b&gt;Slide 09: 3. Tech Gaps&lt;/b&gt;&lt;br&gt;Phân tích 7 khoảng trống công nghệ GAP-01..07" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="410" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="e_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s03" target="s04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="445"/>
+              <mxPoint x="415" y="222"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s04" target="s05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s05" target="s06">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s06" target="s07">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s07" target="s08">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s08" target="s09">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_23" value="HỒI 3: SOW, QFD/HoQ &amp;amp; ICE (Slides 10–13)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EAFAF1;strokeColor=#196F3D;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#145A32;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="915" y="135" width="330" height="395"/>
+        </mxCell>
+        <mxCell id="s10" value="&lt;b&gt;Slide 10: 4. SOW — Ranh giới, WBS&lt;/b&gt;&lt;br&gt;18 gói WBS, 5 CDRL &amp;amp; 7 chỉ tiêu QCD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="180" width="290" height="70"/>
+        </mxCell>
+        <mxCell id="s11" value="&lt;b&gt;Slide 11: 5. QFD &amp;amp; HoQ 8×8&lt;/b&gt;&lt;br&gt;Ngôi nhà chất lượng 8 WHATs × 8 HOWs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="265" width="290" height="70"/>
+        </mxCell>
+        <mxCell id="s12" value="&lt;b&gt;Slide 12: 5. Hình thái học &amp;amp; ICE&lt;/b&gt;&lt;br&gt;Chốt Solution C (812/1000 điểm, TRL 2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="350" width="290" height="70"/>
+        </mxCell>
+        <mxCell id="s13" value="&lt;b&gt;Slide 13: 5. Sơ đồ Chuẩn Solution C&lt;/b&gt;&lt;br&gt;Kiến trúc IEC 61800-2 &amp;amp; RFOC + S-Curve" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="435" width="290" height="70"/>
+        </mxCell>
+        <mxCell id="e_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s09" target="s10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="895" y="452"/>
+              <mxPoint x="895" y="215"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s10" target="s11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s11" target="s12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s12" target="s13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_28" value="HỒI 4 &amp;amp; 5: ĐÓNG CỔNG MCR &amp;amp; BACKUP" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#F5EEF8;strokeColor=#7D3C98;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#4A235A;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1275" y="135" width="320" height="395"/>
+        </mxCell>
+        <mxCell id="s14" value="&lt;b&gt;Slide 14: 6. Sổ 5 Rủi ro RRM-01..05&lt;/b&gt;&lt;br&gt;&amp;amp; Checklist Cổng MCR (100% PASS → Mở Khối 1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1295" y="185" width="280" height="95"/>
+        </mxCell>
+        <mxCell id="s15" value="&lt;b&gt;Slide 15: Tài liệu Tham khảo&lt;/b&gt;&lt;br&gt;&amp;amp; THANK YOU ! (Layout 4 ĐHBKHN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1295" y="305" width="280" height="80"/>
+        </mxCell>
+        <mxCell id="sb0" value="&lt;b&gt;Backup Deck: Slides B0-1 → B0-6&lt;/b&gt;&lt;br&gt;(ConOps 6 pha, Chi tiết CS-01..06, HoQ 8×8, Hình thái học, NASA App P, 11 PRD loại trừ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1295" y="410" width="280" height="95"/>
+        </mxCell>
+        <mxCell id="e_29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s13" target="s14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="470"/>
+              <mxPoint x="1255" y="232"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s14" target="s15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_31" value="Phòng thủ Q&amp;A" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeWidth=1.8;strokeColor=#196F3D;endArrow=classic;fontColor=#145A32;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s15" target="sb0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_32" value="SƠ ĐỒ 2: LUỒNG PHƯƠNG PHÁP LUẬN CHUYỂN HÓA TỪ KHỐI 0 (CỔNG MCR) SANG KHỐI 1 (CỔNG SRR-EVT — WBS 1.0)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="595" width="1590" height="450"/>
+        </mxCell>
+        <mxCell id="w0" value="&lt;b&gt;ĐẦU VÀO ĐÃ KHÓA TẠI CỔNG 1 (MCR)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;PRD v3.0 (Frozen):&lt;/b&gt; 8 mã yêu cầu In-Scope (4 FUNC + 4 PERM)&lt;br&gt;• &lt;b&gt;HoQ 8×8:&lt;/b&gt; 8 đặc tính EC-01..08 &amp;amp; trọng số w_j%&lt;br&gt;• &lt;b&gt;Solution C (812/1000):&lt;/b&gt; ĐC KĐB S3 + RFOC + Encoder + S-Curve + R_h&lt;br&gt;• &lt;b&gt;Sổ RRM:&lt;/b&gt; 5 rủi ro RRM-01..05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="655" width="275" height="155"/>
+        </mxCell>
+        <mxCell id="w1" value="&lt;b&gt;BƯỚC 1: KHOANH VÙNG BIÊN &amp;amp; NHIỄU&lt;br&gt;(GÓI SOW-1.1 — ĐÔNG CHỦ TRÌ)&lt;/b&gt;&lt;hr&gt;• Dựng &lt;b&gt;System Boundary Diagram&lt;/b&gt; theo chuẩn IEC 61800-2 (3 phân vùng, 10 giao diện [P/E/I/M])&lt;br&gt;• Dựng &lt;b&gt;P-Diagram (Six Sigma)&lt;/b&gt; khóa 4 yếu tố nhiễu N1..N4, 6 yếu tố điều khiển CF1..CF6 &amp;amp; 4 lỗi E1..E4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="370" y="655" width="275" height="155"/>
+        </mxCell>
+        <mxCell id="w2" value="&lt;b&gt;BƯỚC 2: CHỐT SƠ BỘ CHỈ TIÊU TRỌNG YẾU&lt;br&gt;(GÓI SOW-1.1 — ĐÔNG CHỦ TRÌ)&lt;/b&gt;&lt;hr&gt;• Khóa cứng &lt;b&gt;8 chỉ tiêu chất lượng (CTQ-01..08)&lt;/b&gt; từ đầu ra P-Diagram&lt;br&gt;• Khóa cứng &lt;b&gt;5 giới hạn an toàn vận hành (CTS-01..05)&lt;/b&gt; trong phạm vi FUNC &amp;amp; PERM (k_bám, U_dc, phanh 0 rpm, khóa chéo, nhiệt S3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="685" y="655" width="275" height="155"/>
+        </mxCell>
+        <mxCell id="w3" value="&lt;b&gt;BƯỚC 3: PHÂN RÃ YÊU CẦU NGUYÊN TỬ&lt;br&gt;(GÓI SOW-1.2 — TRUNG CHỦ TRÌ)&lt;/b&gt;&lt;hr&gt;• Áp dụng cú pháp &lt;b&gt;ISO/IEC/IEEE 29148&lt;/b&gt; (Shall Statements + 8 cột Metadata)&lt;br&gt;• Phân rã 8 PRD + 8 EC thành đúng &lt;b&gt;14 Yêu cầu Nguyên tử SRS Baseline A&lt;/b&gt;:&lt;br&gt;  + &lt;b&gt;7 mã SRS-FUNC-01..07&lt;/b&gt;&lt;br&gt;  + &lt;b&gt;7 mã SRS-PERM-01..07&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1000" y="655" width="275" height="155"/>
+        </mxCell>
+        <mxCell id="w4" value="&lt;b&gt;BƯỚC 4: TRUY XUẤT RTM &amp;amp; DVP&amp;amp;R L0&lt;br&gt;(GÓI SOW-1.3 — TRUNG &amp;amp; VĂN HƯNG)&lt;/b&gt;&lt;hr&gt;• Lập &lt;b&gt;Ma trận RTM 2 chiều&lt;/b&gt; (Xuôi &amp;amp; Ngược DMAIC) đạt độ phủ &lt;b&gt;100%&lt;/b&gt;&lt;br&gt;• Lập &lt;b&gt;Kế hoạch DVP&amp;amp;R L0&lt;/b&gt; gồm &lt;b&gt;14 bài đo DVP-L0-01..14&lt;/b&gt; gom vào &lt;b&gt;4 kịch bản Simulink TS-01..04&lt;/b&gt;&lt;br&gt;• Khóa quy tắc lọc đạo hàm đo Jerk ρ(t)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1315" y="655" width="280" height="155"/>
+        </mxCell>
+        <mxCell id="e_33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="w0" target="w1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="w1" target="w2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="w2" target="w3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="w3" target="w4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_37" value="&lt;b&gt;KPI 1: 14 MÃ SRS NGUYÊN TỬ (100% ĐO ĐƯỢC)&lt;/b&gt;&lt;hr&gt;• 7 mã Chức năng &amp;amp; Logic (SRS-FUNC-01..07)&lt;br&gt;• 7 mã Hiệu năng định lượng (SRS-PERM-01..07)&lt;br&gt;• 0% từ ngữ định tính mơ hồ, 100% có dung sai số học" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="855" width="360" height="155"/>
+        </mxCell>
+        <mxCell id="v_38" value="&lt;b&gt;KPI 2: 8 CHỈ TIÊU CTQ &amp;amp; 5 GIỚI HẠN CTS&lt;/b&gt;&lt;hr&gt;• Khóa v_max = 0.12 m/s, v_creep = 0.030..0.036 m/s&lt;br&gt;• Khóa |a| ≤ 0.50 m/s², |ρ| ≤ 2.00 m/s³, e_xl ≤ 5%, M_p ≤ 10%&lt;br&gt;• Khóa U_dc &amp;lt; 780 V DC, k_dt ∈ [1.20; 1.50], λ_max ≥ 2.0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="450" y="855" width="360" height="155"/>
+        </mxCell>
+        <mxCell id="v_39" value="&lt;b&gt;KPI 3: 100% ĐỘ PHỦ MA TRẬN RTM 2 CHIỀU&lt;/b&gt;&lt;hr&gt;• Truy xuất xuôi: 8/8 PRD &amp;amp; 8/8 HoQ EC → 14/14 SRS → 14/14 DVP-L0&lt;br&gt;• Truy xuất ngược: Nối khép kín GAP-01..07, P-Diagram, RRM-01..05&lt;br&gt;• 0 Yêu cầu mồ côi (Zero Orphan) &amp;amp; 0 Yêu cầu thừa (Zero Gold-Plating)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="845" y="855" width="360" height="155"/>
+        </mxCell>
+        <mxCell id="v_40" value="&lt;b&gt;KPI 4: THÔNG QUA CỔNG 2 (SRR-EVT — TRL 3)&lt;/b&gt;&lt;hr&gt;• Đóng băng chính thức &lt;b&gt;SRS Baseline A&lt;/b&gt; (Ngày 15/10/2026)&lt;br&gt;• Cấp phép mở khóa &lt;b&gt;Khối 2 (PDR-EVT):&lt;/b&gt; Lập kiến trúc SAD/ICD, bảng BOM 3 cấp và phân tích DFMEA L1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1240" y="855" width="355" height="155"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab9_brake_rtm" name="9. Logic Phanh 0 rpm &amp; Phễu RTM">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ CHU TRÌNH PHỐI HỢP PHANH CƠ TẠI TỐC ĐỘ 0 (SRS-FUNC-03, 04) &amp;amp; PHỄU TRUY XUẤT YÊU CẦU 2 CHIỀU (RTM FUNNEL)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: generate_block_1_pptx.py (Slide 08 &amp;amp; Slide 10) &amp;amp; rtm_dvp_xe_con_cau_truc_x2_nhom_8_5_emg.md — Nhóm 8.5-EMG (Đề x = 2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1590" height="55"/>
+        </mxCell>
+        <mxCell id="v_12" value="SƠ ĐỒ 1: CHU TRÌNH BẮT TAY ĐỒNG BỘ MÔ-MEN GIỮ TỐC ĐỘ 0 (SRS-FUNC-04) &amp;amp; DỪNG CHỦ ĐỘNG CATEGORY 1 (SRS-FUNC-03)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="90" width="1590" height="390"/>
+        </mxCell>
+        <mxCell id="st1" value="&lt;b&gt;BƯỚC 1: NHẬN LỆNH CHẠY&lt;/b&gt;&lt;hr&gt;• Kiểm tra khóa liên động (v = 0)&lt;br&gt;• Biến tần cấp dòng từ hóa &lt;b&gt;i_sd*&lt;/b&gt;&lt;br&gt;• Thiết lập đầy đủ từ thông rô-to &lt;b&gt;Ψ_r&lt;/b&gt; định mức" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="155" width="225" height="145"/>
+        </mxCell>
+        <mxCell id="st2" value="&lt;b&gt;BƯỚC 2: GIỮ TẢI TẠI 0 RPM&lt;br&gt;(ZERO-SPEED SERVO LOCK)&lt;/b&gt;&lt;hr&gt;• Bơm dòng mô-men &lt;b&gt;i_sq*&lt;/b&gt;&lt;br&gt;• Sinh mô-men điện từ &lt;b&gt;M_hold ∈ [100%; 150%] M_đm ≥ M_c.tĩnh&lt;/b&gt; ngay tại 0 rpm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="320" y="155" width="225" height="145"/>
+        </mxCell>
+        <mxCell id="st3" value="&lt;b&gt;BƯỚC 3: NHẢ PHANH CƠ KHÍ&lt;/b&gt;&lt;hr&gt;• Sau Δt_hold = 100 ÷ 200 ms, xuất lệnh mở má phanh điện từ&lt;br&gt;• Tải đã được đỡ bằng từ trường → &lt;b&gt;Độ trôi tải Δx_trôi = 0 mm&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="580" y="155" width="225" height="145"/>
+        </mxCell>
+        <mxCell id="st4" value="&lt;b&gt;BƯỚC 4: CHẠY QUỸ ĐẠO S-CURVE&lt;/b&gt;&lt;hr&gt;• Tăng tốc mềm theo S-Curve 7 đoạn (&lt;b&gt;|a| ≤ 0.50 m/s², |ρ| ≤ 2.00 m/s³&lt;/b&gt;)&lt;br&gt;• Bám ổn định &lt;b&gt;v_max = 0.12 m/s&lt;/b&gt; hoặc &lt;b&gt;v_creep = 0.030..0.036 m/s&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="155" width="225" height="145"/>
+        </mxCell>
+        <mxCell id="st5" value="&lt;b&gt;BƯỚC 5: DỪNG CHỦ ĐỘNG CAT. 1&lt;br&gt;(HÃM ĐIỆN 4 GÓC PHẦN TƯ)&lt;/b&gt;&lt;hr&gt;• Khi nhận lệnh Dừng / Đảo chiều: Hãm tái sinh ở Góc II / IV theo S-Curve về &lt;b&gt;v(t) = 0 m/s&lt;/b&gt;&lt;br&gt;• Chopper + R_h kẹp &lt;b&gt;U_dc &amp;lt; 780V&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1100" y="155" width="225" height="145"/>
+        </mxCell>
+        <mxCell id="st6" value="&lt;b&gt;BƯỚC 6: KHÓA PHANH &amp;amp; ĐẢO CHIỀU&lt;/b&gt;&lt;hr&gt;• Chỉ khi Encoder xác nhận &lt;b&gt;|v(t)| ≈ 0 m/s&lt;/b&gt;:&lt;br&gt;  + Nếu Dừng: Đóng phanh cơ khóa trục → Ngắt xung IGBT.&lt;br&gt;  + Nếu Đảo chiều: Cho phép đổi dấu tốc độ đặt." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.5;fontColor=#4A235A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1360" y="155" width="230" height="145"/>
+        </mxCell>
+        <mxCell id="e_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="st1" target="st2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="st2" target="st3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="st3" target="st4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="st4" target="st5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="st5" target="st6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_18" value="&lt;b&gt;Ý NGHĨA KỸ THUẬT &amp;amp; BÀI KIỂM CHỨNG TƯƠNG ỨNG TRONG DVP&amp;amp;R LEVEL 0 (MỤC 3.3 RTM &amp;amp; DVP&amp;amp;R):&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Bảo vệ hộp giảm tốc chống xoắn gãy trục (SRS-FUNC-03 / CTS-04):&lt;/b&gt; Khóa chéo phần mềm cấm tuyệt đối việc đảo thứ tự pha / đảo dấu mô-men đột ngột (Plugging) khi xe con đang có vận tốc v(t) ≠ 0. Kiểm chứng bằng kịch bản cưỡng bức &lt;b&gt;TS-03 (Bài đo DVP-L0-03)&lt;/b&gt;.&lt;br&gt;• &lt;b&gt;Chống giật và chống trôi xe con khi đóng/nhả phanh (SRS-FUNC-04 / CTS-03):&lt;/b&gt; Phối hợp nhịp nhàng giữa mô-men điện từ của biến tần RFOC tại 0 rpm và độ trễ cơ khí của phanh điện từ theo TCVN 4244:2005 Mục 1.5.7.2.9. Kiểm chứng bằng &lt;b&gt;Bài đo DVP-L0-04&lt;/b&gt;." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="330" width="1530" height="125"/>
+        </mxCell>
+        <mxCell id="v_19" value="SƠ ĐỒ 2: KIẾN TRÚC PHỄU TRUY XUẤT YÊU CẦU 2 CHIỀU (BI-DIRECTIONAL TRACEABILITY MATRIX — RTM SOW-1.3)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EAFAF1;strokeColor=#196F3D;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#145A32;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="505" width="1590" height="540"/>
+        </mxCell>
+        <mxCell id="f_col1" value="&lt;b&gt;TẦNG 1: ĐẦU BÀI &amp;amp; YÊU CẦU SẢN PHẨM&lt;br&gt;(PRD v3.0 FROZEN — KHỐI 0)&lt;/b&gt;&lt;hr&gt;&lt;b&gt;• 4 Mã Yêu cầu Chức năng (WHATs):&lt;/b&gt;&lt;br&gt;  - PRD-FUNC-01: Di chuyển 2 chiều &amp;amp; Hãm 4Q&lt;br&gt;  - PRD-FUNC-02: 2 cấp tốc độ Nhanh / Bò&lt;br&gt;  - PRD-FUNC-03: Phản hồi vòng kín Encoder&lt;br&gt;  - PRD-FUNC-04: Xả hãm R_h &amp;amp; Phanh cơ&lt;br&gt;&lt;br&gt;&lt;b&gt;• 4 Mã Yêu cầu Hiệu năng (WHATs):&lt;/b&gt;&lt;br&gt;  - PRD-PERM-01: Tải Q=12,222kg (M_Σ=14,244kg)&lt;br&gt;  - PRD-PERM-02: v_max=0.12m/s, e_xl≤5%, M_p≤10%&lt;br&gt;  - PRD-PERM-03: |a|≤0.5m/s², |ρ|≤2.0m/s³ (h=12m)&lt;br&gt;  - PRD-PERM-04: Chế độ S3-40%, k_dt≥1.2, 380V±10%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="570" width="320" height="330"/>
+        </mxCell>
+        <mxCell id="f_col2" value="&lt;b&gt;TẦNG 2: ĐẶC TÍNH KỸ THUẬT NGÔI NHÀ HoQ&lt;br&gt;(BCA-QFD v1.0 — 8 MÃ EC-01..08)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;EC-01 (13.38%):&lt;/b&gt; Mô-men định mức &amp;amp; cực đại&lt;br&gt;• &lt;b&gt;EC-02 (12.11%):&lt;/b&gt; Dải điều chỉnh D ≥ 10:1 &amp;amp; e_xl&lt;br&gt;• &lt;b&gt;EC-03 (12.56%):&lt;/b&gt; Đáp ứng vòng dòng &amp;lt; 10ms &amp;amp; M_p&lt;br&gt;• &lt;b&gt;EC-04 (11.32%):&lt;/b&gt; Quỹ đạo S-Curve giới hạn |a|, |ρ|&lt;br&gt;• &lt;b&gt;EC-05 (14.41% - Số 1):&lt;/b&gt; Chopper &amp;amp; R_h (&lt;780V)&lt;br&gt;• &lt;b&gt;EC-06 (10.10%):&lt;/b&gt; Công suất đẳng trị S3 (k_dt)&lt;br&gt;• &lt;b&gt;EC-07 (14.46% - Số 1):&lt;/b&gt; Độ phân giải Encoder&lt;br&gt;• &lt;b&gt;EC-08 (11.67%):&lt;/b&gt; Giảm lắc không cảm biến cáp&lt;br&gt;&lt;br&gt;&lt;i&gt;(Tổng trọng số chuẩn hóa: 100.00%)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="455" y="570" width="320" height="330"/>
+        </mxCell>
+        <mxCell id="f_col3" value="&lt;b&gt;TẦNG 3: ĐẶC TẢ YÊU CẦU HỆ THỐNG&lt;br&gt;(SRS BASELINE A — 14 MÃ NGUYÊN TỬ)&lt;/b&gt;&lt;hr&gt;&lt;b&gt;• 7 Mã Chức năng &amp;amp; Logic (SRS-FUNC-01..07):&lt;/b&gt;&lt;br&gt;  - FUNC-01 (tách từ PRD-FUNC-01): Kéo 2 chiều&lt;br&gt;  - FUNC-02 (từ PRD-FUNC-02): Chế độ bò D ≥ 10:1&lt;br&gt;  - FUNC-03 (tách từ PRD-FUNC-01): Cấm đảo khi v≠0&lt;br&gt;  - FUNC-04 (tách từ PRD-FUNC-04): Giữ 0 rpm &amp;amp; Phanh&lt;br&gt;  - FUNC-05 (từ PRD-FUNC-03): RFOC + 01 Encoder&lt;br&gt;  - FUNC-06 (tách từ PRD-FUNC-04): Chopper R_h &amp;lt;780V&lt;br&gt;  - FUNC-07 (tách từ PRD-FUNC-02): S-Curve 7 đoạn&lt;br&gt;&lt;br&gt;&lt;b&gt;• 7 Mã Hiệu năng (SRS-PERM-01..07):&lt;/b&gt;&lt;br&gt;  - PERM-01 (F_c=27,947N) | PERM-02 (v=0.12m/s)&lt;br&gt;  - PERM-03 (e_xl≤5%) | PERM-04 (M_p≤10%)&lt;br&gt;  - PERM-05 (|a|≤0.5) | PERM-06 (|ρ|≤2.0) | PERM-07 (S3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="570" width="340" height="330"/>
+        </mxCell>
+        <mxCell id="f_col4" value="&lt;b&gt;TẦNG 4: KẾ HOẠCH KIỂM CHỨNG CẤP HỆ THỐNG&lt;br&gt;(DVP&amp;amp;R LEVEL 0 — 14 BÀI ĐO &amp;amp; 4 KỊCH BẢN)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;14 Bài đo nguyên tử (DVP-L0-01 ÷ DVP-L0-14):&lt;/b&gt;&lt;br&gt;  Ánh xạ đối xứng 1–1 với 14 mã SRS Baseline A.&lt;br&gt;&lt;br&gt;• &lt;b&gt;3 Phương pháp Kiểm chứng kết hợp:&lt;/b&gt;&lt;br&gt;  - &lt;b&gt;A (Analysis):&lt;/b&gt; Tính giải tích (CDRL-01, 02)&lt;br&gt;  - &lt;b&gt;S (Simulation):&lt;/b&gt; Mô phỏng Simulink (CDRL-05)&lt;br&gt;  - &lt;b&gt;I (Inspection):&lt;/b&gt; Thanh tra sơ đồ &amp;amp; tham số&lt;br&gt;&lt;br&gt;• &lt;b&gt;4 Kịch bản Tích hợp Master (TS-01..TS-04):&lt;/b&gt;&lt;br&gt;  Tiêm đủ 4 yếu tố nhiễu N1..N4 trên MATLAB/Simulink" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1265" y="570" width="325" height="330"/>
+        </mxCell>
+        <mxCell id="e_20" value="Chuyển hóa&lt;br&gt;WHATs → HOWs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="f_col1" target="f_col2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="Phân rã&lt;br&gt;Nguyên tử" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="f_col2" target="f_col3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="Kiểm chứng&lt;br&gt;1–1 (V&amp;V)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;" edge="1" parent="1" source="f_col3" target="f_col4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_23" value="&lt;b&gt;KẾT QUẢ KIỂM TOÁN ĐỘ PHỦ TRUY XUẤT TẠI CỔNG 2 (SRR-EVT AUDIT RESULT):&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Chiều xuôi (Forward Traceability):&lt;/b&gt; 100% (8/8 mã PRD In-Scope &amp;amp; 8/8 mã HoQ EC) được hiện thực hóa bởi 14 mã SRS và có bài đo DVP-L0 kiểm chứng → &lt;b&gt;0 Yêu cầu bị bỏ sót (Zero Unverified Requirement)&lt;/b&gt;.&lt;br&gt;• &lt;b&gt;Chiều ngược (Backward Traceability):&lt;/b&gt; 100% (14/14 mã SRS) đều truy ngược về đúng nhu cầu gốc trong PRD, Tech Gaps (GAP-01..07), P-Diagram (N1..N4) và Sổ rủi ro (RRM-01..05) → &lt;b&gt;0 Yêu cầu mồ côi / 0 Yêu cầu tự bịa ngoài phạm vi (Zero Orphan / Zero Gold-Plating)&lt;/b&gt;." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="925" width="1530" height="95"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab10_simulink_filter" name="10. Sơ đồ Đo a(t) &amp; Lọc Jerk Simulink">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_11" value="&lt;b&gt;SƠ ĐỒ KHỐI TRÍCH XUẤT GIA TỐC a(t) &amp;amp; BỘ LỌC VI PHÂN THỰC ĐO ĐỘ GIẬT ρ(t) TRÊN MATLAB/SIMULINK (KIỂM SOÁT RRM-05)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;Nguồn: rtm_dvp_xe_con_cau_truc_x2_nhom_8_5_emg.md (Mục 3.4) &amp;amp; generate_block_1_pptx.py (Slide 14) — Nhóm 8.5-EMG (Phụ trách: Phạm Văn Hưng)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1590" height="55"/>
+        </mxCell>
+        <mxCell id="v_12" value="&lt;b&gt;TẠI SAO PHẢI CHUẨN HÓA CẤU HÌNH ĐO ĐẠO HÀM GIA TỐC a(t) VÀ ĐỘ GIẬT ρ(t) TRÊN MATLAB/SIMULINK? (RỦI RO RRM-05)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Bẫy kỹ thuật phổ biến:&lt;/b&gt; Trong mô hình biến tần IGBT điều chế độ rộng xung SVPWM (tần số băm xung f_PWM = 2 ÷ 5 kHz), tín hiệu mô-men điện từ M_e(t) và vận tốc v(t) luôn chứa thành phần đập mạch tần số cao.&lt;br&gt;• &lt;b&gt;Hậu quả nếu dùng khối Derivative thuần túy (du/dt):&lt;/b&gt; Nếu đặt 2 khối &lt;code&gt;Derivative (du/dt)&lt;/code&gt; nối tiếp sau v(t) hoặc dùng bước giải (Step size) quá thô, phép đạo hàm số học sẽ khuếch đại nhiễu băm xung thành các &lt;b&gt;gai nhọn vô cùng lớn (Numerical Spikes &amp;gt;&amp;gt; 100 m/s³)&lt;/b&gt;, làm kết luận nhầm là hệ thống trượt yêu cầu &lt;b&gt;|ρ(t)| ≤ 2.00 m/s³ (SRS-PERM-06)&lt;/b&gt;.&lt;br&gt;• &lt;b&gt;Giải pháp chuẩn hóa tại Mục 3.4 (RTM &amp;amp; DVP&amp;amp;R L0):&lt;/b&gt; Khóa cứng &lt;b&gt;Solver Ts ≤ 10⁻⁴ s (0.1 ms)&lt;/b&gt; + Trích xuất &lt;b&gt;a_xe(t)&lt;/b&gt; trực tiếp từ nút lực cơ học trước khâu tích phân + Đo &lt;b&gt;ρ_xe(t)&lt;/b&gt; qua &lt;b&gt;khâu vi phân thực có lọc thông thấp bậc nhất G_d(s)&lt;/b&gt;." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="95" width="1590" height="195"/>
+        </mxCell>
+        <mxCell id="v_13" value="SƠ ĐỒ KHỐI CẤU HÌNH ĐO KIỂM CHUẨN TRÊN MATLAB/SIMULINK (ÁP DỤNG CHO KỊCH BẢN TS-01..TS-04 &amp;amp; BÀI ĐO DVP-L0-12, DVP-L0-13)" style="rounded=1;whiteSpace=wrap;html=1;dashed=0;fillColor=#EDF4FC;strokeColor=#1B4F72;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontStyle=1;fontSize=13;fontColor=#0E2841;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="315" width="1590" height="420"/>
+        </mxCell>
+        <mxCell id="f_keo" value="&lt;b&gt;Lực kéo bánh xe F_kéo(t)&lt;/b&gt;&lt;br&gt;Từ mô-men ĐC &amp;amp; Hộp số η=0.96" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="380" width="220" height="65"/>
+        </mxCell>
+        <mxCell id="f_can" value="&lt;b&gt;Lực cản tĩnh F_cản(t)&lt;/b&gt;&lt;br&gt;F_c = 27,947 N (đầy tải μ=0.20)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;fontColor=#333333;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="475" width="220" height="65"/>
+        </mxCell>
+        <mxCell id="f_lac" value="&lt;b&gt;Lực căng ngang cáp F_lắc(t)&lt;/b&gt;&lt;br&gt;M_tải·g·sin(θ) (cáp h = 12 m)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontColor=#78281F;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="570" width="220" height="65"/>
+        </mxCell>
+        <mxCell id="sum_f" value="&lt;b&gt;+&lt;/b&gt;&lt;br&gt;&lt;b&gt;− &amp;nbsp; −&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=2.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="355" y="482" width="50" height="50"/>
+        </mxCell>
+        <mxCell id="b_mass" value="&lt;b&gt;KHỐI CHIA KHỐI LƯỢNG&lt;/b&gt;&lt;hr&gt;&lt;b&gt;1 / (m_xc + m_nh)&lt;/b&gt;&lt;br&gt;(m_xc = 1,800 kg, m_nh = 222 kg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="475" y="460" width="210" height="95"/>
+        </mxCell>
+        <mxCell id="dot_a" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#C00000;strokeColor=#C00000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="755" y="501" width="12" height="12"/>
+        </mxCell>
+        <mxCell id="b_int1" value="&lt;b&gt;KHÂU TÍCH PHÂN 1&lt;/b&gt;&lt;hr&gt;&lt;b&gt;∫ a_xe(t) dt &amp;nbsp; (1 / s)&lt;/b&gt;&lt;br&gt;Ra vận tốc dài &lt;b&gt;v_xe(t)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontColor=#0E2841;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="370" width="195" height="85"/>
+        </mxCell>
+        <mxCell id="b_int2" value="&lt;b&gt;KHÂU TÍCH PHÂN 2&lt;/b&gt;&lt;hr&gt;&lt;b&gt;∫ v_xe(t) dt &amp;nbsp; (1 / s)&lt;/b&gt;&lt;br&gt;Ra vị trí xe con &lt;b&gt;x_xe(t)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1125" y="370" width="195" height="85"/>
+        </mxCell>
+        <mxCell id="scope_v" value="&lt;b&gt;Scope / Workspace: v(t), x(t)&lt;/b&gt;&lt;hr&gt;Kiểm chứng &lt;b&gt;DVP-L0-09, 10, 11&lt;/b&gt;&lt;br&gt;(v_max=0.12, e_xl≤5%, M_p≤10%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1390" y="365" width="200" height="95"/>
+        </mxCell>
+        <mxCell id="scope_a" value="&lt;b&gt;Scope / Workspace: a_xe(t)&lt;/b&gt;&lt;hr&gt;Kiểm chứng &lt;b&gt;DVP-L0-12&lt;/b&gt;&lt;br&gt;&lt;b&gt;|a(t)| ≤ 0.50 m/s²&lt;/b&gt; (SRS-PERM-05)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C00000;strokeColor=#900000;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1390" y="480" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="b_gd" value="&lt;b&gt;KHÂU VI PHÂN THỰC ĐO ĐỘ GIẬT (FILTERED DERIVATIVE G_d(s))&lt;/b&gt;&lt;hr&gt;&lt;b&gt;G_d(s) = s / (T_f · s + 1) &amp;nbsp;&amp;nbsp; với &amp;nbsp; T_f = 0.005 ÷ 0.01 s (f_c ≈ 16 ÷ 32 Hz)&lt;/b&gt;&lt;br&gt;Bảo toàn 100% biên độ Jerk cơ học (0.14 ÷ 2 Hz) &amp;amp; cắt sạch gai nhiễu PWM kHz" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="850" y="585" width="470" height="105"/>
+        </mxCell>
+        <mxCell id="scope_j" value="&lt;b&gt;Scope / Workspace: ρ_xe(t)&lt;/b&gt;&lt;hr&gt;Kiểm chứng &lt;b&gt;DVP-L0-13&lt;/b&gt;&lt;br&gt;&lt;b&gt;|ρ(t)| ≤ 2.00 m/s³&lt;/b&gt; (SRS-PERM-06)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontColor=#145A32;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1390" y="595" width="200" height="85"/>
+        </mxCell>
+        <mxCell id="e_14" value="+" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="f_keo" target="sum_f">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="412"/>
+              <mxPoint x="320" y="495"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_15" value="−" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="f_can" target="sum_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="−" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" edge="1" parent="1" source="f_lac" target="sum_f">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="602"/>
+              <mxPoint x="320" y="520"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" value="∑F_ngang" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sum_f" target="b_mass">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_18" value="a_xe(t) thực" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b_mass" target="dot_a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="dot_a" target="b_int1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="761" y="412"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="v_xe(t)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b_int1" target="b_int2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="v(t), x(t)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0E2841;endArrow=classic;fontColor=#0E2841;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b_int2" target="scope_v">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="Trích xuất trực tiếp a_xe(t) trước khâu 1/s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#C00000;endArrow=block;endFill=1;fontColor=#C00000;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dot_a" target="scope_a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_23" value="Đưa a_xe(t) vào bộ lọc G_d(s)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="dot_a" target="b_gd">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="761" y="637"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_24" value="ρ_xe(t) đã lọc chuẩn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#196F3D;endArrow=classic;fontColor=#196F3D;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b_gd" target="scope_j">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_25" value="&lt;b&gt;QUY TẮC 1: CẤU HÌNH SOLVER &amp;amp; BƯỚC LẤY MẪU (MỤC 3.4.1)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Bộ giải tích phân (Solver):&lt;/b&gt; Dùng &lt;code&gt;ode23tb&lt;/code&gt; (stiff/TR-BDF2) hoặc &lt;code&gt;ode4&lt;/code&gt; (Runge-Kutta bậc 4).&lt;br&gt;• &lt;b&gt;Bước thời gian tối đa (Max step size / Sample time):&lt;/b&gt; Khóa cứng &lt;b&gt;T_s ≤ 10⁻⁴ s (0.1 ms)&lt;/b&gt; để đồng bộ với tần số băm xung SVPWM của biến tần." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="760" width="510" height="180"/>
+        </mxCell>
+        <mxCell id="v_26" value="&lt;b&gt;QUY TẮC 2: ĐIỂM LẤY MẪU VẬT LÝ &amp;amp; HẰNG SỐ LỌC T_f (MỤC 3.4.2–3.4.3)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Gia tốc a_xe(t):&lt;/b&gt; Lấy ngay tại đầu ra khối &lt;code&gt;1/(m_xc + m_nh)&lt;/code&gt; (trước khối tích phân &lt;code&gt;1/s&lt;/code&gt;).&lt;br&gt;• &lt;b&gt;Độ giật ρ_xe(t):&lt;/b&gt; Đi qua hàm truyền &lt;code&gt;G_d(s) = s / (T_f·s + 1)&lt;/code&gt; với &lt;b&gt;T_f = 0.005 ÷ 0.01 s&lt;/b&gt; (tần số cắt 16 ÷ 32 Hz &amp;gt;&amp;gt; tần số con lắc 0.144 Hz)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="570" y="760" width="510" height="180"/>
+        </mxCell>
+        <mxCell id="v_27" value="&lt;b&gt;QUY TẮC 3: HẬU XỬ LÝ TỰ ĐỘNG TRÊN MATLAB WORKSPACE (MỤC 3.4.4)&lt;/b&gt;&lt;hr&gt;• Xuất toàn bộ tín hiệu ra &lt;code&gt;To Workspace&lt;/code&gt; ở định dạng &lt;code&gt;Structure with Time&lt;/code&gt;.&lt;br&gt;• Chạy script &lt;code&gt;.m&lt;/code&gt; tự động trích xuất giá trị cực đại &lt;code&gt;max(abs(a_xe))&lt;/code&gt;, &lt;code&gt;max(abs(rho_xe))&lt;/code&gt;, &lt;code&gt;max(U_dc)&lt;/code&gt; để điền vào cột &lt;b&gt;Report&lt;/b&gt; của bảng &lt;b&gt;DVP&amp;amp;R L0&lt;/b&gt; ở Khối 5." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=1.5;fontColor=#202122;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1110" y="760" width="510" height="180"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,377 @@
+=== page 1 ===
+THIẾT KẾ HỆ TRUYỀN ĐỘNG 
+XE CON CẦU TRỤC
+Bùi Văn An
+Võ Nhật Huy
+Nguyễn Đình Hiệp
+Trần Đức Huân
+Đinh Trọng Phương
+20212660
+20210453
+20212796
+20212823
+20212916
+Giảng viên hướng dẫn: TS. Nguyễn Duy Đỉnh
+NHÓM 2
+
+=== page 2 ===
+2
+NỘI DUNG CHÍNH
+1.
+Phân tích yêu cầu công nghệ
+2.
+Tính chọn động cơ
+3.
+Tính chọn thiết bị đi kèm
+4.
+Thiết kế bộ điều khiển
+5.
+Mô phỏng kiểm chứng
+6.
+Kết luận
+
+=== page 3 ===
+1. PHÂN TÍCH YÊU CẦU CÔNG NGHỆ
+3
+a) Tổng quan về cầu trục:
+• Cầu trục là thiết bị nâng hạ dùng để di 
+chuyển các vật liệu nặng trong không gian 
+nhà xưởng, kho bãi, công trình xây dựng.
+• Cầu trục thường gồm các thành phần cơ 
+bản như dầm cầu, palang (cơ cấu nâng hạ), 
+dầm biên, xe con, động cơ di chuyển, hệ 
+thống điều khiển và hệ thống điện.
+b) Nguyên lý hoạt động cầu trục:
+• Cơ cấu nâng hạ tải theo phương thẳng đứng
+• Xe con có chứa cơ cấu nâng được di 
+chuyển trên ray gắn trên dầm chính
+Hình 1. Cầu trục dầm đôi
+
+=== page 4 ===
+4
+• Xe con di chuyển dọc theo dầm, mang theo cầu trục.
+• Xe con gồm các thành phần chính:
+- Palang: Thiết bị nâng hạ chính, có thể sử dụng điện hoặc tay.
+- Động cơ : Giúp xe con di chuyển dọc theo dầm chính.
+- Khung xe: Khung kết cấu để chứa palang và động cơ
+- Bánh xe: Bánh xe giúp xe con chạy dọc trên đường ray của cầu 
+trục
+Hình 2. Xe con cầu trục
+Hình 3. Xe con 2 dầm
+1. PHÂN TÍCH YÊU CẦU CÔNG NGHỆ
+
+=== page 5 ===
+5
+• 
+1. PHÂN TÍCH YÊU CẦU CÔNG NGHỆ
+
+=== page 6 ===
+6
+• 
+2. TÍNH CHỌN ĐỘNG CƠ
+Hình 4. Phân tích các lực tác dụng lên hệ thống
+
+=== page 7 ===
+7
+• 
+2. TÍNH CHỌN ĐỘNG CƠ
+
+=== page 8 ===
+8
+ 
+2. TÍNH CHỌN ĐỘNG CƠ
+
+=== page 9 ===
+9
+• 
+2. TÍNH CHỌN ĐỘNG CƠ
+
+=== page 10 ===
+10
+• 
+2. TÍNH CHỌN ĐỘNG CƠ
+
+=== page 11 ===
+11
+• 
+2. TÍNH CHỌN ĐỘNG CƠ
+
+=== page 12 ===
+12
+Chọn động cơ:
+2. TÍNH CHỌN ĐỘNG CƠ
+Hình 5. Thông số của động cơ
+
+=== page 13 ===
+13
+Chọn động cơ:
+Hình 6. Động cơ M3AA160 
+MA 3GAA164 121-••C
+2. TÍNH CHỌN ĐỘNG CƠ
+
+=== page 14 ===
+14
+• Tính toán các thông số khác của động cơ:
+Trở kháng 1 pha
+39.1424 Ω
+Điện cảm stator
+0.1791 H
+Hệ số trượt định mức
+0.0333
+Điện trở stator
+1.3461 Ω
+Điện trở rotor
+1.3047 Ω
+Hệ số rò
+0.1931
+Dòng từ hóa định mức kênh d
+4.8653 A
+Hằng số thời gian stator
+0.1330
+Dòng điện phần ứng định mức 
+kênh q
+6.7786 A
+Điện cảm rotor
+0.1736 H
+Tốc độ trượt
+10.4720 r/m
+Hỗ cảm
+0.1584 H
+Hằng số thời gian mạch rotor
+0.1330
+Điện cảm tản stato
+0.0207 H
+Điện kháng tản stato 
+10.8642 Ω
+Điện cảm tản rotor
+0.0152 H
+Điện kháng chính
+56.2644 Ω
+Hệ số quy đổi
+0.9850
+2. TÍNH CHỌN ĐỘNG CƠ
+Bảng 1. Tính toán các thông số khác của động cơ
+
+=== page 15 ===
+15
+• 
+Hình 7. Biến tần ACS355-03E-12A5-4
+3. TÍNH CHỌN THIẾT BỊ ĐI KÈM
+Chọn biến tần: 
+ACS355-03E-12A5-4
+Thông số kỹ thuật:
+•
+Công suất: 5,5 kW
+•
+Cấp bảo vệ: IP20
+•
+Dải tần số: 0 - 500 Hz
+•
+Điện áp vào: 3 pha 380 V
+•
+Dòng chịu tải: 12,5 A
+
+=== page 16 ===
+16
+• 
+3. TÍNH CHỌN THIẾT BỊ ĐI KÈM
+Hình 8. Cầu dao SH203 C32
+
+=== page 17 ===
+17
+Chọn cảm biến dòng: SCT013-015 
+Thông số:
+• Dải tần số: 50 – 1 kHz
+• Dòng đầu vào tối đa: 40A
+• Dòng định mức: 15A
+Hình 9. Biến dòng SCT013-010
+Hình 10. Cảm biến tốc độ
+3. TÍNH CHỌN THIẾT BỊ ĐI KÈM
+Chọn cảm biến tốc độ: Encoder tương đối 
+“Autonics E40HB8-2000-6-L-5”
+Thông số:
+•
+Đường kính trong trục: 8mm
+•
+Tần số đáp ứng tối đa: 300 kHz
+•
+Nguồn cấp: 5V
+•
+Cấu trúc bảo vệ: IP50
+•
+Ngõ ra điều khiển: Line driver
+
+=== page 18 ===
+18
+Sơ đồ khối cấu trúc :
+Pulse width 
+modulation
+pulse
+ 
+ 
+ 
+Control 
+circuit
+Power 
+circuit
+ 
+ 
+Feedback 
+signal
+Couplin
+g
+Controller
+Referenc
+e
+ 
+Set point
+Power 
+Converter
+3-phase power 
+supply
+Motor
+Load
+Hình 11. Sơ đồ khối cấu trúc hệ truyền động
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+
+=== page 19 ===
+19
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+•
+
+=== page 20 ===
+20
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+•
+
+=== page 21 ===
+21
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+•
+
+=== page 22 ===
+22
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+4.3. Thiết kế bộ điều khiển dựa trên nguyên lý FOC
+Hình 11. Cấu trúc điều khiển FOC
+
+=== page 23 ===
+23
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+
+=== page 24 ===
+24
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+
+=== page 25 ===
+25
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+• 
+Hình 12. Mạch vòng điều khiển dòng điện
+
+=== page 26 ===
+26
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+
+=== page 27 ===
+27
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+•
+
+=== page 28 ===
+28
+4. THIẾT KẾ BỘ ĐIỀU KHIỂN
+• 
+Hình 13. Mạch vòng điều khiển tốc độ
+
+=== page 29 ===
+29
+Mô phỏng mạch điều chế PWM
+Hình 14. Mạch điều chế PWM
+5. MÔ PHỎNG KIỂM CHỨNG
+
+=== page 30 ===
+30
+Mô phỏng mạch nghịch lưu 3 pha
+Hình 15. Mạch nghịch lưu ba pha
+5. MÔ PHỎNG KIỂM CHỨNG
+
+=== page 31 ===
+31
+Mô phỏng động cơ và các cảm biến đo
+Hình 16. Động cơ và các cảm biến đo
+5. MÔ PHỎNG KIỂM CHỨNG
+
+=== page 32 ===
+32
+Mô phỏng các mạch vòng điều khiển
+5. MÔ PHỎNG KIỂM CHỨNG
+Hình 17. Các mạch vòng điều khiển
+
+=== page 33 ===
+33
+Mô phỏng kịch bản điều khiển
+Hình 18. Kịch bản điều khiển
+5. MÔ PHỎNG KIỂM CHỨNG
+
+=== page 34 ===
+5. MÔ PHỎNG KIỂM CHỨNG
+• Kết quả đáp ứng tốc độ:
+Hình 19. Kết quả mô phỏng - Đáp ứng tốc độ
+- Tốc độ của động cơ bám sát 
+tốc độ đặt theo kịch bản mô 
+phỏng
+- Sai lệch dao động nhỏ
+- Chất lượng điều khiển khá tốt
+
+=== page 35 ===
+35
+Dòng điện Stator
+• Dòng khởi động lớn (khoảng 40A) 
+và đạt được hình sine ổn định trong 
+khi hoạt động. Dòng điện ở nửa 
+thời gian đầu lớn hơn so với nửa 
+thời gian sau ứng với kịch bản làm 
+việc đã chọn. 
+5. MÔ PHỎNG KIỂM CHỨNG
+Hình 20. Dòng điện Stator
+
+=== page 36 ===
+36
+• Hệ thống đã hoạt động được so với yêu cầu đề ra và đã kiểm chứng được 
+dưới một kịch bản làm việc.
+• Một số điểm làm việc còn chưa ổn định, có sai lệch, cần đưa ra các phương án 
+khắc phục trong thời gian tới.
+• Cần cải tiến thêm mô hình momen tải cho hệ thống
+6. KẾT LUẬN
+
+=== page 37 ===
+37
+1.
+Paipetis, S. A.; Ceccarelli, Marco (2010). The Genius of Archimedes -- 23 Centuries of Inﬂuence on 
+Mathematics, Science and Engineering: Proceedings of an International Conference held at Syracuse, Italy, 
+June 8–10, 2010. Springer Science & Business Media. p. 416. ISBN 9789048190911.
+2.
+Coulton, J. J. (1974), "Lifting in Early Greek Architecture", The Journal of Hellenic Studies, 94: 
+1–19, doi:10.2307/630416, JSTOR 630416, S2CID 162973494
+3.
+https://thailong.com.vn/blogs/goc-tu-van/xe-con-cau-truc
+4.
+https://www.munckcranesusa.com/crane-component-guide
+5.
+https://motors.bonnew.com/media/catalog/ABB/ABB-Motors/pdf/M3AA.pdf?_gl=1*br90y0*_ga*
+ODg3NzM0NjIzLjE3MDA1NjQyOTg.*_ga_8SH97WNMWX*MTcwMDU2NDI5Ny4xLjEuMTcwM
+DU2NDM0Mi4xNS4wLjA.
+6.
+Class_3_AC_Motor_Drive – Bài giảng TKTĐĐ thầy Nguyễn Duy Đỉnh
+7.
+Bài giảng TKTĐĐ thầy Nguyễn Duy Đỉnh
+8.
+Cơ sở truyền động điện – Bùi Quốc Khánh
+9.
+Truyền động điện thông minh – Nguyễn Phùng Quang
+TÀI LIỆU THAM KHẢO
+
+=== page 38 ===
+38
+THANK YOU !

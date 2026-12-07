@@ -1,0 +1,243 @@
+=== page 1 ===
+Bài giảng
+THIẾT KẾ TRUYỀN ĐỘNG ĐIỆN
+Bài số1
+Người biên soạn
+PGS.TS.  Bùi Quốc Khánh
+TS. Nguyễn Duy Đỉnh
+
+=== page 2 ===
+2
+KHÁI QUÁT VỀ THIẾT KẾ HỆ TRUYỀN ĐỘNG ĐIỆN
+BBD
+kn
+kn
+MSX
+CCTL
+Điều khiển 
+Bộ biến đổi
+Điều khiển 
+động cơ
+Điều khiển 
+Truyền động
+Điều  khiển vận hành hệ truyền động 
+ĐC
+BA
+MC
+9/28/2021
+
+=== page 3 ===
+3
+Bài toán thiết kế hệ Truyền động điện
+1. Phân tích yêu cầu công nghệ 
+và dây chuyền công nghệ 
+xác định yêu cầu cụ thể cho hệ truyền động điện 
+xác định bài toán thiết kế hệ truyền động điện 
+xây dựng đầu bài thiết kế.
+2. Thiết kế sơ đồ nguyên lý 
+Từ yêu cầu truyền động:
+xác định đặc tính tải và tính toán công suất tải  
+xây dựng các phương án hệ truyền động điện 
+phân tích các yếu tố kinh tế kỹ thuật 
+sơ đồ nguyên lý hệ truyền động (lực + điều khiển)
+3. Thiết kế phần lực hệ truyền động 
+Động cơ truyền động, bộ biến đổi, biến áp, thiết bị 
+đóng cắt và các thiết bị phụ trợ khác (thiết bị lọc, điện 
+trở hãm...)
+4. Thiết kế phần điều khiển: 
+Thiết bị điều khiển và chương trình phần mềm điều 
+khiển.
+5. Thiết kế lắp ráp tủ điện (phần 
+lực) và tủ điều khiển,
+6. Thiết kế lắp đặt hệ truyền động
+7. Xây dựng hồ sơ thiết kế hệ 
+truyền động: 
+Bản thuyết minh tính toán, bản vẽ nguyên lý, bản vẽ 
+lắp ráp và lắp đặt, danh mục thiết bị và bản hướng 
+dẫn lắp đặt
+9/28/2021
+
+=== page 4 ===
+4
+Khái quát về hồ sơ bản thiết kế truyền động điện
+•Bản thuyết minh tính toán
+•Bản vẽ sơ đồ nguyên lý
+•Danh mục thiết bị
+•Bản vẽ lắp ráp
+•Hướng dẫn lắp đặt
+•Tổng dự toán
+-
+9/28/2021
+
+=== page 5 ===
+5
+Phân loại bản thiết kếhệtruyền động điện
+•Bản thiết kếnguyên lý (Concept Design) phục vụlập
+dựán tiền khảthi hoặc làm hồsơ đấu thầu, gồm:
+• Bản thuyết minh tính toán
+• Bản vẽnguyên lý
+• Danh mục thiết bị(chỉđềcập tới yêu cầu đặc tính thiết bị)
+• Khái toán
+9/28/2021
+
+=== page 6 ===
+6
+Phân loại bản thiết kếhệtruyền động điện
+•Bản thiết kếtriển khai phục vụthi công: dựa trên
+bản thiết kếnguyên lý tiến hành:
+• Chọn thiết bịcụthểkèm catalog và giá
+• Thiết kếsơ đồlắp ráp các thiết bịvào tủvà đi dây trong tủđiện
+• Sơ đồnối dây trên hiện trường
+• Hướng dẫn lắp đặt
+• Tổng dựtoán
+9/28/2021
+
+=== page 7 ===
+7
+Các bước tiến hành thiết kế
+•Bước 1: Phân tích yêu cầu công nghệ để xây dựng nhiệm vụ thiết kế: 
+• Xác định phụ tải truyền động điện: Sơ đồ động học, tính chất tải, xây 
+dựng động lực học tải. 
+• Lập đồ thị phụ tải và tính công suất yêu cầu của tải. 
+• Bước 2: Xây dựng nhiệm vụ thiết kế: 
+• Xác định được cấu trúc mạch lực truyền động và đề xuất các nhiệm vụ 
+thiết kế mạch lực truyền động
+• Xác định cấu trúc điều khiển truyền động và đề xuất các nhiệm vụ thiết kế 
+điều khiển truyền động
+9/28/2021
+
+=== page 8 ===
+8
+Các bước tiến hành thiết kế
+•Bước 3: Xây dựng sơ đồnguyên lý
+• Bước 4: Tính chọn thiết bịlực của hệtruyền động
+• Bước 5: Thiết kếhệđiều khiển thông sốcông nghệcủa hệTĐĐ
+• Bước 6: Thiết kếđiều khiển logic của hệtruyền động
+• Bước 7: Kiểm tra và đánh giá bản thiết kế
+•Bước 8: Xây dựng hồsơ thiết kế
+• Bước 9: Tính toán tổng kinh phí
+9/28/2021
+
+=== page 9 ===
+9
+Các tiêu chuẩn cần tuân theo khi thiết kế
+Tiêu chuẩn TCVN và quốc tếkhác (gửi kèm theo)
+1-Tiêu chuẩn vềđộng cơ điện
+2-Tiêu chuẩn vềbiến tần
+3-Tiêu chuẩn vềbiến áp
+4-Tiêu chuẩn vềthiết bịđóng cắt
+5-Tiêu chuẩn vềnhiễu điện từtrường EMC
+6-Tiêu chuẩn vềmôi trường
+7-Tiêu chuẩn cáp và dây dẫn
+9/28/2021
+
+=== page 10 ===
+10
+Bài toán phân tích yêu cầu công nghệ
+•Mục đích: phân tích các yêu cầu công nghệ để đặt ra 
+yêu cầu cho hệ truyền động
+• Mô tảnguyên lý cấu tạo và làm việc của máy hoặc dây chuyền sản xuất
+được quay bởi hệtruyền động.
+• Xác định đại lượng công nghệcần điều khiển được tạo nên bởi hệtruyền
+động điện như: Lực kéo, tốc độ, quãng đường, vịtrí (trong các máy cắt gọt
+kim loại, máy nâng vận chuyển, dây chuyền xeo giấy cán thép, rô bốt….) ; Lưu
+lượng, áp suất, nhiệt độ( các bơm, quạt băng cấp liệu ..trong các nhà máy
+sản xuất xi măng, nhiệt điện, hóa chất..)
+9/28/2021
+
+=== page 11 ===
+11
+Yêu cầu truyền động
+•Tính chất của tải truyền động:
+• Đặc tính cơ của máy sản xuất    
+•Đặc tính của cơ cấu truyền lực 
+• Tính chất khớp nối: Khớp nối cứng hay mềm? Độ cứng 
+của khớp?
+• Mômen quán tính: Không đổi 𝐽= const hay thay đổi 𝐽𝜔; 
+𝐽𝜑
+• Tính quy đổi lực, mô men, mô men quán tính về trục 
+động cơ 
+9/28/2021
+
+=== page 12 ===
+12
+Yêu cầu truyền động
+•Lập giản đồ phụ tải: 𝑀𝑐𝑡; 𝜔𝑡; 𝑃(𝑡)
+•Yêu cầu vềđặc tính làm việc:
+• Vùng làm việc (một góc phần tư, hai góc phần tư hay bốn góc phần tư);
+• Yêu cầu vềkhởi động hệtruyền động;
+• Yêu cầu vềgia tốc, giảm tốc;
+• Các yêu cầu vềhãm: Hãm dừng khẩn cấp, đảo chiều tức thời hay giảm tốc
+độđột ngột;
+•Yêu cầu về vùng điều chỉnh tốc độ và mô men 
+•Yêu cầu về độ chính xác
+9/28/2021
+
+=== page 13 ===
+13
+Yêu cầu truyền động
+•Yêu cầu vềđiều khiển
+• Yêu cầu vềđiều khiển các thông sốtruyền động
+• Yêu cầu vềđiều khiển logic truyền động
+•Yêu cầu điều khiển vềhệtruyền động nhiều động cơ
+• Tính chất kết nối các truyền động thành phần
+• Yêu cầu vềđiều khiển đồng tốc độ, lực căng và độchính xác điều
+khiển
+• Yêu cầu vềliện động khởi động và hãm
+9/28/2021
+
+=== page 14 ===
+14
+Yêu cầu truyền động
+•Yêu cầu vềnguồn điện cấp cho truyền động:
+• Cấp điện áp, thăng giáng điện áp lưới
+• Công suất ngắn mạch của lưới
+• Giá trịdòng khởi động chon phép
+• Máy biến áp, Δ𝑈𝑘
+%
+• Yêu cầu vềhạn chếsóng điều hòa bậc cao
+/
+9/28/2021
+
+=== page 15 ===
+15
+Yêu cầu truyền động
+•Yêu cầu vềkết cấu động cơ
+• Yêu cầu về kiểu kín hay kiểu hở
+• Dạng lắp ráp: bệ hay mặt bích, kết nối dạng then hay côn
+• Phương pháp làm mát: Tự làm mát hay làm mát cưỡng bức
+• Hạn chế tiếng ồn
+• Yêu cầu hạn chế không gian. Kích thước lắp đặt.
+9/28/2021
+
+=== page 16 ===
+16
+Yêu cầu truyền động
+•Yêu cầu vềmôi trường lắp đặt
+• Độ ẩm tương đối RH% và tuyệt đối kg/m3
+• Yêu cầu vềnhiệt độtrong tủđiện, động cơ và môi trường lắp đặt
+• Yêu cầu vềthông gió làm mát của xưởng và nơi lắp tủđiện
+• Yêu cầu vềđộồn < 70dB; yêu cầu vềbụi <15g/m3
+• Yêu cầu độcao trên hoặc dưới 1000m so với mực nước biển
+• Xác định tiêu chuẩn IP
+9/28/2021
+
+=== page 17 ===
+17
+Câu hỏi bài số1
+1-Sự khác nhau vềbản thiết kếnguyên lý và thiết kế
+triển khai
+2-Liệt kê các tiêu chuẩn qua trọng vềđộng cơ
+3-Công suất ngắn mạch Sk là gì?  tại sao khi thiết kếlại
+cần thông sốcủa nó
+4- Δ𝑈𝑘
+%của máy biến áp là gì ? Có ý nghĩa gì tới hệ
+Truyền động
+5-EMC có ý nghĩa qua trọng như thếnào khi thiết kế hệ
+truyền động
+9/28/2021
+
+=== page 18 ===
+18
+THANK FOR 
+ATTENTIONS!!!

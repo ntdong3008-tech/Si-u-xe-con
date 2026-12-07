@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" version="24.0.0" pages="2">
+  <diagram id="tab_boundary" name="1. Boundary Diagram">
+    <mxGraphModel dx="1420" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Header -->
+        <mxCell id="hdr_b" value="&lt;b&gt;SƠ ĐỒ RANH GIỚI HỆ THỐNG TRUYỀN ĐỘNG XE CON CẦU TRỤC (BOUNDARY DIAGRAM)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:12px;font-weight:normal;'&gt;Đề bài: x = 2 | Nhóm 8.5-EMG | Khối 1 — Đặc tả yêu cầu kỹ thuật hệ thống (SRS Baseline A)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="20" width="1520" height="50"/>
+        </mxCell>
+
+        <!-- Out of scope boundary container -->
+        <mxCell id="box_out" value="&lt;b&gt;NGOÀI RANH GIỚI THIẾT KẾ (OUT-OF-SCOPE)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=#F8F9FA;strokeColor=#888888;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=15;spacingTop=10;fontColor=#444444;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="90" width="1520" height="200"/>
+        </mxCell>
+
+        <!-- Out-of-scope blocks -->
+        <mxCell id="ext_grid" value="&lt;b&gt;LƯỚI ĐIỆN 3 PHA NHÀ XƯỞNG&lt;/b&gt;&lt;hr&gt;• Điện áp: 380V ± 10% (342V ÷ 418V)&lt;br&gt;• Tần số: 50 Hz&lt;br&gt;&lt;i&gt;[Mã P-19, Loại [C]]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="130" width="280" height="130"/>
+        </mxCell>
+
+        <mxCell id="ext_op" value="&lt;b&gt;NGƯỜI VẬN HÀNH / TAY BẤM&lt;/b&gt;&lt;hr&gt;• Lệnh chạy Tiến / Lùi&lt;br&gt;• Cấp tốc độ: Nhanh (0.12 m/s) / Bò&lt;br&gt;• Lệnh dừng chủ động / Dừng khẩn cấp&lt;br&gt;&lt;i&gt;[Mã P-09, Loại [A]]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="420" y="130" width="280" height="130"/>
+        </mxCell>
+
+        <mxCell id="ext_rail" value="&lt;b&gt;KẾT CẤU DẦM &amp; ĐƯỜNG RAY&lt;/b&gt;&lt;hr&gt;• Suất cản lăn riêng: w_0 = 0.015 [C]&lt;br&gt;• Hệ số bám ray: φ = 0.20 [C]&lt;br&gt;• Lực cản tĩnh đầy tải: 2,096 N [B]&lt;br&gt;&lt;i&gt;[Mã P-13, P-14, P-20]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="130" width="300" height="130"/>
+        </mxCell>
+
+        <mxCell id="ext_load" value="&lt;b&gt;TẢI TREO &amp; CƠ CẤU NÂNG HẠ&lt;/b&gt;&lt;hr&gt;• Tải định mức: Q = 12,222 kg [A]&lt;br&gt;• Cụm nâng hạ: m_nh = 222 kg [A]&lt;br&gt;• Chiều cao nâng: h = 12 m [A]&lt;br&gt;• Tần số dao động: ω_p = 0.904 rad/s [B]&lt;br&gt;&lt;i&gt;[Mã P-01, P-02, P-06, P-07]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1220" y="130" width="310" height="130"/>
+        </mxCell>
+
+        <!-- In scope boundary container -->
+        <mxCell id="box_in" value="&lt;b&gt;TRONG RANH GIỚI THIẾT KẾ (IN-SCOPE — HỆ TRUYỀN ĐỘNG XE CON CẦU TRỤC)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0E2841;strokeWidth=2.5;align=left;verticalAlign=top;spacingLeft=15;spacingTop=10;fontColor=#0E2841;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="320" width="1520" height="540"/>
+        </mxCell>
+
+        <!-- In-scope sub-blocks -->
+        <!-- S-curve & FOC Controller -->
+        <mxCell id="b_scurve" value="&lt;b&gt;BỘ TẠO QUỸ ĐẠO S-CURVE&lt;/b&gt;&lt;hr&gt;• Quỹ đạo tốc độ 7 đoạn mượt&lt;br&gt;• |a| ≤ 0.5 m/s² [A] (P-10)&lt;br&gt;• |ρ| ≤ 2.0 m/s³ [A] (P-11)&lt;br&gt;&lt;i&gt;[SRS-FUNC-03, SRS-PERM-03]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="370" width="260" height="120"/>
+        </mxCell>
+
+        <mxCell id="b_foc" value="&lt;b&gt;BỘ ĐIỀU KHIỂN FOC&lt;/b&gt;&lt;hr&gt;• Vòng kín dòng điện i_d, i_q (PI)&lt;br&gt;• Vòng kín tốc độ góc ω (PI)&lt;br&gt;• Logic phối hợp phanh cơ&lt;br&gt;&lt;i&gt;[SRS-FUNC-01, 02, SRS-PERM-02]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380" y="370" width="260" height="120"/>
+        </mxCell>
+
+        <!-- Power converter -->
+        <mxCell id="b_rect" value="&lt;b&gt;CHỈNH LƯU &amp; DC-LINK&lt;/b&gt;&lt;hr&gt;• Chỉnh lưu diode 3 pha&lt;br&gt;• Tụ lọc trung gian một chiều&lt;br&gt;&lt;i&gt;[P-19 [C]]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="700" y="370" width="220" height="120"/>
+        </mxCell>
+
+        <mxCell id="b_brake_res" value="&lt;b&gt;MẠCH HÃM &amp; ĐIỆN TRỞ HÃM R_h&lt;/b&gt;&lt;hr&gt;• Van hãm bán dẫn (Chopper)&lt;br&gt;• Điện trở hãm tiêu tán năng lượng&lt;br&gt;• Tránh quá áp khâu DC-link&lt;br&gt;&lt;i&gt;[SRS-FUNC-04]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="700" y="530" width="220" height="110"/>
+        </mxCell>
+
+        <mxCell id="b_inv" value="&lt;b&gt;BỘ NGHỊCH LƯU ÁP (IGBT)&lt;/b&gt;&lt;hr&gt;• Điều chế độ rộng xung PWM&lt;br&gt;• Cấp áp xoay chiều 3 pha cho stato&lt;br&gt;• Vận hành 4 góc phần tư&lt;br&gt;&lt;i&gt;[SRS-FUNC-01]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="980" y="370" width="240" height="120"/>
+        </mxCell>
+
+        <!-- Motor, Encoder, Brake -->
+        <mxCell id="b_motor" value="&lt;b&gt;ĐỘNG CƠ KĐB 3 PHA ROTOR LỒNG SÓC&lt;/b&gt;&lt;hr&gt;• Chế độ làm việc: S3 - 40% [C] (P-17)&lt;br&gt;• Sinh mô-men quay và kéo xe con&lt;br&gt;&lt;i&gt;[SRS-PERM-01, SRS-PERM-04]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1270" y="370" width="260" height="120"/>
+        </mxCell>
+
+        <mxCell id="b_brake_mech" value="&lt;b&gt;PHANH CƠ ĐIỆN TỪ&lt;/b&gt;&lt;hr&gt;• Kiểu thường đóng an toàn&lt;br&gt;• Mở khi đủ mô-men giữ&lt;br&gt;• Đóng khi tốc độ về 0&lt;br&gt;&lt;i&gt;[SRS-FUNC-02]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1270" y="530" width="260" height="110"/>
+        </mxCell>
+
+        <mxCell id="b_encoder" value="&lt;b&gt;BỘ MÃ HÓA XUNG (ENCODER)&lt;/b&gt;&lt;hr&gt;• Gắn đồng trục động cơ&lt;br&gt;• Đo tốc độ và vị trí góc rotor&lt;br&gt;&lt;i&gt;[SRS-FUNC-01, SRS-PERM-02]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="980" y="530" width="240" height="110"/>
+        </mxCell>
+
+        <!-- Mechanical powertrain -->
+        <mxCell id="b_gear" value="&lt;b&gt;HỘP GIẢM TỐC &amp; BÁNH XE XE CON&lt;/b&gt;&lt;hr&gt;• Tỷ số truyền sơ bộ: i = 150 [C] (P-16)&lt;br&gt;• Hiệu suất truyền động: η = 0.90 [C] (P-15)&lt;br&gt;• Đường kính bánh xe: D_bx = 0.25 m [C] (P-12)&lt;br&gt;• Khối lượng xe con: m_xc = 1,800 kg [C] (P-03)&lt;br&gt;&lt;i&gt;[SRS-PERM-01]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="700" y="690" width="520" height="130"/>
+        </mxCell>
+
+        <!-- Interface Connections -->
+        <!-- IF-01: Grid -> Rectifier -->
+        <mxCell id="e_if01" value="&lt;b&gt;IF-01 [Điện]&lt;/b&gt;&lt;br&gt;380V ± 10%, 50Hz" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85450;strokeWidth=2;fontColor=#B85450;fontSize=10;" edge="1" parent="1" source="ext_grid" target="b_rect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-02: Operator -> S-curve -->
+        <mxCell id="e_if02" value="&lt;b&gt;IF-02 [Tín hiệu]&lt;/b&gt;&lt;br&gt;Lệnh tốc độ &amp; chiều" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#107C41;strokeWidth=2;fontColor=#107C41;fontSize=10;" edge="1" parent="1" source="ext_op" target="b_scurve">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-03: S-curve -> FOC -->
+        <mxCell id="e_if03" value="&lt;b&gt;IF-03 [Tín hiệu]&lt;/b&gt;&lt;br&gt;v*(t), a*(t) S-curve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#107C41;strokeWidth=2;fontColor=#107C41;fontSize=10;" edge="1" parent="1" source="b_scurve" target="b_foc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Internal DC link -->
+        <mxCell id="e_dc1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D6B656;strokeWidth=2;" edge="1" parent="1" source="b_rect" target="b_inv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-05: DC-link -> Brake Resistor -->
+        <mxCell id="e_if05" value="&lt;b&gt;IF-05 [Điện]&lt;/b&gt;&lt;br&gt;Xả năng lượng hãm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85450;strokeWidth=2;fontColor=#B85450;fontSize=10;" edge="1" parent="1" source="b_rect" target="b_brake_res">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FOC -> Inverter PWM -->
+        <mxCell id="e_pwm" value="Điều chế PWM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#107C41;strokeWidth=1.5;dashed=1;fontSize=10;" edge="1" parent="1" source="b_foc" target="b_inv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-04: Inverter -> Motor -->
+        <mxCell id="e_if04" value="&lt;b&gt;IF-04 [Điện]&lt;/b&gt;&lt;br&gt;Áp 3 pha PWM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85450;strokeWidth=2;fontColor=#B85450;fontSize=10;" edge="1" parent="1" source="b_inv" target="b_motor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-06: FOC -> Mechanical Brake -->
+        <mxCell id="e_if06" value="&lt;b&gt;IF-06 [Tín hiệu]&lt;/b&gt;&lt;br&gt;Lệnh mở/đóng phanh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#107C41;strokeWidth=2;fontColor=#107C41;fontSize=10;" edge="1" parent="1" source="b_foc" target="b_brake_mech">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Mechanical Brake -> Motor clamp -->
+        <mxCell id="e_clamp" value="Kẹp hãm trục" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673A6;strokeWidth=1.5;dashed=1;fontSize=10;" edge="1" parent="1" source="b_brake_mech" target="b_motor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Motor -> Encoder -->
+        <mxCell id="e_enc_conn" value="Nối trục" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;" edge="1" parent="1" source="b_motor" target="b_encoder">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-07: Encoder -> FOC -->
+        <mxCell id="e_if07" value="&lt;b&gt;IF-07 [Tín hiệu]&lt;/b&gt;&lt;br&gt;Xung phản hồi ω, θ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#107C41;strokeWidth=2;fontColor=#107C41;fontSize=10;" edge="1" parent="1" source="b_encoder" target="b_foc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-08: Motor -> Gearbox -->
+        <mxCell id="e_if08" value="&lt;b&gt;IF-08 [Cơ học]&lt;/b&gt;&lt;br&gt;Mô-men trục động cơ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E2841;strokeWidth=2;fontColor=#0E2841;fontSize=10;" edge="1" parent="1" source="b_motor" target="b_gear">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-09: Gearbox -> Rail -->
+        <mxCell id="e_if09" value="&lt;b&gt;IF-09 [Cơ học]&lt;/b&gt;&lt;br&gt;Lực kéo tiếp tuyến &amp; lực bám ray" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E2841;strokeWidth=2;fontColor=#0E2841;fontSize=10;" edge="1" parent="1" source="b_gear" target="ext_rail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- IF-10: Load -> Cart/Gearbox -->
+        <mxCell id="e_if10" value="&lt;b&gt;IF-10 [Cơ học]&lt;/b&gt;&lt;br&gt;Trọng lượng tải &amp; phản lực lắc cáp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0E2841;strokeWidth=2;fontColor=#0E2841;fontSize=10;" edge="1" parent="1" source="ext_load" target="b_gear">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="tab_pdiagram" name="2. P-Diagram">
+    <mxGraphModel dx="1420" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Header -->
+        <mxCell id="hdr_p" value="&lt;b&gt;SƠ ĐỒ THAM SỐ HỆ THỐNG TRUYỀN ĐỘNG XE CON CẦU TRỤC (P-DIAGRAM)&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:12px;font-weight:normal;'&gt;Đề bài: x = 2 | Nhóm 8.5-EMG | Khối 1 — Đặc tả yêu cầu kỹ thuật hệ thống (SRS Baseline A)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E2841;strokeColor=#0E2841;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="20" width="1560" height="50"/>
+        </mxCell>
+
+        <!-- Noise Box (Top) -->
+        <mxCell id="box_noise" value="&lt;b&gt;4 YẾU TỐ NHIỄU TÁC ĐỘNG NGOẠI SINH (NOISE FACTORS N-01 ÷ N-04)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;N-01 (Biến thiên tải trọng nâng):&lt;/b&gt; Thay đổi 7.04 lần từ không tải 2,022 kg [B] (P-05) đến đầy tải 14,244 kg [B] (P-04); tải nâng Q = 0 ÷ 12,222 kg [A] (P-01).&lt;br&gt;• &lt;b&gt;N-02 (Dao động điện áp lưới):&lt;/b&gt; Điện áp nguồn 3 pha biến thiên 380V ± 10% (342V ÷ 418V AC), tần số 50 Hz [C] (P-19).&lt;br&gt;• &lt;b&gt;N-03 (Nhiệt độ cuộn dây làm trôi điện trở):&lt;/b&gt; Phát nhiệt ở chế độ ngắn hạn lặp lại S3 - 40% [C] (P-17) làm tăng điện trở rotor R_r và stato R_s.&lt;br&gt;• &lt;b&gt;N-04 (Lắc tải treo trên dây cáp):&lt;/b&gt; Con lắc đơn chiều dài h = 12 m [A] (P-06), tần số góc riêng ω_p = 0.904 rad/s [B] (P-07), chu kỳ T_p = 6.95 s [B] (P-08)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;align=left;spacingLeft=15;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="90" width="1050" height="150"/>
+        </mxCell>
+
+        <!-- Input Box (Left) -->
+        <mxCell id="box_input" value="&lt;b&gt;TÍN HIỆU VÀO (SIGNAL INPUTS)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Lệnh đặt tốc độ v_ref:&lt;/b&gt;&lt;br&gt;  - Cấp tốc độ nhanh: 0.12 m/s [A] (P-09)&lt;br&gt;  - Cấp tốc độ bò căn chỉnh vị trí&lt;br&gt;• &lt;b&gt;Lệnh chọn chiều chuyển động:&lt;/b&gt;&lt;br&gt;  - Tiến (Forward) / Lùi (Reverse)&lt;br&gt;• &lt;b&gt;Lệnh dừng cơ cấu:&lt;/b&gt;&lt;br&gt;  - Dừng chủ động theo S-curve&lt;br&gt;  - Dừng khẩn cấp (E-Stop)&lt;br&gt;&lt;br&gt;&lt;i&gt;[Nguồn: IF-02, P-09]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="280" width="260" height="230"/>
+        </mxCell>
+
+        <!-- System Core (Center) -->
+        <mxCell id="box_sys" value="&lt;b&gt;HỆ TRUYỀN ĐỘNG ĐIỆN XE CON CẦU TRỤC&lt;/b&gt;&lt;hr&gt;&lt;div style='text-align:left;line-height:1.6;'&gt;• Biến tần điều khiển vector tựa từ thông (FOC)&lt;br&gt;• Bộ tạo quỹ đạo S-curve làm trơn lượng đặt&lt;br&gt;• Động cơ KĐB 3 pha rotor lồng sóc (S3 - 40%)&lt;br&gt;• Phanh cơ điện từ thường đóng chống trôi tải&lt;br&gt;• Mạch van hãm và điện trở hãm R_h tiêu tán năng lượng&lt;br&gt;• Hộp giảm tốc bánh răng trụ (i = 150, η = 0.90)&lt;br&gt;• Bộ mã hóa xung vòng quay (Encoder)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="280" width="450" height="230"/>
+        </mxCell>
+
+        <!-- Control Factors (Bottom) -->
+        <mxCell id="box_control" value="&lt;b&gt;CÁC THAM SỐ THIẾT KẾ ĐIỀU KHIỂN (CONTROL FACTORS)&lt;/b&gt;&lt;hr&gt;• &lt;b&gt;Bộ điều khiển PI dòng điện (i_d, i_q):&lt;/b&gt; Hệ số K_p, K_i tổng hợp theo tiêu chuẩn tối ưu module.&lt;br&gt;• &lt;b&gt;Bộ điều khiển PI tốc độ (ω):&lt;/b&gt; Hệ số K_p, K_i tổng hợp theo tiêu chuẩn tối ưu đối xứng.&lt;br&gt;• &lt;b&gt;Tham số định hình S-curve:&lt;/b&gt; Thời gian gia tốc, giới hạn |a| ≤ 0.5 m/s² [A] (P-10), |ρ| ≤ 2.0 m/s³ [A] (P-11).&lt;br&gt;• &lt;b&gt;Tham số truyền động cơ khí:&lt;/b&gt; Tỷ số truyền hộp số i = 150 [C] (P-16), hiệu suất cơ khí η = 0.90 [C] (P-15).&lt;br&gt;• &lt;b&gt;Cụm xả năng lượng hãm:&lt;/b&gt; Giá trị điện trở hãm R_h và chu kỳ đóng mở van hãm bảo vệ áp DC-link.&lt;br&gt;• &lt;b&gt;Logic phối hợp phanh cơ:&lt;/b&gt; Ngưỡng mô-men giữ trước khi mở phanh và thời gian trễ đóng phanh khi dừng hẳn." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;align=left;spacingLeft=15;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="550" width="1050" height="170"/>
+        </mxCell>
+
+        <!-- Desired Outputs (Right) -->
+        <mxCell id="box_output" value="&lt;b&gt;ĐẦU RA MONG MUỐN (DESIRED OUTPUTS — 8 MÃ SRS)&lt;/b&gt;&lt;hr&gt;&lt;div style='text-align:left;line-height:1.5;'&gt;• &lt;b&gt;SRS-FUNC-01:&lt;/b&gt; Vận hành 2 chiều trên 4 góc phần tư, phản hồi Encoder vòng kín.&lt;br&gt;• &lt;b&gt;SRS-FUNC-02:&lt;/b&gt; Khóa chéo cấm đảo chiều khi v≠0, đồng bộ phanh cơ độ trôi Δs ≤ 10 mm.&lt;br&gt;• &lt;b&gt;SRS-FUNC-03:&lt;/b&gt; Quỹ đạo đặt S-curve 7 đoạn với |a*| ≤ 0.5 m/s², |ρ*| ≤ 2.0 m/s³.&lt;br&gt;• &lt;b&gt;SRS-FUNC-04:&lt;/b&gt; Tiêu tán năng lượng hãm qua R_h, không ngắt lỗi quá áp biến tần.&lt;br&gt;• &lt;b&gt;SRS-PERM-01:&lt;/b&gt; Đủ lực kéo thắng cản tĩnh 2,096 N [B] (P-20), chống trượt ray k_bám ≥ 1.20.&lt;br&gt;• &lt;b&gt;SRS-PERM-02:&lt;/b&gt; Vận tốc dài xác lập định mức v_max = 0.12 m/s ± 5.0% (P-09).&lt;br&gt;• &lt;b&gt;SRS-PERM-03:&lt;/b&gt; Gia tốc thực tế |a(t)| ≤ 0.5 m/s² và độ giật |ρ(t)| ≤ 2.0 m/s³ (h = 12 m).&lt;br&gt;• &lt;b&gt;SRS-PERM-04:&lt;/b&gt; Chế độ nhiệt S3 - 40% [C] đạt k_dt trong [1.20; 1.50] dưới lưới 380V ± 10%.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10.5;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="270" width="490" height="250"/>
+        </mxCell>
+
+        <!-- Error States (Far Right / Bottom Right) -->
+        <mxCell id="box_error" value="&lt;b&gt;4 TRẠNG THÁI LỖI (ERROR STATES)&lt;/b&gt;&lt;hr&gt;&lt;div style='text-align:left;line-height:1.5;'&gt;• &lt;b&gt;E-01 (Sai lệch &amp; vọt lố tốc độ):&lt;/b&gt; Vận tốc thực dao động lớn khi quán tính thay đổi 7.04 lần giữa không tải (2,022 kg) và đầy tải (14,244 kg).&lt;br&gt;• &lt;b&gt;E-02 (Trượt ray hoặc giật cơ khí):&lt;/b&gt; Lực kéo vượt quá lực bám ray (φ = 0.20), hoặc gia tốc / độ giật vượt ngưỡng cho phép (|a| &gt; 0.5 m/s², |ρ| &gt; 2.0 m/s³).&lt;br&gt;• &lt;b&gt;E-03 (Quá áp khâu DC-link khi hãm):&lt;/b&gt; Năng lượng tái sinh trả về không kịp tiêu tán trên điện trở hãm khiến biến tần trip ngắt bảo vệ.&lt;br&gt;• &lt;b&gt;E-04 (Quá nhiệt cuộn dây động cơ):&lt;/b&gt; Động cơ quá nhiệt khi sụt điện áp lưới -10% hoặc chu kỳ vận hành thực tế vượt quá chế độ định mức S3 - 40%.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.5;fontSize=10.5;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1360" y="280" width="240" height="440"/>
+        </mxCell>
+
+        <!-- Connecting Arrows -->
+        <mxCell id="arr_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6C8EBF;strokeWidth=3;" edge="1" parent="1" source="box_input" target="box_sys">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arr_noise" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85450;strokeWidth=3;" edge="1" parent="1" source="box_noise" target="box_sys">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arr_ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82B366;strokeWidth=3;" edge="1" parent="1" source="box_control" target="box_sys">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arr_out" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D6B656;strokeWidth=3;" edge="1" parent="1" source="box_sys" target="box_output">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arr_err" value="Khi mất kiểm soát" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85450;strokeWidth=2;dashed=1;fontColor=#B85450;fontSize=10;" edge="1" parent="1" source="box_sys" target="box_error">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

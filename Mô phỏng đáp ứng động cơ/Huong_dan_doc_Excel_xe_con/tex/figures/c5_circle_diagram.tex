@@ -1,0 +1,41 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  \def\sc{1.55}
+  \coordinate (O) at (0,0);
+  \coordinate (C) at ({(0.642 + 1.885)*\sc}, 0);
+  \coordinate (I0pt) at ({0.642*\sc}, 0);
+  \coordinate (N) at ({0.766*\sc}, {0.673*\sc});
+  \coordinate (K) at ({(0.642 + 1.885)*\sc}, {1.885*\sc});
+  \coordinate (Nproj) at ({0.766*\sc}, 0);
+
+  % Axes
+  \draw[->, thick, gdgray] (-0.3,0) -- ({4.7*\sc},0) node[below left=2pt, font=\scriptsize] {Dòng phản kháng [\si{A}]};
+  \draw[->, thick, gdgray] (0,-0.3) -- (0,{2.45*\sc}) node[above, font=\scriptsize] {Dòng tác dụng $I_{\text{tác dụng}} \propto M$ [\si{A}]};
+
+  % Semicircle (Heyland circle)
+  \draw[thick, hustteal] (I0pt) arc (180:0:{1.885*\sc});
+  \filldraw[hustteal] (C) circle (1.5pt) node[below=2pt, font=\scriptsize] {Tâm $C$};
+  \draw[dashed, hustteal!70] (C) -- (K) node[midway, right=2pt, font=\scriptsize] {$R = \frac{D_c}{2}$};
+  \filldraw[srorange] (K) circle (2pt) node[above=2pt, font=\scriptsize\bfseries] {Đỉnh $K$ ($M_K = \lambda_K M_N$)};
+
+  % Vectors O -> I0, O -> N, I0 -> N
+  \draw[->, very thick, srorange] (O) -- (I0pt) node[midway, below=3pt, font=\scriptsize\bfseries] {$I_0$};
+  \draw[->, ultra thick, hustblue] (O) -- (N) node[pos=0.60, above=1pt, font=\scriptsize\bfseries] {$I_N$};
+  \draw[->, very thick, ttgreen] (I0pt) -- (N) node[midway, right=3pt, font=\scriptsize\bfseries] {$I_{q,N}$};
+  \draw[dashed, gray!70] (N) -- (Nproj);
+  \node[below=2pt, font=\scriptsize, color=gdgray] at ({1.05*\sc}, 0) {$I_N\sin\varphi_N$};
+
+  % Angle phi_N from vertical axis (larger radius so it stays clear of I_N and axis)
+  \draw[thick, hustblue!70] (0,{0.92*\sc}) arc (90:41.3:{0.92*\sc}) node[midway, above right=0pt, font=\scriptsize] {$\varphi_N$};
+
+  % Right-side explanation box placed clearly above the x-axis label and outside semicircle
+  \node[draw=hustblue!40, fill=codebg!65, rounded corners=3pt, align=left, font=\footnotesize, text width=5.8cm] at (10.5, 2.35) {
+    \textbf{Đọc hình học ra công thức Excel:}\\[3pt]
+    $\bullet$ Đường kính $D_c = 2\lambda_K I_N \cos\varphi_N$\\[3pt]
+    $\bullet$ Tam giác vuông trên đường tròn cho:\\[2pt]
+    \quad $I_0 = I_N\!\left(\sin\varphi_N - \dfrac{\cos\varphi_N}{b}\right)$ (\ma{F-TB-03})\\[5pt]
+    \quad với $b = \lambda_K + \sqrt{\lambda_K^2 - 1}$ (\ma{F-TB-02})\\[4pt]
+    $\bullet$ Xấp xỉ vuông góc ở tải nhỏ--trung bình:\\[2pt]
+    \quad $I_{q,N} \approx \sqrt{I_N^2 - I_0^2}$ (\ma{F-TB-04})\\[3pt]
+    \quad $I_{\text{đỉnh}} \approx \sqrt{I_0^2 + \left(I_{q,N}\frac{M_{\max}}{M_N}\right)^2}$ (\ma{F-TB-05})
+  };
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+% Đồ thị phụ tải từ bảng số liệu Phu_tai cột I:M (Bước thời gian 0.02 s, T_hien_thi = 1 s)
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.92\textwidth, height=6.2cm,
+    xmin=0, xmax=4.58, ymin=-0.5, ymax=4.0,
+    xtick={0, 0.25, 1.20, 1.45, 2.45, 2.70, 3.65, 3.90, 4.58},
+    xticklabels={$0$, $0.25$, $1.20$, $1.45$, $2.45$, $2.70$, $3.65$, $3.90$, $4.58$},
+    xticklabel style={font=\scriptsize, rotate=35, anchor=east},
+    ytick={0, 1, 2, 3, 4},
+    yticklabel style={font=\footnotesize},
+    xlabel={Thời gian $t\ (\text{s})$},
+    ylabel={Mô-men $M\ (\text{N}\cdot\text{m})$},
+    xlabel style={font=\small}, ylabel style={font=\small},
+    grid=both, grid style={dotted, gray!40},
+    axis lines=left,
+    legend pos=north east,
+    legend style={font=\footnotesize, draw=gray!50, fill=white, fill opacity=0.9}
+  ]
+    % M đầy tải (cột L)
+    \addplot[very thick, hustblue] coordinates {
+      (0.00, 1.8740) (0.25, 3.6642) (1.20, 3.6642) (1.45, 1.8740)
+      (2.45, 1.8740) (2.70, 0.0839) (3.65, 0.0839) (3.88, 1.7308) (3.90, 0.0000) (4.58, 0.0000)
+    };
+    \addlegendentry{$M$ đầy tải (cột \excel{L})}
+
+    % M không tải (cột M)
+    \addplot[very thick, srorange, dashed] coordinates {
+      (0.00, 0.2660) (0.25, 0.7995) (1.20, 0.7995) (1.45, 0.2660)
+      (2.45, 0.2660) (2.70, -0.2675) (3.65, -0.2675) (3.88, 0.2233) (3.90, 0.0000) (4.58, 0.0000)
+    };
+    \addlegendentry{$M$ không tải (cột \excel{M})}
+
+    % Trục y=0
+    \addplot[thin, gray] coordinates {(0,0) (4.58,0)};
+
+    % Chú thích kẹp phanh
+    \node[font=\scriptsize, gdgray, align=center] at (axis cs:4.24, 0.72) {Phanh cơ\\kẹp ($M=0$)};
+    \draw[->, >=Stealth, thin, gdgray] (axis cs:4.20, 0.36) -- (axis cs:4.10, 0.04);
+  \end{axis}
+\end{tikzpicture}
+\end{center}

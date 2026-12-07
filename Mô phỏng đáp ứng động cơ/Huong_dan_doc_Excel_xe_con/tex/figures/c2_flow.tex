@@ -1,0 +1,37 @@
+% Sơ đồ luồng tính Chương 2 (Phu_tai mục C–G)
+\begin{center}
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={
+    draw=hustblue, fill=hustblue!5, rounded corners=3pt,
+    minimum width=3.4cm, minimum height=1.25cm, align=center,
+    font=\small\sffamily, line width=0.7pt
+  },
+  inp/.style={
+    draw=gdgray, fill=codebg, rounded corners=3pt,
+    minimum width=3.1cm, minimum height=1.1cm, align=center,
+    font=\footnotesize\sffamily, line width=0.6pt
+  },
+  outbox/.style={
+    draw=ttgreen, fill=ttgreen!8, rounded corners=3pt,
+    minimum width=3.4cm, minimum height=1.25cm, align=center,
+    font=\small\sffamily\bfseries, line width=0.9pt
+  },
+  arr/.style={-{Stealth[length=5pt]}, thick, hustblue}
+]
+  \node[inp] (in1) {Đầu vào S-curve \& tải\\$a^*, \rho^*, v_{\max}$\\$M_c, M_{c,0}, k, \eta, J_B$};
+  \node[box, right=of in1] (c) {\textbf{Mục C: S-curve 7 đoạn}\\$T_j, v_{\lim}, T_a, t_{\text{acc}}$\\$s_{\text{acc}}, f_2, \theta_0$};
+  \node[box, right=of c] (d) {\textbf{Mục D: Mô-men động}\\$M_{\text{đg}}, M_{\text{đg},0}$\\$M_{\max}, M_h, M_{\max,0}, M_{h,0}$};
+
+  \node[inp, below=9mm of in1] (in2) {Chế độ S3-40\%\\$CD = 0.4,\ T_{\text{ck}} = 600\text{ s}$\\$n_{\text{ht}} = 2$ hành trình};
+  \node[box, right=of in2] (eg) {\textbf{Mục E \& G: Đẳng trị}\\$\Sigma t_{\text{lv}}, t_{\text{ht}}, t_{\text{đều}}, L_{\text{ht}}$\\$\Sigma M^2 t \rightarrow M_{\text{đt}}, P_{\text{đt}}$};
+  \node[outbox, right=of eg] (f) {\textbf{Mục F: 3 giá trị yêu cầu}\\$P_{N,\text{yc}},\ M_{N,\text{yc}},\ M_{K,\text{yc}}$\\$\rightarrow$ sang Chương 3};
+
+  \draw[arr] (in1) -- (c);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (in2) -- (eg);
+  \draw[arr] (c.south) -- ++(0,-3.5mm) -| (eg.north);
+  \draw[arr] (d.south) -- (f.north);
+  \draw[arr] (eg) -- (f);
+\end{tikzpicture}
+\end{center}

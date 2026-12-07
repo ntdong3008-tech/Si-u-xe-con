@@ -1,0 +1,679 @@
+=== page 1 ===
+ 
+ISSN  2622-2736 articles 20250204, pp.66 – 72, 2025  
+ 
+Homepage: https://journal.itny.ac.id/index.php/cendekia 
+Vol. 06, No. 02 
+ 
+ 
+Perencanaan Sistem Trolley dan Bridge Pada Overehead Travelling Crane 
+Beban Angkat 10 Ton 
+ 
+Petrus Gregorius Feto¹, Wartono²*, Sutrisna³ 
+¹²³Jurusan Teknik Mesin, Institut Teknologi Nasional Yogyakarta 
+*Corresponding author: wartono@itny.ac.id  
+ 
+ABSTRAK 
+Tujuan dari perancangan ini ialah untuk merencanakan mekanisme trolley dan bridge unit di sektor industri dengan 
+kapasitas 10 ton. Tujuan lain dari perancangan ini juga mau memberikan proses pengerjaan produk trolley dan 
+travelling dengan perhitungan dan gambar. Komponen–komponen utama yang dibahas pada perencanaan 
+Overhead travelling Crane ini adalah komponen mekanisme Trolley dan Travelling yang meliputi motor 
+penggerak, transmisi roda gigi, kopling, rem, bantalan poros, roda jalan, dan poros. Perancangan ini menghasilkan 
+sejumlah tahap perhitungan komponen- komponen pada sistem trolley dan travelling dan produk berupa gambar 
+2D dan 3D. 
+Kata kunci : Mekanisme trolley, travelling, overhead travelling crane, 10 ton 
+ 
+ABSTRACT 
+The purpose of this design is to design a trolley unit mechanism for an industrial crane with a capacity of 10 tons. It 
+also aims to provide a manufacturing process for the trolley and traveling crane, with calculations and drawings. 
+The main components discussed in the design of this overhead traveling crane are the trolley and traveling crane 
+mechanisms, including the motor drive, gear transmission, clutch, brake, axle bearings, road wheels, and axle. This 
+design involves several calculation steps for the components of the trolley and traveling crane system, and the 
+resulting product is presented in 2D and 3D drawings. 
+Keywords: Trolley mechanism, travelling mechanism, overhead travelling crane, 10 tons 
+ 
+PENDAHULUAN 
+Seiring berkembangnya jaman dan teknologi yang semakin maju serta banyaknya kebutuhan industri, para ahli terus 
+mengembangkan perangkat mekanis guna membantu pekerjaan-pekerjaan berat bertujuan untuk meringankan atau 
+memudahkan pekerjaan manusia. Untuk mempermudah memindahkannya, diciptakan suatu alat yang yang disebut 
+mesin pemindah bahan. Dengan keberadaan mesin pemindahan bahan dalam sebuah industri  sangat menentukan 
+cepat atau lambatnya proses produksi yang berlangsung. 
+Di dunia industri seperti industri manufaktur, industri otomotif, atau pertambangan dan lain sebagainya kebutuhan 
+alat pemindah bahan terbilang cukup tinggi dikarenakan objek atau bahan  yang ingin dipindahkan tergolong berat. 
+Alat pengangkat diatas sudah lama dimanfaatkan oleh manusia walaupun pada awalnya hanya pada lingkup yang 
+kecil, seperti sebagai pengungkit, pengganjal, penahan beban, dan penggerak tenaga manusia lain sebagainya, dan 
+dengan berkembangnya jaman telah digunakan dan dimanfaatkan sebagai alat yang memperingan dan 
+mempermudah pekerjaan dengan sistem yang sesuai kebutuhan kerja alat tersebut. 
+Alat pengangkat beban (Material Heandling Equipment) merupakan alat yang digunakan untuk memindahkan 
+barang atau bahan secara vertikal ataupun horizontal. Dalam kegunaannya alat pengangkat tersebut hanya untuk 
+memindahkan dalam jarak tertentu.  
+Di dalam dunia kerja di bidang industri dituntut pekerjaan yang efisien, ekonomis dan tidak mengabaikan faktor-
+faktor keselamatan. Manusia dituntut untuk berfikir untung dalam menyelesaikan pekerjaan, sehingga pekerjaan 
+tersebut dapat diselesaikan dengan cepat, tepat, dan membutuhkan tenaga yang seminim mungkin. 
+ 
+Alat Pengangkat dan Pengangkut 
+Ditinjau dari segi peralatan penanganan material pesawat pemindah barang dibagi menjadi dua kelompok yaitu: 
+A. Pesawat Pengangkat.  
+=== page 2 ===
+67 
+❒ 
+ 
+ 
+Pesawat angkat adalah alat sederhana ataupun mekanis yang digunakan  untuk mengangkat dan memindahkan suatu 
+objek atau barang dari suatu tempat ke tempat yang lain. 
+Pesawat pengangkat dibagi menjadi dua kelompok yaitu: 
+a. 
+Alat pengangkat sederhana yang dioperasikan secara manual, contohnya, dongkrak ulir, dongkrak roda 
+gigi,dongkrak hidroulik, puli tangan, dan lain sebagainya. 
+b. Alat pengangkat dengan menggunakan penggerak mesin dan mekanisme pengangkatan yang relatif jauh. 
+Contohnya dongkrak pneumatic, dongkrak listrik, lir bermesin, crane, elevator, dan lain sebagainya. 
+ 
+B. Pesawat Pengangkut. 
+Definisi pesawat pengangkut hampir sama dengan pesawat pengangkat namun ada sedikit perbedaan pada 
+pergerakan yang mana pesawat pengangkut bergerak secara horizontal dan pesawat pengangkat bergerak secara 
+vertikal. 
+Pesawat pengangkut dibagi menjadi dua yaitu: 
+a. 
+Sistem ban pengangkut. Sistem ini menggunakan ban berjalan   untuk mengangkut muatan baik berupa 
+tumpahan maupun satuan. Contohnya Conveyor. 
+b. Sistem lori pengangkut. Sistem ini sama seperti ban pengangkut bedanya lori pengangkut bekerja tidak 
+secara continue atau melakukan pekerjaan satu per satu. Contohnya Lori lir. 
+Overhead Travelling Crane 
+Overhead Travelling Crane adalah salah satu alat pesawat angkat yang berupa jembatan melintang diatas yang 
+umumnya terbuat dari konstruksi rangka batang yang merupakan tempat untuk berjalannya crane sebagai jalur rel 
+untuk berpindah tempat yang di pasang pada dinding atau tembok bangunan. 
+Mekanisme ini disebut Trolley yang dilengkapi dengan alat-alat sedemikian rupa untuk menghasilkan gerakan 
+antara lain gerakan pengangkatan (Hoisting), dan gerakan pengangkutan (Travelling). 
+Konstruksi Overhead Traveling Crane yang sering digunakan dalam perusahaan ada dua jenis yaitu: 
+1. Overhead Traveling Crane berpalang Ganda (Girder ganda). 
+ 
+Gambar 1. Overhead Traveling Crane Berpalang Ganda 
+(Sumber: https:/aimix.id/electric-overhead-traveling-crane/) 
+ 
+Untuk Overhead Travelling Crane berpalang ganda mempunyai dua perancangan yang berbeda antara lain: 
+a. 
+Overhead Traveling Crane dengan Trolley berpalang atas. 
+b. Overhead Traveling Crane dengan Trolley berpalang bawah. 
+2. Overhead Travelling Crane berpalang Tunggal (Girder Tunggal). 
+ 
+Gambar 2. Overhead Travelling Crane Berpalang Tunggal. 
+(Sumber: https://www.linkedin.com/pulse/electrical-overhead-traveling.crane) 
+Bagian Bagian Utama Pada Overhead Travelling Crane 
+=== page 3 ===
+68 
+      
+❒  
+  
+ 
+Dalam mengoperasikannya Overhead Travelling Crane memiliki tiga bagian utama yaitu: 
+a. 
+Sistem Pengangkat (Hoisting system). 
+b. Sistem Trolley. 
+c. 
+Sistem Berjalan (Travelling system). 
+ 
+HASIL DAN ANALISIS  
+Pada bagian-bagian diatas sesuai dengan judul penulisan perancangan, penulis berfokus pada sistem Trolley dan 
+Bridge. 
+ 
+Perhitungan Roda jalan. 
+Roda yang terdiri dari empat buah roda yang berada pada profil jembatan, dua buah roda berada pada sisi kiri dan 
+dua buah roda berada pada sisi kanan. Keempat roda tersebut berjalan diatas crane bridge girder dengan bantuan 
+transmisi. 
+Gaya maksimum yang bekerja pada troli: 
+Pmax =  
+𝑄 +  𝐺𝑡
+4
+  
+dimana : 
+Q  = Bobot beban + kait = 10047 kg.  
+𝐺𝑡 = Berat troli dan perlengkapan = 4000 kg. 
+Maka: 
+Pmax =  
+10047 +  4000
+4
+  
+Pmax = 3511 kg. 
+Pada roda troli yang dipilih steel 3 kekuatan bahan yang diijinkan 4500 kg/𝑐𝑚2. 
+Dan hasil hitung pada roda troli aman untuk digunakan. 
+Tegangan tekan satuan: 
+𝜎𝑚𝑎𝑥 = 600√
+𝑃.𝑘
+𝑏.𝑟 
+Dimana: 
+P = beban yang bekerja setiap roda = 3511 kg 
+b = lebar permukaan rel = 7 cm 
+c=r = jari-jari permukaan rel = 0,35  
+k = koofosien untuk menghitung kecepatan gelinding roda yang ditentukan dari   rumus k = 1 sampai 0,2   
+(rudenko 261) diambil 0,2. 
+v = kecepatan gelinding roda = 15 m/menit = 0,25 m/detik 
+k = 0,02 x 0,25 = 0,05 m/detik 
+sehingga: 
+𝜎𝑚𝑎𝑥 = 600√
+3511 𝑥 0.2
+7𝑥4
+ = 3004 kg/𝑐𝑚2 
+Bahan roda jalan diambil dari bahan Hardened steel 6 dengan kekuatan bahan = 9500 kg/𝑐𝑚2, dari hasil perhitungan 
+diatas ternyata lebih kecil dari yang diijinkan, maka roda jalan aman untuk digunakan. 
+ 
+Perhitungan Transmisi. 
+Transmisi pada Troli menggunakan sistem transmisi roda gigi lurus dengan roda gigi pinion digerakan langsung 
+oleh motor listrik melalui poros penggeraknya  yang melewati kopling 
+ 
+Spesifikasi motor listrik yang digunakan adalah: 
+Tipe motor                  = 250 MY 
+Daya motor (𝑁𝑟𝑎𝑡𝑒𝑑)  = 30 kW  
+Putaran motor (n)       = 970 rpm 
+Berat motor                = 525 kg 
+Momen Girasi (𝐺𝐷2) = 1,78 kg/𝑚2 
+Transmisi ini direncanakan dengan menggunakan roda gigi lurus, dengan daya motor yang ditransmisikan sebesar = 
+30 kW dengan putara input = 970 rpm dan putaran output = 9,55 rpm. 
+Perbandingan angka transmisi standar roda gigi lurus hanya diperbolehkan: i = 5. 
+Untuk mencapai syarat diatas maka perencanaan ini dibuat menjadi 3 tigkatan dengan perincian sebagai berikut 
+Perbandingan motor penggerak dengan roda yang digerakan adalah : 
+ 
+=== page 4 ===
+69 
+❒ 
+ 
+ 
+i = 
+𝑛𝑚𝑜𝑡𝑜𝑟
+𝑛𝑟𝑜𝑑𝑎 = 
+970
+9.55 = √101,58
+3
+  = 4,66 
+ 
+maka perbandingan transmisi setiap tingkat adalah: 
+𝑛2 = 𝑛3 = 
+970
+4.66 = 208,154 rpm. 
+𝑛4 = 𝑛5 = 
+208.154
+4.66 = 44,668 rpm. 
+𝑛6 = 𝑛𝑚 = 
+44.668
+4.66 = 9,55 rpm. 
+ 
+Perhitungan Roda Gigi  
+ 
+                                                                       Gambar 3. Roda gigi 
+ 
+Tabel 2. Hasil perhitungan roda gigi: 
+NO 
+RG 1 
+RG 2 
+RG3 
+RG 4 
+RG 5 
+RG 6 
+N (kW) 
+30 
+30 
+30 
+30 
+30 
+30 
+I 
+4.66 
+4.66 
+4.66 
+4.66 
+4.66 
+4.66 
+Z 
+20 
+93 
+20 
+93 
+30 
+140 
+M 
+6 
+6 
+6 
+6 
+6 
+6 
+do (mm) 
+120 
+558 
+120 
+588 
+180 
+840 
+n (rpm) 
+970 
+208.154 
+208.154 
+44.668 
+44.668 
+9.55 
+α (mm) 
+339 
+339 
+339 
+339 
+510 
+510 
+𝑑𝑔 (mm) 
+112.76 
+524.34 
+112.76 
+524.34 
+169.14 
+789.3 
+𝑑𝑘 (mm) 
+132 
+570 
+132 
+570 
+192 
+852 
+𝐶𝑘 (mm) 
+1.5 
+1.5 
+1.5 
+1.5 
+1.5 
+1.5 
+ℎ𝑓 (mm) 
+7.5 
+7.2 
+7.2 
+7.2 
+7.2 
+7.2 
+𝑑𝑓 (mm) 
+96 
+532 
+96 
+534 
+156 
+816 
+v (m/s) 
+6.09 
+6.078 
+1.30 
+1.304 
+0.42 
+0.419 
+𝑓𝑣 (mm) 
+0.33 
+0.33 
+0.69 
+0.69 
+0.87 
+0.887 
+Y 
+0.320 
+0.434 
+0.320 
+0.434 
+0.358 
+0.446 
+𝐹𝑡 (kg) 
+502.46 
+502.45 
+2353.84 
+2346.62 
+7285.7 
+7303.10 
+𝐹𝑏 (kg/mm) 
+13.30 
+18.04 
+27.82 
+38.11 
+39.24 
+49.28 
+𝐹𝐻 (kg/mm) 
+8.47 
+8.130 
+42.386 
+43.21 
+80.21 
+80.99 
+𝐾𝐻 (kg/mm) 
+0.130 
+0.130 
+0.311 
+0.311 
+0.311 
+0.389 
+b (mm) 
+59.32 
+61,92 
+55.533 
+54,307 
+90.83 
+90,172 
+W (kg) 
+5.25 
+23.07 
+4.95 
+22.74 
+18.25 
+67.69 
+𝜎𝑎 
+(kg/𝑚𝑚2) 
+13.36 
+49.026 
+31.95 
+109.75 
+42.92 
+201.15 
+Bahan 
+S 25 C 
+S 25 C 
+S 25 C 
+S 25 C 
+S 25 C 
+S 25 C 
+ 
+Perhitungan Poros I 
+Bahan yang digunakan adalah S 45 C  dengan kekuatan tarik 
+(𝜎𝐵) = 58 kg/𝑚𝑚2 (tabel bahan untuk poros,sularso hal.3) 
+𝑆𝑓1 = 6, 𝑆𝑓2 = 3 (sularso 1998). 
+Tegangan poros yang diijinkan: 
+𝜏𝑎 = 
+𝜎𝐵
+(𝑆𝑓1)(𝑆𝑓2) = 
+58
+(6)(3) = 3,2 kg/𝑚𝑚2 
+Diameter poros I 
+=== page 5 ===
+70 
+      
+❒  
+  
+ 
+𝑑0 = √
+16𝑇𝑒
+𝜋𝜏𝑚𝑎𝑥
+3
+ =√16√𝑀𝑏
+2+𝑇12
+𝜋𝜏𝑚𝑎𝑥
+3
+ = √16√205472+421732
+3,14 𝑥 3,2
+3
+ = 42,115 ~ 45 mm 
+ 
+Perhitungan Kopling.  
+ 
+                                                                Gambar 4. Kopling Flens 
+ 
+Daya dari kopling: 
+𝑃𝑑 = 𝑓𝑐 . N = 1,4 x 30 = 42 kW 
+Momen puntir: 
+T = 9,74 . (10)5. 
+𝑃𝑑
+𝑛𝑚𝑜𝑡𝑜𝑟  = 9,74 . (10)5.
+42
+970 = 42173,2 
+Jumlah baut efektif: 
+𝑛𝑒 = ε . 𝑛𝑏𝑎𝑢𝑡  = 0,5 x 4 = 2 
+ɛ = nilai efektif baut = 0,5 
+Tegangan geser baut: 
+𝑇𝑏𝑎𝑢𝑡 = 
+8.𝑇
+𝜋.(𝑑)2.𝑛𝑒 .𝐵 = 
+8 𝑥 42173,2
+3,14 𝑥 (14)2𝑥 2 𝑥 140 = 1,95 kg/𝑚𝑚2 
+ 
+Bahan yang digunakan adalah S 35 C dengan kekuatan tarik:  
+(𝜏𝑎) = 50 kg/𝑚𝑚2. 
+Tegangan geser yang diijinkan: 
+𝜏𝑏𝑎𝑢𝑡 = 
+𝜏𝑎
+𝑆𝑓𝑏.  𝐾𝑏 =
+50
+6 𝑥 2 = 4,16 kg/𝑚𝑚2 
+Bahan kopling flens terbuat dari besi cor kelabu (JIS G 5501) FC25 dengan kekuatan tariknya (𝜏𝑎) = 25 kg/𝑚𝑚2. 
+Tegangan geser yang diizinkan untuk flens: 
+𝜏𝐹𝑎 = 
+𝜏𝑎
+𝑆𝑓 .  𝐾𝑓𝑙𝑒𝑛𝑠 = 
+25
+6 𝑥 2 = 2,08 kg/𝑚𝑚2 
+Tegangan geser flens: 
+𝜏𝐹 =
+2 .  𝑇
+𝜋 .  (𝐶)2 .  𝐹 = 
+2 𝑥 42173,2
+3,14 𝑥 (80)2𝑥 20 = 0,20 kg/𝑚𝑚2 
+ 
+Perhitungan Pasak 
+Tabel 2. hasil perhitungan pasak pada poros. 
+ 
+Poros I 
+Poros II 
+Poros III 
+Poros IV 
+T (kg.mm) 
+42173 
+196527 
+915823 
+4283560 
+𝑑𝑜 (mm) 
+45 
+65 
+120 
+140 
+F (kg) 
+1874,36 
+2971 
+15263,7 
+47595 
+𝜏𝑘𝑎(𝑘𝑔/𝑚𝑚2) 
+ 
+2,7 
+2,7 
+2,7 
+2,7 
+𝑝𝑎  (𝑘𝑔/𝑚𝑚2) 
+10 
+10 
+10 
+10 
+P  (𝑘𝑔/𝑚𝑚2) 
+6,8 
+6,60 
+7,85 
+7,85 
+𝐼1(mm) 
+49,5 
+50,01 
+176 
+550 
+𝐼2 (mm) 
+34,079 
+33,01 
+138,7 
+8,6 
+𝐼𝑘 (mm) 
+83,579 
+83,02 
+315,3 
+4737 
+𝑏/𝑑𝑠 
+0,31 
+0,33 
+0,26 
+0,18 
+𝐼𝑘/𝑑𝑠 
+1,5 
+1,2 
+2 
+1,8 
+Bahan 
+S 30 C 
+S 30 C 
+S 30 C 
+S 30 C 
+ 
+=== page 6 ===
+71 
+❒ 
+ 
+ 
+Bantalan Pada poros I. 
+Diameter poros I adalah 45 mm, maka dipilih berdasarkan bantalan dengan dimensi sebagai berikut: 
+Nomor Bantalan                                       : Seri-02 
+Diameter Dalam (d)                                 : 45 mm 
+Diameter Luar (D)                                   : 85 mm 
+Lebar Bantalan (B)                                  : 19 mm 
+ 
+Perhitungan Sistem Rem 
+Momen pengereman: 
+𝑀𝑏𝑟 = v × M × 𝜂2 
+Dimana: 
+V = Faktor rem aman = 2 – 3 (Rudenko, 1992) 
+η = Efisiensi penggerak rem = 0,9 (Rudenko, 1992) 
+M = Momen puntir. 
+Maka: 
+ 𝑀𝑏𝑟  = 3 × 2215,05 × 0,9  
+         = 5980,63 kg.cm 
+Gaya pengereman: 
+ 𝑃𝐼 = 
+𝑀𝑏𝑟
+𝜇×𝐷×𝜂  
+(𝑙1)2 −  (𝜇)2×(𝑏)2
+𝑙×𝑙1
+ = 
+5980,63
+0,4×45×0,9 
+(45)2− (0,4)2×(10)2
+70×45
+ 
+     = 235,45 kg. 
+Tekanan normal antara sepatu dan roda rem: 
+N = 
+𝑀𝑏𝑟
+𝜇×𝐷 = 
+5980,63 
+0,4×45 = 331,14 kg.mm 
+Tekanan satuan rata-rata normal antara sepatu dan roda rem: 
+P = 
+𝑁
+𝐹 = 
+331,14
+1913,43 = 0,173 𝑘𝑔/𝑐𝑚2 < 𝑃𝑎𝑚𝑎𝑛 3 s/d 6 𝑘𝑔/𝑐𝑚2 → aman. 
+Besarnya gaya lentur : 
+∆S =  
+2×𝑀𝑏𝑟
+𝐷×𝑙1 √1 + (𝜇)2 × 𝑏 
+      = 
+2×5980,63
+45×45 √1 + (0,4)2 × 10  = 9,52 kg 
+Bobot pemberat yang mengaktifkan rem: 
+𝐺𝑤𝑡=
+𝑃1
+𝑙×𝑎
+𝜂×𝑘−(𝐺1×𝑓+𝐺𝑎𝑟×𝑐)×𝜂
+𝑑
+  
+𝐺𝑤𝑡=
+235,45× 70×35
+0,95×25−(10×30+5×66)×0,95
+100
+  = 242,286 kg 
+ 
+Perhitungan Rangka Batang Utama. 
+Berat rangka batang utama: 
+𝐺𝑢𝑡𝑎𝑚𝑎= 10×𝑄𝑡𝑜𝑛×(L-5)+700 kg 
+Dimana: 
+Q = kapasitas angkat = 10 ton 
+L = Bentang crane = 20 m 
+Maka: 
+𝐺𝑢𝑡𝑎𝑚𝑎 = 10×10×(20-5)+700 = 2200 kg 
+Gaya maksimum yang bekerja pada empat roda travelling: 
+𝑃𝑚𝑎𝑘𝑠= 
+𝐺
+4 + 
+𝑄+𝐺0
+2 + 
+𝐿−𝑒
+𝐿 
+Dimana: 
+G = berat gelagar yang direncanakan = 4000 kg 
+𝑄+ 𝐺0 = Berat beban + berat kait + berat troli = 12047 kg 
+L = Panjang bentang = 20 meter. 
+e = Jarak antara sumbu kait pengangkat pada dudukan terujungnya        
+      dengan suatu rel yang direncanakan = 5 meter. 
+Maka: 
+𝑃𝑚𝑎𝑘𝑠= 
+4000
+4 + 
+12047
+2
+ + 
+20−5
+5 = 7027 kg 
+ 
+ 
+ 
+=== page 7 ===
+72 
+      
+❒  
+  
+ 
+Perawatan. 
+Perawatan adalah suatu proses yang dilakukan untuk memperbaiki atau menjaga suatu peralatan agar terhindar dari 
+kerusakan yang dapat menghambat proses pekerjaan. 
+Pengertian perawatan dibagi menjadi : 
+1. Preventive maintenance.  
+Preventive maintenance yaitu memelihara suatu peralatan agar terhindar dari kerusakan dan menjaga 
+peralatan selalu dalam keadaan baik. 
+2. Break down maintenance. 
+Yaitu memperbaiki komponen yang mengalami kerusakan. Pemeliharaan ini dilakukan sebagai kompensasi 
+dari kegiatan preventive maintenance yang kurang berhasil. 
+ 
+Pengoperasian 
+Beberapa cara untuk mengoperasikan crane jalan adalah: 
+1. Crane jalan harus berjalan melalui fasilitas yang dikhususkan. 
+2. Sebelum beroperasi sebaiknya dilakukan pengecekan pada crane: 
+a. 
+Semua pengontrol harus dalam posisi netral atau nol 
+b. Tidak ada penghambat atau orang yang mengganggu proses pengangkatan dan berjalannya trolley 
+ataupun grider. 
+3. Tidak boleh melakukan pembersihan pada saat crane sedang bekerja. 
+a. 
+Benda yang diangkat harus stabil 
+b. Lakukan pengangkatan dengan perlahan agar tidak terjadi hentakan pada beban. 
+c. 
+Lakukan penurunan beban dengan perlahan, jika beban sudah mendekati lantai kurangi laju penurunan 
+hingga beban mencapai lantai. 
+4. Dalam prngoperasian operator harus memperhatikan:  
+5. Operator tidak boleh mengoperasikan crane dalam kondisi sebagai berikut: 
+6. Operator tidak boleh mengoperasikan crane dalam kondisi sebagai berikut:  
+a. 
+Bila terdapat tanda-tanda bahaya yang berada di sekitar tempat kerja. 
+b. Bila ada rintangan atau orang yang berada pada jalur pengerjaan crane. 
+c. 
+Bila pemasangan beban yang diangkat tidak aman. 
+7. Jangan mengangkat beban yang tidak sesuai dengan kapasitas crane itu sendiri. 
+8. Crane harus tetap dipantau saat pengerjaan dan jangan sekali-kali   meninggalkan crane pada saat 
+pengangkatan maupun pada saat berjalan. 
+ 
+KESIMPULAN DAN SARAN 
+Overhead Travelling Crane (OTC) merupakan alat angkat dan angkut yang sangat efisien untuk mengangkat dan 
+memindahkan beban berat secara horizontal pada area kerja yang luas seperti pabrik, gudang atau area produksi. 
+Overhead Travelling Crane (OTC) memberikan keuntungan peningkatan produksi, pengurangan resiko kecelakaan 
+kerja, dan efisiensi ruang karena instalasinya diatas permukaan kerja. Dari segi perawatan overhead travelling crane 
+memerlukan inspeksi rutin terhadap komponen utama sepeti hoisting, rel, motor penggerak, dan sistem pengontrol 
+untuk menjamin keselamatan dan kinerja optimal. Penerapan overhead travelling crane perlu mempertimbangkan 
+beban maksimim, serta tata letak bangunan agar sistem berjalan efektif dan aman. Overhead Travelling Crane yang 
+dirancang adalah overhead travelling crane berpalang ganda dengan kapasitas angkat 10 ton, dengan panjang 
+bentang 20 meter dan kecepatan travelling 15 m/menit. 
+ 
+DAFTAR PUSTAKA 
+[1] Bustraan., z., 1980, Daftar-daftar Untuk Konstruksi Baja, Erlangga, Jakarta.  
+[2] Rudenko, N., Alih Bahasa Nazar Foead., 1964, Mesin Pemindah Bahan, Erlangga, Edisi Kesatu, Jakarata. 
+[3] Sularso., Suga, K., 2008, Dasar Perencanaan dan Pemilihan Elemen Mesin, Edisi Keduabelas Pradnya 
+      Paramita, Jakarta. 
+[4] Wartono., 2023, Pesawat Angkat I, Yogyakarta. 
+ 

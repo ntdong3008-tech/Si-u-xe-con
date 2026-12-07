@@ -1,0 +1,485 @@
+=== page 1 ===
+
+
+=== page 2 ===
+Bài giảng
+THIẾT KẾ TRUYỀN ĐỘNG ĐIỆN
+Bài số 2
+Người biên soạn
+PGS.TS.  Bùi Quốc Khánh
+TS. Nguyễn Duy Đỉnh
+
+=== page 3 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+3
+Cấu trúc điều khiển truyền động theo các mạch vòng nối tầng
+• Mạch vòng điều khiển bộbiến đổi:
+ms
+• Mạch vòng điều khiển động cơ:
+phần ứng:
+ms
+kích từ:
+s  
+• Mạch vòng điều khiển truyền động:  
+hàng giây
+
+=== page 4 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+4
+Nguyên lý điều khiển sinh mô men động cơ điện
+
+=== page 5 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+5
+Điều khiển tốc độ truyền động điện
+
+=== page 6 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+6
+Điều khiển mô men truyền động điện
+M
+𝜔
+Mạch vòng điều khiển mô-men
+Truyền động 
+chính
+
+=== page 7 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+7
+Cấu trúc điều khiển cơ bản theo mạch vòng
+• SV- Đại lượng đặt
+• PV-Đại lượng thực
+• CV- Đại lượng cần điều khiển
+• MV- Đại lượng tác động
+• Z –Đại lượng nhiễu tải
+• U-Tín hiệu điều khiển
+• Fs1 & Fs2 -Hàm truyền đối tượng
+• TB đo- đại lượng cần điều khiển
+
+=== page 8 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+8
+Các dạng tín hiệu đặt
+•Hàm bước nhảy, vô sai cấp không: 
+•Hàm tốc độkhông đổi vô sai cấp 1: 
+t
+•Hàm gia tốc không đổi, vô sai cấp 2: 
+•Hàm điều hòa
+sp
+y
+sp
+y
+sp
+y
+sp
+y
+t
+t
+t
+t
+1( )t
+0
+sp
+y
+t
+
+
+2
+sp
+y
+t
+
+sin
+sp
+m
+y
+y
+t
+
+
+
+=== page 9 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+9
+Mô hình đối tượng
+• Bộbiến đổi: Hằng sốthời gian nhỏ
+• Quá trình điện từmạch phần ứng
+• Quá trình điện từmạch kích từ
+• Quá trình cơ xét
+là hằng số, 
+(hàng giây)
+
+=== page 10 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+10
+Cấu trúc nối tầng
+•Yêu cầu của mạch vòng điều khiển trong (điều khiển mô men):
+• Đại lượng cần điều khiển của mạch vòng điều khiển trong là đại lượng tác động lên
+mạch vòng chính và phải đo được.
+• Thời gian đáp ứng của mạch vòng điều khiển trong bằng
+mạch vòng ngoài.
+•Trình tựthiết kếđiều khiển nối tầng:
+• Tổng hợp mạch vòng trong xác định được hàm truyền hệkín của mạch vòng trong.
+• Ghép hàm truyền kín của mạch vòng trong vào mạch vòng chính tổng hợp mạch
+vòng chính.
+
+=== page 11 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+11
+Cấu trúc điều khiển Feedforward
+Feed-forward Bám lượng đặt
+Feedforward Kháng nhiễu
+a)
+b)
+
+=== page 12 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+12
+Feedforward bám lượng đặt
+a)
+b)
+
+=== page 13 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+Feedforward kháng nhiễu
+.  
+ĐIỀU KIỆN THIẾT KẾ:
+-Đại lượng dùng cho đầu vào Feed-
+forward phải đo được,
+-Phải ước lượng được hàm đối tượng Fs,
+-Hàm ước lượng phải nghịch đảo dược. 
+Hệ không bị ảnh hưởng của nhiễu
+
+=== page 14 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+14
+Phương pháp điều khiển
+•Điều khiển tổn thất
+•Điều khiển kinh tế
+Điều chỉnh tổn thất
+Công suất tải
+yêu cầu
+Công suất tải yêu
+cầu
+Điều chỉnh kinh tế
+Công suất 
+động cơ 
+khi điều chỉnh
+Công suất 
+động cơ 
+khi điều chỉnh
+
+=== page 15 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+15
+Phương pháp điều khiển
+•Điều khiển tổn thất
+Dumper
+Speed
+P(kPa)
+M
+100%
+W(kg/ s)
+*
+W
+FC
+FT
+Dumper
+W
+100%
+50%
+50%
+50%
+
+=== page 16 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+16
+Phương pháp điều khiển
+•Điều khiển kinh tế
+Speed
+P(kPa)
+W(kg/s)
+M
+~
+~
+
+=== page 17 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+17
+Phương pháp điều khiển
+•Đặc tính quá độ
+•
+: thời gian gia tốc
+•
+: độ quá điều chỉnh
+•
+: số lần dao động
+•
+:Thời gian điều chỉnh
+•
+: Sai lệch tĩnh trong đoạn
+xác lập và tựa xác lập- Độchính xác
+tĩnh
+௔
+௥
+௠௔௫
+௦௣
+
+=== page 18 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+18
+Các tiêu chuẩn tối ưu
+• Bình phương sai lệch: quan tâm tác động nhanh
+• Hai tiêu chuẩn sau chú ý tới thời gian điều chỉnh và cực tiểu hóa sai
+lệch
+
+=== page 19 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+19
+Độ chính xác tĩnh hệ điều khiển TĐ
+•Các yếu tố ảnh hưởng độ 
+chính xác:
+•Không khắc phục được, 
+phải chọn:
+• Lượng đặt & biến đổi A/D
+• Nguồn điều khiển
+• Trôi bộ điều khiển
+• Đo lường
+•Khắc phục được : Tải mc
+
+=== page 20 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+20
+Sai lệch tĩnh
+•Sai lệch trong chếđộxác lập và tựa xác lập: Theo 
+lượng đặt và theo tác động của nhiễu tải
+௦ଶ
+௦௣
+௦ଵ
+ோ
+௖
+
+=== page 21 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+21
+Hàm truyền đạt
+•Hàm truyền theo sai lệch lượng đặt
+௦௣
+௦௣
+௦௣
+
+=== page 22 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+22
+Nâng cao độ chính xác bám lượng đặt
+•Năng cao độchính xác bám lượng đặt
+• Tăng cấp vô sai Fo
+• Feedforward lượng đặt
+• Hạ cấp vô sai đầu vào (thường dùng trong máy CNC)
+௦
+௜
+௦
+௞௠
+ఠ
+Tính
+toán quỹ
+đạo
+ఠ
+ఠ
+ிி
+௦
+ఠ
+∗
+∗
+∗
++
++
+−
++
++
+−
+−
+௞ఠ
+𝑀∗
+𝑀
+𝑀௖
+෪
+௖
+CNC
+
+=== page 23 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+23
+Sai lệch theo nhiễu tải
+•Sai lệch theo nhiễu tải
+• Phụ thuộc vào cấp vô sai của nhiễu tải
+• Cấp vô sai của hàm truyền đối tượng trước điểm đặt của tải
+
+=== page 24 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+24
+Sai lệch theo nhiễu tải
+•Sai lệch theo nhiễu tải
+•Độ chính xác
+( rad / s )
+
+
+
+M Nm
+min
+
+
+
+Đặc tính cơ
+ hệ thống kín
+Mmax
+Mmin
+max
+
+
+=== page 25 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+25
+Khắc phục nhiễu tải
+•Khắc phục nhiễu tải
+•Tăng hệsốkhuếch đại đủlớn
+•Tăng cấp vô sai bộđiều khiển
+•Feedforward nhiễu
+ௗ
+ோ
+ௌଵ
+ௌଶ
+ோ
+௖
+௖
++
+_
+ி
+ଵ
++
++
++
+_
+
+=== page 26 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+26
+Tối ưu module
+•Mô dul tối ưu hàm chuẩn bậc 2
+
+=== page 27 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+27
+Tối ưu module
+•Bảng tra mô dul tối ưu hàm chuẩn bậc 2     
+௦
+ோ
+𝑘௦
+1 + 𝜏ఙ𝑠
+1
+2𝑘௦𝜏ఙ
+. 1
+𝑠
+𝑇ଵ> 𝜏ఙ
+𝑘௦
+(1 + 𝑇ଵ𝑠)(1 + 𝜏ఙ𝑠)
+𝑇ଵ
+2𝑘௦𝜏ఙ
+1 + 𝑇ଵ𝑠
+𝑇ଵ𝑠
+𝑇ଵ> 𝜏ఙ
+𝑘௦
+𝑇ଵ𝑠(1 + 𝜏ఙ𝑠)
+ଵ
+௦ఙ
+𝑇ଶ> 𝑇ଵ> 𝜏ఙ
+𝑘௦
+(1 + 𝑇ଶ𝑠)(1 + 𝑇ଵ𝑠)(1 + 𝜏ఙ𝑠)
+𝑇ଵ
+2𝑘௦𝜏ఙ
+(1 + 𝑇ଵ𝑠)(1 + 𝑇ଶ𝑠)
+𝑇ଵ𝑠
+𝑇ଶ> 𝑇ଵ> 𝜏ఙ
+𝑘௦
+(1 + 𝑇ଶ𝑠)(1 + 𝑇ଵ𝑠)(1 + 𝜏ఙ𝑠)
+𝑇ଵ
+2𝑘௦𝜏ఙ
+(1 + 𝑇ଶ𝑠)
+Thứ 
+tự
+Hằng số
+thời gian lớn
+Hàm truyền đối tượng
+Bộđiều khiển
+Chức năng
+Hàm truyền 
+1
+-
+I
+2
+PI
+3
+P
+4
+PID
+5
+PD
+
+=== page 28 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+28
+Tối ưu đối xứng
+•Mô dul tối ưu hàm chuẩn bậc 3
+
+=== page 29 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+Tối ưu đối xứng
+•Bảng tra mô dul tối ưu hàm chuẩn bậc 3     
+Thứ
+tự
+Hằng số
+thời gian lớn
+Hàm truyền đối tượng
+Bộđiều khiển
+Chức năng
+Hàm truyền 
+1
+PI
+2
+PI
+3
+PID
+4
+PD
+
+=== page 30 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+30

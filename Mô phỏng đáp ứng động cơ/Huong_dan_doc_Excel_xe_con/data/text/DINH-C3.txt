@@ -1,0 +1,115 @@
+=== slide 1 ===
+EE4332 Design of Electrical  Drive System
+Dr. Duy-Dinh Nguyen
+FAE, School of EEE
+
+=== slide 2 ===
+General introduction
+Contents (Nội dung chính):			        16 wks
+General introduction and definition			2 wk
+(Những vấn đề chung và khái niệm)
+Drive system for Elevators					4 wks
+(Truyền động điện thang máy)
+Drive system for Electric Scooters			2 wks
+(Truyền động điện Xe máy điện)
+Drive system for Electric Cars				2 wks
+(Truyền động điện Ô tô điện)
+Drive system for Weigh Feeder				2 wks
+(Truyền động điện cân băng định lượng)
+Drive system for Cranes					2 wks
+(Truyền động điện Cầu trục)
+Drive system for Pumb Station				2 wks
+(Truyền động điện Trạm bơm)
+8/5/2023
+2
+
+=== slide 3 ===
+LECTURE 2-2AC Motor drives
+Dr. Duy-Dinh Nguyen
+FAE, School of EEE
+
+=== slide 4 ===
+Outlines
+Các bước thiết kế
+Tính chọn hệ truyền động
+Thiết kế điều khiển
+Mạch vòng dòng điện
+Mạch vòng tốc độ
+Mô phỏng MATLAB & Simulink
+8/5/2023
+4
+
+=== slide 5 ===
+8/5/2023
+5
+Hệ biến tần động cơ không đồng bộ
+Phương pháp điều khiển U/f? FOC? DTC?
+Hãng sản xuất động cơ?
+Hãng sản xuất biến tần?
+Cảm biến đo dòng, áp, tốc độ?
+Sơ đồ điều khiển FOC – IM trực tiếp
+
+=== slide 6 ===
+8/5/2023
+6
+Nguyên lý điều khiển FOC
+[1] Quang, N.P. and Dittrich, J.A., 2008. Vector control of three-phase AC machines (Vol. 2). Heidelberg: springer.
+.
+Sector 1
+
+=== slide 7 ===
+8/5/2023
+7
+Nguyên lý điều khiển FOC
+[1] Quang, N.P. and Dittrich, J.A., 2008. Vector control of three-phase AC machines (Vol. 2). Heidelberg: springer.
+Trong không gian d-q, có:
+
+=== slide 8 ===
+8/5/2023
+8
+Nguyên lý điều khiển FOC
+[1] Quang, N.P. and Dittrich, J.A., 2008. Vector control of three-phase AC machines (Vol. 2). Heidelberg: springer.
+Trong không gian d-q, có:
+
+=== slide 9 ===
+8/5/2023
+9
+Xác định tham số động cơ
+[1] Quang, N.P. and Dittrich, J.A., 2008. Vector control of three-phase AC machines (Vol. 2). Heidelberg: springer.
+[OCR từ ảnh image28.png trên slide 9]:
+1. Công suất định mức: P_n = 3 U_ph I_ph cos(\varphi)
+2. Trở kháng một pha: Z_ph = U_ph / I_ph
+3. Hệ số trượt định mức: s_n = (N_s - N_n) / N_n
+4. Điện trở rotor: R_r \approx s_n Z_n
+5. Dòng điện định mức kênh d và q:
+   I_{sd,n} \approx \sqrt{2} I_n \sqrt{1 - \cos\varphi}
+   I_{sq,n} \approx \sqrt{2 I_n^2 - I_{sd,n}^2}
+
+=== slide 10 ===
+8/5/2023
+10
+Xác định tham số động cơ
+[1] Quang, N.P. and Dittrich, J.A., 2008. Vector control of three-phase AC machines (Vol. 2). Heidelberg: springer.
+[OCR từ ảnh image27.png trên slide 10]:
+6. Tốc độ trượt: \omega_{sl,n} = 2\pi f_n - N_n \times (2\pi / 60)
+7. Hằng số thời gian mạch Rotor: T_r = I_{sq,n} / (\omega_{sl,n} I_{sd,n})
+8. Điện kháng rò: X_\sigma \approx (\sin\varphi - \cos\varphi \cdot I_{sd,n} / I_{sq,n}) (U_ph / I_ph)
+9. Điện kháng chính: X_s = 2\pi f_n L_s = (\sqrt{2} U_ph) / I_{sd,n} - X_\sigma
+
+=== slide 11 ===
+8/5/2023
+11
+Xác định tham số động cơ
+[1] Quang, N.P. and Dittrich, J.A., 2023 [2008]. Vector control of three-phase AC machines (Vol. 2). Heidelberg: springer.
+[OCR từ ảnh image30.png trên slide 11]:
+10. Điện trở stator: R_s \approx R_r \approx (\omega_{sl,n} / (2\pi f_n)) \times (I_{sd,n} / I_{sq,n}) X_s
+11. Hệ số rò: \sigma = 1 - L_m^2 / (L_s L_r) \approx X_\sigma / X_s
+12. Hằng số thời gian mạch Stator: T_s = L_s / R_s \approx X_s / (2\pi f_n R_s)
+13. Điện cảm rotor: L_r = T_r R_r
+14. Hỗ cảm: L_m = \sqrt{L_s L_r (1 - \sigma)}
+
+=== slide 12 ===
+Q&A
+Tính toán tham số động cơ sau:
+8/5/2023
+12

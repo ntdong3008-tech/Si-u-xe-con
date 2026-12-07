@@ -1,0 +1,383 @@
+% Chương 0: Nền tảng cho người mới (chủ sở hữu: writer-1)
+\chapter{Nền tảng cho người mới}
+\label{ch:c0}
+
+\begin{ynghia}[Chương này trả lời câu hỏi gì?]
+Nếu bạn chưa từng học môn \emph{Truyền động điện}, khi mới mở file Excel tính toán của nhóm lên (\excel{00_Tinh_toan_Xe_con_x2_v2.0_rut_gon.xlsx}), bạn sẽ gặp hàng loạt ký hiệu như $M_c$, $k_{\text{qđ}}$, $J_{\text{tải}}$, $s_N$, $\lambda_K$, $CD = 40\%$, $M_{\text{đt}}$ hay $U_{\text{chop}} = \qty{700}{V}$.
+Chương này trả lời năm câu hỏi gốc rễ bằng ngôn ngữ đời thường trước khi bạn chạm vào bất kỳ ô Excel nào:
+\begin{enumerate}
+  \item \textbf{Xe con cầu trục dầm đôi} là bộ phận gì, nó chạy thế nào và nặng bao nhiêu?
+  \item \textbf{Lực, mô-men, công suất và quán tính} khác nhau ra sao, và làm thế nào \emph{quy đổi} một cỗ xe chạy thẳng qua hộp giảm tốc về trục quay của động cơ?
+  \item \textbf{Động cơ không đồng bộ 3 pha} tạo ra lực quay như thế nào, đọc nhãn máy ra sao, và vì sao một động cơ \qty{0.37}{kW} nhỏ gọn lại kéo nổi khối hàng hơn \qty{14}{tấn}?
+  \item \textbf{Chế độ S3-40\%}, \textbf{biến tần}, \textbf{điện trở hãm} và \textbf{phanh cơ} đóng vai trò gì để xe chạy êm, dừng đúng chỗ và không cháy máy?
+  \item Toàn bộ \textbf{8 sheet Excel} nối với nhau thành một dây chuyền tính toán duy nhất như thế nào?
+\end{enumerate}
+\end{ynghia}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\footnotesize,
+    blk/.style={draw=hustblue, thick, fill=hustblue!6, rounded corners=3pt, minimum height=1.0cm, align=center, inner sep=4pt}
+  ]
+    \node[blk] (s1) at (0,0) {\textbf{Cơ cấu xe con}\\4 bánh, 2 ray\\(\S\ref{sec:c0-xecon})};
+    \node[blk] (s2) at (3.2,0) {\textbf{Cơ học quay}\\$M, \omega, J, P$\\(\S\ref{sec:c0-cohoc}--\ref{sec:c0-quydoi})};
+    \node[blk, draw=hustteal, fill=hustteal!8] (s3) at (6.5,0) {\textbf{Động cơ KĐB}\\$s, M_K$, nhãn máy\\(\S\ref{sec:c0-kdb}--\ref{sec:c0-nhan})};
+    \node[blk, draw=srorange, fill=srorange!8] (s4) at (9.8,0) {\textbf{S3, Biến tần, Phanh}\\Phát nhiệt, $R_h$, BE1\\(\S\ref{sec:c0-s3}--\ref{sec:c0-phanh})};
+    \node[blk, draw=ttgreen, fill=ttgreen!10] (s5) at (12.8,0) {\textbf{8 sheet Excel}\\Luồng tính 7 tầng\\(\S\ref{sec:c0-luong})};
+    \draw[->, thick, hustblue] (s1) -- (s2);
+    \draw[->, thick, hustblue] (s2) -- (s3);
+    \draw[->, thick, hustteal] (s3) -- (s4);
+    \draw[->, thick, ttgreen] (s4) -- (s5);
+  \end{tikzpicture}
+  \caption{Lộ trình 5 mảnh ghép nền tảng ở Chương~0 dẫn vào chuỗi tính toán Excel.}
+  \label{fig:c0-roadmap}
+\end{figure}
+
+% ====================================================================
+\section{Xe con cầu trục dầm đôi là gì và chu trình làm việc}
+\label{sec:c0-xecon}
+% ====================================================================
+
+\subsection{Phân biệt cầu trục, dầm chính và xe con}
+
+Trong nhà xưởng cơ khí, luyện kim hay kho bãi, người ta cần nhấc những khối hàng nặng hàng chục tấn lên cao rồi đưa sang vị trí khác. Hệ thống cầu trục làm việc này giống như một chiếc thang máy kết hợp xe chạy trên cao theo ba trục không gian:
+\begin{itemize}
+  \item \textbf{Trục $X$ (di chuyển cầu):} Toàn bộ hai thanh dầm thép lớn bắc ngang nhà xưởng chạy dọc theo chiều dài nhà xưởng trên hai đường ray áp tường.
+  \item \textbf{Trục $Y$ (di chuyển xe con -- đối tượng của tài liệu này):} Một khung xe thép nhỏ hơn gọi là \emph{xe con} chạy ngang qua lại trên hai đường ray gắn trên lưng cặp dầm chính (vì có hai dầm chính song song nên gọi là \textbf{cầu trục dầm đôi}, khác với cầu trục dầm đơn chỉ có một dầm và cụm palăng treo lơ lửng bên dưới).
+  \item \textbf{Trục $Z$ (nâng hạ):} Bộ tang cuốn cáp, móc cẩu và động cơ nâng hạ đặt ngay trên khung xe con, kéo vật lên hoặc hạ xuống theo phương thẳng đứng.
+\end{itemize}
+
+Như minh họa ở \cref{fig:c0-trolley-4q}(a), trong bài toán của nhóm ($x = 2$), xe con mang bản thân khung xe nặng $m_{xc} = \qty{1800}{kg}$, cụm móc cẩu nâng hạ nặng $m_{nh} = \qty{222}{kg}$ và khối hàng định mức $Q = \qty{12222}{kg}$, tức tổng khối lượng khi đầy tải lên tới $M_\Sigma = \qty{14244}{kg}$ (hơn \qty{14.2}{tấn}). Xe có 4 bánh thép đường kính $D_{bx} = \qty{0.25}{m}$ tỳ lên hai ray nằm ngang, trong đó 2 bánh được động cơ kéo thông qua hộp giảm tốc (gọi là \emph{bánh dẫn động}) và 2 bánh còn lại lăn tự do (gọi là \emph{bánh bị dẫn}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c0_trolley_4q}
+  \caption{Cấu tạo nguyên lý xe con cầu trục dầm đôi và bốn góc phần tư làm việc.}
+  \label{fig:c0-trolley-4q}
+\end{figure}
+
+\subsection{Một chu trình làm việc và bốn góc phần tư}
+
+Xe con không chạy liên tục một chiều suốt cả ngày như quạt gió hay máy bơm nước. Nó lặp đi lặp lại một \textbf{chu trình công nghệ}:
+\begin{enumerate}
+  \item \textbf{Đứng yên, nhả phanh:} Xe đang đỗ, phanh cơ mở ra và động cơ tạo sẵn lực giữ.
+  \item \textbf{Tăng tốc êm (S-curve):} Xe tăng tốc dần từ $0$ đến tốc độ tối đa $v_{\max} = \qty{0.12}{m/s}$ (chỉ khoảng \qty{12}{cm/s}, tức đi hết \qty{1}{m} mất hơn \qty{8}{giây} để hàng treo dài \qty{12}{m} không bị văng lắc như con lắc).
+  \item \textbf{Chạy đều:} Xe lăn ổn định với vận tốc $v_{\max} = \qty{0.12}{m/s}$ trong phần lớn hành trình.
+  \item \textbf{Giảm tốc êm về $0$:} Xe giảm tốc độ mượt mà về đứng hẳn để dừng chính xác vị trí dỡ hàng.
+  \item \textbf{Kẹp phanh, nghỉ và bốc dỡ:} Phanh cơ đóng lại giữ chặt bánh xe, cắt điện động cơ trong khi cầu trục nâng/hạ hàng, rồi xe chạy lùi không tải về vị trí ban đầu.
+\end{enumerate}
+
+Trong kỹ thuật truyền động điện, người ta vẽ mặt phẳng có trục hoành là mô-men động cơ $M$ và trục tung là tốc độ góc $\omega$, chia làm \textbf{4 góc phần tư} như \cref{fig:c0-trolley-4q}(b):
+\begin{itemize}
+  \item \textbf{Góc phần tư I ($M > 0, \omega > 0$) và III ($M < 0, \omega < 0$):} Mô-men và tốc độ \emph{cùng dấu}. Động cơ đang ``đẩy cùng chiều chạy'', tức là lấy điện từ lưới biến thành cơ năng kéo xe đi (chế độ \emph{động cơ}).
+  \item \textbf{Góc phần tư II ($M < 0, \omega > 0$) và IV ($M > 0, \omega < 0$):} Mô-men và tốc độ \emph{ngược dấu}. Động cơ đang ``ghìm ngược chiều chạy'' để hãm xe lại, biến động năng của xe thành điện năng trả ngược về biến tần (chế độ \emph{máy phát} hay \emph{hãm tái sinh}).
+\end{itemize}
+Trong file Excel (bảng chu trình ở \excel{Phu_tai!C64:C70}), bạn sẽ thấy xe con đi Tiến đầy tải hoàn toàn ở góc phần tư I, còn khi đi Lùi không tải giảm tốc, mô-men đảo dấu sang góc phần tư IV.
+
+% ====================================================================
+\section{Lực, mô-men, công suất và tốc độ góc}
+\label{sec:c0-cohoc}
+% ====================================================================
+
+Để hiểu mọi công thức từ \excel{Phu_tai} đến \excel{Tham_so_DC}, bạn chỉ cần nắm chắc một cặp từ điển dịch qua lại giữa \textbf{chuyển động thẳng} (của xe con trên ray) và \textbf{chuyển động quay} (của trục động cơ và bánh xe).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bảng đối chiếu các đại lượng chuyển động thẳng và chuyển động quay.}
+  \label{tab:c0-linear-rot}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Khái niệm} & \textbf{Chuyển động thẳng} & \textbf{Chuyển động quay} & \textbf{Liên hệ quy đổi} \\
+    \midrule
+    Vận tốc & Vận tốc dài $v$ (\unit{m/s}) & Tốc độ góc $\omega$ (\unit{rad/s}) & $v = \omega R$ (bánh xe $R = D_{bx}/2$) \\
+    Tác nhân đổi tốc & Lực $F$ (\unit{N}) & Mô-men xoắn $M$ (\unit{N\cdot m}) & $M = F \cdot R$ (tay đòn $R$) \\
+    Mức ì (quán tính) & Khối lượng $m$ (\unit{kg}) & Mô-men quán tính $J$ (\unit{kg\cdot m^2}) & $J = m R^2$ (với chất điểm) \\
+    Gia tốc & Gia tốc dài $a = \frac{dv}{dt}$ (\unit{m/s^2}) & Gia tốc góc $\varepsilon = \frac{d\omega}{dt}$ (\unit{rad/s^2}) & $a = \varepsilon R$ \\
+    Công suất cơ & $P = F \cdot v$ (\unit{W}) & $P = M \cdot \omega$ (\unit{W}) & Bảo toàn công suất qua hộp số \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Tốc độ quay \texorpdfstring{$n$ (vg/ph)}{n (vg/ph)} và tốc độ góc \texorpdfstring{$\omega$ (rad/s)}{omega (rad/s)}}
+
+Trên nhãn máy ngoài đời thực, nhà sản xuất ghi tốc độ theo đơn vị \textbf{vòng/phút} (ký hiệu \unit{vg/ph} hoặc \unit{rpm}), ví dụ $n_N = \qty{1415}{vg/ph}$. Nhưng trong tất cả các công thức vật lý (như $P = M \omega$), tốc độ bắt buộc phải đổi sang \textbf{radian/giây} (\unit{rad/s}):
+\begin{equation}
+  \omega = \frac{2\pi n}{60} \qquad \Longleftrightarrow \qquad n = \frac{60\,\omega}{2\pi}
+  \label{eq:c0-omega-n}
+\end{equation}
+Tại sao có số $2\pi$ và $60$? Một vòng tròn trọn vẹn có góc bằng $2\pi \approx \qty{6.2832}{rad}$, còn một phút có $60\text{ giây}$. Do đó $n$ vòng/phút chính là $n \times 2\pi$ radian trong $60\text{ giây}$.
+
+\begin{vidu}[Đổi tốc độ đồng bộ $1500\text{ vg/ph}$ và định mức $1415\text{ vg/ph}$]
+  Với $n_s = \qty{1500}{vg/ph}$: $\omega_s = \dfrac{2\pi \times 1500}{60} = 50\pi \approx \qty{157.08}{rad/s}$. \\
+  Với $n_N = \qty{1415}{vg/ph}$: $\omega_N = \dfrac{2\pi \times 1415}{60} \approx \qty{148.18}{rad/s}$. \\
+  \textit{Mẹo nhớ nhanh:} Chia $n$ cho gần $9.55$ (vì $60/(2\pi) \approx 9.5493$) sẽ ra ngay $\omega$.
+\end{vidu}
+
+\subsection{Mô-men và công suất cơ học}
+
+Hãy tưởng tượng bạn dùng cờ-lê vặn một con ốc. Lực tay bạn ấn là $F$ (\unit{N}), chiều dài tay đòn cờ-lê từ tâm ốc tới chỗ cầm là $r$ (\unit{m}). Độ ``mạnh'' làm xoay con ốc là tích $M = F \cdot r$ (\unit{N\cdot m}), gọi là \textbf{mô-men} (torque). Công suất cơ học trên trục quay bằng:
+\begin{equation}
+  P = M \cdot \omega
+  \label{eq:c0-power}
+\end{equation}
+Công thức \eqref{eq:c0-power} cực kỳ quan trọng: với cùng một công suất $P$, nếu trục quay càng chậm ($\omega$ nhỏ) thì mô-men $M = P/\omega$ càng lớn, và ngược lại! Đây chính là bí mật giúp một động cơ \qty{0.37}{kW} kéo được xe \qty{14}{tấn} qua hộp giảm tốc.
+
+% ====================================================================
+\section{Quán tính và định luật Newton cho chuyển động quay}
+\label{sec:c0-newton}
+% ====================================================================
+
+Ai cũng biết định luật II Newton cho vật chuyển động thẳng: muốn làm một xe hàng khối lượng $m$ tăng tốc với gia tốc $a$, lực kéo phải lớn hơn lực cản $F_c$ một lượng đúng bằng $m \cdot a$:
+\begin{equation}
+  F_{\text{kéo}} - F_c = m \frac{dv}{dt} = m a
+\end{equation}
+Trong chuyển động quay, định luật đó viết y hệt bằng ``bảng từ điển'' ở \cref{tab:c0-linear-rot}:
+\begin{equation}
+  M_{\text{đc}} - M_c = J \frac{d\omega_m}{dt} = M_{\text{đg}}
+  \label{eq:c0-newton-rot}
+\end{equation}
+trong đó:
+\begin{itemize}
+  \item $M_{\text{đc}}$ (\unit{N\cdot m}): \textbf{mô-men điện từ} do động cơ sinh ra trên trục.
+  \item $M_c$ (\unit{N\cdot m}): \textbf{mô-men cản tĩnh} của tải quy về trục động cơ (do ma sát lăn của bánh xe trên ray, ổ trục). Với xe con chạy trên mặt phẳng ngang, $M_c$ thuộc loại \textbf{tải phản kháng thuần túy}: độ lớn gần như không đổi theo tốc độ, nhưng \emph{luôn ngược chiều chuyển động} --- hễ xe quay chiều nào thì ma sát cản lại chiều đó.
+  \item $J$ (\unit{kg\cdot m^2}): \textbf{mô-men quán tính tổng} quy về trục động cơ (gồm quán tính rotor động cơ + phanh $J_B$ và quán tính của cả xe con + hàng quy đổi $J_{\text{tải}}$). Hãy hình dung $J$ giống như ``độ nặng của bánh đà'': $J$ càng lớn thì động cơ càng tốn sức khi muốn tăng tốc hoặc hãm dừng.
+  \item $M_{\text{đg}} = J \dfrac{d\omega_m}{dt}$ (\unit{N\cdot m}): \textbf{mô-men động} (hay mô-men quán tính). Nó \textbf{chỉ xuất hiện khi tốc độ thay đổi} ($d\omega_m/dt \ne 0$). Khi xe đã chạy đều ($d\omega_m/dt = 0$), mô-men động bằng $0$, động cơ chỉ cần sinh mô-men đúng bằng $M_c$ để thắng ma sát!
+\end{itemize}
+
+Từ \eqref{eq:c0-newton-rot}, ta thấy ngay ba trạng thái của xe con:
+\begin{itemize}
+  \item \textbf{Khi tăng tốc} ($d\omega_m/dt > 0$): Động cơ vừa phải thắng cản ma sát, vừa phải ``đẩy thêm'' quán tính nên $M_{\text{đc}} = M_c + M_{\text{đg}}$.
+  \item \textbf{Khi chạy đều} ($d\omega_m/dt = 0$): $M_{\text{đc}} = M_c$.
+  \item \textbf{Khi giảm tốc} ($d\omega_m/dt < 0$): Quán tính của xe có xu hướng đẩy xe trôi tiếp theo chiều cũ (giúp động cơ không phải kéo nhiều nữa), nên $M_{\text{đc}} = M_c - |M_{\text{đg}}|$. Nếu $|M_{\text{đg}}| > M_c$ (như xe con chạy không tải rất nhẹ), $M_{\text{đc}}$ âm --- động cơ phải ghìm xe lại!
+\end{itemize}
+
+% ====================================================================
+\section{Hộp số và bánh xe: quy đổi về trục động cơ và hiệu suất}
+\label{sec:c0-quydoi}
+% ====================================================================
+
+Tại sao không gắn thẳng trục động cơ vào bánh xe con? Vì động cơ điện 4 cực chạy ở lưới \qty{50}{Hz} quay khoảng $n_N \approx \qty{1415}{vg/ph}$, trong khi bánh xe đường kính $D_{bx} = \qty{0.25}{m}$ chỉ cần quay $n_{bx} \approx \qty{9.17}{vg/ph}$ để xe chạy $v_{\max} = \qty{0.12}{m/s}$. Chênh lệch tốc độ tới hơn $150$ lần! Vì vậy ở giữa phải có \textbf{hộp giảm tốc} (trong dự án dùng SEW R87 với tỉ số truyền thực tế $i = 155.34$).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c0_drivetrain}
+  \caption{Chuỗi truyền lực cơ khí và nguyên tắc quy đổi tải về trục động cơ.}
+  \label{fig:c0-drivetrain}
+\end{figure}
+
+Để áp dụng phương trình Newton \eqref{eq:c0-newton-rot} chỉ trên một trục duy nhất là \emph{trục động cơ}, ta dùng hai nguyên tắc vàng trong bài giảng Thiết kế truyền động điện \cite{DINH-B3}: \textbf{bảo toàn công suất} (để quy đổi lực thành mô-men) và \textbf{bảo toàn động năng} (để quy đổi khối lượng thành mô-men quán tính).
+
+\subsection{Hệ số quy đổi động học \texorpdfstring{$k_{\text{qđ}}$}{k_qd}}
+Bánh xe quay với tốc độ góc $\omega_{bx} = \omega_m / i$, và mép bánh lăn không trượt trên ray cho vận tốc dài $v = \omega_{bx} \cdot \dfrac{D_{bx}}{2}$. Ghép hai bước lại, ta được tỉ lệ tuyến tính giữa vận tốc dài của xe và tốc độ góc của động cơ:
+\begin{equation}
+  v = \underbrace{\left(\frac{D_{bx}}{2i}\right)}_{k_{\text{qđ}}}\,\omega_m \qquad \Longrightarrow \qquad k_{\text{qđ}} = \frac{D_{bx}}{2i}\;(\unit{m/rad})
+  \label{eq:c0-kqd}
+\end{equation}
+Với $D_{bx} = \qty{0.25}{m}$ và $i = 155.34$, $k_{\text{qđ}} \approx \qty{8.047e-4}{m/rad}$: nghĩa là trục động cơ quay $1\text{ radian}$ thì xe con nhích đi được khoảng \qty{0.8}{mm}!
+
+\subsection{Vì sao phải chia cho hiệu suất \texorpdfstring{$\eta$}{eta} khi quy đổi mô-men?}
+Hộp giảm tốc và ổ đỡ bánh xe có ma sát nội bộ: cứ $100\text{ phần}$ cơ năng động cơ cấp vào, chỉ có $\eta = 90\text{ phần}$ ($\eta = 0.90$) truyền ra được tới bánh xe, $10\text{ phần}$ mất thành nhiệt ở các bánh răng. Theo định luật bảo toàn công suất có xét tổn thất:
+\begin{equation}
+  P_{\text{tải}} = \eta \cdot P_{\text{đc}} \quad \Longrightarrow \quad F_c \cdot v = \eta \cdot M_c \cdot \omega_m
+\end{equation}
+Thay $v = k_{\text{qđ}}\,\omega_m$ và rút gọn $\omega_m$ hai vế, ta thu được công thức quy đổi mô-men cản tĩnh:
+\begin{equation}
+  M_c = \frac{F_c \cdot k_{\text{qđ}}}{\eta}
+  \label{eq:c0-mc-eta}
+\end{equation}
+\textbf{Ý nghĩa trực quan:} Vì hộp giảm tốc ăn mất $10\%$ công suất, động cơ phải sinh mô-men \emph{lớn hơn} mức lý tưởng (nên $\eta < 1$ nằm ở mẫu số). Với hộp số tỉ số truyền $i = 155.34$, lực cản hơn \qty{2096}{N} trên ray khi quy về trục động cơ chỉ còn $M_c \approx \qty{1.874}{N\cdot m}$ (nhẹ hơn cả mô-men vặn nắp chai chặt!). Đổi lại, động cơ phải quay nhanh gấp $155.34$ lần bánh xe.
+
+\subsection{Quy đổi khối lượng tịnh tiến về mô-men quán tính \texorpdfstring{$J_{\text{tải}}$}{J_tai}}
+Cả khối xe nặng $M_\Sigma$ chạy với vận tốc $v$ mang động năng tịnh tiến $E_k = \frac{1}{2} M_\Sigma v^2$. Ta tìm một bánh đà tương đương $J_{\text{tải}}$ gắn trên trục động cơ quay với tốc độ $\omega_m$ sao cho nó tích trữ \emph{cùng} động năng $E_k = \frac{1}{2} J_{\text{tải}} \omega_m^2$:
+\begin{equation}
+  \frac{1}{2} J_{\text{tải}} \omega_m^2 = \delta \cdot \frac{1}{2} M_\Sigma v^2 = \delta \cdot \frac{1}{2} M_\Sigma (k_{\text{qđ}}\omega_m)^2 \quad \Longrightarrow \quad J_{\text{tải}} = \delta\,M_\Sigma\,k_{\text{qđ}}^2
+  \label{eq:c0-jtai}
+\end{equation}
+trong đó $\delta = 1.15$ (tăng thêm $15\%$) là hệ số kể gộp quán tính của các bánh răng trong hộp số, khớp nối và bánh xe quay (riêng quán tính rotor động cơ + tang phanh $J_B$ được cộng riêng). Nhờ bình phương của $k_{\text{qđ}} \approx \qty{8.047e-4}{m/rad}$ cực nhỏ ($k_{\text{qđ}}^2 \approx \qty{6.475e-7}{m^2/rad^2}$), một cỗ xe nặng tới \qty{14.2}{tấn} khi nhìn từ trục động cơ chỉ tương đương một bánh đà $J_{\text{tải}} \approx \qty{0.0106}{kg\cdot m^2}$ --- nhẹ cỡ một đĩa kim loại nhỏ! (Chương~\ref{ch:c1} sẽ lưu ý thêm cách Excel xử lý hệ số $\eta$ cho đại lượng này khi tính $M_{\text{đg}}$).
+
+% ====================================================================
+\section{Động cơ không đồng bộ 3 pha, hệ số trượt và đặc tính cơ}
+\label{sec:c0-kdb}
+% ====================================================================
+
+\subsection{Vì sao gọi là ``không đồng bộ'' và hệ số trượt \texorpdfstring{$s$}{s} là gì?}
+
+Động cơ dùng cho xe con là \textbf{động cơ không đồng bộ 3 pha rotor lồng sóc} (Induction Motor -- IM), được ví như ``con ngựa thồ'' của công nghiệp vì không có chổi than, cực bền và ít hỏng vặt. Nó gồm hai phần:
+\begin{itemize}
+  \item \textbf{Stator (phần đứng yên):} Vỏ ngoài chứa 3 cuộn dây lệch nhau $120^\circ$. Khi cấp điện xoay chiều 3 pha tần số $f$, dòng điện xoay chiều tạo ra một \textbf{từ trường quay} vô hình quét tròn bên trong lòng stator với \emph{tốc độ đồng bộ}:
+  \begin{equation}
+    n_s = \frac{60 f}{p}\;(\unit{vg/ph}), \qquad \omega_s = \frac{2\pi f}{p}\;(\unit{rad/s})
+    \label{eq:c0-ns}
+  \end{equation}
+  với $p$ là số đôi cực từ ($p=1$ là động cơ 2 cực quay $\qty{3000}{vg/ph}$, $p=2$ là động cơ 4 cực quay $\qty{1500}{vg/ph}$ ở $f = \qty{50}{Hz}$).
+  \item \textbf{Rotor (phần quay):} Trục sắt ở giữa đúc các thanh nhôm nối tắt hai đầu trông giống cái lồng sóc.
+\end{itemize}
+
+\textbf{Nguyên lý sinh lực:} Khi từ trường stator quay quét ngang qua các thanh nhôm của rotor, theo định luật cảm ứng điện từ Faraday, trong thanh nhôm xuất hiện dòng điện cảm ứng; dòng điện này nằm trong từ trường sẽ chịu lực từ (lực Lorentz) kéo rotor quay đuổi theo từ trường stator.
+
+\textbf{Tại sao rotor KHÔNG BAO GIỜ đuổi kịp tốc độ đồng bộ $n_s$?} Giả sử rotor quay đúng bằng $n_s$, lúc đó rotor ``đứng yên tương đối'' so với từ trường quay. Không còn sự cắt đường sức từ $\Rightarrow$ dòng cảm ứng bằng $0$ $\Rightarrow$ mô-men kéo bằng $0$, xe lập tức chậm lại! Vì vậy rotor luôn phải quay \emph{chậm hơn} từ trường một chút (nên gọi là \emph{không đồng bộ}). Độ ``tụt hậu'' tương đối này gọi là \textbf{hệ số trượt} $s$:
+\begin{equation}
+  s = \frac{n_s - n}{n_s} = \frac{\omega_s - \omega}{\omega_s}
+  \label{eq:c0-slip}
+\end{equation}
+Khi rotor đứng yên ($n=0$), $s = 1$; khi chạy không tải lý tưởng ($n \approx n_s$), $s \approx 0$; khi tải nặng hơn, rotor chậm đi một chút ($s$ tăng) để cắt nhiều từ trường hơn và sinh ra mô-men lớn hơn cân bằng với tải. Với động cơ SEW DRN71M4 tại điểm định mức ($n_N = \qty{1415}{vg/ph}$, $n_s = \qty{1500}{vg/ph}$), hệ số trượt là $s_N = (1500-1415)/1500 \approx 0.0567$ (tức trượt $5.67\%$).
+
+\subsection{Đặc tính cơ \texorpdfstring{$M(n)$}{M(n)} và mô-men tới hạn \texorpdfstring{$M_K$}{M_K}}
+
+Đồ thị biểu diễn mối quan hệ giữa mô-men sinh ra $M$ và tốc độ quay $n$ gọi là \textbf{đặc tính cơ} (\cref{fig:c0-im-curve}). Hãy nhìn theo chiều từ phải sang trái (khi tải tăng dần từ không tải):
+\begin{enumerate}
+  \item \textbf{Vùng làm việc ổn định ($n_K < n < n_s$, tức $0 < s < s_K$):} Đường cong rất dốc (cứng). Tải tăng thì tốc độ chỉ giảm nhẹ, mô-men tăng mạnh để kéo tiếp. Điểm làm việc định mức $(n_N, M_N)$ nằm gọn trong vùng này.
+  \item \textbf{Đỉnh núi --- Mô-men tới hạn $M_K$:} Là mô-men \emph{cực đại tuyệt đối} mà động cơ có thể gồng ra được ở điện áp hiện tại. Tỷ số $\lambda_K = M_K / M_N$ gọi là \emph{bội số mô-men tới hạn} (với DRN71M4, $\lambda_K = 2.8 \Rightarrow M_K = 2.8 \times 2.50 = \qty{7.0}{N\cdot m}$).
+  \item \textbf{Vùng mất ổn định ($0 \le n < n_K$, tức $s > s_K$):} Nếu tải đòi hỏi mô-men lớn hơn $M_K$, động cơ bị ``đuối'' qua đỉnh núi: tốc độ càng tụt thì mô-men sinh ra lại càng giảm, làm động cơ \textbf{kẹt cứng (chết máy)} và cháy cuộn dây vì dòng quá lớn. Giá trị $M$ ở $n = 0$ gọi là \textbf{mô-men khởi động} $M_A$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c0_im_curve}
+  \caption{Đặc tính cơ động cơ không đồng bộ 3 pha DRN71M4 ở điện áp định mức và khi lưới sụt áp $-10\%$.}
+  \label{fig:c0-im-curve}
+\end{figure}
+
+\textbf{Cảnh báo sụt áp lưới ($\propto U^2$):} Mô-men tới hạn $M_K$ tỷ lệ thuận với \textbf{bình phương điện áp} đặt vào động cơ ($M_K \propto U^2$). Trong thực tế nhà xưởng Việt Nam, lưới danh định là \qty{380}{V} và có thể sụt $-10\%$ xuống còn $U_{\min} = \qty{342}{V}$, trong khi nhãn động cơ SEW lại chế tạo cho chuẩn châu Âu $U_N = \qty{400}{V}$. Lúc đó đỉnh mô-men bị tụt đi chỉ còn $(342/400)^2 = 0.731$ (mất tới $27\%$ sức kéo đỉnh!). Đây là lý do trong Excel có riêng một tiêu chí chọn động cơ theo $M_{K,yc}$ ở điện áp sụt $-10\%$ (\excel{Phu_tai!D51} và \excel{Chon_DC!E6:H6}).
+
+% ====================================================================
+\section{Đọc nhãn máy (Nameplate) động cơ}
+\label{sec:c0-nhan}
+% ====================================================================
+
+Mỗi động cơ ngoài thực tế đều có một tấm bảng kim loại gắn trên thân máy (nhãn máy) và trang thông số kỹ thuật trong catalogue. \Cref{tab:c0-nameplate} giải mã toàn bộ các con số trên nhãn động cơ \textbf{SEW DRN71M4} được chọn trong dự án (\excel{Catalogue!E6:E15}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Giải mã thông số nhãn máy và catalogue của động cơ SEW DRN71M4.}
+  \label{tab:c0-nameplate}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \textbf{Thông số nhãn} & \textbf{Ký hiệu} & \textbf{Giá trị} & \textbf{Ý nghĩa thực tế} \\
+    \midrule
+    Công suất định mức & $P_N$ & \qty{0.37}{kW} & \textbf{Công suất cơ đầu ra} trên trục (không phải công suất điện lấy vào) \\
+    Điện áp / đấu dây & $U_N$ & \qty{400}{V} ($\text{Y}$) & Điện áp dây định mức, 3 cuộn dây stator đấu hình Sao ($\text{Y}$) \\
+    Tần số định mức & $f_N$ & \qty{50}{Hz} & Tần số lưới điện tiêu chuẩn \\
+    Dòng điện định mức & $I_N$ & \qty{1.02}{A} & Dòng điện dây chạy vào động cơ khi kéo đúng tải định mức \\
+    Tốc độ định mức & $n_N$ & \qty{1415}{vg/ph} & Tốc độ quay khi kéo đủ \qty{0.37}{kW} ($2p = 4$ cực $\Rightarrow n_s = \qty{1500}{vg/ph}$) \\
+    Hệ số công suất & $\cos\varphi_N$ & $0.66$ & Phần dòng điện sinh công thực ($66\%$ công suất biểu kiến $S$) \\
+    Hiệu suất (IE3) & $\eta_{\text{đc}}$ & $77.3\%$ ($0.773$) & Phần điện năng biến thành cơ năng (còn $22.7\%$ tỏa nhiệt) \\
+    Mô-men định mức & $M_N$ & \qty{2.50}{N\cdot m} & Sức kéo liên tục an toàn tại $n_N$ \\
+    Bội số tới hạn & $\lambda_K = M_K/M_N$ & $2.8$ & Gồng quá tải tức thời tối đa $2.8 \times 2.50 = \qty{7.0}{N\cdot m}$ \\
+    Quán tính rotor+phanh & $J_B$ & \num[group-digits=integer]{0.00262}\,\unit{kg\cdot m^2} & Độ ì của riêng cụm rotor và đĩa phanh đuôi động cơ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{vidu}[Kiểm tra nhanh tính nhất quán trên nhãn máy SEW DRN71M4]
+  Hai phép tính nhẩm giúp bạn kiểm tra ngay không đọc nhầm nhãn:
+  \begin{enumerate}
+    \item \textbf{Từ cơ học:} $\omega_N = \dfrac{2\pi \times 1415}{60} \approx \qty{148.18}{rad/s} \;\Rightarrow\; M_N \cdot \omega_N = 2.50 \times 148.18 \approx \qty{370.4}{W} \approx \qty{0.37}{kW} = P_N$. Khớp!
+    \item \textbf{Từ điện học:} Công suất điện lấy vào từ lưới 3 pha là $P_1 = \sqrt{3} U_N I_N \cos\varphi_N = \sqrt{3} \times 400 \times 1.02 \times 0.66 \approx \qty{466.4}{W}$. Nhân với hiệu suất $\eta_{\text{đc}} = 0.773$ được $P_1 \cdot \eta_{\text{đc}} \approx \qty{360.5}{W}$ (sai lệch nhỏ $\sim 2.6\%$ do nhà sản xuất làm tròn số liệu catalogue --- Chương~\ref{ch:c4} sẽ phân tích kỹ điểm này).
+  \end{enumerate}
+\end{vidu}
+
+% ====================================================================
+\section{Chế độ làm việc S1, S3 và hệ số đóng điện ED\%}
+\label{sec:c0-s3}
+% ====================================================================
+
+Tại sao trong một chu trình ngắn ngủi $t_{acc} = \qty{1.45}{s}$ mô-men đỉnh vọt lên $M_{\max} = \qty{3.664}{N\cdot m}$ lớn hơn hẳn $M_N = \qty{2.50}{N\cdot m}$ của động cơ, thế mà động cơ không cháy? Câu trả lời nằm ở \textbf{nhiệt độ} và tiêu chuẩn chế độ làm việc IEC 60034-1 \cite{DINH-TC,SHEVCHENKO}:
+\begin{itemize}
+  \item \textbf{Chế độ S1 (dài hạn liên tục):} Động cơ chạy mãi không nghỉ với tải không đổi cho tới khi nhiệt độ bão hòa (cân bằng nhiệt với môi trường). Công suất $P_N$ ghi trên nhãn SEW DRN71M4 mặc định là công suất cho chế độ S1.
+  \item \textbf{Chế độ S3 (ngắn hạn lặp lại):} Động cơ chạy một lúc rồi nghỉ một lúc để nguội, lặp đi lặp lại theo chu kỳ chuẩn $T_{ck} = \qty{600}{s}$ (\qty{10}{phút}). Trong cầu trục, nhóm chọn chế độ \textbf{S3-40\%} (\cref{fig:c0-s3-cycle}(a)), tức hệ số đóng điện $CD$ (hoặc $ED\%$) bằng $40\%$:
+  \begin{equation}
+    CD = \frac{\sum t_{lv}}{T_{ck}} = \frac{\qty{240}{s}}{\qty{600}{s}} = 40\%, \qquad \sum t_0 = T_{ck} - \sum t_{lv} = \qty{360}{s}
+  \end{equation}
+\end{itemize}
+
+\textbf{Ý tưởng của mô-men đẳng trị $M_{\text{đt}}$:} Dây đồng nóng lên tỷ lệ với bình phương dòng điện ($Q_{\text{nhiệt}} \propto I^2 R \cdot t$), mà mô-men động cơ tỷ lệ gần đúng với dòng điện ($M \propto I$), nên nhiệt lượng sinh ra trong một giai đoạn tỷ lệ với $M^2 \cdot t$. Muốn biết tải lúc nặng lúc nhẹ theo chu trình có làm động cơ nóng quá giới hạn hay không, ta quy đổi toàn bộ chu trình đó về một mô-men hằng số tương đương gọi là \textbf{mô-men đẳng trị} $M_{\text{đt}}$ (Root-Mean-Square) sao cho tổng nhiệt lượng sinh ra trong thời gian có điện $\sum t_{lv}$ không đổi:
+\begin{equation}
+  M_{\text{đt}} = \sqrt{\frac{\sum M_i^2 t_i}{\sum t_{lv}}}
+  \label{eq:c0-mdt}
+\end{equation}
+Ở xe con này, lượt đi Tiến đầy tải nặng ($M_c = \qty{1.874}{N\cdot m}$) nhưng lượt về Lùi không tải lại rất nhẹ ($M_{c,0} = \qty{0.266}{N\cdot m}$), nên tính trung bình bình phương ra $M_{\text{đt}} = \qty{1.3505}{N\cdot m}$ --- nhỏ hơn hẳn $M_N = \qty{2.50}{N\cdot m}$!
+
+% ====================================================================
+\section{Biến tần, hãm tái sinh và điện trở hãm}
+\label{sec:c0-bientan}
+% ====================================================================
+
+Nếu cắm thẳng động cơ KĐB vào điện lưới \qty{50}{Hz}, nó sẽ giật cục lên ngay gần \qty{1500}{vg/ph} --- tải treo dài \qty{12}{m} sẽ văng dữ dội và không thể điều chỉnh tốc độ êm. Do đó ta cấp điện cho động cơ qua một \textbf{biến tần} (ABB ACS380), cấu tạo gồm 3 tầng như \cref{fig:c0-s3-cycle}(b):
+\begin{enumerate}
+  \item \textbf{Chỉnh lưu cầu diode:} Đổi điện xoay chiều 3 pha lưới \qty{380}{V} thành điện một chiều khoảng $U_{dc} \approx \sqrt{2} \times 380 \approx \qty{537}{V}$ (hoặc $\approx \qty{565}{V}$ ở \qty{400}{V}) nạp vào dàn tụ điện gọi là \textbf{Bus DC}.
+  \item \textbf{Nghịch lưu IGBT điều chế độ rộng xung (PWM):} Băm điện áp một chiều $U_{dc}$ thành sóng 3 pha có tần số $f$ và biên độ $U$ thay đổi tùy ý theo lệnh điều khiển vector từ thông (FOC), giúp xe bám chính xác đường tăng/giảm tốc mượt mà (S-curve).
+  \item \textbf{Mạch Chopper và điện trở hãm $R_h$:} Khi xe giảm tốc không tải, lực ma sát nhỏ không đủ hãm xe, quán tính khiến động cơ chuyển sang góc phần tư IV (làm máy phát điện). Năng lượng cơ học chảy ngược qua nghịch lưu về nạp vào tụ Bus DC. Vì cầu diode ở ngõ vào \emph{chỉ cho dòng đi một chiều từ lưới vào} nên điện năng này không trả ra lưới được, làm điện áp $U_{dc}$ dâng vọt lên nguy cơ nổ tụ! Khi $U_{dc}$ chạm ngưỡng $U_{\text{chop}} = \qty{700}{V}$, khóa bán dẫn \textbf{Chopper} tự động đóng mạch nối Bus DC qua \textbf{điện trở hãm} $R_h = \qty{210}{\Omega}$ để đốt bỏ lượng điện dư thành nhiệt, giữ Bus DC an toàn.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c0_s3_cycle}
+  \caption{Chu trình làm việc ngắn hạn lặp lại S3-40\% và sơ đồ khối mạch lực biến tần -- điện trở hãm -- phanh cơ.}
+  \label{fig:c0-s3-cycle}
+\end{figure}
+
+% ====================================================================
+\section{Phanh cơ}
+\label{sec:c0-phanh}
+% ====================================================================
+
+Một hiểu lầm phổ biến của người mới là tưởng biến tần hãm điện thay thế hoàn toàn phanh cơ. Thực tế:
+\begin{itemize}
+  \item \textbf{Biến tần} làm nhiệm vụ \emph{hãm giảm tốc động} từ $v_{\max}$ về $0$ một cách êm ái.
+  \item \textbf{Phanh cơ điện từ} (SEW BE1 gắn ngay đuôi trục động cơ, mô-men phanh $M_B = \qty{5}{N\cdot m}$) làm nhiệm vụ \textbf{phanh giữ an toàn} và \textbf{phanh khẩn cấp khi mất điện}.
+\end{itemize}
+Phanh này hoạt động theo nguyên lý \textbf{thường đóng bằng lò xo}: khi \emph{không có điện}, các lò xo khỏe ép chặt má phanh vào tang trống giữ cứng trục động cơ; khi chuẩn bị chạy, cuộn dây phanh được cấp điện tạo lực từ hút má phanh \emph{nhả ra} (sau khi biến tần đã giữ sẵn mô-men $M_{\text{hold}}$ để xe không bị trôi). Nếu đang chạy mà mất điện lưới, lò xo tự bung lập tức kẹp trục lại. Đồng thời $M_B$ không được chọn quá lớn khiến bánh xe trượt lết trên ray khi phanh khẩn cấp (nên trong Excel có kiểm tra hai đầu $M_{B,\min} \le M_B \le M_{B,\max}$).
+
+% ====================================================================
+\section{Tổng quan luồng tính của file Excel}
+\label{sec:c0-luong}
+% ====================================================================
+
+Toàn bộ file \excel{00_Tinh_toan_Xe_con_x2_v2.0_rut_gon.xlsx} gồm 8 sheet được sắp xếp theo đúng trình tự một chiều của một bản thuyết minh thiết kế chuẩn (\cref{fig:c0-excel-overview}):
+\begin{enumerate}
+  \item \excel{Info} \& \excel{Params}: Giải thích quy ước màu ô, nguồn tài liệu và tập hợp 42 thông số đầu vào/giả định/sơ bộ (Chương~\ref{ch:c1}).
+  \item \excel{Phu_tai}: Tính lực cản, kiểm tra bánh xe, quy đổi về trục động cơ (Chương~\ref{ch:c1}), rồi dựng quỹ đạo S-curve 7 đoạn, ghép chu trình S3-40\%, tính $M_{\text{đt}}, P_{\text{đt}}$ và rút ra đúng \textbf{3 giá trị yêu cầu} $P_{N,yc}, M_{N,yc}, M_{K,yc}$ (Chương~\ref{ch:c2}).
+  \item \excel{Catalogue} \& \excel{Chon_DC}: So sánh 4 ứng viên động cơ SEW DRN với 3 giá trị yêu cầu để chốt chọn \textbf{DRN71M4} (\qty{0.37}{kW}) và kiểm tra độ nhạy theo $a^*$ (Chương~\ref{ch:c3}).
+  \item \excel{Tham_so_DC}: Từ nhãn máy DRN71M4 ước lượng 14 tham số mô hình điện từ, hiệu chỉnh bằng Solver và kiểm chứng sai số trên mạch thay thế hình T dưới $5\%$ (Chương~\ref{ch:c4}).
+  \item \excel{Thiet_bi} \& \excel{Kiem_tra}: Chọn và kiểm tra biến tần ACS380, điện trở hãm $R_h = \qty{210}{\Omega}$, phanh BE1, hộp số R87, cầu chì/contactor, cuối cùng nghiệm thu toàn diện qua \textbf{19 tiêu chí} \texttt{KT-01..KT-19} (Chương~\ref{ch:c5}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c0_excel_overview}
+  \caption{Bản đồ tổng quan 8 sheet theo luồng tính một chiều trong file Excel.}
+  \label{fig:c0-excel-overview}
+\end{figure}
+
+% ====================================================================
+\section{Tóm tắt chương và bảng thuật ngữ cốt lõi}
+\label{sec:c0-tomtat}
+% ====================================================================
+
+Sau Chương~0, người đọc đã nắm được bức tranh vật lý đằng sau mọi phép tính: xe con là tải phản kháng có quán tính lớn nhưng tốc độ chậm; hộp giảm tốc ($i=155.34$) biến lực nặng trên ray thành mô-men nhẹ trên trục động cơ; động cơ KĐB 3 pha làm việc gần tốc độ đồng bộ với hệ số trượt nhỏ và bị giới hạn bởi mô-men tới hạn ($M_K \propto U^2$) và phát nhiệt ($M_{\text{đt}}$ trong S3-40\%); biến tần kết hợp chopper-$R_h$ và phanh cơ BE1 đảm bảo khởi động/dừng êm và an toàn. \Cref{tab:c0-summary} tổng hợp các đại lượng cốt lõi sẽ gặp xuyên suốt 5 chương tiếp theo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bảng tổng hợp các khái niệm và công thức nền tảng ở Chương~0.}
+  \label{tab:c0-summary}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Ký hiệu} & \textbf{Tên đại lượng} & \textbf{Công thức cốt lõi} & \textbf{Đơn vị} \\
+    \midrule
+    $\omega, n$ & Tốc độ góc và tốc độ quay & $\omega = 2\pi n / 60$ & \unit{rad/s}, \unit{vg/ph} \\
+    $P$ & Công suất cơ học & $P = F v = M \omega$ & \unit{W} \\
+    $k_{\text{qđ}}$ & Hệ số quy đổi tịnh tiến -- quay & $k_{\text{qđ}} = D_{bx}/(2i)$ & \unit{m/rad} \\
+    $M_c$ & Mô-men cản tĩnh quy đổi & $M_c = F_c k_{\text{qđ}} / \eta$ & \unit{N\cdot m} \\
+    $J_{\text{tải}}$ & Mô-men quán tính tải quy đổi & $J_{\text{tải}} = \delta M_\Sigma k_{\text{qđ}}^2$ & \unit{kg\cdot m^2} \\
+    $M_{\text{đg}}$ & Mô-men động (khi đổi tốc) & $M_{\text{đc}} - M_c = J \frac{d\omega_m}{dt}$ & \unit{N\cdot m} \\
+    $n_s, s$ & Tốc độ đồng bộ, hệ số trượt & $n_s = 60f/p$, \; $s = (n_s - n)/n_s$ & \unit{vg/ph}, -- \\
+    $CD, M_{\text{đt}}$ & Hệ số đóng điện S3, mô-men đẳng trị & $M_{\text{đt}} = \sqrt{\sum M_i^2 t_i / \sum t_{lv}}$ & --, \unit{N\cdot m} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

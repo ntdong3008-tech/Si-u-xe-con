@@ -1,0 +1,107 @@
+% !TEX program = xelatex
+% Tệp gốc của sách: Hướng dẫn đọc hiểu công thức – Excel tính chọn động cơ xe con cầu trục dầm đôi (x = 2)
+% Chủ sở hữu: builder (theo CONVENTIONS.md)
+
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+\input{preamble}
+
+\begin{document}
+
+% ====================================================================
+% TRANG BÌA
+% ====================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \pagenumbering{alph}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[hustblue, line width=1.6pt]
+      ([xshift=1.4cm, yshift=-1.4cm]current page.north west)
+      rectangle
+      ([xshift=-1.4cm, yshift=1.4cm]current page.south east);
+    \draw[hustteal, line width=0.6pt]
+      ([xshift=1.6cm, yshift=-1.6cm]current page.north west)
+      rectangle
+      ([xshift=-1.6cm, yshift=1.6cm]current page.south east);
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{0.8cm}
+  {\sffamily\bfseries\large ĐẠI HỌC BÁCH KHOA HÀ NỘI (HUST)\par}
+  \vspace{0.15cm}
+  {\sffamily\normalsize TRƯỜNG ĐIỆN -- ĐIỆN TỬ\par}
+  \vspace{0.1cm}
+  {\sffamily\small\color{gdgray} Học phần: Thiết kế Hệ thống Truyền động điện\par}
+
+  \vspace{1.8cm}
+  \rule{0.75\textwidth}{1.2pt}\\[0.6cm]
+  {\sffamily\bfseries\LARGE\color{hustblue}
+    Hướng dẫn đọc hiểu công thức -- Excel\\[0.25cm]
+    tính chọn động cơ xe con cầu trục dầm đôi\\[0.2cm]
+    \Large (Bộ số liệu đề bài: $x = 2$)
+  \par}
+  \vspace{0.4cm}
+  \rule{0.75\textwidth}{1.2pt}
+
+  \vspace{1.0cm}
+  {\itshape\normalsize\color{gdgray}
+    Giải thích chi tiết toàn bộ các công thức vật lý, nguồn gốc tài liệu, logic lựa chọn thiết bị\\
+    và phép thay số kiểm chứng trong file \excel{00_Tinh_toan_Xe_con_x2_v2.0_rut_gon.xlsx}
+  \par}
+
+  \vfill
+
+  \begin{tcolorbox}[
+    enhanced,
+    width=0.92\textwidth,
+    colback=codebg!60,
+    colframe=hustblue!60,
+    boxrule=0.7pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=10pt, bottom=10pt
+  ]
+    \sffamily\small
+    \begin{tabularx}{\linewidth}{@{}lX@{}}
+      \textbf{Đơn vị thực hiện:} & \textbf{Nhóm 8.5-EMG} \\[4pt]
+      \textbf{Giảng viên hướng dẫn:} & \textbf{TS. Nguyễn Duy Đỉnh} -- Viện Điện, Trường Điện -- Điện tử, HUST \\[4pt]
+      \textbf{Cấu hình chính:} & Động cơ SEW DRN71M4 (\qty{0.37}{kW}) + HGT SEW R87; Biến tần ABB ACS380-04xS-01A8-4 + Phanh SEW BE1
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{1.2cm}
+  {\sffamily\small Hà Nội, năm 2026\par}
+\end{titlepage}
+
+% ====================================================================
+% PHẦN MỞ ĐẦU & MỤC LỤC
+% ====================================================================
+\frontmatter
+\tableofcontents
+\clearpage
+
+% ====================================================================
+% NỘI DUNG CHÍNH (CHƯƠNG 0 ĐẾN CHƯƠNG 5)
+% ====================================================================
+\mainmatter
+\setcounter{chapter}{-1}
+\include{chapters/c0}
+\include{chapters/c1}
+\include{chapters/c2}
+\include{chapters/c3}
+\include{chapters/c4}
+\include{chapters/c5}
+
+% ====================================================================
+% PHỤ LỤC & TÀI LIỆU THAM KHẢO
+% ====================================================================
+\appendix
+\include{appendix_a}
+\include{appendix_b}
+\include{appendix_c}
+
+\backmatter
+\nocite{*}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}

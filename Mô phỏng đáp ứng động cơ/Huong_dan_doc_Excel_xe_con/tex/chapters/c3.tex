@@ -1,0 +1,341 @@
+% Chương 3 — Catalogue và chọn động cơ
+% Chủ sở hữu: writer-2 (theo CONVENTIONS.md)
+\chapter{Catalogue và chọn động cơ}
+\label{ch:c3}
+
+Kết thúc Chương~\ref{ch:c2}, chúng ta đã thu gọn toàn bộ bài toán cơ khí và chu trình làm việc S3--40\% về \textbf{ba con số yêu cầu tối thiểu}:
+\[
+  P_{N,\text{yc}} = \qty[group-digits=integer]{0.2417}{kW}, \qquad M_{N,\text{yc}} = \qty[group-digits=integer]{1.8740}{N.m}, \qquad M_{K,\text{yc}} = \qty[group-digits=integer]{4.3970}{N.m}.
+\]
+Bây giờ ta bước vào khâu ``đi chợ'' chọn động cơ thực tế trong catalogue nhà sản xuất SEW-EURODRIVE (sheet \excel{Catalogue} và sheet \excel{Chon\_DC}).
+
+\textbf{Chương này trả lời bốn câu hỏi cốt lõi:}
+\begin{enumerate}
+  \item Dữ liệu từ catalogue động cơ SEW DRN gồm những thông số nào, và sheet \excel{Catalogue} tổ chức cơ chế chọn tự động bằng hàm \texttt{INDEX} ra sao?
+  \item Khi so 4 động cơ ứng viên (\texttt{DRN71MS4}, \texttt{DRN71M4}, \texttt{DRN80MK4}, \texttt{DRN80M4}) với ba giá trị yêu cầu, tại sao ứng viên nhỏ nhất (\qty{0.25}{kW}) bị loại dù \emph{đạt} tiêu chuẩn phát nhiệt, và tại sao \texttt{DRN71M4} (\qty{0.37}{kW}) là lựa chọn tối ưu?
+  \item Các hệ số dự trữ ($k_{\text{dt}}, k_\lambda, M_c/M_N, i_{\text{yc}}$) cho biết động cơ đã chọn ``dư dả'' và ăn khớp với hộp số \texttt{SEW R87} tới mức nào?
+  \item Tại sao nhóm không chạy ở gia tốc tối đa đề bài ($a_{\max} = \qty{0.5}{m/s^2}$) mà đặt $a^* = \qty{0.10}{m/s^2}$? Gia tốc đặt $a^*$ quyết định cỡ động cơ ra sao?
+\end{enumerate}
+
+Hình~\ref{fig:c3_flow} minh họa luồng xử lý của Chương~\ref{ch:c3}.
+
+\begin{figure}[htbp]
+  \input{figures/c3_flow}
+  \caption{Luồng tính toán và quyết định chọn động cơ trong sheet \excel{Catalogue} và \excel{Chon\_DC}.}
+  \label{fig:c3_flow}
+\end{figure}
+
+% ====================================================================
+\section{Dữ liệu catalogue và cơ chế chọn tự động (sheet \texorpdfstring{\excel{Catalogue}}{Catalogue})}
+\label{sec:c3_catalogue}
+% ====================================================================
+
+\subsection{Bảng thông số 4 động cơ ứng viên và hàm \texttt{INDEX} — \ma{F-CA-01}, \ma{F-CA-02}}
+
+Trong thực tế, nhà sản xuất không chế tạo động cơ ở mọi công suất lẻ (như \qty{0.242}{kW}), mà bán theo các \textbf{dãy công suất chuẩn} (IEC): $\qty{0.25}{kW} \to \qty{0.37}{kW} \to \qty{0.55}{kW} \to \qty{0.75}{kW}$. Nhóm trích 4 động cơ không đồng bộ 3 pha rotor lồng sóc dòng \textbf{SEW DRN..} (hiệu suất cao IE3, điện áp định mức $U_N = \qty{400}{V}$, tần số $50\text{ Hz}$, 4~cực từ nên tốc độ đồng bộ $n_s = \qty{1500}{vg/ph}$, định mức ở chế độ S1) vào vùng \excel{Catalogue!D6:G15} như Bảng~\ref{tab:c3_catalogue}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thông số catalogue của 4 động cơ SEW DRN ứng viên (\excel{Catalogue!D6:H15}, mã \ma{F-CA-02}).}
+  \label{tab:c3_catalogue}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llccccl}
+    \toprule
+    \textbf{Dòng} & \textbf{Thông số (ký hiệu)} & \textbf{1: DRN71MS4} & \textbf{2: DRN71M4} & \textbf{3: DRN80MK4} & \textbf{4: DRN80M4} & \textbf{Đơn vị} \\
+    \midrule
+    6  & Mã động cơ & \texttt{DRN71MS4} & \textbf{\texttt{DRN71M4}} & \texttt{DRN80MK4} & \texttt{DRN80M4} & --- \\
+    7  & Công suất định mức ($P_N$) & \num{0.25} & \textbf{\num{0.37}} & \num{0.55} & \num{0.75} & \si{kW} \\
+    8  & Mô-men định mức ($M_N$) & \num{1.70} & \textbf{\num{2.50}} & \num{3.65} & \num{4.95} & \si{N.m} \\
+    9  & Tốc độ định mức ($n_N$) & \num{1405} & \textbf{\num{1415}} & \num{1435} & \num{1440} & \si{vg/ph} \\
+    10 & Dòng định mức ở \qty{400}{V} ($I_N$) & \num{0.72} & \textbf{\num{1.02}} & \num{1.29} & \num{1.75} & \si{A} \\
+    11 & Hệ số công suất ($\cos\varphi_N$) & \num{0.66} & \textbf{\num{0.66}} & \num{0.75} & \num{0.74} & --- \\
+    12 & Hiệu suất 100\% tải ($\eta_{\text{đc}}$) & \num{0.735} & \textbf{\num{0.773}} & \num{0.808} & \num{0.829} & --- \\
+    13 & Bội số mô-men khởi động ($M_A/M_N$) & \num{2.5} & \textbf{\num{2.8}} & \num{2.7} & \num{3.1} & --- \\
+    14 & Bội số mô-men tới hạn ($\lambda_K$) & \num{2.5} & \textbf{\num{2.8}} & \num{3.1} & \num{3.4} & --- \\
+    15 & Quán tính rotor + phanh ($J_{BMot}$) & \num[group-digits=integer]{0.00262} & \textbf{\num[group-digits=integer]{0.00262}} & \num[group-digits=integer]{0.00262} & \num[group-digits=integer]{0.00262} & \si{kg.m^2} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\nguon{TT}{SEW-DRN}{tr.~866}{Số liệu 4 động cơ SEW DRN71MS4..DRN80M4 (400 V, 50 Hz, 4 cực, IE3), được Excel trích dẫn mã \texttt{[W-01]}. Riêng $J_{BMot}$ dòng 15 trích từ \textbf{SEW-DRN} / \texttt{[W-02]} tr.~25 cho khung DRN80M4.}
+
+\textbf{Cơ chế tự động xuất thông số bằng hàm \texttt{INDEX} (\ma{F-CA-01}, \ma{F-CA-02}):}
+Thay vì phải sửa tay công thức ở hàng chục ô thuộc các sheet \excel{Phu\_tai}, \excel{Tham\_so\_DC} và \excel{Thiet\_bi} mỗi khi muốn thử một ứng viên khác, sheet \excel{Catalogue} dùng một ô chỉ số duy nhất \excel{Catalogue!D3} ($\text{sel}_{\text{mot}} \in \{1, 2, 3, 4\}$, \ma{F-CA-01}). Tại cột \excel{H} (\emph{Đang chọn}), cả 10 dòng $r = 6 \dots 15$ đều dùng cùng một mẫu công thức:
+\[
+  \texttt{=INDEX(\$D\$}r\texttt{:\$G\$}r\texttt{, Catalogue!\$D\$3)}
+\]
+Hàm \texttt{INDEX} lấy phần tử thứ $\text{sel}_{\text{mot}}$ trong dãy 4 cột \excel{D..G}. Với kết quả chọn ở mục tiếp theo là ứng viên số~2, ô \excel{Catalogue!D3 = 2} khiến toàn bộ cột \excel{Catalogue!H6:H15} tự động mang thông số của \texttt{DRN71M4}.
+
+\begin{canxemlai}[Giả định cận trên cho quán tính $J_{BMot}$ ở \excel{Catalogue!D15:G15}]
+Trong Bảng~\ref{tab:c3_catalogue}, cả 4 động cơ có kích thước khung khác nhau (\texttt{DRN71} đến \texttt{DRN80}) nhưng đều được điền chung một giá trị $J_{BMot} = \qty[group-digits=integer]{0.00262}{kg.m^2}$. Theo giải thích tại \excel{Catalogue!J15}, đây là số liệu thực của động cơ lớn nhất \texttt{DRN80M4} kèm quạt đà (\qty[group-digits=integer]{26.2e-4}{kg.m^2}); do catalogue rút gọn trong kho dữ liệu lúc lập bảng chưa có giá trị riêng cho khung 71 và 80MK, nhóm lấy $J_{BMot}$ của \texttt{DRN80M4} làm \textbf{cận trên bảo thủ} cho cả 4 máy. Thực tế, theo tra cứu catalogue web \textbf{SEW-DRN}, động cơ \texttt{DRN71M4} kèm phanh \texttt{BE05} chỉ có $J_{B\text{-Mot}} = \qty[group-digits=integer]{0.000844}{kg.m^2}$, nên dùng $\qty[group-digits=integer]{0.00262}{kg.m^2}$ làm mô-men động $M_{\text{đg}}$ tính ở Chương~\ref{ch:c2} hơi lớn hơn thực tế (sai khác $< \qty{0.33}{N.m}$ tại $a^* = \qty{0.10}{m/s^2}$), tức thiên về an toàn khi chọn động cơ. Khi mô phỏng chính xác động học, có thể cân nhắc cập nhật giá trị thực theo khung máy.
+\end{canxemlai}
+
+\subsection{Các bảng thiết bị phụ trợ khác trong \texorpdfstring{\excel{Catalogue}}{Catalogue} — \ma{F-CA-03} đến \ma{F-CA-05}}
+
+Ngoài phần động cơ (dòng 6--15), nửa dưới của sheet \excel{Catalogue} còn lưu dữ liệu tra cứu phục vụ Chương~\ref{ch:c5}:
+\begin{itemize}
+  \item \ma{F-CA-03} (\excel{Catalogue!D4}): chỉ số chọn biến tần $\text{sel}_{\text{inv}} = 1$ (ứng với \texttt{ACS380-04xS-01A8-4}).
+  \item \ma{F-CA-04} (\excel{Catalogue!D17:H26}): bảng 3 biến tần ABB ACS380 (\texttt{01A8-4}, \texttt{02A6-4}, \texttt{03A3-4}) gồm các dòng định mức $I_{N,\text{inv}}$, dòng tải nặng $I_{Hd}$, công suất $P_{Hd}$, dòng cực đại $I_{\max}$, giới hạn điện trở hãm $R_{\min}, R_{\max}$, công suất hãm $P_{BR\text{cont}}, P_{BR\max}$ và cầu chì \texttt{gG}, cũng được trích xuất qua cột \excel{H} bằng hàm \texttt{INDEX(..., Catalogue!\$D\$4)}.
+  \item \ma{F-CA-05} (\excel{Catalogue!D28:D32}): các cấp mô-men phanh \texttt{SEW BE1} ($5, 7, 10\text{ N}\cdot\text{m}$, chọn $M_B = \qty{5}{N.m}$), mô-men cho phép đầu ra hộp số \texttt{SEW R87} ($M_{a,\max} = \qty{1550}{N.m}$), và thông số điện trở hãm Danotherm ($R_h = \qty{210}{\Omega}$, $P_{Rh} = \qty{200}{W}$).
+\end{itemize}
+
+\nguon{TT}{ABB-ACS380}{tr.~12, 24}{Thông số biến tần ABB ACS380 và bộ hãm chopper (\texttt{[W-05]}); các thông số phanh \textbf{SEW-BE} (\texttt{[W-07]}), hộp số \textbf{SEW-R} (\texttt{[W-06]}) và điện trở hãm Danotherm (\texttt{[W-09]}) được tổng hợp trong \excel{Catalogue!D17:J32}.}
+
+% ====================================================================
+\section{So sánh 4 ứng viên với 3 giá trị yêu cầu (sheet \texorpdfstring{\excel{Chon\_DC}}{Chon\_DC} mục A)}
+\label{sec:c3_compare}
+% ====================================================================
+
+Sheet \excel{Chon\_DC} lấy ba ngưỡng yêu cầu từ \excel{Phu\_tai!D49:D51} đưa vào \excel{D4:D6}, đồng thời liên kết tên 4 ứng viên từ \excel{Catalogue!D6:G6} sang \excel{E3:H3} (mã \ma{F-CD-01}), rồi tiến hành ``sát hạch'' từng ứng viên qua đúng 3 cửa ải.
+
+\subsection{Điều kiện 1 — Phát nhiệt (\ma{F-CD-02}) và Điều kiện 2 — Chạy đều (\ma{F-CD-03})}
+
+\begin{congthuc}[\ma{F-CD-02} và \ma{F-CD-03} — Kiểm tra phát nhiệt và mô-men chạy đều]
+\begin{align}
+  \text{Đạt ĐK1} &\iff P_N \ge P_{N,\text{yc}} = \qty[group-digits=integer]{0.2417}{kW} \label{eq:c3_dk1} \\
+  \text{Đạt ĐK2} &\iff M_N \ge M_{N,\text{yc}} = M_c = \qty[group-digits=integer]{1.8740}{N.m} \label{eq:c3_dk2}
+\end{align}
+Trong Excel, điều kiện được viết bằng hàm \texttt{IF}:
+\begin{itemize}
+  \item \excel{Chon\_DC!E7:H7}: \texttt{=IF(Chon\_DC!\{col\}\$4>=Chon\_DC!\$D\$4,"✓","✗")}
+  \item \excel{Chon\_DC!E8:H8}: \texttt{=IF(Chon\_DC!\{col\}\$5>=Chon\_DC!\$D\$5,"✓","✗")}
+\end{itemize}
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~11--12}{Điều kiện chọn công suất theo phát nóng và kiểm tra mô-men định mức phù hợp phụ tải xác lập.}
+
+\begin{vidu}[\excel{Chon\_DC!E4:H5}, \excel{E7:H8}]
+\begin{itemize}
+  \item \textbf{Điều kiện 1 ($P_N \ge \qty[group-digits=integer]{0.2417}{kW}$):} Cả 4 động cơ đều \textbf{Đạt ($\checkmark$)} vì ngay cả \texttt{DRN71MS4} cũng có $P_N = \qty{0.25}{kW} > \qty[group-digits=integer]{0.2417}{kW}$.
+  \item \textbf{Điều kiện 2 ($M_N \ge \qty[group-digits=integer]{1.8740}{N.m}$):} \texttt{DRN71MS4} chỉ có $M_N = \qty{1.70}{N.m} < \qty[group-digits=integer]{1.8740}{N.m}$ nên \textbf{Không đạt ($\times$)}! Ba động cơ còn lại ($\qty{2.50}{N.m}, \qty{3.65}{N.m}, \qty{4.95}{N.m}$) đều \textbf{Đạt ($\checkmark$)}.
+\end{itemize}
+\end{vidu}
+
+\textbf{Tại sao \texttt{DRN71MS4} đủ $P_N$ mà lại thiếu $M_N$?} Đây là điểm rất hay đánh lừa người mới: trong một chu kỳ S3--40\%, xe con có một lượt đi đầy tải ($M_c = \qty{1.874}{N.m}$) và một lượt về không tải ($M_{c,0} = \qty{0.266}{N.m}$), nên mô-men đẳng trị nhiệt trung bình chỉ còn $M_{\text{đt}} = \qty[group-digits=integer]{1.3505}{N.m}$ (ứng với $P_{N,\text{yc}} = \qty{0.242}{kW}$). Nhưng suốt gần 2~phút của lượt đi đầy tải ($t_{\text{đều}} = \qty{117.1}{s}$), động cơ \texttt{DRN71MS4} phải gánh liên tục $\qty{1.874}{N.m}$, tức vượt $10.2\%$ mô-men định mức $\qty{1.70}{N.m}$ của chính nó. Điều kiện~2 giúp ta không chọn nhầm động cơ quá yếu về mô-men liên tục.
+
+\subsection{Điều kiện 3 — Khả năng quá tải mô-men khi lưới sụt áp \texorpdfstring{$-10\%$}{-10\%} — \ma{F-CD-04}, \ma{F-CD-05}}
+
+\begin{ynghia}
+Trong nhà máy công nghiệp, khi nhiều máy móc cùng khởi động hoặc ở cuối đường dây dài, điện áp lưới có thể bị sụt xuống $-10\%$ so với danh định. Đối với động cơ xoay chiều, ``sức kéo cực đại'' (mô-men tới hạn $M_K$) không giảm tuyến tính theo điện áp mà \textbf{giảm theo bình phương điện áp}: điện áp tụt $10\%$ thì $M_K$ tụt gần $19\%$. Nguy hiểm hơn nữa ở bài toán này là lưới Việt Nam có điện áp danh định $U_{\text{lưới}} = \qty{380}{V}$, trong khi động cơ SEW lại định mức ở $U_N = \qty{400}{V}$! Khi lưới \qty{380}{V} sụt $-10\%$ xuống còn $\qty{342}{V}$, mô-men tới hạn của động cơ chỉ còn $(342/400)^2 \approx \mathbf{73.1\%}$ giá trị catalogue. Ta phải tính lại $M_K(-10\%)$ thực tế đó rồi mới so với ngưỡng yêu cầu $M_{K,\text{yc}} = \qty{4.397}{N.m}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-CD-04} và \ma{F-CD-05} — Mô-men tới hạn ở lưới $-10\%$ và Điều kiện 3]
+Từ phương trình đặc tính cơ của động cơ không đồng bộ ba pha:
+\[
+  M_K = \frac{3 U_{\text{ph}}^2}{2 \omega_s \left(R_s + \sqrt{R_s^2 + X_{nm}^2}\right)} \propto U^2
+\]
+Suy ra mô-men tới hạn thực tế khi lưới $U_{\text{lưới}}$ sụt một tỷ lệ $\Delta U$ so với điện áp nhãn máy $U_N$:
+\begin{equation}
+  M_K(-10\%) = \lambda_K \cdot \left(\frac{U_{\text{lưới}}\,(1 - \Delta U)}{U_N}\right)^2 \cdot M_N
+  \label{eq:c3_MK_drop}
+\end{equation}
+Điều kiện 3 đạt khi:
+\begin{equation}
+  \text{Đạt ĐK3} \iff M_K(-10\%) \ge M_{K,\text{yc}} = k_{\lambda,\min} \cdot M_{\max}
+  \label{eq:c3_dk3}
+\end{equation}
+Trong đó:
+\begin{itemize}
+  \item $\lambda_K = M_K / M_N$: bội số mô-men tới hạn tra catalogue (\excel{Catalogue!D14:G14});
+  \item $U_{\text{lưới}} = \qty{380}{V}$ (\ma{F-PA-19}, \excel{Params!D21}), $\Delta U = 0.10$ (\ma{F-PA-20}, \excel{Params!D22});
+  \item $U_N = \qty{400}{V}$: điện áp định mức động cơ (\ma{F-PA-31}, \excel{Params!D34});
+  \item $M_N$: mô-men định mức động cơ (\excel{Catalogue!D8:G8}).
+\end{itemize}
+\end{congthuc}
+
+\nguon{SR}{DINH-B23}{tr.~4}{Suy từ công thức gốc $M_{th} = \dfrac{3 U_s^2}{2\omega_s\bigl(R_s + \sqrt{R_s^2 + X_{nm}^2}\bigr)} \propto U_s^2$ (tương đương \textbf{QUANG-TDD} tr.~159 CT~(6.11)--(6.12) và \textbf{SHEVCHENKO} tr.~39); kết hợp điều kiện lưới \qty{380}{V} $\pm 10\%$ (\excel{Params!D21:D22}) và $M_{K,\text{yc}}$ từ \excel{Phu\_tai!D51}.}
+
+\textbf{Vì sao dùng ở bước này:} Nếu kiểm tra bằng $\lambda_K M_N$ ở \qty{400}{V} (cho \texttt{DRN71M4} là $2.8 \times 2.5 = \qty{7.00}{N.m}$) sẽ bị lạc quan quá mức. Quy đổi về $U_{\min} = \qty{342}{V}$ giúp bảo đảm ngay cả trong giờ cao điểm sụt áp, khi biến tần cấp tần số gần \qty{50}{Hz} (bị giới hạn trần điện áp DC-link), động cơ vẫn kéo qua đỉnh $M_{\max}$ mà không mất ổn định.
+
+\begin{vidu}[\excel{Chon\_DC!E6:H6}, \excel{E9:H9}]
+Trước hết tính hệ số suy giảm điện áp:
+\[
+  \left(\frac{U_{\text{lưới}}(1 - \Delta U)}{U_N}\right)^2 = \left(\frac{380 \times (1 - 0.10)}{400}\right)^2 = \left(\frac{342}{400}\right)^2 = 0.855^2 = 0.731025.
+\]
+Thay từng động cơ vào~\eqref{eq:c3_MK_drop} và so với $M_{K,\text{yc}} = \qty[group-digits=integer]{4.39705}{N.m}$:
+\begin{itemize}
+  \item \texttt{DRN71MS4}: $M_K(-10\%) = 2.5 \times 0.731025 \times 1.70 = \qty[group-digits=integer]{3.1069}{N.m} < 4.3970 \implies \times$ (\textbf{Không đạt}).
+  \item \texttt{DRN71M4}: $M_K(-10\%) = 2.8 \times 0.731025 \times 2.50 = \qty[group-digits=integer]{5.1172}{N.m} \ge 4.3970 \implies \checkmark$ (\textbf{Đạt}).
+  \item \texttt{DRN80MK4}: $M_K(-10\%) = 3.1 \times 0.731025 \times 3.65 = \qty[group-digits=integer]{8.2715}{N.m} \ge 4.3970 \implies \checkmark$ (\textbf{Đạt}).
+  \item \texttt{DRN80M4}: $M_K(-10\%) = 3.4 \times 0.731025 \times 4.95 = \qty[group-digits=integer]{12.3032}{N.m} \ge 4.3970 \implies \checkmark$ (\textbf{Đạt}).
+\end{itemize}
+\end{vidu}
+
+\subsection{Kết luận chọn động cơ — \ma{F-CD-06}}
+
+Ô \excel{Chon\_DC!E10:H10} (\ma{F-CD-06}) kiểm tra đồng thời cả 3 điều kiện bằng hàm \texttt{AND}:
+\begin{center}
+  \footnotesize\texttt{=IF(AND(Chon\_DC!\{col\}\$7="✓", Chon\_DC!\{col\}\$8="✓", Chon\_DC!\{col\}\$9="✓"), "ĐẠT", "KHÔNG ĐẠT")}
+\end{center}
+Bảng~\ref{tab:c3_compare} và Hình~\ref{fig:c3_candidates} tổng hợp toàn bộ bảng so sánh. Theo nguyên tắc kinh tế--kỹ thuật (\emph{chọn ứng viên ĐẠT có công suất nhỏ nhất}), \textbf{SEW DRN71M4 (\qty{0.37}{kW})} là động cơ được chọn (ứng với chỉ số $\text{sel}_{\text{mot}} = 2$ ghi vào \excel{Catalogue!D3}). Các động cơ \texttt{DRN80MK4} và \texttt{DRN80M4} tuy đều đạt nhưng công suất và giá thành lớn hơn không cần thiết, lại kéo theo biến tần cỡ lớn hơn.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bảng đối chiếu 4 ứng viên với 3 giá trị yêu cầu (\excel{Chon\_DC!D3:H10}, mã \ma{F-CD-01}--\ma{F-CD-06}).}
+  \label{tab:c3_compare}
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Tiêu chí} & \textbf{Yêu cầu} & \textbf{DRN71MS4} & \textbf{DRN71M4 (Chọn)} & \textbf{DRN80MK4} & \textbf{DRN80M4} \\
+    \midrule
+    ĐK1: $P_N$ (\si{kW}) & $\ge \num[group-digits=integer]{0.2417}$ & \num{0.25} ($\checkmark$) & \textbf{\num{0.37}} ($\checkmark$) & \num{0.55} ($\checkmark$) & \num{0.75} ($\checkmark$) \\
+    ĐK2: $M_N$ (\si{N.m}) & $\ge \num[group-digits=integer]{1.8740}$ & \num{1.70} ($\times$) & \textbf{\num{2.50}} ($\checkmark$) & \num{3.65} ($\checkmark$) & \num{4.95} ($\checkmark$) \\
+    ĐK3: $M_K(-10\%)$ (\si{N.m}) & $\ge \num[group-digits=integer]{4.3970}$ & \num[group-digits=integer]{3.1069} ($\times$) & \textbf{\num[group-digits=integer]{5.1172}} ($\checkmark$) & \num[group-digits=integer]{8.2715} ($\checkmark$) & \num[group-digits=integer]{12.3032} ($\checkmark$) \\
+    \midrule
+    \textbf{Kết luận (\excel{E10:H10})} & --- & \textbf{KHÔNG ĐẠT} & \textbf{ĐẠT (Nhỏ nhất)} & ĐẠT & ĐẠT \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \input{figures/c3_candidates}
+  \caption{So sánh tỷ số chuẩn hóa (Khả năng động cơ / Yêu cầu) của 4 ứng viên theo 3 điều kiện chọn.}
+  \label{fig:c3_candidates}
+\end{figure}
+
+% ====================================================================
+\section{Các hệ số dự trữ và kiểm tra tỷ số truyền (\texorpdfstring{\excel{Chon\_DC}}{Chon\_DC} dòng 13--17)}
+\label{sec:c3_margins}
+% ====================================================================
+
+Sau khi biết ứng viên nào đạt, Excel tính thêm 4 chỉ số phụ (dòng 14--17) để người thiết kế nhìn ra ngay ``khoảng an toàn'' thực tế của động cơ so với yêu cầu tối thiểu:
+
+\begin{congthuc}[\ma{F-CD-07}--\ma{F-CD-10} — Hệ số dự trữ và tỷ số truyền yêu cầu]
+\begin{align}
+  k_{\text{dt}} &= \frac{1000\,P_N}{P_{\text{đt}}} \ge 1.2 \label{eq:c3_kdt} \\
+  k_\lambda &= \frac{M_K(-10\%)}{M_{\max}} \ge 1.2 \label{eq:c3_klam} \\
+  r_c &= \frac{M_c}{M_N} \le 1.0 \label{eq:c3_rc} \\
+  i_{\text{yc}} &= \frac{\omega_N}{\omega_{\text{bx}}} = \frac{2\pi\, n_N / 60}{\omega_{\text{bx}}} \label{eq:c3_iyc}
+\end{align}
+Trong đó:
+\begin{itemize}
+  \item $k_{\text{dt}}$: hệ số dự trữ nhiệt thực tế (so sánh $P_N$ catalogue đổi sang \si{W} với $P_{\text{đt}} = \qty{201.40}{W}$);
+  \item $k_\lambda$: hệ số dự trữ quá tải mô-men thực tế ở lưới $-10\%$ (so với $M_{\max} = \qty[group-digits=integer]{3.6642}{N.m}$);
+  \item $r_c = M_c / M_N$: tỷ số mang tải khi chạy đều đầy tải (nhỏ hơn $1$ nghĩa là động cơ không bị quá tải định mức);
+  \item $i_{\text{yc}}$: tỷ số truyền lý tưởng để tại $v = v_{\max}$ ($\omega_{\text{bx}} = \qty{0.96}{rad/s}$), động cơ quay đúng tốc độ định mức $n_N$ (so với tỷ số truyền thực của hộp số \texttt{SEW R87} là $i_{\text{thực}} = 155.34$).
+\end{itemize}
+\end{congthuc}
+
+\nguon{TT}{KHANH-CAUTRUC}{tr.~48, CT~(4.10)}{Công thức tỷ số truyền $i_M = n_{\text{đc}}/n_k = \omega_N/\omega_{\text{bx}}$ (\ma{F-CD-10}); các hệ số dự trữ \ma{F-CD-07}--\ma{F-CD-09} suy trực tiếp từ ba điều kiện chọn động cơ (\textbf{SHEVCHENKO} tr.~35, 39; \textbf{KHANH-CAUTRUC} tr.~16 nêu mức mang tải trung bình động cơ cầu trục đạt $60\text{--}70\%$, ở đây đạt $75\%$).}
+
+\begin{vidu}[\excel{Chon\_DC!E14:H17} cho động cơ chọn \texttt{DRN71M4} (cột \excel{F})]
+\begin{align*}
+  k_{\text{dt}} &= \frac{0.37 \times 1000}{201.3951} = 1.8372 \ge 1.2 \quad (\text{dư } 83.7\%\text{ công suất nhiệt — \excel{F14}}), \\
+  k_\lambda &= \frac{5.117175}{3.664205} = 1.3965 \ge 1.2 \quad (\text{dư } 39.7\%\text{ quá tải ngay cả khi sụt áp } {-10\%}\text{ — \excel{F15}}), \\
+  r_c &= \frac{1.874030}{2.50} = 0.7496 \le 1 \quad (\text{chỉ mang } 75\%\text{ tải định mức khi chạy đều — \excel{F16}}), \\
+  i_{\text{yc}} &= \frac{1415 \times 2\pi / 60}{0.96} = \frac{148.1785}{0.96} = 154.3526 \quad (\text{so với } i_{\text{thực}} = 155.34\text{ — \excel{F17}}).
+\end{align*}
+\end{vidu}
+
+\textbf{Ý nghĩa của $i_{\text{yc}} = 154.35$ so với $i_{\text{thực}} = 155.34$:} Hai con số này chỉ lệch nhau khoảng $0.64\%$. Điều đó chứng minh hộp số \texttt{SEW R87} ($i = 155.34$) ăn khớp gần như hoàn hảo với động cơ 4~cực \texttt{DRN71M4} ($n_N = \qty{1415}{vg/ph}$): khi xe con đạt $v_{\max} = \qty{0.12}{m/s}$, trục động cơ quay ở tốc độ $n_m = \qty{1424.05}{vg/ph}$, chỉ cao hơn $n_N$ đúng $0.64\%$ (đạt dung sai $\le 5\%$ của \texttt{KT-06}).
+
+% ====================================================================
+\section{Ảnh hưởng của gia tốc đặt \texorpdfstring{$a^*$}{a*} tới cỡ động cơ (\texorpdfstring{\excel{Chon\_DC}}{Chon\_DC} mục B)}
+\label{sec:c3_sensitivity}
+% ====================================================================
+
+Một câu hỏi rất tự nhiên của người mới đọc là: \emph{``Đề bài cho phép gia tốc tới $a_{\max} = \qty{0.5}{m/s^2}$ và độ giật tới $\rho_{\max} = \qty{2}{m/s^3}$, tại sao nhóm chỉ đặt $a^* = \qty{0.10}{m/s^2}$ và $\rho^* = \qty{0.40}{m/s^3}$?''} Mục~B của sheet \excel{Chon\_DC} (\excel{B19:G26}) chính là phép phân tích độ nhạy để trả lời câu hỏi này.
+
+\subsection{Mô hình tổng quát khi quét \texorpdfstring{$a^*$}{a*} từ \num{0.45} xuống \qty{0.06}{m/s^2} — \ma{F-CD-11} đến \ma{F-CD-14}}
+
+Bảng thử 5 mức gia tốc đặt $a^* \in \{0.45,\; 0.30,\; 0.20,\; 0.10,\; 0.06\}\text{ m/s}^2$ (cột \excel{B21:B25}), luôn giữ cố định thời gian jerk $T_j = \qty{0.25}{s}$ bằng cách đặt:
+\begin{equation}
+  \rho^* = 4\,a^* \qquad (\text{\ma{F-CD-11}, \excel{C21:C25}}).
+\end{equation}
+
+\begin{congthuc}[\ma{F-CD-12}--\ma{F-CD-14} — Thời gian tăng tốc, mô-men đỉnh và cỡ động cơ theo $a^*$]
+Khi thử $a^*$ lớn (gần $\qty{0.48}{m/s^2}$), cần đề phòng trường hợp $v_{\lim} = (a^*)^2/\rho^* \ge v_{\max}$, tức là xe chạm $v_{\max}$ trước khi gia tốc kịp leo lên tới $a^*$ (quỹ đạo S-curve 7 đoạn suy biến thành 5 đoạn tam giác với $T_a = 0$, gia tốc đỉnh chỉ đạt $\sqrt{v_{\max}\rho^*}$). Excel xử lý tổng quát cả hai chế độ bằng hàm \texttt{IF} và \texttt{MIN}:
+\begin{align}
+  t_{\text{acc}}(a^*, \rho^*) &=
+  \begin{cases}
+    \dfrac{v_{\max}}{a^*} + \dfrac{a^*}{\rho^*}, & \text{nếu } \dfrac{(a^*)^2}{\rho^*} < v_{\max} \quad (\text{7 đoạn}), \\[8pt]
+    2\sqrt{\dfrac{v_{\max}}{\rho^*}}, & \text{nếu } \dfrac{(a^*)^2}{\rho^*} \ge v_{\max} \quad (\text{5 đoạn, } T_a = 0),
+  \end{cases} \label{eq:c3_tacc_gen} \\
+  a_{\text{thực}} &= \min\!\left(a^*,\; \sqrt{v_{\max}\rho^*}\right), \label{eq:c3_amin} \\
+  M_{\max}(a^*) &= M_c + \left(\frac{\delta M_\Sigma k_{\text{qđ}}}{\eta} + \frac{0.00262}{k_{\text{qđ}}}\right) a_{\text{thực}}, \label{eq:c3_Mmax_a} \\
+  M_{K,\text{yc}}(a^*) &= k_{\lambda,\min} \cdot M_{\max}(a^*). \label{eq:c3_MKyc_a}
+\end{align}
+Sau đó cột \excel{G21:G25} (\ma{F-CD-14}) dùng chuỗi \texttt{IF(AND(...))} kiểm tra tuần tự 4 ứng viên theo công suất tăng dần (\texttt{DRN71MS4} $\to$ \texttt{DRN71M4} $\to$ \texttt{DRN80MK4} $\to$ \texttt{DRN80M4}) và trả về động cơ nhỏ nhất thỏa đồng thời cả 3 điều kiện ($P_N \ge P_{N,\text{yc}}$, $M_N \ge M_{N,\text{yc}}$, $M_K(-10\%) \ge M_{K,\text{yc}}(a^*)$).
+\end{congthuc}
+
+\nguon{SR}{SCURVE-SIM}{PDF tr.~7--8 (tr.~13--14), CT~(49)--(52), (61)}{Khi $T_a = 0$ (cũng phù hợp quỹ đạo S-curve suy biến trong \textbf{ABB-ACS880-CRANE} tr.~353), $v_{\max} = \rho^* T_j^2 \Rightarrow T_j = \sqrt{v_{\max}/\rho^*}$ và $t_{\text{acc}} = 2 T_j$, $a_{\text{đỉnh}} = \rho^* T_j = \sqrt{v_{\max}\rho^*}$; kết hợp với công thức $M_{\max}$ và quy tắc chọn ở \textbf{SHEVCHENKO} tr.~33, 35.}
+
+\begin{canxemlai}[Viết cứng hằng số \texttt{0.00262} trong \excel{Chon\_DC!E21:E25}]
+Ở phương trình~\eqref{eq:c3_Mmax_a} (ô \excel{Chon\_DC!E21:E25}), giá trị $J_{BMot} = \qty[group-digits=integer]{0.00262}{kg.m^2}$ bị gõ thẳng thành con số \texttt{0.00262} thay vì tham chiếu tới \excel{Catalogue!\$H\$15}. Hiện tại hai giá trị trùng khớp nhau nên kết quả hoàn toàn đúng, nhưng khi bảo trì file Excel, nếu sửa \excel{Catalogue!\$H\$15} thì bảng độ nhạy ở \excel{Chon\_DC} sẽ không tự động cập nhật theo. Ngoài ra, như ghi chú ở \excel{Chon\_DC!B26}, bảng giữ cố định ĐK1 ($P_{N,\text{yc}}$) và ĐK2 ($M_{N,\text{yc}}$) ở mức của $a^* = \qty{0.10}{m/s^2}$ vì pha tăng/giảm tốc chỉ chiếm $\sim 1\%\text{--}3\%$ thời gian đóng điện nên hầu như không làm thay đổi $M_{\text{đt}}$.
+\end{canxemlai}
+
+\subsection{Kết quả quét độ nhạy và lý do chốt \texorpdfstring{$a^* = \qty{0.10}{m/s^2}$}{a* = 0.10 m/s2}}
+
+Bảng~\ref{tab:c3_sensitivity} và Hình~\ref{fig:c3_accel_sensitivity} trình bày kết quả của 5 kịch bản gia tốc.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ảnh hưởng của gia tốc đặt $a^*$ tới thời gian tăng tốc, mô-men đỉnh và cỡ động cơ (\excel{Chon\_DC!B20:G25}).}
+  \label{tab:c3_sensitivity}
+  \small
+  \begin{tabular}{cccccc}
+    \toprule
+    \textbf{$a^*$ (\si{m/s^2})} & \textbf{$\rho^* = 4a^*$ (\si{m/s^3})} & \textbf{$t_{\text{acc}}$ (\si{s})} & \textbf{$M_{\max}$ (\si{N.m})} & \textbf{$M_{K,\text{yc}}$ (\si{N.m})} & \textbf{Động cơ nhỏ nhất ĐẠT} \\
+    \midrule
+    \num{0.45} & \num{1.80} & \num{0.517} & \num[group-digits=integer]{9.9298} & \num[group-digits=integer]{11.9158} & \texttt{DRN80M4} (\qty{0.75}{kW}) \\
+    \num{0.30} & \num{1.20} & \num{0.650} & \num[group-digits=integer]{7.2446} & \num[group-digits=integer]{8.6935}  & \texttt{DRN80M4} (\qty{0.75}{kW}) \\
+    \num{0.20} & \num{0.80} & \num{0.850} & \num[group-digits=integer]{5.4544} & \num[group-digits=integer]{6.5453}  & \texttt{DRN80MK4} (\qty{0.55}{kW}) \\
+    \textbf{\num{0.10}} & \textbf{\num{0.40}} & \textbf{\num{1.450}} & \textbf{\num[group-digits=integer]{3.6642}} & \textbf{\num[group-digits=integer]{4.3970}} & \textbf{\texttt{DRN71M4} (\qty{0.37}{kW})} \\
+    \num{0.06} & \num{0.24} & \num{2.250} & \num[group-digits=integer]{2.9481} & \num[group-digits=integer]{3.5378}  & \texttt{DRN71M4} (\qty{0.37}{kW}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \input{figures/c3_accel_sensitivity}
+  \caption{Đường cong $M_{\max}(a^*)$ và $M_{K,\text{yc}}(a^*)$ cắt ngang các ngưỡng $M_K(-10\%)$ của 4 động cơ ứng viên.}
+  \label{fig:c3_accel_sensitivity}
+\end{figure}
+
+\textbf{Bài học thiết kế rút ra từ Hình~\ref{fig:c3_accel_sensitivity}:}
+\begin{itemize}
+  \item Vì xe con nặng tới \num{14.24}~tấn nhưng tốc độ định mức lại rất chậm ($v_{\max} = \qty{0.12}{m/s}$), công suất chạy đều rất nhỏ ($\sim \qty{0.28}{kW}$). Nếu cố ép tăng tốc nhanh ở $a^* = \qty{0.45}{m/s^2}$ để tiết kiệm chưa tới \num{1}~giây ($t_{\text{acc}} = \qty{0.52}{s}$ so với $\qty{1.45}{s}$ trong một hành trình dài \qty{120}{s}), mô-men đỉnh vọt lên $\qty{9.93}{N.m}$ ($M_{K,\text{yc}} = \qty{11.92}{N.m}$), buộc ta phải mua động cơ \texttt{DRN80M4} (\qty{0.75}{kW}) \textbf{đắt và nặng gấp đôi}!
+  \item Giảm $a^*$ xuống $\qty{0.10}{m/s^2}$ chỉ làm thời gian tăng tốc tăng thêm $\qty{0.93}{s}$ (chưa tới $1\%$ thời gian hành trình), nhưng đưa $M_{K,\text{yc}}$ xuống $\qty{4.397}{N.m}$ --- vừa khít dưới trần $\qty{5.117}{N.m}$ của động cơ \texttt{DRN71M4} (\qty{0.37}{kW}), đồng thời giúp góc lắc cáp $\theta_0$ giảm từ $2.6^\circ$ xuống còn $0.58^\circ$.
+  \item Nếu giảm tiếp xuống $a^* = \qty{0.06}{m/s^2}$, tuy $M_{K,\text{yc}}$ hạ còn $\qty{3.538}{N.m}$ nhưng vẫn lớn hơn $M_K(-10\%) = \qty{3.107}{N.m}$ của \texttt{DRN71MS4} (và \texttt{DRN71MS4} vốn đã trượt ĐK2 $M_N \ge M_c$), nên cũng không xuống được cấp công suất nhỏ hơn, mà lại tăng tốc chậm đi một cách vô ích. Vì vậy \textbf{$a^* = \qty{0.10}{m/s^2}$ là điểm cân bằng tối ưu}.
+\end{itemize}
+
+% ====================================================================
+\section{Tóm tắt chương và bảng đại lượng tính ra}
+\label{sec:c3_summary}
+% ====================================================================
+
+Chương~\ref{ch:c3} đã hoàn thành việc chọn động cơ truyền động cho xe con:
+\begin{itemize}
+  \item Từ 4 ứng viên dòng SEW DRN (IE3, \qty{400}{V}, \qty{50}{Hz}, 4~cực), \texttt{DRN71MS4} (\qty{0.25}{kW}) bị loại ở cả Điều kiện~2 ($M_N = 1.70 < \qty{1.874}{N.m}$) và Điều kiện~3 ($M_K(-10\%) = 3.107 < \qty{4.397}{N.m}$).
+  \item \textbf{SEW DRN71M4 (\qty{0.37}{kW})} là động cơ nhỏ nhất thỏa mãn cả 3 điều kiện với các hệ số dự trữ rất tốt: $k_{\text{dt}} = 1.837 \ge 1.2$, $k_\lambda = 1.397 \ge 1.2$, tỷ số mang tải $M_c/M_N = 0.750 \le 1$, và $i_{\text{yc}} = 154.35$ khớp sát với hộp số \texttt{SEW R87} ($i_{\text{thực}} = 155.34$).
+  \item Phân tích độ nhạy $a^*$ chứng minh mức đặt $a^* = \qty{0.10}{m/s^2}, \rho^* = \qty{0.40}{m/s^3}$ giúp tránh tăng gấp đôi cỡ động cơ lên \qty{0.75}{kW} trong khi chỉ đánh đổi dưới \qty{1}{s} thời gian khởi động.
+\end{itemize}
+
+Bảng~\ref{tab:c3_outputs} tổng hợp các đại lượng chính tính ra trong Chương~\ref{ch:c3} (tương ứng động cơ được chọn \texttt{DRN71M4}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tổng hợp các đại lượng tính ra trong Chương~\ref{ch:c3} ($x = 2$, ứng viên được chọn \texttt{DRN71M4}).}
+  \label{tab:c3_outputs}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llllrr}
+    \toprule
+    \textbf{Mã} & \textbf{Đại lượng} & \textbf{Ký hiệu} & \textbf{Ô Excel} & \textbf{Giá trị ($x=2$)} & \textbf{Đơn vị} \\
+    \midrule
+    \ma{F-CA-01} & Chỉ số chọn động cơ & $\text{sel}_{\text{mot}}$ & \excel{Catalogue!D3} & \num{2} (\texttt{DRN71M4}) & --- \\
+    \ma{F-CD-02} & ĐK1 (Phát nhiệt) & $c_1$ & \excel{Chon\_DC!F4, F7} & \num{0.37} ($\checkmark$) & \si{kW} \\
+    \ma{F-CD-03} & ĐK2 (Chạy đều) & $c_2$ & \excel{Chon\_DC!F5, F8} & \num{2.50} ($\checkmark$) & \si{N.m} \\
+    \ma{F-CD-04} & Mô-men tới hạn lưới $-10\%$ & $M_K(-10\%)$ & \excel{Chon\_DC!F6} & \num[group-digits=integer]{5.1172} & \si{N.m} \\
+    \ma{F-CD-05} & ĐK3 (Quá tải) & $c_3$ & \excel{Chon\_DC!F9} & $\checkmark$ & --- \\
+    \ma{F-CD-06} & Kết luận chọn động cơ & \texttt{ok} & \excel{Chon\_DC!F10} & ĐẠT (\texttt{DRN71M4}) & --- \\
+    \ma{F-CD-07} & Hệ số dự trữ nhiệt & $k_{\text{dt}}$ & \excel{Chon\_DC!F14} & \num[group-digits=integer]{1.8372} & --- \\
+    \ma{F-CD-08} & Hệ số dự trữ quá tải & $k_\lambda$ & \excel{Chon\_DC!F15} & \num[group-digits=integer]{1.3965} & --- \\
+    \ma{F-CD-09} & Tỷ số tải chạy đều & $M_c/M_N$ & \excel{Chon\_DC!F16} & \num[group-digits=integer]{0.7496} & --- \\
+    \ma{F-CD-10} & Tỷ số truyền yêu cầu & $i_{\text{yc}}$ & \excel{Chon\_DC!F17} & \num[group-digits=integer]{154.3526} & --- \\
+    \ma{F-CD-12} & $t_{\text{acc}}$ tại $a^* = \qty{0.10}{m/s^2}$ & $t_{\text{acc}}$ & \excel{Chon\_DC!D24} & \num{1.45} & \si{s} \\
+    \ma{F-CD-13} & $M_{\max},\; M_{K,\text{yc}}$ tại $a^* = \qty{0.10}{m/s^2}$ & $M_{\max},\, M_{K,\text{yc}}$ & \excel{Chon\_DC!E24:F24} & \num[group-digits=integer]{3.6642} / \num[group-digits=integer]{4.3970} & \si{N.m} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

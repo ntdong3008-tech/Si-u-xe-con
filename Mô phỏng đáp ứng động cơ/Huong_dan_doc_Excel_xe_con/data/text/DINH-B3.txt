@@ -1,0 +1,1176 @@
+=== page 1 ===
+
+
+=== page 2 ===
+Bài giảng
+THIẾT KẾ TRUYỀN ĐỘNG ĐIỆN 
+Bài số3- Tải của truyền động điện
+PGS. TS Bùi Quốc Khánh
+TS. Nguyễn Duy Đỉnh
+
+=== page 3 ===
+Các phần tửchính của phần cơ truyền động
+•Phần cơ của truyền động gồm khớp nối, phần dẫn động và
+máy sản xuất
+•Cơ cấu năng hạvà truyền động xích
+M
+V
+G
+dc
+
+M
+dc
+
+t
+
+)
+a
+)
+b
+T
+
+1
+1
+2
+2
+3
+4
+5
+6
+dd
+D
+bd
+D
+
+=== page 4 ===
+Các phần tửchính của phần cơ truyền động
+•Cơ cấu vít me bi
+•Cơ cấu bánh răng thanh răng
+•Cơ cấu tay quay thanh truyền
+M
+,
+cF V
+
+)
+c
+v
+M
+
+tq
+
+,
+cF V
+M
+)
+d
+,
+cF V
+dc
+
+)e
+dc
+
+i
+
+R
+
+=== page 5 ===
+Tính quy đổi mô men vềtrục động cơ
+• Nguyên tắc quy đổi : Công suất không đổi
+V
+F
+dc
+J
+hs
+ihs
+br
+i ,
+,J
+
+T
+T
+T
+J , ,d
+
+T
+T
+M ,
+m
+qd
+qd
+dc
+M,J ,
+Hộp giảm tốc
+Tang trống
+Tải 
+trọng
+𝑀𝑞𝑑= 𝑀𝑇
+𝜂𝑇
+𝜔𝑇
+𝜔𝑑𝑐
+=
+𝑀𝑇
+𝜂𝑇. 𝑖ℎ𝑠
+𝑀𝑞𝑑=
+𝐹𝑉
+𝜂𝑇𝜂ℎ𝑠
+=
+𝐹
+𝜂𝑇𝜂ℎ𝑠
+𝑑𝑇
+2𝑖
+
+=== page 6 ===
+Tính quy đổi mô men vềtrục động cơ
+•Nguyên tắc quy đổi là năng lượng không đổi
+V
+F
+dc
+J
+hs
+ihs
+br
+i ,
+,J
+
+T
+T
+T
+J , ,d
+
+T
+T
+M ,
+m
+qd
+qd
+dc
+M,J ,
+Hộp giảm tốc
+Tang trống
+Tải 
+trọng
+𝐽𝑞𝑑
+𝜔𝑑𝑐
+2
+2
+=
+1
+𝜂ℎ𝑠𝜂𝑇
+෍
+𝑖=1
+𝑘
+𝐽𝑏𝑟𝑖
+𝜔𝑏𝑟𝑖
+2
+2
++ 𝐽𝑇
+𝜔𝑇
+2
+2 + 1
+2 𝑚𝑉2
+𝐽𝑞𝑑=
+1
+𝜂ℎ𝑠𝜂𝑇
+2
+𝜔𝑑𝑐
+2 ෍
+𝑖=1
+𝑘
+𝐽𝑏𝑟𝑖
+𝜔𝑏𝑟𝑖
+2
+2
++ 𝐽𝑇
+1
+𝑖2 + 𝑚𝑉2
+𝜔𝑑𝑐
+2
+
+=== page 7 ===
+Tải của truyền động điện
+•Tải phản kháng
+•Tải thế
+(
+)
+M Nm
+(1/ )s
+
+(
+)
+MNm
+(1/ )s
+
+
+zF
+
+R
+0
+c
+M 
+0
+c
+M 
+0
+c
+M
+𝑀𝑐= 𝑀𝑐sign 𝜔
+(
+)
+M Nm
+(1/ )s
+
+
+
+G
+V
+R
+
+1
+G
+R
+2
+G
+(1/ )s
+
+(
+)
+M Nm
+1
+2
+G
+G
+
+1
+2
+G
+G
+
+2
+tt
+M
+
+
+V
+cn
+M
+Chiều nâng
+Chiều hạ
+Chiều nâng
+Chiều hạ
+cn
+M
+ch
+M
+)
+a
+)
+b
+ch
+M
+cndm
+M
+chdm
+M
+cno
+M
+cho
+M
+
+=== page 8 ===
+Tải của truyền động điện
+•Mô men tổn thất do ma sát
+
+c
+c
+k
+T s
+
+dc
+M
+c
+M
+−
++
+B
+−
+ms
+M
+B
+
+ms
+M
+(
+)
+M Nm
+(1/ )s
+
+)
+a
+)
+b
+)
+b
+𝑀𝑑𝑐−𝑀𝑐−𝐵𝜔= 𝐽𝑑𝜔
+𝑑𝑡
+
+=== page 9 ===
+Tải của truyền động điện
+•Khớp nối mềm
+Định nghĩa độcứng của khớp Ks
+d
+Mx
+𝐾S = 𝑀𝑋
+𝜎𝑥
+𝜎𝑥= 𝑀𝑥ℓ
+𝐸𝐽𝑝
+𝐽𝑃= 𝜋. 𝑑4
+32
+
+=== page 10 ===
+Tải của truyền động điện
+•Khớp nối mềm
+,
+m
+m
+J 
+m
+
+L
+
+TẢI
+,
+L
+L
+J 
+m
+
+L
+
+X
+M
+M
+Khớp nối
+Mm
+ML
+𝑀𝑚−𝑀𝑥= 𝐽𝑚
+𝑑𝜔𝑚
+𝑑𝑡; 𝑀𝑥−𝑀𝐿= 𝐽𝐿
+𝑑𝜔𝐿
+𝑑𝑡
+൞
+𝑀𝑥= 𝑘𝑠(𝜎𝑚−𝜎𝐿) + 𝑏𝑠(𝜔𝑚−𝜔𝐿)
+𝑀𝑥= 𝑘𝑠
+(𝜔𝑚−𝜔𝐿)
+𝑠
++ 𝑏𝑠(𝜔𝑚−𝜔𝐿)
+𝑀𝑚−𝑘𝑠
+(𝜔𝑚−𝜔𝐿)
+𝑠
++ 𝑏𝑠(𝜔𝑚−𝜔𝐿)
+= 𝐽𝑑𝜔𝑚
+𝑑𝑡
+𝑘𝑠
+(𝜔𝑚−𝜔𝐿)
+𝑠
++ 𝑏𝑠(𝜔𝑚−𝜔𝐿) −𝑀𝐿= 𝐽𝑑𝜔𝐿
+𝑑𝑡
+𝜎𝑥= 𝜎𝑚−𝜎𝐿
+sk
+s
+1
+Js
+s
+b
+1
+L
+J s
+L
+M
+L
+
+m
+M
+m
+
+X
+M
++
++
++
++
+−
+−
+−
++
+L
+
+X
+M
+
+=== page 11 ===
+Tải của truyền động điện
+•Ảnh hưởng của khớp nối mềm
+Tốc độ động cơ
+Tốc độ tải
+Tốc độ động cơ
+Tốc độ tải
+
+=== page 12 ===
+Tải của truyền động điện
+•Ảnh hưởng của khớp nối mềm
+-Hàm truyền
+-Tần sốdao động riêng
+- Hệkhông sinh dao động khi ks
+
+hệcó khớp nối tuyệt đối
+cứng hoặc hệcó JL<<Jm.
+- Hệsẽcó dao động khi khớp nối có độcứng thấp hoặc hệcó
+JL>>Jm. 
+𝐹( 𝑠) = 1
+𝐽∑𝑠
+𝑏2𝑠2 + 𝑏0
+(𝑎2𝑠2 + 𝑎0) =
+(𝑠2 + Ω2)
+𝐽∑𝑠. (𝑠2 + Ω0)
+Ω0 =
+𝑘𝑠(𝐽𝑚+ 𝐽𝐿)
+𝐽𝑚. 𝐽𝐿
+Ω0 = Ω.
+1 + 𝜆
+𝜆= 𝐽𝐿
+𝐽𝑀
+
+=== page 13 ===
+Tải của truyền động điện
+•Giải pháp khắc phục ảnh hưởng khớp nối mềm
+-Khi thiết kếkhớp cốgắng nối cứng, nếu nối mềm phải tính
+hoặc tìm được tần sốcộng hưởng đểhệlàm việc xa điểm
+cộng hưởng
+-Thiết kếđiều khiển ta dùng bộlọc đểtần sốlàm việc lệch
+tần sốcộng hưởng
+-Thiết kếđiều khiển gia tốc của hệsao cho giảm dao động lúc
+quá độ
+
+=== page 14 ===
+Tải của truyền động điện
+•Tải của cơ cấu truyền lực ma sát
+-F là hệsốma sát trượt giữa puli và lô
+α 
+α 
+r
+F1
+F2
+r
+Lô tải
+Puli 1
+Puli2
+1
+M
+2
+M
+t
+
+P
+1
+
+2
+
+ቊ𝑀1 = 𝑓. 𝑟1. 𝐹1
+𝑀2 = 𝑓. 𝑟2. 𝐹1
+𝐹1 = 𝐹2 = 𝑃sin 𝛼
+
+=== page 15 ===
+Tải của truyền động điện
+•Xác đinh tải của cơ cấu truyền lực ma sát- băng tải
+-Trong đó Tco là sức căng
+ban đầu của băng
+-TG là sức căng do tải trọng gây ra
+-Mô men quy đổi về
+trục động cơ
+M
+V
+V
+1T
+0T
+•
+R
+r
+
+
+dc
+
+i
+G
+𝑀𝑐= (𝑇1 −𝑇0). 𝑅
+𝑖= (T0 −𝛿𝜔2𝑅2)(𝑒𝑓𝜑−1). 𝑅
+𝑖
+𝑇0 = 𝑇𝑐0 + 𝑇𝐺
+𝑇𝐺= 𝐺𝜇+ 𝑓𝑏𝑟
+𝑅
+𝑘𝑑
+
+=== page 16 ===
+Tải của truyền động điện
+•Xác đinh tải của cơ cấu truyền lực ma sát- băng
+-Giới han lực kéo
+Giới han lực kéo hện lô
+Công suất
+M1
+M2
+M3
+M4
+V
+i
+i
+i
+i
+0T
+1
+T
+𝑀𝑐𝑛= (𝑇1𝑛−𝑇0𝑛). 𝑅𝑛
+𝑖𝑛
+= (T0𝑛−𝛿𝜔𝑛2𝑅𝑛2)(𝑒𝑓𝑛𝜑𝑛−1). 𝑅𝑛
+𝑖𝑛
+𝑇1
+𝑇0
+≤𝑒𝑓1𝛼1; 𝑇2
+𝑇1
+≤𝑒𝑓2𝛼2; . . . . . .
+𝑇𝑛
+𝑇𝑛−1
+≤𝑒𝑓𝑛𝛼𝑛
+𝑇𝑛
+𝑇0
+≤𝑒σ1𝑛𝑓𝑘𝛼𝑘
+𝑃1 = (𝑇1 −𝑇0)𝑉. . . . . . . . . . . . . . . . 𝑃𝑛= (T𝑛−𝑇𝑛−1)𝑉
+
+=== page 17 ===
+Tải của truyền động điện
+•Xác định tải của cơ cấu nâng hạthang máy
+Lực tác động lên hai nhánh cáp
+𝐹1 = 𝐺0 + 𝐺+ 𝐺𝑐
+(𝑁)
+𝐹2 = 𝐺𝑑𝑡+ 𝐺𝑐
+𝐺𝑐= 𝑔𝑐(𝐻−𝐻𝑑𝑡)]𝑔
+Lực nâng và hạ
+𝐹𝑛= 𝐹1 −𝐹2
+𝐹ℎ= 𝐹2 −𝐹1
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Hộp số
+IM
+F1
+F2
+
+=== page 18 ===
+Tải của truyền động điện
+•Xác đinh mô men quy đổi vềtrục động cơ- TĐ thang máy
+𝑀= 𝐹𝑅/𝑖𝜂nếu 𝐹> 0
+𝑀= −𝐹𝑅𝜂/𝑖nếu 𝐹< 0
+Đặc tính cơ làm việc
+4 góc phần tư
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Hộp số
+IM
+F1
+F2
+1
+3
+4
+2
+5
+6
+7
+8
+( rad / s )
+
+M( Nm )
+
+=== page 19 ===
+Tải của truyền động điện
+•Đồthịtốc độv vịtrí h và da/dt
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Hộp số
+IM
+F1
+F2
+h    v, a, ρ 
+Mở máy
+Chạy ổn định
+Hãm xuống 
+tốc độ thấp
+Đến 
+tầng
+Hãm 
+dừng
+ρ 
+ρ 
+ρ 
+ρ 
+ρ 
+ρ 
+a
+a
+a
+v
+h
+0
+t
+
+=== page 20 ===
+Tải của truyền động điện
+•Phương án truyền
+động thang máy
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Hộp số
+Biến tần
+IM
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Biến tần
+PM
+F1
+F2
+
+=== page 21 ===
+Tải của truyền động điện
+•Tải của cơ cấu cần cẩu
+𝑀𝑑𝑐−𝑀𝑐= 𝐽∑
+𝑑𝜔
+𝑑𝑡+ 𝜔
+2
+𝑑𝐽∑
+𝑑𝑡
+𝑀𝑐= 𝑀𝑐𝑚cos 𝜑± Δ𝑀𝑞𝑑
+M
+dc
+
+
+G
+
+d
+
+𝑀𝑐𝑚= 𝐺𝐿
+𝑖; Δ𝑀𝑞𝑑= 1
+𝑖Δ𝑀
+
+=== page 22 ===
+Tải của truyền động điện
+•Mômen quán tính của cơ cấu cần cẩu
+• Phương trình động lực học
+M
+dc
+
+
+G
+
+d
+
+𝐽∑= 𝐽𝑑𝑐+ 𝐽𝑖
+𝑖2 +
+𝐺
+4𝑔𝑖2 𝐿cos 𝜑2 = 𝑓𝑗(𝜑)
+𝑀𝑑𝑐−𝑀𝑐𝑚cos 𝜑± Δ𝑀𝑞𝑑+ 𝜔2𝑘𝑗sin 2 𝜑= 𝐽∑
+𝑑𝜔
+𝑑𝑡
+𝑀𝑑𝑐−𝐺𝑚(𝜔, 𝜑) = 𝑓𝑗(𝜑) 𝑑𝜔
+𝑑𝑡
+𝐺𝑚(𝜔, 𝜑) = 𝑀𝑐𝑚cos 𝜑± Δ𝑀𝑞𝑑−𝜔2𝑘𝑗sin 2 𝜑
+
+=== page 23 ===
+Tải của truyền động điện
+•Máy bơm và quạt gió: Đặc tính của máy
+( )
+H m
+(
+)
+P kPa
+3
+(
+/ )
+Q m
+s
+(
+/ )
+Q kg s
+dm
+n
+dm
+n
+1n
+1n
+2n
+3n
+2n
+2n
+2n
+2
+c
+co
+H
+H
+kQ
+=
++
+2
+cP
+kQ
+=
+co
+H
+dm
+Q
+dm
+Q
+dm
+Q
+)
+a
+)
+b
+
+=== page 24 ===
+Tải của truyền động điện
+•Máy bơm và quạt gió: Đặc tính tải và mô hình
+
+
+
+2
+c
+co
+M
+M
+k
+=
++
+co
+M
+k
+c
+c
+k
+T s
+
+dc
+M
+c
+M
+−
++
++
++
+(1/ )s
+
+(
+)
+M Nm
+)
+c
+)
+d
+Q
+k
+Q
+
+=== page 25 ===
+Tải của truyền động điện
+•Điều khiển áp suất của truyền động quạt gió
+
+
+
+co
+M
+k
+c
+c
+k
+T s
+
+dc
+M
+c
+M
+−
++
++
++
+
+1
+s
+
+i
+W
+o
+W
+−
+p
+K
+𝑀𝑐= 𝑀𝑐𝑜+ 𝑘𝜔2
+𝐽𝑑𝜔
+𝑑𝑡= 𝑀−𝑀𝑐
+𝑝= න(W𝑖−W𝑜)
+
+=== page 26 ===
+Tải của truyền động điện
+•Điều khiển áp suất của truyền động quạt gió
+Điều khiển tổn thất
+Dumper
+M
+*
+W
+FC
+FT
+Dumper
+W
+Dumper
+Speed
+P(kPa)
+W(kg/ s)
+100%
+50%
+
+=== page 27 ===
+Tải của truyền động điện
+•Điều khiển áp suất của truyền động quạt gió
+Điều khiển kinh tế
+Biến tần
+M
+~
+~
+Speed
+P(kPa)
+W(kg/ s)
+100%
+nN
+n1
+
+=== page 28 ===
+Tải của truyền động điện
+•Điều khiển áp suất của truyền động quạt gió
+Điều khiển phối hợp
+M
+~
+~
+Speed
+P(kPa)
+W(kg/ s)
+100%
+nN
+n1
+
+=== page 29 ===
+Tải của truyền động điện
+•Điều khiển lưu lượng của truyền động bơm
+M
+M
+M
+i
+M
+~
+~
+
+=== page 30 ===
+Tải của truyền động điện
+•Hệtruyền động cán nóng
+M1
+M2
+S1,V1
+S2,V2
+d1
+d2
+1
+
+2
+
+1i
+2i
+𝑆1𝑉1 = 𝑆2𝑉2 =. . . . . . . = 𝑆𝑛𝑉𝑛
+𝑆𝑖
+𝑆𝑖+1
+= 𝑉𝑖+1
+𝑉𝑖
+𝑉𝑖= 𝜔𝑖𝑑𝑖
+2
+(1 + 𝑠𝑡𝑖)
+𝜔𝑖+1
+𝜔𝑖
+= 𝜆𝑖+1
+𝑑𝑖(1 + 𝑠𝑖)
+𝑑𝑖+1(1 + 𝑠𝑖+1) = 𝐾𝑖
+𝜆𝑖= 𝑆𝑣𝑖
+𝑆𝑟𝑖
+
+=== page 31 ===
+Tải của truyền động điện
+•Hệtruyền động cán nóng
+M1
+M2
+S1,V1
+S2,V2
+d1
+d2
+1
+
+2
+
+1i
+2i
+(1/ )s
+
+( )
+i t
+
+1( )
+i
+t
++
+0t
+1t
+2t
+3t
+( )
+t s
+4t
+i
+1
+i +
+
+=== page 32 ===
+Tải của truyền động điện
+•Hệtruyền động cán tôn
+M1
+Rv1
+i1
+v1
+F0
+M2
+Rv2
+i2
+v2
+F1
+Fn
+Mn
+Rvn
+in
+vn
+Fn-1
+M0
+Mn+1
+Vn+1
+Fnén n
+Fnén2
+Fnén1
+𝑀𝑘−𝑀𝑐𝑘−𝑅𝑘
+𝑖𝑘
+(𝐹𝑘−𝐹𝑘−1) = 𝐽𝑘
+𝑑𝜔𝑘
+𝑑𝑡
+𝐹𝑘−1 = 𝑆. 𝐸. 𝑉𝑘−𝑉𝑘−1
+𝑉
+.
+1
+1 + 𝑠. 𝜏ℓ(𝑘−1)
+𝑑Δℓ𝑘−1
+𝑑𝑡
+= 𝑉𝑘−𝑉𝑘−1 = 𝜀𝑘−1𝑉𝑘(1 + 𝑑
+𝑑𝑡(ℓ𝑘−1
+𝑉𝑘
+)
+
+=== page 33 ===
+Tải của truyền động điện
+•Hệtruyền động cuộn –tở: Xeo giấy, cán tôn, cáp
+điện..
+M
+T
+v
+0
+d
+i
+D
+.
+2
+2
+.
+cqd
+dc
+D
+M
+T
+i
+V
+i
+D
+
+
+= 
+
+
+=
+
+. 2
+dc
+tt
+dg
+D
+M
+T
+M
+M
+= 
++
++
+
+=== page 34 ===
+Tải của truyền động điện
+•Hệtruyền động cuộn – tở: Mô men quán tính thay đổi
+0
+d
+b
+D
+𝐽𝛴= 𝐽𝑑𝑐+ 𝐽𝑖+ 1
+𝑖2 𝐽𝐺+ 1
+𝑖2 𝐽ℓ=J0+J𝐺
+𝐽0 = 𝐽𝑑𝑐+ 𝐽𝑖+ 1
+𝑖2 𝐽ℓ
+𝐽𝐺=
+𝜋. 𝑏. 𝜌
+16. 𝑔. 𝑖2 (𝐷4 −𝑑ℓ
+4)
+𝐴1 = 𝜋. b.𝜌
+16. 𝑔. 𝑖2
+𝐽𝛴= J0 + 𝐴1. (𝐷4−𝑑ℓ
+4)
+
+=== page 35 ===
+Tải của truyền động điện
+•Hệtruyền động cuộn –tở: Phương trình động lực học
+𝑀𝑑𝑐−𝑀𝑐= 𝐽∑
+𝑑𝜔𝑑𝑐
+𝑑𝑡
++ 𝜔𝑑𝑐
+2
+𝑑𝐽∑
+𝑑𝑡= 𝑀𝑑𝑔
+M
+T
+v
+0
+d
+i
+D
+𝜔𝑑𝑐= 2𝑉. 𝑖
+𝐷
+𝑑𝐽∑
+𝑑𝑡= 𝑑
+𝑑𝑡𝐴1(𝐷4 −𝑑ℓ
+4) = 4𝐴1𝐷3 𝑑𝐷
+𝑑𝑡
+𝑑𝜔𝑑𝑐
+𝑑𝑡
+= 2𝑖
+𝐷2 𝐷𝑑𝑉
+𝑑𝑡−𝑉𝑑𝐷
+𝑑𝑡
+
+=== page 36 ===
+Tải của truyền động điện
+•Truyền động cuộn: Đặc tính cơ
+M
+T
+v
+0
+d
+i
+D
+(1/ )s
+
+(
+)
+M Nm
+( )
+D m
+0
+d
+m
+D
+max
+
+min
+
+min
+M
+max
+M
+(
+)
+M Nm
+(1/ )s
+
+max
+c
+M
+min
+c
+M
+max
+
+min
+
+max
+D
+min
+D
+
+=== page 37 ===
+Địa chỉliên hệ
+Bùi Quốc Khánh 0913217539
+khanh.buiquoc@hust.edu.vn
+bqkhanh29@gmail.com
+Nguyễn Duy Đỉnh
+dinh.nguyenduy@hust.edu.vn
+
+=== page 38 ===
+CHÚC LỚP TIẾP THU ĐƯỢC 
+NHIỀU KIẾN THỨC VÀ 
+ĐẠT KẾT QUẢ CAO TRONG 
+HỌC TẬP

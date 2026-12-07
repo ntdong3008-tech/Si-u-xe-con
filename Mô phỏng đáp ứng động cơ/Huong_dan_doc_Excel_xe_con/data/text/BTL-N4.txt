@@ -1,0 +1,604 @@
+=== page 1 ===
+Thiết kế hệ truyền động 
+máy bơm nước sinh hoạt 
+tòa nhà 5 tầng
+GVHD: TS. Nguyễn Duy Đỉnh
+Nhóm SV: Nhóm 4
+Bùi Anh Dũng    
+Lê Văn Giáp
+Nguyễn Lê Hồng Khanh
+Phạm Minh Quang  
+Phạm Lê Kiên
+20202338
+20202362
+20202641
+20200495
+20202427
+
+=== page 2 ===
+2
+Nội dung
+1.
+Giới thiệu hệ thống bơm
+2.
+Yêu cầu công nghệ của bài toán
+3.
+Xây dựng yêu cầu truyền động
+4.
+Lựa chọn loại bơm
+5.
+Cấu trúc hệ truyền động
+6.
+Tính chọn động cơ truyền động
+7.
+Tính toán tham số từ nhãn động cơ
+8.
+Điều khiển ĐC KĐB theo FOC
+9.
+Mô phỏng kiểm chứng theo kịch bản làm việc
+10. Tài liệu tham khảo
+
+=== page 3 ===
+3
+1. Giới thiệu hệ thống bơm
+❖Bơm cánh dẫn: lưu lượng cao, áp suất thấp.
+•Bơm ly tâm.
+•Bơm hướng trục.
+❖ Bơm thể tích: lưu lượng thấp, áp suất cao.
+•Bơm piston.
+•Bơm bánh răng.
+•Bơm trục vít.
+Phân loại máy bơm
+
+=== page 4 ===
+4
+1. Giới thiệu hệ thống bơm
+Bơm ly tâm
+
+=== page 5 ===
+5
+1. Giới thiệu hệ thống bơm
+➢ Bơm nước trong hệ xử lý nước cấp và nước thải.
+➢ Tưới tiêu thủy lợi.
+➢ Hệ thống cứu hỏa.
+➢ Bơm nước nhà cao tầng.
+➢ Bơm nước giếng khoan.
+➢ Bơm nước sinh hoạt dân dụng.
+Ứng dụng của bơm ly tâm
+
+=== page 6 ===
+6
+1. Giới thiệu hệ thống bơm
+Cột áp tổng của máy bơm (total head)
+❖ Nhà sản xuất bơm chỉ cung cấp cột áp tổng: 
+𝐻𝑡= 𝐻𝑑−𝐻𝑠
+• 𝐻𝑡 là cột áp tổng (m).
+• 𝐻𝑑 là cột áp tính từ họng hút.
+• 𝐻𝑠 chênh lệch giữa mặt thoáng và vị trí đặt bơm. 𝐻𝑠> 0 nếu mặt 
+thoáng cao hơn vị trí đặt bơm. 
+❖Cột áp là độ cao tối đa mà bơm có thể đẩy nước lên (phụ thuộc vào 
+mức nước đầu vào).
+
+=== page 7 ===
+7
+1. Giới thiệu hệ thống bơm
+Là mối quan hệ giữa lưu lượng và cột áp tổng của máy bơm.
+Bơm ly tâm dễ 
+thay đổi lưu lượng 
+=> Có thể sử dụng 
+ở các hệ có nhu 
+cầu điều khiển lưu 
+lượng.
+Đường đặc tính của máy bơm
+
+=== page 8 ===
+8
+1. Giới thiệu hệ thống bơm
+❖ Trong đó:
+• n: tốc độ quay (rpm).
+• Q: lưu lượng (𝑚3/ℎ).
+• H: cột áp tổng (m).
+• P: công suất tiêu thụ 
+(kW).
+Ảnh hưởng của tốc độ bơm
+𝑄 ~ 𝑛
+𝐻 ~ 𝑛2
+𝑃 ~ 𝑛3
+
+=== page 9 ===
+9
+1. Giới thiệu hệ thống bơm
+Cột áp tĩnh
+Cột áp tổn thất
+Cột áp tổng
+Đường đặc tính của hệ thống bơm (tải của máy bơm)
+
+=== page 10 ===
+10
+1. Giới thiệu hệ thống bơm
+Điểm làm việc của hệ thống bơm
+Bơm cánh dẫn
+
+=== page 11 ===
+11
+2. Yêu cầu công nghệ của bài toán
+• Máy bơm đặt ở bể ngầm dưới hầm tầng 1, bơm nước lên 
+bể chứa ở tầng mái.
+• Chiều cao trung bình mỗi tầng: 4 m.
+• Dung tích bể chứa tầng mái: 200 𝒎𝟑.
+• Tự động bơm khi dung tích nước dưới 50%.
+• Tự động ngắt khi đầy bể.
+Hệ truyền động máy bơm nước sinh hoạt tòa nhà 5 tầng:
+
+=== page 12 ===
+12
+3. Xây dựng yêu cầu truyền động
+•
+Dải điều chỉnh tốc độ: trong vùng tốc độ cơ bản.
+•
+Dải điều chỉnh mô men: dưới mô men định mức.
+•
+Độ chính xác điều chỉnh: Không yêu cầu cao.
+•
+Khởi động: Mô men khởi động không cần lớn, không yêu cầu 
+khởi động nhanh.
+•
+Dừng hãm: Dừng hãm trơn tru, nhằm tránh hiện tượng búa nước.
+•
+Đảo chiều: Không có nhu cầu.
+•
+Điều chỉnh tốc độ: Ổn định tốc độ tại tốc độ định mức khi máy 
+bơm hoạt động.
+
+=== page 13 ===
+13
+4. Lựa chọn loại bơm – loại động cơ truyền động
+Đặc tính cơ của tải bơm quạt
+Tải của động cơ bơm là loại tải bơm quạt
+𝑇𝐿= 𝑠𝑖𝑔𝑛𝜔∗
+𝑇0 + 𝑇𝑁−𝑇0 ∗
+𝜔
+𝜔𝑁
+2
+Trong đó:
+𝑇𝐿𝑁. 𝑚: Mô men của tải bơm quạt
+𝑇0 𝑁. 𝑚: Mô men do ma sát tĩnh
+𝑇𝑁𝑁. 𝑚: Mô men tại tốc độ lớn nhất 
+của tải
+𝜔𝑟𝑎𝑑/𝑠: Tốc độ của tải
+𝜔𝑁𝑟𝑎𝑑/𝑠: Tốc độ lớn nhất của tải
+𝑠𝑖𝑔𝑛𝜔= ቐ
+1 
+𝑛ế𝑢 𝜔> 0
+0 
+𝑛ế𝑢 𝜔= 0
+−1 𝑛ế𝑢 𝜔< 0
+
+=== page 14 ===
+14
+Lựa chọn bơm ly tâm.
+Bơm ly tâm thường sử dụng ĐC KĐB 1 pha hoặc 3 pha.
+Đặc tính cơ của ĐC KĐB 3 pha
+⇒ Phù hợp với 
+tải bơm quạt
+4. Lựa chọn loại bơm – loại động cơ truyền động
+
+=== page 15 ===
+15
+5. Cấu trúc hệ truyền động
+Cấu trúc mạch lực
+
+=== page 16 ===
+16
+5. Cấu trúc hệ truyền động
+MathWorks, Field-Oriented Control (FOC)
+https://www.mathworks.com/help/mcb/gs/implement-motor-speed-control-by-using-field-oriented-control-foc.html
+Cấu trúc FOC cho ĐC KĐB
+
+=== page 17 ===
+17
+6. Tính chọn công suất máy bơm
+Tính toán công suất bơm:
+𝑃=
+𝑄𝜌𝑔𝐻
+3,6 ∗106 ∗1,5 = 40 ∗1000 ∗9,8 ∗25
+3,6 ∗106
+∗1,5 = 4,08 (𝑘𝑊)
+Trong đó:
+• Q: lưu lượng
+𝑚3
+ℎ
+.
+• g: gia tốc trọng trường
+𝑚
+𝑠2 .
+• 𝜌 : khối lượng riêng chất lỏng
+𝑘𝑔
+𝑚3 .
+• H: cột áp tổng 𝑚.
+𝐻= 𝐻𝑠𝑡𝑎𝑡𝑖𝑐+ 𝐻𝑓𝑟𝑖𝑐𝑡𝑖𝑜𝑛= 5 ∗4 + 5 = 25 𝑚
+• 1,5 là hệ số dự trữ.
+Nguyễn Mạnh Linh, Bài giảng Trang bị điện trạm bơm
+
+=== page 18 ===
+18
+6. Tính chọn công suất máy bơm
+Tính toán công suất bơm:
+𝑃= 4,08 (𝑘𝑊)
+⇒ Chọn máy bơm Pentax 
+CM40-160A
+CÔNG TY CỔ PHẦN MÁY VÀ THIẾT BỊ LẠC HỒNG, Máy bơm nước Pentax CM40-160A
+https://lachongcorp.vn/may-bom-nuoc-pentax-cm40-
+160a/?fbclid=IwAR2J4TErX5u9FiXpTke13JYWp6wpkH7F5MQNfH1VTithGlXTR3VZ8VOigac
+
+=== page 19 ===
+19
+7. Tính toán các tham số từ nhãn động cơ và kiểm nghiệm bằng mô phỏng
+Các tham số đã biết từ nhãn động cơ
+Công suất danh định: 
+𝑃𝑁= 4 𝑘𝑊
+Điện áp danh định (dây):
+𝑈𝑁= 380 𝑉
+Dòng danh định (dây): 
+𝐼𝑁= 8,8 𝐴
+Tần số danh định: 
+𝑓𝑁= 50 𝐻𝑧
+Tốc độ quay danh định của rotor: 𝑛𝑁= 2900 𝑟𝑝𝑚 
+⇒ Số đôi cực: 𝑧𝑝= 1
+Hệ số công suất danh định: 𝑐𝑜𝑠𝜑= 0,85
+
+=== page 20 ===
+20
+Quy đổi mô men, mô men quán tính về đầu trục động cơ
+❖Tại điểm làm việc định mức, mô men tải quy đổi về đầu trục động cơ:
+𝑇𝐿=
+𝑃
+𝜋
+30 𝑛𝑁
+= 13,17 𝑁∗𝑚
+❖Quy đổi mô men quán tính về đầu trục động cơ:
+𝐽= 𝐽𝑝+ 𝐽𝑚= 0,0136 𝑘𝑔∗𝑚2
+Trong đó:
+• 𝐽𝑝= 1,5 ∗107 ∗
+𝑃
+1000∗𝑛𝑁
+3
+0,9556
+ là mô men quán tính của cánh dẫn
+• 𝐽𝑚= 118 ∗
+𝑃
+1000∗𝑛𝑁
+1,48
+là mô men quán tính của động cơ bơm
+• 𝑃 là công suất máy bơm 𝑊
+• 𝑛𝑁 là tốc độ của máy bơm tại điểm làm việc định mức 𝑟𝑝𝑚
+Neutrium, ESTIMATION OF PUMP MOMENT OF INERTIA
+https://neutrium.net/equipment/estimation-of-pump-moment-of-inertia/
+7. Tính toán các tham số từ nhãn động cơ và kiểm nghiệm bằng mô phỏng
+
+=== page 21 ===
+21
+Tính gần đúng các tham số chưa biết cho chế độ danh định
+Sơ đồ thay thế một pha của ĐC KĐB 
+ở chế độ xác lập
+Module dòng tạo từ thông: መ𝐼𝑠𝑑𝑁≈
+2𝐼𝑁
+1 −𝑐𝑜𝑠𝜑= 4,82 𝐴
+Module dòng tạo momen quay: መ𝐼𝑠𝑞𝑁≈
+2𝐼𝑁
+2 −መ𝐼𝑠𝑑𝑁
+2
+= 11,47 𝐴
+Tần số rotor (tần số trượt): 𝜔𝑟𝑁= 2𝜋𝑓𝑁−
+𝑧𝑝𝑛𝑁
+60
+=
+10,47 𝑟𝑎𝑑/𝑠
+Hằng số thời gian rotor: 𝑇𝑟=
+መ𝐼𝑠𝑞𝑁
+𝜔𝑟𝑁መ𝐼𝑠𝑑𝑁= 0,227 𝑠
+Điện kháng tản stator, rotor: 𝑋𝑠𝜎≈𝑋𝑟𝜎≈൬
+൰
+𝑠𝑖𝑛𝜑−
+𝑐𝑜𝑠𝜑
+መ𝐼𝑠𝑑𝑁
+መ𝐼𝑠𝑞𝑁
+𝑈𝑁
+3𝐼𝑁= 4,231 Ω ⇒ 𝐿𝑠𝜎≈𝐿𝑟𝜎=
+𝑋𝑠𝜎
+2𝜋𝑓𝑁= 0,0135 𝐻
+Điện kháng chính: 𝑋𝑚=
+2
+3
+𝑈𝑁
+መ𝐼𝑠𝑑𝑁−𝑋𝑠𝜎= 60,14 Ω ⇒ 𝐿𝑚=
+𝑋𝑚
+2𝜋𝑓𝑁= 0,1914 𝐻
+Điện trở stator, rotor: 𝑅𝑠≈𝑅𝑟≈
+𝜔𝑟𝑁
+2𝜋𝑓𝑁
+መ𝐼𝑠𝑑𝑁
+መ𝐼𝑠𝑞𝑁𝑋𝑚= 0,842 Ω
+Hệ số tản toàn phần: 𝜎≈
+𝑋𝑠𝜎
+𝑋𝑚= 0,0704
+Hằng số thời gian stator: 𝑇𝑠≈
+𝑋𝑚
+2𝜋𝑓𝑁𝑅𝑠= 0,227 𝑠
+7. Tính toán các tham số từ nhãn động cơ và kiểm nghiệm bằng mô phỏng
+Nguyễn Phùng Quang – Andreas Dittrich, Truyền động điện thông minh
+
+=== page 22 ===
+22
+Kiểm nghiệm các tham số của động cơ nhờ mô phỏng
+Mô phỏng ĐC KĐB
+7. Tính toán các tham số từ nhãn động cơ và kiểm nghiệm bằng mô phỏng
+
+=== page 23 ===
+23
+Kiểm nghiệm các tham số của động cơ nhờ mô phỏng
+Kết quả mô phỏng ĐC KĐB
+Khởi động trực tiếp 
+động cơ (không tải), 
+sau đó tăng lên tải 
+định mức.
+Mô men khởi động bị 
+dao động.
+7. Tính toán các tham số từ nhãn động cơ và kiểm nghiệm bằng mô phỏng
+
+=== page 24 ===
+24
+Kiểm nghiệm các tham số của động cơ nhờ mô phỏng
+Tại điểm làm việc với 
+tải định mức:
+•
+Tốc độ động cơ 
+đạt 2904,5 rpm 
+(trên nhãn là 2900 
+rpm) ⇒ Sai số: 
+0,16 %
+•
+Biên độ của dòng 
+stator đạt 11,8 A 
+(trên nhãn là 
+8,8 2 = 12,4 A) ⇒ 
+Sai số: - 4,8 %
+Kết quả mô phỏng ĐC KĐB (zoom tại điểm làm việc với tải định mức)
+7. Tính toán các tham số từ nhãn động cơ và kiểm nghiệm bằng mô phỏng
+
+=== page 25 ===
+25
+8. Điều khiển ĐC KĐB theo FOC
+Tham khảo file demo AC3 của Matlab/Simulink
+Mô phỏng điều khiển ĐC KĐB theo FOC
+
+=== page 26 ===
+26
+8. Điều khiển ĐC KĐB theo FOC
+Kết quả mô phỏng điều khiển ĐC KĐB theo FOC
+•
+0 ÷ 0,9 s: Lượng 
+đặt tốc độ là định 
+mức (2900 rpm).
+•
+0,9 ÷ 1,3 s: Lượng 
+đặt tốc độ là 2000 
+rpm.
+•
+Tại 0,6 s: Tăng từ 
+không tải lên tải 
+định mức.
+•
+Tốc độ bám theo 
+lượng đặt.
+•
+Quá trình khởi 
+động mô men 
+không bị dao động 
+nữa.
+
+=== page 27 ===
+27
+8. Điều khiển ĐC KĐB theo FOC
+Kết quả mô phỏng điều khiển ĐC KĐB theo FOC (zoom tại điểm làm việc định mức)
+•
+Dòng điện dây 
+tương đối sine
+•
+Tốc độ bám tốc 
+độ đặt
+•
+Độ đập mạch 
+mô men chấp 
+nhận được (tối 
+đa là 1,5 N*m ~ 
+11 %)
+
+=== page 28 ===
+28
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Bài toán:
+Tự động bơm khi thể tích nước trong bể dưới 100 𝑚3. Bơm cho tới khi thể 
+tích nước đạt 103 𝑚3.
+Kịch bản:
+Ban đầu bể chứa 101 𝑚3 nước. Trong 5,1 s đầu tiên, người dùng sử dụng 
+nước với lưu lượng 0,2 𝑚3/𝑠. Tức là thể tích nước còn lại là 101 – 5,1*0,2 
+= 99,98 𝑚3 < 100 𝑚3. Tại thời điểm 20 s, có tín hiệu cho phép hệ thống 
+bơm làm việc.
+Mô phỏng kiểm chứng theo kịch bản làm việc
+
+=== page 29 ===
+29
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+𝑉, 𝜌
+𝐹𝑖, 𝜌
+𝐹𝑜, 𝜌
+Mô hình bể chứa nước
+❖Trong đó:
+• 𝜌𝑘𝑔/𝑚3 : khối lượng riêng của nước
+• 𝐹𝑖, 𝐹𝑜𝑚3/𝑠: lưu lượng thể tích vào, ra
+• 𝑉𝑚3 : thể tích nước trong bể
+❖Phương trình cân bằng:
+𝑑𝜌𝑉
+𝑑𝑡
+= 𝜌𝐹𝑖−𝜌𝐹𝑜
+⇔𝑑𝑉
+𝑑𝑡= 𝐹𝑖−𝐹𝑜
+⇒𝑉= 𝑉𝑡0 + න𝐹𝑖−𝐹𝑜𝑑𝑡
+Mô hình quá trình thể tích nước trong bể
+
+=== page 30 ===
+30
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Mô hình quá trình thể tích nước trong bể
+Từ tốc độ bơm 𝜔𝑚 tới lưu lượng thể tích vào bể 𝐹𝑖:
+𝐹𝑖𝑠
+𝜔𝑚𝑠= 𝐾∗
+1
+1 + 𝜏1𝑠∗𝑒−𝜏2𝑠
+Trong đó:
+•
+𝐾=
+𝐹𝑖𝑁
+𝜔𝑚𝑁=
+700/1000/60
+2900/ 30/𝜋
+𝑚3/𝑟𝑎𝑑
+•
+𝜏1, 𝜏2 𝑠: hằng số thời gian quán tính, trễ
+
+=== page 31 ===
+31
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Cấu trúc điều khiển động cơ và điều khiển bơm thể tích
+
+=== page 32 ===
+32
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Mô phỏng tải bơm quạt
+𝑇𝐿= 𝑠𝑖𝑔𝑛𝜔∗
+𝑇0 + 𝑇𝑁−𝑇0 ∗
+𝜔
+𝜔𝑁
+2
+Đặc tính cơ của tải bơm quạt
+Mô phỏng tải bơm quạt
+
+=== page 33 ===
+33
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Cấu trúc điều khiển mạch vòng thể tích bơm
+Mạch vòng thể tích bơm
+
+=== page 34 ===
+34
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Kết quả mô phỏng kiểm chứng theo kịch bản làm việc
+Bài toán:
+Tự động bơm khi thể tích 
+nước trong bể dưới 100 
+𝑚3. Bơm cho tới khi thể 
+tích nước đạt 103 𝑚3.
+Kịch bản:
+Ban đầu bể chứa 101 𝑚3 
+nước. Trong 5,1 s đầu 
+tiên, người dùng sử dụng 
+nước với lưu lượng 0,2 
+𝑚3/𝑠. Tức là thể tích 
+nước còn lại là 101 – 
+5,1*0,2 = 99,98 𝑚3 < 
+100 𝑚3. Tại thời điểm 20 
+s, có tín hiệu cho phép hệ 
+thống bơm làm việc.
+
+=== page 35 ===
+35
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Kết quả mô phỏng kiểm chứng theo kịch bản làm việc
+
+=== page 36 ===
+36
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Kết quả mô phỏng kiểm chứng theo kịch bản làm việc (zoom tại 0 ÷ 25 s)
+
+=== page 37 ===
+37
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Kết quả mô phỏng kiểm chứng theo kịch bản làm việc (zoom tại 0 ÷ 25 s)
+
+=== page 38 ===
+38
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Kết quả mô phỏng kiểm chứng theo kịch bản làm việc (zoom tại 15 ÷ 55 s)
+Tại thời điểm 
+20s, có tín 
+hiệu cho phép 
+hệ thống bơm 
+làm việc, nước 
+được tự động 
+bơm, động cơ 
+bơm bắt đầu 
+khởi động.
+
+=== page 39 ===
+39
+9. Mô phỏng kiểm chứng theo kịch bản làm việc
+Kết quả mô phỏng kiểm chứng theo kịch bản làm việc (zoom tại 280 ÷ 315 s)
+Tại thời 
+điểm 283,2 
+s, thể tích 
+nước gần 
+đạt tới giá trị 
+mong muốn, 
+động cơ 
+bơm bắt đầu 
+dừng.
+
+=== page 40 ===
+40
+10. Tài liệu tham khảo
+[1]. Nguyễn Mạnh Linh, Bài giảng Trang bị điện trạm bơm
+[2]. Nguyễn Mạnh Linh, Bài giảng Truyền động điện
+[3]. Nguyễn Duy Đỉnh, Bài giảng Truyền động điện
+[4]. Nguyễn Phùng Quang – Andreas Dittrich, Truyền động điện thông minh
+[5]. MathWorks, Field-Oriented Control (FOC)
+https://www.mathworks.com/help/mcb/gs/implement-motor-speed-control-
+by-using-field-oriented-control-foc.html
+[6]. CÔNG TY CỔ PHẦN MÁY VÀ THIẾT BỊ LẠC HỒNG, Máy bơm nước Pentax 
+CM40-160A
+https://lachongcorp.vn/may-bom-nuoc-pentax-cm40-
+160a/?fbclid=IwAR2J4TErX5u9FiXpTke13JYWp6wpkH7F5MQNfH1VTithGl
+XTR3VZ8VOigac
+[7]. Neutrium, ESTIMATION OF PUMP MOMENT OF INERTIA
+https://neutrium.net/equipment/estimation-of-pump-moment-of-inertia/
+[8]. MathWorks, AC3 - Field-Oriented Control Induction Motor Drive
+[9]. Hoàng Minh Sơn, Cơ sở hệ thống điều khiển quá trình
+
+=== page 41 ===
+41
+THANK YOU !
+
+=== page 42 ===
+42
+Cấu tạo của bơm ly tâm
+The Engineering Mindset, How do centrifugal pumps work?
+https://www.youtube.com/watch?v=5ZyhTNB3vYU&list=PLzxakKsuhMdqbaFMtnkrUcvziUDHIXLP2&index=1
+
+=== page 43 ===
+43
+Cấu tạo của bơm ly tâm
+The Engineering Mindset, How do centrifugal pumps work?
+https://www.youtube.com/watch?v=5ZyhTNB3vYU&list=PLzxakKsuhMdqbaFMtnkrUcvziUDHIXLP2&index=1
+
+=== page 44 ===
+44
+Đo dòng điện
+Nguyễn Mạnh Linh, Đo lường trong hệ truyền động
+Cảm biến hiệu ứng từ trường Hall
+
+=== page 45 ===
+45
+Đo thể tích
+Cảm biến siêu âm
+CÔNG TY TNHH KỸ THUẬT TỰ ĐỘNG HƯNG PHÁT, Sensor siêu âm đo mức chất lỏng có hiển thị ULM-70
+https://cambiendo.vn/product/sensor-sieu-am-do-muc-chat-long/

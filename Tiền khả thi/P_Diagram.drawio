@@ -1,0 +1,55 @@
+<mxfile host="Electron">
+  <diagram id="diag_pdiagram" name="P-Diagram">
+    <mxGraphModel dx="710" dy="437" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_sys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;spacingTop=10;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;HỆ THỐNG TRUYỀN ĐỘNG XE CON CẦU TRỤC&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;ul&gt;&lt;li&gt;CẦU TRỤC (FOC + Encoder)&lt;/li&gt;&lt;li&gt;Bộ tạo quỹ đạo (a, ρ)&lt;/li&gt;&lt;li&gt;Biến tần VFD (FOC)&lt;/li&gt;&lt;li&gt;Mạch vòng PI tốc độ&lt;/li&gt;&lt;li&gt;Mạch vòng PI dòng id, iq&lt;/li&gt;&lt;li&gt;Motor KĐB 3 pha&lt;/li&gt;&lt;li&gt;Hộp giảm tốc i ≈ 100&lt;/li&gt;&lt;li&gt;Cụm bánh xe d = 0.25m&lt;/li&gt;&lt;li&gt;Encoder phản hồi ω&lt;/li&gt;&lt;li&gt;Cảm biến dòng ia, ib&lt;/li&gt;&lt;li&gt;Logic bảo vệ &amp;amp; Limit switch&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="300" x="300" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p_noise" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;spacingTop=10;spacingLeft=20;spacingRight=20;" value="&lt;b&gt;YẾU TỐ NHIỄU (NOISE)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;div style=&quot;text-align: left;&quot;&gt;N1. Tải thay đổi 0 ÷ 12,222 kg&lt;br&gt;N2. Hệ số ma sát ray thay đổi (μ = 0.15 ÷ 0.25)&lt;br&gt;N3. Điện áp lưới dao động ±10%&lt;br&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="400" x="250" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p_control" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;spacingTop=10;spacingLeft=20;spacingRight=20;" value="&lt;b&gt;ĐIỀU KHIỂN&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;div style=&quot;text-align: left;&quot;&gt;C1. Hệ số PI tốc độ: Kp_ω, Ki_ω&lt;br&gt;C2. Hệ số PI dòng: Kp_i, Ki_i&lt;br&gt;C3. Profile quỹ đạo: giá trị a, ρ đặt&lt;br&gt;C4. Tỷ số truyền hộp giảm tốc i&lt;br&gt;C5. Công suất điện trở hãm R_h&lt;br&gt;C6. Ngưỡng bảo vệ: I_max, U_max, T_max&lt;br&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="400" x="250" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="p_sig_box" parent="1" style="shape=rect;dashed=1;fillColor=none;strokeColor=#666666;align=center;verticalAlign=top;spacingTop=10;" value="TÍN HIỆU VÀO " vertex="1">
+          <mxGeometry height="220" width="220" x="20" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p_s1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;align=left;" value="S1. Lệnh vận tốc đặt v_ref&lt;br&gt;(0 ÷ 0.12 m/s)" vertex="1">
+          <mxGeometry height="40" width="200" x="30" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="p_s2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;align=left;" value="S2. Lệnh chiều di chuyển&lt;br&gt;(Tiến / Lùi)" vertex="1">
+          <mxGeometry height="40" width="200" x="30" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p_s4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;align=left;" value="S3. Nguồn điện&lt;br&gt;3 pha 380V/50Hz" vertex="1">
+          <mxGeometry height="40" width="200" x="30" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p_ctq_box" parent="1" style="shape=rect;dashed=1;fillColor=none;strokeColor=#666666;align=center;verticalAlign=top;spacingTop=10;" value="ĐẦU RA " vertex="1">
+          <mxGeometry height="190" width="220" x="660" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p_c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;align=left;" value="CTQ-1: Gia tốc&lt;br&gt;a ≤ 0.5 m/s²" vertex="1">
+          <mxGeometry height="40" width="200" x="670" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="p_c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;align=left;" value="CTQ-2: Độ giật&lt;br&gt;ρ ≤ 2 m/s³" vertex="1">
+          <mxGeometry height="40" width="200" x="670" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="pe1" edge="1" parent="1" source="p_noise" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="p_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" edge="1" parent="1" source="p_control" style="endArrow=classic;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="p_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe3" edge="1" parent="1" source="p_sig_box" style="endArrow=classic;html=1;exitX=1.009;exitY=0.726;entryX=0;entryY=0.5;strokeWidth=2;exitDx=0;exitDy=0;exitPerimeter=0;" target="p_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe4" edge="1" parent="1" source="p_sys" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=-0.004;entryY=0.842;strokeWidth=2;entryDx=0;entryDy=0;entryPerimeter=0;" target="p_ctq_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rT49FVngLrqp8m9U83ZH-1" edge="1" parent="1" source="p_ctq_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p_ctq_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

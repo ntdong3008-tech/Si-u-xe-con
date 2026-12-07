@@ -1,0 +1,49 @@
+% Ảnh hưởng của gia tốc đặt a* tới M_max, M_K,yc và cỡ động cơ (Chon_DC mục B)
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.92\textwidth, height=6.5cm,
+    xmin=0.04, xmax=0.48, ymin=0, ymax=13.5,
+    xtick={0.06, 0.10, 0.20, 0.30, 0.45},
+    xticklabels={$0.06$, $0.10$, $0.20$, $0.30$, $0.45$},
+    ytick={0, 2, 4, 6, 8, 10, 12},
+    xlabel={Gia tốc đặt $a^*\ (\text{m/s}^2)$ \quad (với $\rho^* = 4 a^*$)},
+    ylabel={Mô-men ($\text{N}\cdot\text{m}$)},
+    xlabel style={font=\small}, ylabel style={font=\small},
+    xticklabel style={font=\footnotesize}, yticklabel style={font=\footnotesize},
+    grid=major, grid style={dotted, gray!45},
+    axis lines=left,
+    legend pos=north west,
+    legend style={font=\footnotesize, draw=gray!50, fill=white}
+  ]
+    % M_K,yc = 1.2 * M_max
+    \addplot[very thick, cxlred, mark=*] coordinates {
+      (0.06, 3.538) (0.10, 4.397) (0.20, 6.545) (0.30, 8.693) (0.45, 11.916)
+    };
+    \addlegendentry{$M_{K,\text{yc}} = 1.2\,M_{\max}$}
+
+    % M_max
+    \addplot[very thick, hustblue, mark=square*] coordinates {
+      (0.06, 2.948) (0.10, 3.664) (0.20, 5.454) (0.30, 7.245) (0.45, 9.930)
+    };
+    \addlegendentry{$M_{\max} = M_c + M_{\text{đg}}$}
+
+    % Các đường ngưỡng M_K(-10%) của 4 ứng viên
+    \addplot[dashed, gray!80, domain=0.04:0.48] {3.107};
+    \node[font=\scriptsize, gray!80!black, anchor=south east] at (axis cs:0.47, 3.12) {DRN71MS4 ($3.11\text{ N}\cdot\text{m}$)};
+
+    \addplot[dashed, ttgreen, thick, domain=0.04:0.48] {5.117};
+    \node[font=\scriptsize\bfseries, ttgreen, anchor=south east] at (axis cs:0.47, 5.15) {DRN71M4 ($5.12\text{ N}\cdot\text{m}$)};
+
+    \addplot[dashed, hustteal, domain=0.04:0.48] {8.272};
+    \node[font=\scriptsize, hustteal, anchor=south] at (axis cs:0.17, 8.32) {DRN80MK4 ($8.27\text{ N}\cdot\text{m}$)};
+
+    \addplot[dashed, srorange, domain=0.04:0.48] {12.303};
+    \node[font=\scriptsize, srorange, anchor=south east] at (axis cs:0.47, 12.33) {DRN80M4 ($12.30\text{ N}\cdot\text{m}$)};
+
+    % Điểm thiết kế a* = 0.10
+    \draw[dotted, thick, ttgreen] (axis cs:0.10, 0) -- (axis cs:0.10, 4.397);
+    \node[font=\scriptsize\bfseries, ttgreen, right, align=left] at (axis cs:0.105, 1.5) {Thiết kế: $a^* = 0.10$\\$\Rightarrow$ chọn DRN71M4};
+  \end{axis}
+\end{tikzpicture}
+\end{center}

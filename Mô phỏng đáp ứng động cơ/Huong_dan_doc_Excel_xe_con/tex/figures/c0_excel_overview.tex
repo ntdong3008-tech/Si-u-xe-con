@@ -1,0 +1,24 @@
+% Hình C0.5: Tổng quan luồng tính 8 sheet trong file Excel
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  sh/.style={draw=hustblue, thick, fill=hustblue!6, rounded corners=3pt, minimum width=2.45cm, minimum height=1.15cm, align=center, inner sep=4pt}
+]
+  \node[sh, draw=gdgray, fill=gdgray!10] (info) at (0, 2.0) {\textbf{1. Info}\\Quy ước nguồn\\và thứ tự đọc};
+  \node[sh] (pa) at (3.2, 2.0) {\textbf{2. Params}\\Đề bài \texttt{[A]}, giả\\định \texttt{[C]}, tính \texttt{[B]}};
+  \node[sh, draw=hustteal, fill=hustteal!8] (pt) at (6.5, 2.0) {\textbf{3. Phu\_tai}\\Lực cản, bánh xe,\\S-curve, S3, $P_{N,yc}$};
+  \node[sh] (ca) at (9.8, 2.0) {\textbf{4. Catalogue}\\Số liệu 4 ĐC,\\biến tần, R87, $R_h$};
+
+  \node[sh, draw=srorange, fill=srorange!8] (cd) at (9.8, 0) {\textbf{5. Chon\_DC}\\So 4 ĐC $\to$ chọn\\DRN71M4 (\texttt{sel=2})};
+  \node[sh, draw=hustteal, fill=hustteal!8] (ts) at (6.5, 0) {\textbf{6. Tham\_so\_DC}\\14 CT + Solver\\+ kiểm chứng mạch T};
+  \node[sh] (tb) at (3.2, 0) {\textbf{7. Thiet\_bi}\\ACS380, $R_h$, phanh\\BE1, R87, cầu chì};
+  \node[sh, draw=ttgreen, fill=ttgreen!10] (kt) at (0, 0) {\textbf{8. Kiem\_tra}\\19 tiêu chí KT\\(19/19 ĐẠT)};
+
+  \draw[->, thick, hustblue] (info) -- (pa);
+  \draw[->, thick, hustblue] (pa) -- (pt);
+  \draw[->, thick, hustblue] (pt) -- (ca);
+  \draw[->, thick, hustblue] (ca) -- (cd);
+  \draw[->, thick, hustblue] (cd) -- (ts);
+  \draw[->, thick, hustblue] (ts) -- (tb);
+  \draw[->, thick, hustblue] (tb) -- (kt);
+\end{tikzpicture}

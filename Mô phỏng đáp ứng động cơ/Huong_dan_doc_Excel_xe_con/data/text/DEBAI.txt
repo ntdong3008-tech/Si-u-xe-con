@@ -1,0 +1,452 @@
+=== page 1 ===
+Đề 0~9 
+Thiết kế hệ truyền động cơ cấu xe con cầu trục với thông số như sau: 
+- 
+Tải trọng định mức  
+ 
+ 
+: 1x,xxx kg 
+- 
+Khối lượng cơ cấu nâng hạ  
+ 
+: 2xx kg 
+- 
+Chiều cao nâng 
+ 
+ 
+ 
+: h = 1x m 
+- 
+Tốc độ tối đa  
+ 
+ 
+ 
+: v = 0.1x m/s 
+- 
+Gia tốc cực đại 
+ 
+ 
+ 
+: a ≤ 0.5 m/s2 
+- 
+Độ giật cực đại 
+ 
+ 
+ 
+: 𝜌 ≤ 2 m/s3 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 2 ===
+Đề 10~19 
+Thiết kế hệ truyền động xe máy điện với thông số như sau: 
+- 
+Tải trọng định mức  
+ 
+: 1xx kg 
+- 
+Tự trọng của xe (gồm pin)  
+: 1xx kg 
+- 
+Tốc độ tối đa  
+ 
+ 
+: 1x0 km/h 
+- 
+Thời gian tăng tốc lên 60 km/h 
+: 30 - x giây 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 3 ===
+Đề 20~29 
+Thiết kế hệ truyền động xe ô tô điện một động cơ với thông số như sau: 
+- 
+Tải trọng định mức  
+ 
+: 5xx kg 
+- 
+Tự trọng của xe (gồm pin)  
+: 1xxx kg 
+- 
+Tốc độ tối đa  
+ 
+ 
+: 1x0 km/h 
+- 
+Thời gian tăng tốc lên 60 km/h 
+: 30 - x giây 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 4 ===
+Đề 30~39 
+Thiết kế hệ truyền động cân băng định lượng với thông số như sau: 
+- 
+Khối lượng vật liệu trên băng tĩnh đo được trên Load cell 
+: 2x kg/m 
+- 
+Khối lượng riêng của băng trên mét dài  
+ 
+ 
+: 𝛿 = 2.x kg/m 
+- 
+Tốc độ tối đa  
+ 
+ 
+ 
+ 
+ 
+ 
+: v = 1.x m/s 
+- 
+Góc ôm lớn nhất khi băng chưa chạy 
+ 
+ 
+ 
+: 𝜑 = 130o 
+- 
+Lực căng ban đầu 
+ 
+ 
+ 
+ 
+ 
+ 
+: T0 = 100 N 
+- 
+Hệ số ma sát trượt  
+ 
+ 
+ 
+ 
+ 
+: f = 0.6x 
+- 
+Chiều dài cân của băng 
+ 
+ 
+ 
+ 
+ 
+: L = 1.x m 
+- 
+Đường kính puli 
+ 
+ 
+ 
+ 
+ 
+ 
+: d = 0.8x m 
+- 
+Dải điều chỉnh 
+ 
+ 
+ 
+ 
+ 
+ 
+: 4:1 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 5 ===
+Đề 40~49 
+Thiết kế hệ truyền động cơ cấu nâng hạ cầu trục với thông số như sau: 
+- 
+Tải trọng định mức  
+ 
+ 
+: 1x,xxx kg 
+- 
+Trọng lượng bộ phận mang tải 
+ 
+: 2xx kg 
+- 
+Chiều cao nâng 
+ 
+ 
+ 
+: h = 1x m 
+- 
+Tốc độ nâng tải 
+ 
+ 
+ 
+: v = 0.2x m/s 
+- 
+Gia tốc cực đại 
+ 
+ 
+ 
+: a ≤ 0.5 m/s2 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 6 ===
+Đề 50~59 
+Thiết kế hệ truyền động máy bơm nước sinh hoạt tòa nhà 5 tầng với thông số như sau: 
+- 
+Máy bơm đặt ở bể ngầm dưới hầm tầng 1, bơm nước lên bể chứa ở tầng mái 
+- 
+Chiều cao trung bình mỗi tầng 
+ 
+: 4 m 
+- 
+Dung tích bể chứa tầng mái 
+ 
+: 2xx m3 
+- 
+Tự động bơm khi dung tích nước dưới 50% 
+- 
+Tự động ngắt khi đầy bể 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 7 ===
+Đề 60~69 
+Thiết kế hệ truyền động thang máy chở hàng với thông số như sau: 
+- 
+Tải trọng định mức  
+: 1xxx kg 
+- 
+Khối lượng cabin 
+ 
+: 4xx kg 
+- 
+Tốc độ buồng thang  
+: 0.5x m/s 
+- 
+Chiều cao tầng 
+ 
+: 4m 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 8 ===
+Đề 70~79 
+Thiết kế hệ truyền động thang máy với thông số như sau: 
+- 
+Tải trọng định mức  
+: 7xx kg 
+- 
+Khối lượng cabin 
+ 
+: 4xx kg 
+- 
+Tốc độ buồng thang  
+: 1.xx m/s 
+- 
+Chiều cao tầng 
+ 
+: 4m 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.
+
+=== page 9 ===
+Đề 80~89 
+Thiết kế hệ truyền động máy bơm nước sinh hoạt tăng áp tòa nhà với thông số như sau: 
+- 
+Máy bơm đặt ở bể chứa ngầm dưới tầng hầm 
+- 
+Chiều cao trung bình mỗi tầng 
+ 
+: 4 m 
+- 
+Số tầng 
+ 
+ 
+ 
+ 
+: 30 
+- 
+Lưu lượng tối đa 
+ 
+ 
+ 
+: 2xx m3/h 
+- 
+Tự động tắt mở khi có nguồn nước chảy qua 
+Yêu cầu: 
+- 
+Mô tả nguyên lý, công nghệ 
+- 
+Xây dựng yêu cầu truyền động, cấu trúc hệ truyền động 
+- 
+Tính chọn công suất động cơ 
+- 
+Thiết kế các mạch vòng điều chỉnh 
+- 
+Thiết kế logic hoạt động của hệ thống 
+- 
+Mô phỏng kiểm chứng theo ít nhất một kịch bản làm việc 
+Ghi chú: x = hàng đơn vị của số thứ tự trong danh sách lớp 
+Yêu cầu bổ sung: 
+- 
+Sinh viên thực hiện thiết kế và soạn Slide dạng PowerPoint  
+- 
+Sinh viên trình bày về thiết kế của mình từ tuần 10 đến tuần 16 để lấy điểm thi giữa kỳ, 
+- 
+Sinh viên soạn báo cáo chi tiết thiết kế của mình theo định dạng báo cáo đồ án môn học 
+rồi mang theo báo cáo đồ án đến phòng thi và nộp lại để làm căn cứ đánh giá cuối kỳ.

@@ -1,0 +1,388 @@
+=== slide 1 ===
+EE4332 Design of Electrical  Drive System
+Dr. Duy-Dinh Nguyen
+FAE, School of EEE
+
+=== slide 2 ===
+General introduction
+Study types:
+Assessments:
+Midterm examination: 		writing  40%
+Final examination: 		writing  60%
+Lectures (online/offline)
+Self-study
+Assignment
+Research groups
+Experiments
+Q&A
+4/1/2022
+2
+[NOTES] Examination waiver  submit a report instead
+Excellent simulation/experimental results
+Prized at the Student Research Competition
+Co-authoring in a scientific paper (journal/conference)
+
+=== slide 3 ===
+General introduction
+Contents (Nội dung chính):			        16 wks
+General introduction and definition			2 wk
+(Những vấn đề chung và khái niệm)
+Drive system for Elevators					4 wks
+(Truyền động điện thang máy)
+Drive system for Electric Scooters			2 wks
+(Truyền động điện Xe máy điện)
+Drive system for Electric Cars				2 wks
+(Truyền động điện Ô tô điện)
+Drive system for Weigh Feeder				2 wks
+(Truyền động điện cân băng định lượng)
+Drive system for Cranes					2 wks
+(Truyền động điện Cầu trục)
+Drive system for Pumb Station				2 wks
+(Truyền động điện Trạm bơm)
+4/1/2022
+3
+
+=== slide 4 ===
+General introduction
+References
+[1] Bùi Quốc Khánh, Nguyễn Văn Liễn, Cơ sở Truyền động điện, NXB KH&KT, 2007
+[2] B. K. Bose, Modern Power Electronics and AC Drives, Prentice Hall, 2002
+[3] S. K. PILLAI, Basics Of Electrical Drives 4th edition, New Academic Science, 2015
+4/1/2022
+4
+
+=== slide 5 ===
+LECTURE 1General introduction and definition
+Dr. Duy-Dinh Nguyen
+FAE, School of EEE
+
+=== slide 6 ===
+Outlines
+General introduction (giới thiệu chung)
+Brief history (lược sử)
+Definitions (một số khái niệm)
+Applications (các ứng dụng)
+Classification (phân loại)
+Mechanical characteristics (đặc tính cơ)
+Modes of operation (các chế độ làm việc)
+Dynamic equation (phương trình động học)
+Steady state stability (vấn đề ổn định tĩnh)
+Referring Moment of inertia (quy đổi mô-men quán tính)
+4/1/2022
+6
+
+=== slide 7 ===
+Brief History / Lược sử
+4/1/2022
+7
+
+=== slide 8 ===
+Global Electric Motor Market
+Nguồn: www.alliedmarketresearch.com
+4/1/2022
+8
+
+=== slide 9 ===
+Definition / định nghĩa
+Load: tải
+Coupling: bộ ghép nối trục
+Motor: động cơ điện
+Power converter: bộ biến đổi ĐTCS
+PWM: Bộ điều chế
+Controller: Bộ điều khiển
+Setpoint: tín hiệu đặt
+Power supply: nguồn điện
+Feedback signal: tín hiệu phản hồi
+Pulse width modulation
+pulse
+Control circuit
+Power circuit
+Feedback signal
+Coupling
+Controller
+Reference
+Set point
+Power Converter
+3-phase power supply
+Motor
+Load
+4/1/2022
+9
+
+=== slide 10 ===
+Definition / định nghĩa
+Pulse width modulation
+pulse
+Control circuit
+Power circuit
+Feedback signal
+Coupling
+Controller
+Reference
+Set point
+Power Converter
+3-phase power supply
+Motor
+Load
+4/1/2022
+10
+
+=== slide 11 ===
+Definition / định nghĩa
+Nguồn: https://storybaar.com/ather-s340-e-scooter/
+4/1/2022
+11
+
+=== slide 12 ===
+Applications / Ứng dụng
+Process industry
+Pumps, fans, compressors, etc. / Bơm, quạt gió, máy nén, v.v…
+Heating and Air-conditioning
+Blowers, compressors, etc. / máy thổi, máy nén khí, v.v…
+Paper and Steel Industry
+Hoists, Rollers, etc. / Nâng hạ, cuộn, tời, v.v…
+Transportation
+Elevators, Escalators, trains, automobiles, air-craft, ship, etc. / thang máy, thang cuốn, tàu điện, xe điện, máy bay, tàu, v.v…
+Food Industry
+Conveyors, Fans, etc. / Băng tải, quạt gió, v.v…
+Oil, Gas, Mining
+Compressors, Pumps, Cranes, etc. / Máy nén, bơm, cầu trục, v.v…
+Residential
+Washing machines, hair driers, HDD, freezers, fans, etc. / máy giặt, máy sấy, ổ cứng, quạt, v.v…
+4/1/2022
+12
+
+=== slide 13 ===
+Applications / Ứng dụng
+Ship propulsion system
+400kW to 5MW @ 6 kV
+4/1/2022
+13
+
+=== slide 14 ===
+Applications / Ứng dụng
+4/1/2022
+14
+
+=== slide 15 ===
+Applications / Ứng dụng
+0.1
+1
+10000
+100
+1000
+10
+100000
+Power (kW)
+Performance
+moderate
+high
+Pumps-storage hydroeletric plants
+Cement & ore mills
+Centrifuges
+Pumps
+Paper machines
+Transportation
+Fans
+Cranes
+Metallurgy processes
+Elevators
+Mixers
+Conveyors
+Printing machines
+Textile machines
+Packaging machines
+HVAC
+(heating, ventilation
+air conditioner)
+Robotics
+Machine tools
+Image courtesy: Ion Boldea et. al., “Electric drives”
+Home appliances
+4/1/2022
+15
+
+=== slide 16 ===
+Classifications of ED system
+In term of speed controllability
+Fixed-speed drive systems / truyền động tốc độ cố định
+Pumps, Fans, Drillers, Milling, Grinders, Dryer, Conveyors, etc. / Máy bơm, quạt gió, máy khoan, máy phay, máy mài, máy sấy, băng tải, v.v...
+Variable-speed drive systems
+Electric vehicles, trains, elevators, CNC, Robotics, Crane, etc. / Xe điện, tàu điện, thang máy, máy gia công CNC, Robot, Cầu trục, v.v…
+In term of Motor types
+DC drive / Truyền động một chiều
+Separately excited, Self-excited motors / Kích từ độc lập, tự kích từ
+AC drive
+Asynchronous motors (IM), Synchronous motors (IPM, SPM), BLDC, BLAC, etc. / Động cơ không đồng bộ, động cơ đồng bộ, động cơ một chiều không chổi than, …
+4/1/2022
+16
+
+=== slide 17 ===
+Classifications of ED system
+4/1/2022
+17
+
+=== slide 18 ===
+Mechanical characteristics
+Torque-speed characteristic
+4/1/2022
+18
+
+=== slide 19 ===
+Mechanical characteristics
+Torque-speed characteristic
+Natural characteristics
+Artificial characteristics
+Natural characteristics / Đặc tính cơ tự nhiên
+Mechanical characteristics at rated input (đặc tính cơ khi động cơ hoạt động ở điều kiện đầu vào định mức)
+Artificial characteristics / Đặc tính cơ nhân tạo
+Mechanical characteristics at input other than rated condition (đặc tính cơ khi động cơ hoạt động ở điều kiện đầu vào khác định mức)
+4/1/2022
+19
+
+=== slide 20 ===
+Four quadrants of operation
+Four quadrants / Bốn góc phần tư: I, II, III, and IV
+I
+II
+III
+IV
+4/1/2022
+20
+
+=== slide 21 ===
+Mechanical characteristics of Motors
+Torque-speed characteristic of DC motors
+Torque-speed characteristic of Induction Motors
+Torque-speed characteristic of Synchronous Motors
+DC motors
+Động cơ một chiều
+Induction motors
+Động cơ không đồng bộ
+Synchronous motors
+Động cơ đồng bộ
+4/1/2022
+21
+
+=== slide 22 ===
+Mechanical characteristics of Loads
+Torque-Speed characteristics of
+dry friction load
+(Đặc tính cơ tải thế năng)
+Torque independent of speed / Mô-men không phụ thuộc tốc độ
+Torque is constant when moving / Mô-men không thay đổi giá trị khi chuyển động
+Example: hoist, conveyor, elevator, etc. / cơ cấu năng hạ, băng tải, thang máy, v.v…
+4/1/2022
+22
+
+=== slide 23 ===
+Mechanical characteristics of Loads
+Torque-Speed characteristics of
+viscous friction load
+(Đặc tính cơ tải ma sát nhớt)
+Torque proportional to speed / Mô-men tỷ lệ thuận với tốc độ
+Load changes as moving / Mô-men thay đổi giá trị khi chuyển động
+Example: Calendering machines, Eddy current brakes, etc. / máy cán, phanh đĩa bằng dòng Eddy, v.v…
+4/1/2022
+23
+
+=== slide 24 ===
+Mechanical characteristics of Loads
+Torque-Speed characteristics of
+Fan-typed load
+(Đặc tính cơ tải quạt gió)
+Torque proportional to squared speed / Mô-men tỷ lệ thuận với bình phương tốc độ
+Example:  Centrifugal pumps, propellers, fans, etc. / máy bơm ly tâm, chân vịt tàu thủy, quạt gió, v.v…
+4/1/2022
+24
+
+=== slide 25 ===
+Mechanical characteristics of Loads
+Torque-Speed characteristics of
+Constant power load
+(Đặc tính cơ tải công suất không đổi)
+Torque proportional to inversed speed / Mô-men tỷ lệ nghịch với tốc độ
+Example: lathes, boring, milling machines, etc. / máy tiện, khoan, phay, v.v…
+4/1/2022
+25
+
+=== slide 26 ===
+Mechanical characteristics of Loads
+4/1/2022
+26
+
+=== slide 27 ===
+Example
+Mitsubishi MiEV
+4/1/2022
+27
+
+=== slide 28 ===
+Dynamic equation / Phương trình động học
+4/1/2022
+28
+
+=== slide 29 ===
+Dynamic equation / Phương trình động học
+B
+A
+C
+4/1/2022
+29
+
+=== slide 30 ===
+Dynamic equation / Phương trình động học
+A
+C
+CL
+B
+w1
+w2
+T2
+T1
+E
+F
+T3
+G
+H
+D
+How is the stability of points A, B, C, D?
+4/1/2022
+30
+
+=== slide 31 ===
+Referring Moment of inertia (quy đổi mô-men quán tính)
+Transmission
+system
+4/1/2022
+31
+
+=== slide 32 ===
+Referring Moment of inertia (quy đổi mô-men quán tính)
+Transmission
+system
+4/1/2022
+32
+
+=== slide 33 ===
+Problems
+Cho băng tải chạy tốc độ ổn định 1 m/s, lưu lượng vận tải 50 tấn/h. Biết chiều dài băng là 180 m; tốc độ quay của động cơ là 960 vòng/phút. Hãy:
+Tính mô men quán tính quy đổi về đầu trục động cơ
+Tính mô men hãm cần thiết để dừng băng với gia tốc không đổi sau 10s
+Đáp án: (a) 0.25 kg.m2      (b) 246.2 Nm
+4/1/2022
+33
+[NOTES] Q = 50000/3600 kg/s
+Q/v = 50000/3600 kg/m
+M = LQ/v = 180*50000/3600 = 2500 kg
+w = 960 / 60*2pi = 32 pi [rad/s]
+J’ = 2500*(1/32/pi)^2 = 0.247 kg.m2
+
+T-TL = Jdw/dt = 0.247 * (-32pi)/10 = -2.5 Nm
+TL = Mgv/w/eta = 2500*10*1/32/pi = 248.7 Nm
+TM = 248.7 – 2.5 = 246.2 Nm
+
+=== slide 34 ===
+Q&A
+4/1/2022
+34

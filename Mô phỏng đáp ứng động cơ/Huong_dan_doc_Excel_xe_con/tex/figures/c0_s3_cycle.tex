@@ -1,0 +1,67 @@
+% Hình C0.4: Chu trình S3-40% (trên) và sơ đồ khối mạch lực biến tần - phanh (dưới)
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- PHẦN (a): Chu trình S3-40% ---
+  \begin{scope}[shift={(0, 3.2)}]
+    \node[font=\sffamily\bfseries\color{hustblue}, anchor=west] at (0, 2.8)
+      {(a) Chế độ ngắn hạn lặp lại S3-40\% ($T_{ck} = \qty{600}{s}$)};
+
+    \draw[->, thick] (0,0) -- (12.2,0) node[right, font=\footnotesize] {$t$ (s)};
+    \draw[->, thick] (0,0) -- (0,2.0) node[above, font=\footnotesize] {$M, P$};
+
+    % Hành trình 1 (đầy tải): 0 -> 2.5 (tượng trưng 120 s)
+    \fill[hustblue!18] (0,0) rectangle (2.5, 1.45);
+    \draw[very thick, hustblue] (0,0) -- (0,1.45) -- (2.5,1.45) -- (2.5,0);
+    \node[font=\scriptsize\bfseries\color{hustblue}, align=center] at (1.25, 0.72) {Hành trình 1\\Tiến, đầy tải\\(\qty{120}{s})};
+
+    % Hành trình 2 (không tải): 2.5 -> 5.0 (tượng trưng 120 s)
+    \fill[hustteal!18] (2.5,0) rectangle (5.0, 0.55);
+    \draw[very thick, hustteal] (2.5,0) -- (2.5,0.55) -- (5.0,0.55) -- (5.0,0);
+    \node[font=\scriptsize\bfseries\color{hustteal!90!black}, align=center] at (3.75, 1.25) {Hành trình 2\\Lùi, không tải\\(\qty{120}{s})};
+
+    % Nghỉ: 5.0 -> 10.8 (360 s)
+    \draw[very thick, gdgray] (5.0,0) -- (10.8,0);
+    \node[font=\scriptsize\color{gdgray}] at (7.9, 0.4) {Nghỉ, phanh kẹp giữ tải (\qty{360}{s}, không dòng điện)};
+
+    % Chu kỳ lặp lại tiếp theo
+    \fill[hustblue!10] (10.8,0) rectangle (11.6, 1.45);
+    \draw[thick, dashed, hustblue] (10.8,0) -- (10.8,1.45) -- (11.6,1.45);
+
+    % Kích thước T_lv và T_ck
+    \draw[<->, ttgreen, thick] (0,-0.35) -- (5.0,-0.35)
+      node[midway, below, font=\scriptsize\bfseries] {$\sum t_{lv} = \qty{240}{s}$ ($CD = 40\%$)};
+    \draw[<->, srorange, thick] (5.0,-0.35) -- (10.8,-0.35)
+      node[midway, below, font=\scriptsize\bfseries] {$\sum t_0 = \qty{360}{s}$};
+    \draw[<->, hustblue, thick] (0,-0.95) -- (10.8,-0.95)
+      node[midway, below, font=\scriptsize\bfseries] {Một chu kỳ chuẩn $T_{ck} = \qty{600}{s}$ (\qty{10}{phút})};
+  \end{scope}
+
+  % --- PHẦN (b): Sơ đồ mạch lực Biến tần - Điện trở hãm - Động cơ - Phanh ---
+  \begin{scope}[shift={(0, -0.6)},
+    blk/.style={draw=hustblue, thick, fill=hustblue!6, rounded corners=2pt, minimum height=0.95cm, align=center, font=\scriptsize, inner sep=4pt}
+  ]
+    \node[font=\sffamily\bfseries\color{hustblue}, anchor=west] at (0, 1.55)
+      {(b) Sơ đồ khối mạch lực biến tần, hãm tái sinh và phanh cơ};
+
+    \node[blk] (grid) at (0.75, 0.45) {\textbf{Lưới 3 pha}\\\qty{380}{V}, \qty{50}{Hz}};
+    \node[blk] (prot) at (2.8, 0.45) {\textbf{Cầu chì / KM}\\OFAF 4A / AF09};
+    \node[blk, draw=hustteal, fill=hustteal!8] (rect) at (5.0, 0.45) {\textbf{Chỉnh lưu}\\$\to$ Bus DC};
+    \node[blk, draw=hustteal, fill=hustteal!8] (inv) at (7.6, 0.45) {\textbf{Nghịch lưu}\\PWM (ACS380)};
+    \node[blk] (mot) at (10.0, 0.45) {\textbf{Động cơ}\\DRN71M4};
+    \node[blk, draw=srorange, fill=srorange!10] (brk) at (12.0, 0.45) {\textbf{Phanh cơ}\\BE1 (\qty{5}{N\cdot m})};
+
+    % Chopper + Rh phía dưới Bus DC
+    \node[blk, draw=cxlred, fill=cxlred!6] (rh) at (6.3, -1.3)
+      {\textbf{Chopper} ($U_{\text{chop}}=\qty{700}{V}$) + $R_h = \qty{210}{\Omega}$};
+
+    \draw[->, thick] (grid) -- (prot);
+    \draw[->, thick] (prot) -- (rect);
+    \draw[->, thick] (rect) -- (inv) node[pos=0.35, above=2pt, font=\tiny] {$U_{dc}$};
+    \draw[->, thick] (inv) -- (mot) node[midway, above=2pt, font=\tiny] {$U, f$};
+    \draw[dashed, thick, srorange] (mot) -- (brk);
+
+    % Nhánh hãm tái sinh xuống Rh
+    \fill[cxlred] (6.3, 0.45) circle (2pt);
+    \draw[<->, thick, cxlred] (6.3, 0.45) -- (rh.north)
+      node[pos=0.68, right=3pt, font=\tiny\color{cxlred}] {Xả năng lượng hãm};
+  \end{scope}
+\end{tikzpicture}

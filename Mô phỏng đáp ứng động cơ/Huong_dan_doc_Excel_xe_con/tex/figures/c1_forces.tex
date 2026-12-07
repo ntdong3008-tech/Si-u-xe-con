@@ -1,0 +1,48 @@
+% Hình C1.2: Sơ đồ phân tích lực tĩnh và lực bám của xe con trên ray
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Ray
+  \fill[gdgray!20] (0,0) rectangle (11.2, 0.35);
+  \draw[very thick, hustblue!80] (0,0.35) -- (11.2,0.35);
+  \node[below, font=\scriptsize\color{gdgray}] at (5.6, -0.42) {Đường ray nằm ngang ($\alpha = 0$)};
+
+  % Hai bánh xe: bánh dẫn động (trái) và bánh bị dẫn (phải)
+  \fill[white] (2.6, 0.95) circle (0.6);
+  \draw[very thick, hustblue] (2.6, 0.95) circle (0.6);
+  \fill[hustblue] (2.6, 0.95) circle (0.1);
+  \node[below, font=\scriptsize\color{hustblue}, align=center] at (2.6, -0.04) {Bánh dẫn ($k_{\text{dẫn}}=0.5$)};
+
+  \fill[white] (8.6, 0.95) circle (0.6);
+  \draw[very thick, gdgray] (8.6, 0.95) circle (0.6);
+  \fill[gdgray] (8.6, 0.95) circle (0.1);
+  \node[below, font=\scriptsize\color{gdgray}] at (8.6, -0.04) {Bánh bị dẫn};
+
+  % Khung xe con
+  \fill[hustblue!8] (1.6, 1.45) rectangle (9.6, 2.55);
+  \draw[thick, hustblue] (1.6, 1.45) rectangle (9.6, 2.55);
+  \node[font=\footnotesize\bfseries\color{hustblue}] at (5.6, 2.15)
+    {Xe con + Móc + Tải: $M_\Sigma = \qty{14244}{kg}$};
+
+  % Trọng lực M_Sigma * g ở giữa (nhãn bên trái mũi tên để tránh đụng bánh phải)
+  \draw[->, very thick, cxlred] (6.15, 1.85) -- (6.15, 0.55)
+    node[midway, left=3pt, font=\scriptsize\bfseries\color{cxlred}] {$G_\Sigma = \qty{139.73}{kN}$};
+
+  % Phản lực pháp tuyến trên bánh dẫn
+  \draw[->, thick, hustteal] (2.6, 0.35) -- (2.6, 0.95);
+  \node[left=4pt, font=\scriptsize\color{hustteal}] at (1.92, 0.62) {$N_{\text{dẫn}} = k_{\text{dẫn}} M_\Sigma g$};
+
+  % Chiều chuyển động v_max
+  \draw[->, very thick, ttgreen] (9.7, 2.15) -- (11.1, 2.15)
+    node[above, pos=0.6, font=\scriptsize\bfseries\color{ttgreen}] {Chạy $v_{\max}$};
+
+  % Lực kéo & lực bám ở bánh dẫn (đặt nhãn bên phải vành bánh trái)
+  \draw[->, very thick, ttgreen] (2.6, 0.38) -- (4.75, 0.38)
+    node[above=3pt, pos=0.72, font=\scriptsize\bfseries\color{ttgreen}] {$F_{\text{kéo}} \le F_{\text{bám}}$};
+
+  % Lực cản lăn F_c ngược chiều
+  \draw[->, very thick, srorange] (1.6, 1.95) -- (-0.45, 1.95)
+    node[above=2pt, pos=0.6, font=\scriptsize\bfseries\color{srorange}] {$F_c = M_\Sigma g w_0$};
+
+  % Chú thích đường kính bánh xe bên phải bánh bị dẫn
+  \draw[<->, thin, hustblue] (9.45, 0.35) -- (9.45, 1.55)
+    node[midway, right=2pt, font=\scriptsize] {$D_{bx}$};
+\end{tikzpicture}

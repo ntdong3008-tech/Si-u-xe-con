@@ -1,0 +1,23 @@
+% Hình C1.1: Sơ đồ luồng tính Chương 1 (Params & Phu_tai mục A, A2, B)
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  blk/.style={draw=hustblue, thick, fill=hustblue!6, rounded corners=3pt, minimum width=2.7cm, minimum height=1.3cm, align=center, inner sep=4pt}
+]
+  \node[blk, draw=gdgray, fill=gdgray!10] (in) at (0, 0)
+    {\textbf{Params \texttt{[A],[C]}}\\Đầu vào $Q, m_{nh}, m_{xc}$\\$v_{\max}, D_{bx}, w_0, \varphi, \eta, i$};
+  \node[blk] (pb) at (3.4, 0)
+    {\textbf{Params \texttt{[B]}}\\$M_\Sigma, m_0$\\$\omega_p, T_p,\; F_c$};
+  \node[blk, draw=hustteal, fill=hustteal!8] (pa) at (6.8, 0)
+    {\textbf{Mục A: Tĩnh}\\$\omega_{bx}, n_{bx}$\\$F_c, F_{c,0}, P_{\text{tĩnh}}, F_{\text{bám}}$};
+  \node[blk, draw=srorange, fill=srorange!8] (pa2) at (6.8, -2.0)
+    {\textbf{Mục A2: Bánh xe}\\$R_{tb}, R_{\max}, R_{cp}$\\$k_{bx} \ge 1$ (\texttt{KT-19})};
+  \node[blk, draw=ttgreen, fill=ttgreen!8] (pb2) at (10.3, 0)
+    {\textbf{Mục B: Quy đổi}\\$k_{\text{qđ}} = D_{bx}/(2i)$\\$\omega_m, n_m, M_c, M_{c,0}, J_{\text{tải}}$};
+
+  \draw[->, thick, hustblue] (in) -- (pb);
+  \draw[->, thick, hustblue] (pb) -- (pa);
+  \draw[->, thick, srorange] (pa) -- (pa2);
+  \draw[->, thick, hustteal] (pa) -- (pb2);
+  \draw[->, dashed, ttgreen] (pb2.east) -- ++(0.9, 0) node[right, align=left, font=\scriptsize\color{ttgreen!80!black}] {Sang\\Chương 2};
+\end{tikzpicture}

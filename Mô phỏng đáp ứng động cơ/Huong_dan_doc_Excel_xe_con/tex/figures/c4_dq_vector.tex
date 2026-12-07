@@ -1,0 +1,59 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % Axes d and q (rotated so d is horizontal, q is vertical)
+  \draw[->, thick, gdgray] (-0.4,0) -- (5.0,0) node[below left, font=\footnotesize\bfseries] {Trục $d$ (từ thông $\vec{\Psi}_r$)};
+  \draw[->, thick, gdgray] (0,-0.4) -- (0,4.8) node[above, font=\footnotesize\bfseries] {Trục $q$ (sinh mô-men)};
+
+  % Current vector I_s (amplitude sqrt(2)*I_ph)
+  \coordinate (O) at (0,0);
+  \coordinate (Is) at (2.5,3.5);
+  \coordinate (Id) at (2.5,0);
+  \coordinate (Iq) at (0,3.5);
+
+  \draw[dashed, hustteal!70] (Id) -- (Is) -- (Iq);
+  \draw[->, ultra thick, hustblue] (O) -- (Is) node[midway, below right=-1pt, font=\footnotesize\bfseries] {$\vec{i}_s$ ($|\vec{i}_s| = \sqrt{2}I_{ph}$)};
+  \draw[->, very thick, hustteal] (O) -- (Id) node[midway, below=2pt, font=\footnotesize] {$I_{sd,n}$};
+  \draw[->, very thick, ttgreen] (O) -- (Iq) node[pos=0.68, right=2pt, font=\footnotesize] {$I_{sq,n}$};
+
+  % Voltage vector U_s: drops j X_sigma I_s perpendicular to I_s, and E_g along q-axis (approximately)
+  % Show simplified vector diagram from Quang & Dittrich Fig. 6.12:
+  % E_g = omega_s * L_s * I_sd? No: along q axis: E_s = (X_s - ...) or U_s = E_g + j X_sigma I_s
+  \coordinate (Eg) at (0,4.1);
+  \coordinate (Us) at (-2.4,4.2); % just illustrative angle phi between U_s and I_s
+  % Let's use exact geometric angles for DRN71M4!
+  % phi = arccos(0.66) = 48.7 deg. Wait: in Fig. 6.12, U_s leads I_s by phi.
+  % Is angle alpha from d-axis: tan(alpha) = Isq/Isd = 1.1719/0.8411 = 1.393 -> alpha = 54.3 deg.
+  % Us angle from q-axis is gamma? Wait: alpha + phi = 54.3 + 48.7 = 103 deg from d-axis (so 13 deg past q-axis!).
+  % Wait: let's draw exact right triangle for X_sigma * I_s perpendicular to I_s!
+  % E_g vector along +q axis? In steady state with rotor flux along d-axis:
+  % u_sd = R_s i_sd - omega_s sigma L_s i_sq
+  % u_sq = R_s i_sq + omega_s L_s i_sd  (=> ignoring R_s, u_sq = (X_s + ...)? No, X_s I_sd = X_m I_sd? Wait: CT9 has sqrt(2)*U_ph/I_sd = X_s + X_sigma!)
+  % Actually in Quang & Dittrich Fig 6.12:
+  % Vector I_s at angle alpha from d-axis.
+  % Vector E_s = omega_s (L_s - sigma L_s? Wait) along +q axis, magnitude |E| = (X_s) * I_sd? No, U_s projection onto q?
+  % Let's check exact Eq in CT8 & CT9:
+  % u_s = sqrt(2) U_ph at angle (alpha + phi) from d-axis.
+  % Wait: along d-axis (neglecting R_s): u_sd = - X_sigma i_sq; along q-axis: u_sq = (X_s + X_sigma) i_sd? No:
+  % X_s * I_sd = sqrt(2) U_ph - X_sigma * I_sd? No, CT9 is X_s = sqrt(2) U_ph / I_sd - X_sigma!
+  % That means sqrt(2) U_ph = (X_s + X_sigma) * I_sd! Wait: look at (6.65):
+  % X_sigma * I_s = U_s sin(gamma) where gamma = alpha + phi - 90 deg, so sin(gamma) = -cos(alpha + phi) = sin(alpha)sin(phi) - cos(alpha)cos(phi)!
+  % Let's draw that exact triangle!
+  \coordinate (Us_exact) at (-0.98, 4.25); % length ~ 4.36, angle ~ 103 deg from +d
+  \draw[->, ultra thick, cxlred] (O) -- (Us_exact) node[left=2pt, font=\footnotesize\bfseries] {$\vec{u}_s$ ($|\vec{u}_s| = \sqrt{2}U_{ph}$)};
+
+  % Angle arc phi between I_s and U_s
+  \draw[->, thick, srorange] (54.3:1.45) arc (54.3:103.0:1.45) node[midway, above=2pt, font=\scriptsize] {$\varphi$};
+  % Angle arc alpha between d-axis and I_s
+  \draw[->, thick, hustblue] (0:1.1) arc (0:54.3:1.1) node[midway, right=2pt, font=\scriptsize] {$\alpha$};
+  % Angle arc gamma between q-axis and U_s
+  \draw[->, thick, cxlred!80] (90:2.2) arc (90:103:2.2) node[midway, above=2pt, font=\scriptsize] {$\gamma$};
+
+  % Right-hand side legend box explaining the formulas
+  \node[draw=hustblue!40, fill=codebg!60, rounded corners=3pt, align=left, font=\footnotesize, text width=6.4cm] at (8.1,2.3) {
+    \textbf{Đọc trực tiếp từ giản đồ vector:}\\[3pt]
+    $\bullet$ Độ dài $\vec{i}_s$: $\sqrt{2} I_{ph} = \sqrt{I_{sd,n}^2 + I_{sq,n}^2}$ (\ma{F-TS-09})\\[2pt]
+    $\bullet$ Góc lệch pha nguồn--dòng: $\varphi = \arccos(\cos\varphi)$\\[2pt]
+    $\bullet$ Phép chiếu vuông góc (\texttt{QUANG-VEC-EN} tr.\,208):\\[2pt]
+    \quad $X_\sigma = \bigl(\sin\varphi - \cos\varphi\frac{I_{sd,n}}{I_{sq,n}}\bigr)\frac{U_{ph}}{I_{ph}}$ (\ma{F-TS-12})\\[2pt]
+    \quad $X_s = \dfrac{\sqrt{2}\,U_{ph}}{I_{sd,n}} - X_\sigma$ (\ma{F-TS-13})
+  };
+\end{tikzpicture}

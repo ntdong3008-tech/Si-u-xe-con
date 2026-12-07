@@ -1,0 +1,36 @@
+\documentclass[12pt,a4paper]{book}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{DejaVu Sans Mono}
+
+\usepackage[vietnamese]{babel}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{siunitx}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\crefname{equation}{phương trình}{các phương trình}
+\crefname{chapter}{Chương}{các Chương}
+
+\newfontfamily\symbolfont{DejaVu Sans}
+\newcommand{\warnicon}{{\symbolfont\char"26A0}}
+
+\begin{document}
+\chapter{Thử nghiệm tiếng Việt và công thức toán}
+Kiểm tra toàn bộ dấu tiếng Việt: ă ằ ắ ẳ ẵ ặ, â ầ ấ ẩ ẫ ậ, đ, ê ề ế ể ễ ệ, ô ồ ố ổ ỗ ộ, ơ ờ ớ ở ỡ ợ, ư ừ ứ ử ữ ự, y ỳ ý ỷ ỹ ỵ.
+Chữ HOA: Ă Â Đ Ê Ô Ơ Ư Á À Ả Ã Ạ Ệ Ự.
+
+Công thức toán học:
+\begin{equation}
+  T_c = \operatorname{sign}(\omega_m) \cdot M_\Sigma \cdot g \cdot w_0 \cdot \frac{k}{\eta}
+\end{equation}
+Đơn vị SI: \qty{14244}{kg}, \qty{0.12}{m/s}, \qty{210}{\ohm}.
+
+Cảnh báo: \warnicon{} Cần xem lại công thức!
+\end{document}

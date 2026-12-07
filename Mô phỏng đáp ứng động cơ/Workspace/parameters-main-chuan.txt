@@ -1,0 +1,113 @@
+// ============================================================================
+// FILE THAM SỐ CHUẨN CHO MÔ PHỎNG PSIM: main - Induction Motor Drive.psimsch
+// Động cơ: SEW DRN71M4 (0.37 kW, 400 V, 50 Hz, 1415 rpm, 4 cực)
+// Biến tần: ABB ACS380-04xS-01A8-4 | Hộp số: SEW R87 (i = 155.34, eta = 0.90)
+// Phanh: SEW BE1 (5 N.m) | Điện trở xả: 210 Ohm / 200 W
+// Hướng dẫn: Copy toàn bộ nội dung file này đè vào file parameters-main.txt
+// ============================================================================
+
+//********************************************
+//     1. Parameters from User Input
+//********************************************
+
+//-------------- DC Bus & PWM -----------------
+Vdc = 600               // Điện áp DC-link vận hành [V]
+Vtri = 1                // Biên độ sóng mang PWM (khôi phục để dùng cho các khối PWM)
+fsw = 20000             // Tần số đóng cắt nghịch lưu [Hz]
+
+//-------------- Motor (SEW DRN71M4 - Bộ hiệu chỉnh Solver Cột G Excel) -------
+Rs = 17.247234          // Điện trở stator [Ohm]
+Lls = 0.0731            // Điện cảm tản stator [H]
+Rr = 17.312             // Điện trở rotor quy đổi [Ohm]
+Llr = 0.0731            // Điện cảm tản rotor quy đổi [H]
+Lm = 0.9049             // Hỗ cảm từ hóa [H]
+P = 4                   // Số cực từ (p = 2 đôi cực)
+J = 0.00262             // Mô-men quán tính rotor + phanh J_B [kg*m^2] (chỉ khai báo trong IM1)
+nm_rated = 1415         // Tốc độ định mức [rpm]
+f = 50                  // Tần số lưới định mức [Hz]
+Vll_rms = 400           // Điện áp dây định mức [V]
+
+//-------------- Crane Trolley (Thông số cơ khí xe con x = 2) -----------------
+// [CHẾ ĐỘ TẢI] Mặc định: ĐẦY TẢI (Q = 12222 kg).
+// Muốn chạy KHÔNG TẢI: comment dòng Q = 12222 và bỏ comment dòng Q = 0.
+Q = 12222               // Tải trọng nâng định mức - ĐẦY TẢI [kg]
+// Q = 0                // Chế độ KHÔNG TẢI [kg]
+
+m_nh = 222              // Khối lượng cơ cấu nâng hạ [kg]
+m_xc = 1800             // Khối lượng kết cấu xe con [kg]
+M_total = Q + m_nh + m_xc // Tổng khối lượng tịnh tiến [kg] (Đầy tải = 14244; Không tải = 2022)
+M0 = m_nh + m_xc        // Khối lượng xe con không tải [kg] (= 2022)
+mu = 0.2                // Hệ số bám bánh/ray (chỉ dùng kiểm tra trượt)
+g = 9.81                // Gia tốc trọng trường [m/s^2]
+k = 1.2                 // Hệ số dự trữ
+eta = 0.9               // Hiệu suất truyền động cơ khí
+i = 155.34              // Tỷ số truyền thực hộp số SEW R87
+d = 0.25                // Đường kính bánh xe [m]
+w0 = 0.015              // Suất cản lăn
+delta = 1.15            // Hệ số kể quán tính bánh xe & hộp số
+a_set = 0.10            // Gia tốc đặt S-curve a* [m/s^2]
+J_B = 0.00262           // Quán tính rotor + phanh (dùng tham chiếu, KHÔNG cộng trùng vào SSCB4)
+
+//-------------- Load Inertia (ĐỒNG BỘ EXCEL Phu_tai: J_load = delta * M * k_qd^2, KHÔNG chia eta) ----------
+k_qd = d / (2.0 * i)                             // Hệ số quy đổi (= 8.046865e-4 m/rad)
+J_load = delta * M_total * k_qd * k_qd           // Đầy tải = 0.010607 kg*m^2 | Không tải = 0.001506 kg*m^2
+J_total = J + J_load                             // Tổng quán tính quy đổi về trục ĐC (Đầy tải = 0.013228 kg*m^2 | Không tải = 0.004126 kg*m^2)
+Fc_static = M_total * g * w0                     // Lực cản lăn tĩnh [N] (Đầy tải = 2096.005 N | Không tải = 297.537 N)
+Mc_static = Fc_static * k_qd / eta               // Mô-men cản tĩnh quy đổi [N*m] (Đầy tải = 1.87403 | Không tải = 0.26603)
+
+//-------------- Motor Controller -----------------
+fsam = 20000            // Tần số lấy mẫu vòng dòng điện [Hz]
+fsam_w = 2000           // Tần số lấy mẫu vòng tốc độ [Hz]
+fcr_i = 1000            // Tần số cắt tham chiếu vòng dòng [Hz]
+fcr_w = 100             // Tần số cắt tham chiếu vòng tốc độ [Hz]
+v_xe_ref = 0.12         // Tốc độ đặt xe con [m/s] (tương ứng Wm_ref = 149.13 rad/s)
+
+//********************************************
+//     2. Parameters from Calculation (RFOC & PI)
+//********************************************
+
+Is_max = 1.873766       // Dòng đỉnh cực đại cho phép [A]
+Ids = 0.841114          // Dòng từ hóa định mức trục d [A]
+We_base = 314.159265    // Tốc độ gốc bắt đầu suy giảm từ thông [rad/s]
+
+//-------------- Motor Equivalent Parameters (kênh d-q) -----------------
+Ls = Lls + Lm                             // 0.9780 H
+Lr = Llr + Lm                             // 0.9780 H
+sigma = 1.0 - (Lm * Lm) / (Ls * Lr)       // Hệ số tản tổng = 0.143902
+sigma_Ls = sigma * Ls                     // Điện cảm quá độ Le = 0.140736 H
+R = Rs + Rr * (Lm / Lr) * (Lm / Lr)       // Điện trở tương đương Re = 32.0680 Ohm
+KT = 1.5 * (P / 2.0) * (Lm * Lm / Lr) * Ids // Hệ số mô-men = 2.1127 N*m/A
+
+//-------------- Mạch vòng dòng điện PI (Theo bài giảng 12/11 & Tối ưu Module) ----------
+T_PWM = 1.0 / fsw                         // Chu kỳ PWM = 50e-6 s
+n_i = 5.0                                 // Hệ số chọn băng thông (n_i = 5..10)
+
+T_d = sigma_Ls / R                        // Hằng số thời gian khử cực Te = 0.004389 s (xấp xỉ 0.004552 s)
+
+// [TÙY CHỌN 1A - MẶC ĐỊNH] Đầu ra PI là ĐIỆN ÁP Vd*, Vq* (khi mạch đã có chuẩn hóa 1/Vdc trong SVPWM_copy):
+//   Gợi ý: dùng n_i = 5 => K_d = 562.94 V/A (tương ứng 583.89 V/A nếu lấy Le = 0.14597 H)
+K_d = T_d / ((1.0 / R) * n_i * T_PWM)
+
+// [TÙY CHỌN 1B] Dùng theo điều kiện bão hòa u_Pmax = 0.5 * (Vdc/sqrt(3)) của trang 8 vở ghi 12/11:
+// K_d = (0.5 * Vdc / sqrt(3.0)) / Is_max // K_d = 92.44 V/A (không bao giờ bão hòa áp!)
+
+// [TÙY CHỌN 1C] Nếu đầu ra PI là chỉ số điều chế m ∈ [-1, 1] (KHÔNG chia Vdc):
+// K_d = (T_d / ((1.0 / R) * n_i * T_PWM)) / Vdc   // K_d_mod = 0.938 A^-1 (hoặc 0.267 A^-1 theo bão hòa)
+
+K_ad = 1.0 / K_d                          // Hệ số Anti-windup
+
+//-------------- Mạch vòng tốc độ PI (ĐÃ SỬA: DÙNG J_total = J + J_load) ----------------
+xi = 0.7                                  // Hệ số tắt dần chuẩn bậc 2
+T0_w = 5.0 * (n_i * T_PWM)                // T0_w = 5 * T_cl_i = 0.00125 s
+
+// [TÙY CHỌN 2A - MẶC ĐỊNH] Đa thức chuẩn bậc 2 (xi = 0.7, T0_w = 1.25 ms):
+//   Đầy tải (J_total = 0.0132275): K_w = 7.0124 A/(rad/s), T_w = 0.00175 s
+//   Không tải (J_total = 0.0041258): K_w = 2.187 A/(rad/s), T_w = 0.00175 s
+K_w = (2.0 * xi * J_total) / (KT * T0_w)
+T_w = 2.0 * xi * T0_w
+
+// [TÙY CHỌN 2B] Tối ưu đối xứng (Symmetrical Optimum, tau_sw = 1.25 ms, dùng kèm S-curve lọc đầu vào):
+// K_w = J_total / (2.0 * KT * T0_w)      // Đầy tải = 2.505 A/(rad/s) | Không tải = 0.781 A/(rad/s)
+// T_w = 4.0 * T0_w                       // 0.0050 s
+
+K_aw = 1.0 / K_w                          // Hệ số Anti-windup vòng tốc độ

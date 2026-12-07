@@ -1,0 +1,64 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  res/.style={draw=hustblue, thick, fill=hustblue!6, minimum width=10mm, minimum height=4.2mm, font=\scriptsize},
+  ind/.style={draw=hustteal, thick, fill=hustteal!6, minimum width=10mm, minimum height=4.2mm, rounded corners=2pt, font=\scriptsize},
+  node dot/.style={circle, fill=black, inner sep=1.4pt}
+]
+  % --- Top rail: U_ph -> R_s -> jX_sigma_s -> node A -> jX_sigma_r -> R_r'/s ---
+  \coordinate (in_top) at (0,3.0);
+  \coordinate (in_bot) at (0,0);
+  \coordinate (A) at (5.6,3.0);
+  \coordinate (B) at (5.6,0);
+  \coordinate (C) at (11.5,3.0);
+  \coordinate (D) at (11.5,0);
+
+  % Input terminals and U_ph arrow
+  \draw[thick] (in_top) node[node dot]{} -- (0.9,3.0);
+  \draw[thick] (in_bot) node[node dot]{} -- (D);
+  \draw[->, thick, cxlred] (0,0.35) -- (0,2.65) node[midway, left=2pt, font=\footnotesize] {$\dot{U}_{ph}$};
+
+  % I_s current arrow
+  \draw[->, thick, hustblue] (0.25,3.35) -- (1.15,3.35) node[midway, above=1pt, font=\footnotesize] {$\dot{I}_s$};
+
+  % R_s and jX_sigma,s
+  \node[res] (Rs) at (1.6,3.0) {$R_s$};
+  \draw[thick] (Rs.east) -- (2.8,3.0);
+  \node[ind] (Xls) at (3.6,3.0) {$j X_{\sigma s}$};
+  \draw[thick] (Xls.east) -- (A);
+
+  % Node A and magnetizing branch jX_m
+  \node[node dot] at (A) {};
+  \draw[thick] (A) -- (5.6,2.15);
+  \node[ind, minimum width=12mm, minimum height=6mm] (Xm) at (5.6,1.5) {$j X_m$};
+  \draw[thick] (Xm.south) -- (B);
+  \node[node dot] at (B) {};
+  \draw[->, thick, srorange] (5.15,2.6) -- (5.15,1.95) node[midway, left=1pt, font=\scriptsize] {$\dot{I}_m$};
+
+  % Rotor branch jX_sigma,r and R_r'/s
+  \draw[->, thick, ttgreen] (6.0,3.35) -- (6.95,3.35) node[midway, above=1pt, font=\footnotesize] {$\dot{I}_r'$};
+  \draw[thick] (A) -- (6.9,3.0);
+  \node[ind] (Xlr) at (7.6,3.0) {$j X_{\sigma r}$};
+  \draw[thick] (Xlr.east) -- (8.8,3.0);
+  \node[res, fill=srorange!10, draw=srorange!80!black] (Rrs) at (9.6,3.0) {$R_r'/s$};
+  \draw[thick] (Rrs.east) -- (C) -- (D);
+
+  % Dashed box for parallel branch Z_r // Z_m
+  \begin{scope}[on background layer]
+    \draw[dashed, hustteal!75, rounded corners=4pt, fill=hustteal!3]
+      (4.75,-0.35) rectangle (12.0,3.8);
+  \end{scope}
+  \node[font=\sffamily\scriptsize\bfseries, color=hustteal!90!black] at (8.38,-0.65)
+    {Nhánh song song $Z_r \parallel Z_m = R_p + j X_p$ (\ma{F-TS-29}, \ma{F-TS-30})};
+
+  % Dashed box for Thevenin left of rotor
+  \draw[dashed, cxlred!70, rounded corners=4pt]
+    (0.65,0.2) rectangle (6.25,3.7);
+  \node[font=\sffamily\scriptsize\bfseries, color=cxlred!90!black] at (3.25,4.0)
+    {Mạch Thevenin nhìn từ rotor: $\dot{U}_{th},\; Z_{th} = R_{th} + j X_{th}$ (\ma{F-TS-36}, \ma{F-TS-37})};
+
+  % Physical annotations below
+  \node[font=\scriptsize, align=center, color=gdgray] at (2.25,-0.55)
+    {Dây quấn stator\\(tổn hao đồng $\Delta P_{Cu1}$)};
+  \node[font=\scriptsize, align=center, color=gdgray] at (9.1,2.05)
+    {$R_r'/s = R_r' + R_r'\frac{1-s}{s}$\\{\tiny (điện trở giả lập công suất cơ)}};
+\end{tikzpicture}

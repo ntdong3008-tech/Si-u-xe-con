@@ -1,0 +1,83 @@
+% Hình C0.1: Sơ đồ nguyên lý xe con cầu trục dầm đôi và 4 góc phần tư làm việc
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- BÊN TRÁI: Sơ đồ xe con trên hai ray dầm chính ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\sffamily\bfseries\color{hustblue}] at (2.8, 4.55) {(a) Xe con trên 2 ray dầm chính};
+
+    % Hai dầm chính (nhìn dọc theo trục chuyển động xe con)
+    \fill[gdgray!20] (0, 1.8) rectangle (5.6, 2.2);
+    \draw[thick, gdgray] (0, 1.8) -- (5.6, 1.8);
+    \draw[very thick, hustblue!80] (0, 2.2) -- (5.6, 2.2);
+    \node[below, font=\scriptsize\color{gdgray}] at (4.45, 1.72) {Ray trên 2 dầm chính};
+
+    % Bánh xe con (trước và sau)
+    \fill[white] (1.3, 2.55) circle (0.35);
+    \draw[very thick, hustblue] (1.3, 2.55) circle (0.35);
+    \fill[hustblue] (1.3, 2.55) circle (0.08);
+    \fill[white] (4.3, 2.55) circle (0.35);
+    \draw[very thick, hustblue] (4.3, 2.55) circle (0.35);
+    \fill[hustblue] (4.3, 2.55) circle (0.08);
+    \node[left, font=\scriptsize\color{gdgray}] at (0.88, 2.55) {$D_{bx} = \qty{0.25}{m}$};
+
+    % Khung xe con
+    \fill[hustblue!10] (0.55, 2.8) rectangle (5.05, 3.68);
+    \draw[thick, hustblue] (0.55, 2.8) rectangle (5.05, 3.68);
+    \node[font=\footnotesize\sffamily\bfseries\color{hustblue}] at (2.8, 3.43) {Khung xe con ($m_{xc} = \qty{1800}{kg}$)};
+
+    % Cụm động cơ + HGT di chuyển xe con
+    \fill[hustteal!20] (0.85, 2.9) rectangle (2.15, 3.18);
+    \draw[hustteal, thick] (0.85, 2.9) rectangle (2.15, 3.18);
+    \node[font=\scriptsize, hustteal!90!black] at (1.5, 3.04) {ĐC + HGT};
+
+    % Tang cuốn cáp ở giữa
+    \fill[srorange!20] (2.4, 2.86) rectangle (3.55, 3.18);
+    \draw[srorange, thick] (2.4, 2.86) rectangle (3.55, 3.18);
+    \node[font=\scriptsize, srorange!90!black] at (2.975, 3.02) {Tang nâng};
+
+    % Cáp treo & móc cẩu & tải Q
+    \draw[thick, gdgray!80!black] (2.8, 2.86) -- (2.8, 1.15);
+    \draw[thick, gdgray!80!black] (3.15, 2.86) -- (3.15, 1.15);
+    \draw[thin, <->, hustteal] (2.45, 2.8) -- (2.45, 0.95)
+      node[pos=0.80, left=3pt, font=\scriptsize] {$h = \qty{12}{m}$};
+
+    % Móc cẩu
+    \fill[srorange!30] (2.67, 0.95) rectangle (3.28, 1.15);
+    \draw[srorange!80!black, thick] (2.67, 0.95) rectangle (3.28, 1.15);
+    \node[right, font=\scriptsize\color{gdgray}] at (3.35, 1.05) {Móc ($m_{nh} = \qty{222}{kg}$)};
+
+    % Tải trọng Q
+    \fill[hustblue!18] (2.3, 0.05) rectangle (3.65, 0.85);
+    \draw[thick, hustblue] (2.3, 0.05) rectangle (3.65, 0.85);
+    \node[font=\footnotesize\bfseries\color{hustblue}] at (2.975, 0.45) {Tải $Q$};
+    \node[below, font=\scriptsize\color{hustblue}] at (2.975, 0.02) {($\qty{12222}{kg}$)};
+
+    % Mũi tên chiều di chuyển Tiến / Lùi
+    \draw[->, very thick, ttgreen] (5.15, 3.25) -- (6.05, 3.25) node[above, pos=0.65, font=\scriptsize\bfseries] {Tiến ($+$)};
+    \draw[->, very thick, srorange] (0.45, 3.25) -- (-0.45, 3.25) node[above, pos=0.65, font=\scriptsize\bfseries] {Lùi ($-$)};
+  \end{scope}
+
+  % --- BÊN PHẢI: 4 góc phần tư làm việc (M, omega) ---
+  \begin{scope}[shift={(9.3, 2.0)}]
+    \node[font=\sffamily\bfseries\color{hustblue}] at (0, 2.55) {(b) 4 góc phần tư $(M, \omega)$};
+
+    % Tô màu nhẹ vùng làm việc
+    \fill[ttgreen!8] (0,0) rectangle (2.1, 1.65);
+    \fill[srorange!8] (-2.1,0) rectangle (0, 1.65);
+    \fill[ttgreen!8] (-2.1,-1.65) rectangle (0, 0);
+    \fill[srorange!8] (0,-1.65) rectangle (2.1, 0);
+
+    % Trục tọa độ
+    \draw[->, thick] (-2.3, 0) -- (2.3, 0) node[right, font=\footnotesize] {$M$};
+    \draw[->, thick] (0, -1.8) -- (0, 1.9) node[above, font=\footnotesize] {$\omega$};
+
+    % Nhãn 4 góc phần tư
+    \node[align=center, font=\scriptsize\color{ttgreen!80!black}] at (1.1, 0.85)
+      {\textbf{I: Kéo Tiến}\\$M>0, \omega>0$\\(động cơ)};
+    \node[align=center, font=\scriptsize\color{srorange!90!black}] at (-1.1, 0.85)
+      {\textbf{II: Hãm Tiến}\\$M<0, \omega>0$\\(máy phát)};
+    \node[align=center, font=\scriptsize\color{ttgreen!80!black}] at (-1.1, -0.85)
+      {\textbf{III: Kéo Lùi}\\$M<0, \omega<0$\\(động cơ)};
+    \node[align=center, font=\scriptsize\color{srorange!90!black}] at (1.1, -0.85)
+      {\textbf{IV: Hãm Lùi}\\$M>0, \omega<0$\\(máy phát)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\input{../../tex/preamble}
+
+\begin{document}
+\tableofcontents
+
+\chapter{Kiểm thử toàn bộ macro}
+
+\section{\ma{F-PT-07} Kiểm thử \excel{Phu_tai!C12} và \excel{Tham\_so\_DC!D14}}
+\label{sec:test}
+
+Tham chiếu \Cref{sec:test}, \Cref{eq:tc-test}, \Cref{tab:test}, \Cref{fig:test}.
+
+\begin{ynghia}[Lực cản lăn]
+Xe con di chuyển trên ray thép chịu lực cản lăn tỉ lệ với trọng lượng toàn bộ.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-07} -- Lực cản lăn tĩnh]
+\begin{equation}
+  F_c = w_0 \cdot M_\Sigma \cdot g
+  \label{eq:tc-test}
+\end{equation}
+Trong đó $w_0$ là suất cản lăn, $M_\Sigma = \qty{14244}{kg}$, $g = \qty{9.81}{m/s^2}$.
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr. 12}{Công thức lực cản lăn cơ cấu di chuyển}
+\nguon{SR}{NANGHA}{tr. 45--46}{Suy ra từ hệ số ma sát ngõng trục}
+\nguon{GD}{}{}{Giả định nhóm $w_0 = 0.015$ trong khoảng điển hình 0.01--0.02}
+
+\begin{vidu}[Lực cản lăn ở \excel{Phu_tai!C12}]
+Với $M_\Sigma = \qty{14244}{kg}$ và $w_0 = 0.015$:
+\[
+  F_c = 0.015 \times 14244 \times 9.81 = \qty{2095.94}{N}.
+\]
+\end{vidu}
+
+\begin{canxemlai}[\ma{F-PT-16} Kiểm tra chia hiệu suất $\eta$ ở $J_{\text{tải}}$]
+Tại ô \excel{Phu_tai!C28}, công thức $J_{\text{tải}}$ không chia cho $\eta = 0.90$, khác với \excel{Phu_tai!C35}.
+\end{canxemlai}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bảng kiểm thử}
+  \label{tab:test}
+  \begin{tabular}{@{}lcr@{}}
+    \toprule
+    Mã & Ô Excel & Giá trị \\
+    \midrule
+    \ma{F-PT-07} & \excel{Phu_tai!C12} & \qty{2095.94}{N} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=8cm, height=4.5cm, xlabel={$t$ (s)}, ylabel={$v$ (m/s)}, grid=major]
+      \addplot[thick, hustblue] coordinates {(0,0) (1,0.12) (3,0.12) (4,0)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Đồ thị vận tốc mẫu}
+  \label{fig:test}
+\end{figure}
+
+\appendix
+\chapter{Danh sách cần xem lại}
+\tcblistof[\section*]{cxl}{Danh sách các công thức và giả định cần xem lại}
+
+\end{document}

@@ -1,0 +1,28 @@
+% Hình C0.2: Chuỗi truyền lực và quy đổi từ tải tịnh tiến về trục động cơ
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+  blk/.style={draw=hustblue, thick, fill=hustblue!6, rounded corners=3pt, minimum height=1.35cm, align=center, inner sep=4pt}
+]
+  \node[blk, minimum width=2.2cm] (mot) at (0,0) {\textbf{Động cơ}\\SEW DRN71M4\\($J_B, \omega_m, M$)};
+  \node[blk, minimum width=2.4cm, draw=hustteal, fill=hustteal!7] (gbx) at (4.05,0) {\textbf{Hộp giảm tốc}\\SEW R87\\($i = 155.34,\; \eta = 0.90$)};
+  \node[blk, minimum width=2.1cm] (whl) at (8.05,0) {\textbf{Bánh xe}\\$D_{bx} = \qty{0.25}{m}$\\($\omega_{bx} = \omega_m/i$)};
+  \node[blk, minimum width=2.3cm, draw=srorange, fill=srorange!7] (load) at (11.95,0) {\textbf{Xe con + Tải}\\$M_\Sigma = \qty{14244}{kg}$\\($v_{\max}, F_c$)};
+
+  % Kết nối cơ khí & chiều công suất
+  \draw[->, very thick, hustblue] (mot.east) -- (gbx.west)
+    node[midway, above=3pt, font=\scriptsize] {$M, \omega_m$};
+  \draw[->, very thick, hustteal] (gbx.east) -- (whl.west)
+    node[midway, above=3pt, font=\scriptsize] {$M_{bx}, \omega_{bx}$};
+  \draw[->, very thick, srorange] (whl.east) -- (load.west)
+    node[midway, above=3pt, font=\scriptsize] {$F_c, v$};
+
+  % Ghi chú quy đổi bên dưới
+  \draw[<->, dashed, hustteal, thick] (mot.south) -- ++(0,-0.65) -| (load.south)
+    node[pos=0.25, below=3pt, align=center, font=\footnotesize\color{hustblue}]
+    {Hệ số quy đổi động học: $k_{\text{qđ}} = \dfrac{D_{bx}}{2i} \approx 8.047\times 10^{-4}\;\unit{m/rad}$
+     \quad $\Longrightarrow$ \quad
+     $v = k_{\text{qđ}}\,\omega_m$, \quad
+     $M_c = \dfrac{F_c\,k_{\text{qđ}}}{\eta}$, \quad
+     $J_{\text{tải}} = \delta\,M_\Sigma\,k_{\text{qđ}}^2$};
+\end{tikzpicture}

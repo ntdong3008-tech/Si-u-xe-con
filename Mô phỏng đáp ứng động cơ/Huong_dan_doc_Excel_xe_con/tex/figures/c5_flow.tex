@@ -1,0 +1,36 @@
+\begin{tikzpicture}[
+  node distance=5mm and 5.5mm,
+  box/.style={
+    draw=#1!80!black, fill=#1!6, rounded corners=3pt,
+    thick, align=center, font=\sffamily\footnotesize,
+    minimum height=11mm, inner sep=4.5pt
+  },
+  arr/.style={-{Stealth[length=5pt]}, thick, color=hustblue!80}
+]
+  \node[box=hustblue, text width=3.45cm] (in)
+    {\textbf{Đầu vào C1--C3}\\{\scriptsize \texttt{DRN71M4}, \texttt{ACS380}}\\
+     $M_{\max}, M_c, F_{\text{bám}}, i_{\text{thực}}$\\$I_N, \cos\varphi_N, \lambda_K, P_{BRmax}$};
+
+  \node[box=hustteal, text width=3.6cm, right=of in, yshift=22mm] (inv)
+    {\textbf{1. Biến tần \& Dòng đỉnh}\\{\scriptsize \ma{F-TB-01..06}}\\
+     Vòng tròn $\to I_0, I_{q,N}, I_{\text{đỉnh}}$\\$\to$ \texttt{KT-10, KT-11}};
+
+  \node[box=srorange, text width=3.6cm, right=of in] (rh)
+    {\textbf{2. Điện trở hãm $R_h$}\\{\scriptsize \ma{F-TB-07..13}}\\
+     $F_h, P_{dc} \to [R_{\min}, R_{h,\max}]$\\$\to$ \texttt{KT-12..14}};
+
+  \node[box=ttgreen, text width=3.6cm, right=of in, yshift=-22mm] (br)
+    {\textbf{3. Phanh, Hộp số, Đóng cắt}\\{\scriptsize \ma{F-TB-14..18}}\\
+     $[M_{B,\min}, M_{B,\max}]$, $M_{\text{ra}}$\\$\to$ \texttt{KT-15..17}};
+
+  \node[box=hustblue, text width=3.3cm, right=of rh] (kt)
+    {\textbf{4. Bảng kiểm tra tổng hợp}\\{\scriptsize \ma{F-KT-01..20}}\\
+     $19$ tiêu chí \texttt{KT-01..19}\\$\texttt{COUNTIF} = 0$ (\textbf{19/19 ĐẠT})};
+
+  \draw[arr] (in.east) -- ++(2.5mm,0) |- (inv.west);
+  \draw[arr] (in.east) -- (rh.west);
+  \draw[arr] (in.east) -- ++(2.5mm,0) |- (br.west);
+  \draw[arr] (inv.east) -- ++(2.5mm,0) |- (kt.west);
+  \draw[arr] (rh.east) -- (kt.west);
+  \draw[arr] (br.east) -- ++(2.5mm,0) |- (kt.west);
+\end{tikzpicture}

@@ -1,0 +1,129 @@
+<mxfile version="24.0.0">
+  <diagram id="control_sys" name="Sơ đồ điều khiển">
+    <mxGraphModel dx="1200" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="1" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Summing Junctions -->
+        <mxCell id="sum1" value="×" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=30;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sum2" value="×" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=30;" vertex="1" parent="1">
+          <mxGeometry x="320" y="100" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Forward Blocks -->
+        <mxCell id="G_cv" value="$$G_{cv}^{new}(s)$$" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="170" y="90" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="G_ci" value="$$G_{ci}^{new}(s)$$" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="390" y="90" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="H_d" value="$$H_d$$" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="520" y="95" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="G_id" value="$$G_{id}(s)$$" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="630" y="90" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="G_vi" value="$$G_{vi}(s)$$" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="780" y="90" width="80" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Feedback Blocks -->
+        <mxCell id="H_i" value="$$H_i$$" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="520" y="200" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="H_v" value="$$H_v$$" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="520" y="280" width="60" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Branch dots -->
+        <mxCell id="dot_i" value="" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="742" y="112" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="dot_v" value="" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="902" y="112" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="end_node" value="" style="shape=waypoint;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="940" y="115" width="0" height="0" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Forward -->
+        <mxCell id="e_in" style="endArrow=classic;html=1;" edge="1" parent="1" target="sum1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="115" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_s1_gcv" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="sum1" target="G_cv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gcv_s2" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="G_cv" target="sum2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s2_gci" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="sum2" target="G_ci">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gci_hd" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="G_ci" target="H_d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hd_gid" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="H_d" target="G_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gid_gvi" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="G_id" target="G_vi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gvi_end" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="G_vi" target="end_node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edges Feedback -->
+        <mxCell id="e_fb_i_1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;entryX=1;entryY=0.5;rounded=0;" edge="1" parent="1" source="dot_i" target="H_i">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="745" y="220" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fb_i_2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=1;rounded=0;" edge="1" parent="1" source="H_i" target="sum2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="335" y="220" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_fb_v_1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;entryX=1;entryY=0.5;rounded=0;" edge="1" parent="1" source="dot_v" target="H_v">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="905" y="300" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fb_v_2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=1;rounded=0;" edge="1" parent="1" source="H_v" target="sum1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="115" y="300" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Labels -->
+        <mxCell id="l_in" value="$$\tilde{v}_o^{*new}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="50" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_il_new" value="$$\tilde{i}_L^{*new}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="270" y="70" width="50" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_d" value="$$\tilde{d}$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="590" y="70" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_il" value="$$\tilde{i}_L$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="735" y="70" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_vo" value="$$\tilde{v}_o$$" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="895" y="70" width="40" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l_minus1" value="-" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="115" y="130" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_minus2" value="-" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="335" y="130" width="20" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

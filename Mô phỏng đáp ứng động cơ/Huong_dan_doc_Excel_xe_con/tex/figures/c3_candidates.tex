@@ -1,0 +1,55 @@
+% So sánh 4 ứng viên theo 3 điều kiện chuẩn hóa (Giá trị / Yêu cầu >= 1.0)
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=0.92\textwidth, height=6.2cm,
+    ymin=0, ymax=4.2,
+    enlarge x limits=0.18,
+    ylabel={Tỷ số (Khả năng động cơ / Yêu cầu)},
+    ylabel style={font=\small},
+    symbolic x coords={DRN71MS4, DRN71M4, DRN80MK4, DRN80M4},
+    xtick=data,
+    xticklabels={{DRN71MS4\\(0.25 kW)}, {DRN71M4\\(0.37 kW)}, {DRN80MK4\\(0.55 kW)}, {DRN80M4\\(0.75 kW)}},
+    xticklabel style={font=\footnotesize\sffamily, align=center},
+    ytick={0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5},
+    yticklabel style={font=\footnotesize},
+    grid=major, grid style={dotted, gray!50},
+    legend pos=north west,
+    legend style={font=\footnotesize, draw=gray!50, fill=white},
+    nodes near coords,
+    nodes near coords style={font=\tiny, rotate=90, anchor=west},
+    point meta=y,
+    every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=2}
+  ]
+    % ĐK1: P_N / P_N,yc
+    \addplot[fill=hustblue!75, draw=hustblue] coordinates {
+      (DRN71MS4, 1.034)
+      (DRN71M4, 1.531)
+      (DRN80MK4, 2.276)
+      (DRN80M4, 3.103)
+    };
+    % ĐK2: M_N / M_N,yc
+    \addplot[fill=hustteal!75, draw=hustteal] coordinates {
+      (DRN71MS4, 0.907)
+      (DRN71M4, 1.334)
+      (DRN80MK4, 1.948)
+      (DRN80M4, 2.641)
+    };
+    % ĐK3: M_K(-10%) / M_K,yc
+    \addplot[fill=srorange!80, draw=srorange] coordinates {
+      (DRN71MS4, 0.707)
+      (DRN71M4, 1.164)
+      (DRN80MK4, 1.881)
+      (DRN80M4, 2.798)
+    };
+
+    % Đường ngưỡng ĐẠT = 1.0
+    \draw[dashed, very thick, cxlred] ({rel axis cs:0,0}|-{axis cs:DRN71MS4,1.0}) -- ({rel axis cs:1,0}|-{axis cs:DRN71MS4,1.0});
+    \addlegendimage{line legend, dashed, very thick, cxlred}
+
+    \legend{ĐK1: $P_N/P_{N,\text{yc}}$, ĐK2: $M_N/M_{N,\text{yc}}$, ĐK3: $M_K(-10\%)/M_{K,\text{yc}}$, Ngưỡng ĐẠT $= 1.00$}
+  \end{axis}
+\end{tikzpicture}
+\end{center}

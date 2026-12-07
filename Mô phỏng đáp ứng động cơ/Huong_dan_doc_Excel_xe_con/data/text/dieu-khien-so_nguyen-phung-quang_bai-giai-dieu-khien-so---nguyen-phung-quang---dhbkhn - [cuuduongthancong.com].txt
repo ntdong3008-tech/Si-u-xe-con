@@ -1,0 +1,11077 @@
+=== page 1 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+1
+Điều khiển số
+(Digital Control Systems)
+Phần A:
+Môn học truyền đạt các kiến thức phục vụ
+phân tích, thiết kếcác hệthống điều khiển
+tựđộng sửdụng vi xửlý (µP, µC, DSP).
+Phần A bao gồm các nội dung thuộc
+chương trình dành cho Đại học.
+=== page 2 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+2
+Điều khiển số
+Chương 1: Mô hình tín hiệu và hệthống
+1.
+Cấu trúc cơ sởcủa hệthống ĐK số
+2.
+Mô hình tín hiệu trên miền ảnh z
+3.
+Mô hình hệthống trên miền ảnh z
+Chương 2: Điều khiển có phản hồi đầu ra
+1.
+Xét ổn định của hệthống số
+2.
+Thiết kếtrên miền thời gian xấp xỉliên tục
+3.
+Thiết kếtrên miền thời gian gián đoạn
+4.
+Một sốdạng mởrộng
+=== page 3 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+3
+Điều khiển số
+Chương 3: Điều khiển có phản hồi trạng thái
+1.
+Ôn lại các kiến thức cơ sở
+2.
+Mô hình trạng thái gián đoạn
+3.
+Tính điều khiển được và tính quan sát được
+4.
+Cấu trúc cơ bản của hệthống ĐK sốtrên không
+gian trạng thái
+5.
+Một sốdạng mởrộng
+Chương 4: Thực hiện kỹthuật hệthống ĐK số
+1.
+Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+2.
+Thiết kếhệthống bằng máy tính (MATLAB)
+3.
+Thiết kếhệthống vi điều khiển
+=== page 4 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+4
+Điều khiển số
+Tài liệu tham khảo:
+[1] Isermann R.: Digitale Regelsysteme. Bd. I und II, Springer-Verlag, 2. 
+Auflage, 1987-1988
+[2] Franklin G.F., Powell J.D., Workman M.L.: Digital Control of Dynamic 
+Systems. Addison
+Wesley, 2nd 1994
+[3] Quang Ng.Ph.: MATLAB & Simulink dành cho kỹsư điều khiển tựđộng. 
+Nhà xuất bản
+KH&KT, 2004 
+Chú ý: Giáo trình này sửdụng đểdậy các lớp đại học với thời
+lượng 45 tiết, bao gồm lý thuyết và ví dụ. Với các lớp 60 
+tiết, sẽdậy giống như lớp 45 tiết nhưng có thêm bài tập lớn
+12-15 tiết.
+=== page 5 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+5
+1. Mô hình tín hiệu và hệthống
+1.1 Cấu trúc cơ sởcủa hệthống ĐK số
+1
+1
+0
+0
+1
+1
+k
+k
+k
+k
+k
+k
+p u
+p u
+p u
+q e
+q e
+q e
+µ
+µ
+ν
+ν
+−
+−
+−
+−
++
++
++
+=
++
++
++
+"
+"
+( )
+(
+)
+(
+)
+1
+1
+0
+1
+ÐC
+1
+1
+0
+1
+Q z
+q
+q z
+q z
+G
+z
+p
+p z
+p z
+P z
+ν
+ν
+µ
+µ
+−
+−
+−
+−
+−
+−
++
++
++
+=
+=
++
++
++
+"
+"
+Khâu Điều chỉnh:
+1. Pt. Sai phân
+2. Hàm truyền đạt trên
+miền ảnh z
+=== page 6 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+6
+1. Mô hình tín hiệu và hệthống
+1.1 Cấu trúc cơ sởcủa hệthống ĐK số
+• Khâu ĐC: sửdụng vi xửlý (microprocessor: µP), 
+vi điều khiển (microcontroller: µC) hoặc vi xửlý
+tín hiệu (digital signal processor: DSP)
+• Khâu DAC: có thểkhông tồn tại một cách tường
+minh, mà ẩn dưới dạng thiết bịcó chức năng DA. 
+Ví dụ: khâu điều chếvector điện áp (khi điều
+khiển digital động cơ ba pha)
+• Khâu ADC: thường sửdụng khi đo đạc giá trị
+thực của đại lượng ra (ví dụ: đo dòng). Đôi khi tồn
+tại dưới dạng khác như: đo tốc độquay bằng IE
+=== page 7 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+7
+1. Mô hình tín hiệu và hệthống
+1.1 Cấu trúc cơ sởcủa hệthống ĐK số
+Khâu ADC và quá
+trình trích mẫu đo
+( )
+( )
+( )
+( )
+[
+]
+[
+]
+0
+1
+2
+0 ,
+1 ,
+2 ,
+hay
+,
+,
+,
+k
+u k
+u
+u
+u
+u
+u
+u u
+⎡
+⎤
+⎡
+⎤
+=
+⎣
+⎦
+⎣
+⎦
+=
+…
+…
+( )
+(
+) (
+)
+( )
+(
+)
+*
+0
+0
+k
+k
+u
+t
+u kT
+t
+kT
+u t
+t
+kT
+δ
+δ
+∞
+=
+∞
+=
+⎡
+⎤
+=
+−
+⎣
+⎦
+=
+−
+∑
+∑
+Sau khi trích mẫu (lý tưởng)
+bằng ADC ta thu được chuỗi
+giá trịsố:
+Đểkhảo sát tín hiệu gián đoạn
+bằng công cụLaplace (hay
+phân tích phổ), đồng thời tạo
+điều kiện mô tảhỗn hợp với các
+khâu liên tục, ta nhân chuỗi với
+hàm δ(t) và thu được dãy xung:
+=== page 8 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+8
+1. Mô hình tín hiệu và hệthống
+1.1 Cấu trúc cơ sởcủa hệthống ĐK số
+Khâu DAC và quá trình
+lưu giữ(nhớ) khi xuất
+( )
+(
+)
+(
+)
+{
+}
+0
+1
+1
+1
+k
+k
+u t
+u
+t
+kT
+t
+k
+T
+∞
+=
+⎡
+⎤
+=
+−
+−
+−
++
+⎣
+⎦
+∑
+( )
+0
+1
+sT
+skT
+k
+k
+e
+U s
+u e
+s
+−
+∞
+−
+=
+−
+=
+∑
+( )
+( )
+( )
+*
+1
+sT
+H
+U s
+e
+G
+s
+s
+U
+s
+−
+−
+=
+=
+Mô hình tín hiệu có dạng bậc thang trên
+miền thời gian:
+Chuyển sang miền ảnh Laplace:
+Từđó thu được hàm truyền đạt của khâu
+giữchậm:
+=== page 9 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+9
+1. Mô hình tín hiệu và hệthống
+1.2 Mô hình tín hiệu trên miền ảnh z
+( )
+(
+) (
+)
+( )
+*
+*
+0
+0
+skT
+k
+k
+k
+u
+t
+u kT
+t
+kT
+U
+s
+u e
+δ
+∞
+∞
+−
+=
+=
+⎡
+⎤
+⎡
+⎤
+=
+−
+⇒
+=
+⎢
+⎥
+⎣
+⎦
+⎣
+⎦
+∑
+∑
+Chuyển phương trình mô tảdãy xung u*(t) sang miền ảnh Laplace:
+Thay:               ta thu được:
+sT
+z
+e
+=
+( )
+( )
+*
+0
+sT
+k
+k
+e
+z
+k
+U
+s
+U z
+u z
+∞
+−
+=
+=
+⎡
+⎤
+=
+=
+⎢
+⎥
+⎣
+⎦
+∑
+Ví dụ: Một tín hiệu gián đoạn vềthời gian cho trước bởi
+0
+0
+0
+k
+k
+k
+u
+a
+k
+⎧
+<
+⎪⎪
+= ⎨⎪
+≥
+⎪⎩
+Ảnh z của tín hiệu kểtrên:
+( )
+(
+)
+0
+0
+k
+k
+k
+k
+k
+a
+U z
+a z
+z
+∞
+∞
+−
+=
+=
+⎛⎞⎟
+⎜
+=
+=
+⎟
+⎜⎟⎟
+⎜⎝⎠
+∑
+∑
+Chuỗi trên chỉhội tụkhi
+, tức là ởvùng phía ngoài
+đường tròn có bán kính a →vai trò quan trọng của T đối
+với ổn định của hệthống.
+1
+a z <
+=== page 10 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+10
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+Hệthống ĐK sốbao gồm
+2 loại khâu cơ bản:
+1. Khâu có bản chất gián
+đoạn: Các tín hiệu vào/ra/
+trạng thái đều gián đoạn
+vềthời gian và vềmức.
+Khâu mô tảcác thiết bị
+ĐK digital.
+2. Khâu có bản chất liên
+tục: Mô tảđối tượng điều
+khiển. Khi gián đoạn hóa
+sẽđưa đến mô hình như
+hình bên. Việc gián đoạn
+hóa xuất phát từmô hình
+trạng thái liên tục của đối
+tượng.
+=== page 11 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+11
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.1 Mô hình khâu có bản chất gián đoạn
+Quy luật tính toán (được gọi là thuật
+toán) xác định đặc tính truyền đạt của
+khâu.
+a) Mô tảbằng phương trình sai phân
+1
+k
+k
+k
+u
+u
+u
++
+∆
+=
+−
+1
+k
+k
+k
+u
+u
+u −
+∆
+=
+−
+2
+1
+2
+1
+2
+k
+k
+k
+k
+k
+k
+u
+u
+u
+u
+u
+u
++
++
++
+∆
+= ∆
+−∆
+=
+−
++
+(
+)
+1
+1
+1
+0
+1
+n
+n
+n
+k
+k
+k
+n
+n
+k
+n
+u
+u
+u
+n u
+ν
+ν
+ν
+−
+−
++
++ −
+=
+∆
+= ∆
+−∆
+⎡
+⎤
+⎛⎞⎟
+⎜
+⎢
+⎥
+⎟
+=
+−
+⎜⎟
+⎢
+⎥
+⎜⎟
+⎜⎟
+⎝⎠
+⎢
+⎥
+⎣
+⎦
+∑
+*Sai phân bậc nhất:
+Sai phân tiến:
+Sai phân lùi
+*Sai phân bậc 2:
+*Sai phân bậc n:
+Một phương trình sai phân có ít nhất 2 giá
+trịuk+n và uk được gọi là phương trình
+sai phân bậc n.
+=== page 12 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+12
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.1 Mô hình khâu có bản chất gián đoạn
+a) Mô tảbằng phương trình sai phân
+0
+1
+1
+0
+1
+1
+k
+n
+n
+k
+n
+k
+k
+m
+m
+k
+m
+k
+a x
+a
+x
+a x
+b u
+b
+u
+b u
++
+−
++
++
+−
++
++
++
++
+=
++
++
++
+"
+"
+0
+1
+1
+0
+1
+1
+k
+k
+n
+k
+n
+k
+k
+m
+k
+m
+a x
+a x
+a x
+b u
+b u
+b u
+−
+−
+−
+−
++
++
++
+=
++
++
++
+"
+"
+*Pt. sai phân bậc n sửdụng sai phân tiến:
+*Pt. sai phân bậc n sửdụng sai phân lùi:
+Giải pt. sai phân bằng phương pháp tính truy hồi (recursive method)
+Giảsửta xuất phát từpt. sai phân lùi với a0=1
+0
+1
+1
+1
+1
+2
+2
+k
+k
+k
+m
+k
+m
+k
+k
+n
+k
+n
+x
+b u
+b u
+b u
+a x
+a x
+a x
+−
+−
+−
+−
+−
+=
++
++
++
+−
+−
+−
+−
+"
+"
+Quá trình tính xk được bắt đầu từk=0, lần lượt nâng thêm 1:
+0
+0
+0
+1
+0
+1
+1
+0
+1
+0
+0
+1
+k
+x
+b u
+k
+x
+b u
+b u
+a x
+=
+⇒
+=
+=
+⇒
+=
++
+−
+#
+=== page 13 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+13
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.1 Mô hình khâu có bản chất gián đoạn
+a) Mô tảbằng phương trình sai phân
+Giải pt. sai phân trên miền ảnh z
+{
+}
+{
+}
+0
+1
+1
+0
+1
+1
+k
+n
+n
+k
+n
+k
+k
+m
+m
+k
+m
+k
+a x
+a
+x
+a x
+b u
+b
+u
+b u
++
+−
++
++
+−
++
+Ζ
++
++
++
+= Ζ
++
++
++
+"
+"
+* Bước 1: Chuyển đồng thời 2 vếcủa pt. sai phân sang miền ảnh z:
+* Bước 2: Giảthiết các giá trịban đầu x0, x1,…, u0, u1,… bằng 0, ta có:
+( )
+( )
+1
+0
+1
+1
+0
+1
+m
+m
+m
+n
+n
+n
+b z
+b z
+b
+X z
+U z
+a z
+a z
+a
+−
+−
++
++
++
+=
++
++
++
+"
+"
+* Bước 3: Áp dụng biến đổi ngược đểtìm xk
+Chú ý: Có thểgiải pt. sai phân trên miền ảnh z, xuất phát từpt. sai phân tiến
+hoặc lùi, kết quảthu được bao giờcũng là duy nhất.
+=== page 14 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+14
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.1 Mô hình khâu có bản chất gián đoạn
+b) Mô tảbằng hàm truyền đạt trên miền ảnh z
+Với:
+( )
+{
+}
+( )
+{
+}
+;
+k
+k
+X z
+x
+U z
+u
+= Ζ
+= Ζ
+là ảnh z của chuỗi giá trị(tín hiệu digital) đầu ra / đầu vào, ta sẽcó
+hàm truyền đạt sau:
+( )
+( )
+( )
+1
+0
+1
+1
+0
+1
+;
+m
+m
+n
+n
+X z
+b
+b z
+b z
+G z
+m
+n
+U z
+a
+a z
+a z
+−
+−
+−
+−
++
++
++
+=
+=
+=
++
++
++
+"
+"
+Tương tựhệliên tục, hàm truyền đạt G(z) có thểđược coi là ảnh z
+của hàm trọng lượng gián đoạn [gk] (chuỗi trọng lượng). Vậy:
+( )
+{
+}
+1
+0
+k
+k
+k
+k
+i
+i
+i
+g
+G z
+x
+g
+u
+−
+−
+=
+= Ζ
+⇒
+=∑
+( )
+( )
+( )
+(
+)
+[
+] (
+)
+4
+1
+1
+4
+4
+1 1
+4 1
+1
+1 1
+1
+4
+1
+1
+4
+1
+1
+1
+1
+,
+,
+,
+,0,0,
+4
+4
+4
+4
+k
+k
+k
+k
+X z
+z
+G z
+U z
+z
+z
+z
+g
+z
+z
+z
+g
+−
+−
+−
+−
+−
+−
+=
+=
+−
+⎧
+⎫
+⎪
+⎪
+⎪
+⎪
+⇒
+=
+Ζ
+−
+=
+−
+⎨
+⎬
+⎪
+⎪
+−
+−
+⎪
+⎪
+⎩
+⎭
+⇒
+=
+"
+Ví dụ:
+Khi uk=1k ta có:
+1
+2
+1
+0
+0
+0
+1
+1
+0
+2
+2
+1
+0
+3
+3
+2
+1
+0
+4
+4
+3
+2
+1
+0
+0,25
+0,5
+0,75
+1
+1
+k
+k
+k
+k
+x
+g
+g
+g
+g
+g
+x
+g
+x
+g
+g
+x
+g
+g
+g
+x
+g
+g
+g
+g
+x
+g
+g
+g
+g
+g
+−
+−
+=
++
++
++
++
++
+=
+=
+=
++
+=
+=
++
++
+=
+=
++
++
++
+=
+=
++
++
++
++
+=
+"
+#
+…
+#
+Chú ý: Trên cơ sởcác
+phương trình vector sai
+phân, có thểmô tảkhâu
+truyền đạt gián đoạn nhiều
+chiều tuyến tính bởi:
+( )
+( ) ( )
+z
+z
+z
+=
+X
+G
+U
+Trong đó G(z) là ma trận
+truyền đạt gián đoạn.
+=== page 15 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+15
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.1 Mô hình khâu có bản chất gián đoạn
+c) Mô tảbằng mô hình trạng thái gián đoạn
+*
+*
++1
+*
+*
++
++
+k
+k
+k
+k
+k
+k
+q
+A q
+B u
+x
+C q
+D u
+⎧⎪
+=
+⎪⎨⎪
+=
+⎪⎪⎩
+*
+*
++1
+*
+*
++
++
+k
+k
+k
+k
+k
+k
+u
+x
+d u
+q
+A q
+b
+c q
+⎧⎪
+=
+⎪⎨⎪
+=
+⎪⎪⎩
+HệMIMO:
+HệSISO:
+•Mô hình thu được từphương trình sai phân, hay hàm truyền đạt (trên miền ảnh z) mô tả
+thuật toán mà khâu thực hiện (thuật toán ĐC, lọc sốvv…).
+•Có thểthực hiện biến đổi sang các dạng chuẩn tắc (chuẩn ĐK, chuẩn QS) thông dụng
+đểmô tảhoặc tính toán.
+=== page 16 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+16
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.2 Mô hình khâu có bản chất liên tục và tín hiệu vào dạng bậc thang
+a) Đặc điểm của quá trình nhớ
+(xem trang 7)
+( )
+( )
+( )
+*
+0
+1
+H
+sT
+skT
+k
+k
+G
+s
+U
+s
+e
+U s
+u e
+s
+−
+∞
+−
+=
+−
+=
+∑
+	
+ 	
+( )
+( )
+( )
+*
+1
+sT
+H
+U s
+e
+G
+s
+s
+U
+s
+−
+−
+=
+=
+Dạng bậc thang của tín hiệu vào do
+quá trình nhớtạo nên. Trên miền
+ảnh Laplace có dạng:
+Kết luận: Khi xét ĐTĐK không bao giờđược phép quên
+khâu giữchậm (đặc trưng cho quá trình nhớ)
+b) Mô tảbằng hàm truyền đạt
+( )
+( )
+( )
+*
+X s
+G s U
+s
+=
+Với X(s) là ảnh Laplace của biến ra, U*(s)
+là ảnh Laplace của chuỗi xung đầu vào
+Gọi ảnh Laplace của đáp ứng bước nhẩy
+đơn vị(của hàm quá độh(t))là H(s) ta có:
+( )
+( )
+( )
+(
+)
+( )
+( )
+( )
+( )
+1
+1
+sT
+sT
+sT
+H
+G s
+H s
+e
+H s
+e
+H s
+e
+G s
+G
+s G s
+s
+−
+−
+−
+=
+−
+=
+−
+−
+=
+=
+=== page 17 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+17
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.2 Mô hình khâu có bản chất liên tục và tín hiệu vào dạng bậc thang
+b) Mô tảbằng hàm truyền đạt trên miền ảnh z
+( )
+( ) ( )
+X z
+G z U z
+=
+Với
+được tính theo một trong hai cách
+mô tảởhình bên
+( )
+G z
+Ví dụ: Đối tượng ĐK là một khâu quán tính
+bậc nhất. Theo cách đi thuộc nhánh bên trái:
+( )
+( )
+(
+)
+( )
+(
+) ( )
+1
+1
+1
+1
+1
+1
+1
+1
+1
+=
+⇒
+=
+⇒
+=
+−
++
++
+t T
+G s
+H s
+h t
+e
+t
+sT
+s
+sT
+1
+1
+kT T
+kT
+kh
+e−
+=
+−
+( )
+1
+1
+T T
+z
+z
+H z
+z
+z
+e−
+=
+−
+−
+−
+( )
+1
+1
+1
+1
+1
+1
+T T
+T T
+T T
+z
+G z
+z
+e
+e
+z
+e
+−
+−
+−
+−
+= −
+−
+−
+=
+−
+*Chuỗi sau gián đoạn hóa:
+*Chuyển sang ảnh z:
+*Hàm truyền đạt của
+đối tượng trên miền
+ảnh z:
+=== page 18 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+18
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.2 Mô hình khâu có bản chất liên tục và tín hiệu vào dạng bậc thang
+b) Mô tảbằng hàm truyền đạt trên miền ảnh z
+Lưu ý, khi hàm truyền đạt có dạng phân thức hữu tỷ
+sẽcó khảnăng tách thành các phân thức tối giản như sau:
+( )
+( )
+( )
+( )
+( )
+( )
+B s
+B s
+G s
+H s
+A s
+s A s
+=
+⇒
+=
+a) H(s) có các cực sν bất kỳ, khác nhau:
+b) H(s) có cực sν lặp lại m lần:
+1
+s T
+z
+s
+s
+z
+e
+ν
+ν
+⎧
+⎫
+⎪
+⎪
+⎪
+⎪
+Ζ
+=
+⎨
+⎬
+⎪
+⎪
+−
+−
+⎪
+⎪
+⎩
+⎭
+(
+)
+(
+)
+1
+1
+1
+1
+1 !
+m
+m
+m
+s T
+z
+m
+s
+z
+e
+s
+s
+ν
+ν
+ν
+−
+−
+⎧
+⎫
+⎪
+⎪
+∂
+⎪
+⎪
+⎪
+⎪
+Ζ
+=
+⎨
+⎬
+⎪
+⎪
+−
+∂
+−
+−
+⎪
+⎪
+⎪
+⎪
+⎩
+⎭
+Tiếp tục ví dụtrang trước bằng cách đi theo nhánh bên phải:
+*Tách H(s) thành các phân thức tối giản:
+( )
+(
+)
+1
+1
+1
+1
+1
+1
++1 T
++1 T
+T
+H s
+s s
+s
+s
+=
+=
+−
+( )
+{
+}
+( )
+1
+1
+T T
+z
+z
+H s
+H z
+z
+z
+e−
+Ζ
+=
+=
+−
+−
+−
+*Tìm H(z) nhờtìm ảnh của các phân thức tối giản:
+*Hàm truyền đạt của đối tượng trên miền ảnh z:
+( )
+1
+1
+1
+T T
+T T
+e
+G z
+z
+e
+−
+−
+−
+=
+−
+=== page 19 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+19
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.2 Mô hình khâu có bản chất liên tục và tín hiệu vào dạng bậc thang
+c) Mô tảbằng mô hình trạng thái gián đoạn
+( )
+( )
+( )
+t
+t
+t
+•
+=
++
+q
+Aq
+Bu
+( )
+(
+) ( )
+(
+)
+( )
+(
+) ( )
+(
+) ( )
+0
+0
+0
+0
+0
+0
+0
+0,1, 2,
+τ
+τ
+τ
+−
+−
+⎡
+⎤
+=
++
+⎢
+⎥
+⎣
+⎦
+=
+−
++
+−
+=
+∫
+Φ
+…
+t
+t
+t
+t
+t
+t
+e
+t
+e
+d
+t
+t
+t
+t
+t
+t
+k
+A
+A
+q
+q
+Bu
+q
+Η
+u
+(
+)
+( )
+( )
+( )
+( )
+1
+1
+1
+1
+k
+k
+k
+k
+k
+k
+k
+T
+T
+k
+k
+k
+t
+t
+t
+t
+t
+t
+t
+T
+T
++
++
++
++
+⎛
+⎞
+⎛
+⎞
+⎟
+⎟
+⎜
+⎜
+⎟
+⎟
+⎜
+⎜
+=
+−
++
+−
+⎟
+⎟
+⎜
+⎜
+⎟
+⎟
+⎜
+⎜
+⎟
+⎟
+⎟
+⎟
+⎜
+⎜
+⎝
+⎠
+⎝
+⎠
+=
++
+q
+q
+Η
+u
+q
+q
+Η
+u
+Φ
+Φ
+	
+	
+( )
+( )
+1
+T
+T
+−⎡
+⎤
+=
+−
+⎢
+⎥
+⎣
+⎦
+H
+A
+I B
+Φ
+•Cho trước đối tượng MIMO:
+•Nghiệm tổng quát với t > t0 và
+:
+•Với t0=tk và chọn t=tk+1 ta có:
+•Với:
+Ưu điểm: Dễdàng tìm được mô hình
+gián đoạn của các đối tượng MIMO
+( )=
+Φ
+t
+t
+eA
+=== page 20 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+20
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.3 Mô tảhệtrong khoảng giữa hai thời điểm trích mẫu
+Đặc điểm không tường minh
+của phép biến đổi z ngược
+Giữa 2 thời điểm
+trích mẫu:
+(
+) ; 0
+1
+t
+k
+T
+ε
+ε
+=
++
+≤
+≤
+Chọn sốlượng ε đủlớn,
+ta có thểmô tảx(t) bởi:
+(
+)
+(
+)
+k
+x
+k
+T
+x
+ε
+ε
++
+⎡
+⎤
+⎡
+⎤
++
+⇔
+⎢
+⎥
+⎣
+⎦
+⎣
+⎦
+Biến đổi z mởrộng
+{
+}
+(
+)
+(
+) ( )
+0
+,
+,
+0,1, 2,
+,
+0
+1
+k
+k
+k
+k
+x
+X z
+x
+z
+G z
+U z
+k
+ε
+ε
+ε
+ε
+ε
+∞
+−
++
++
+=
+⎡
+⎤
+Ζ
+=
+=
+⎢
+⎥
+⎣
+⎦
+=
+=
+≤
+≤
+∑
+"
+Hai trường hợp đặc biệt có thểdùng đểkiểm tra:
+(
+)
+{
+}
+( )
+(
+)
+{
+}
+( )
+1
+0
+0
+,0
+1
+,1
+k
+k
+X z
+Z x
+X z
+X z
+Z x
+z X z
+x
+ε
+ε
++
+=
+⇒
+=
+=
+⎡
+⎤
+=
+⇒
+=
+=
+−
+⎢
+⎥
+⎣
+⎦
+=== page 21 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+21
+1. Mô hình tín hiệu và hệthống
+1.3 Mô hình hệthống trên miền ảnh z
+1.3.4 Mô tảhệgián đoạn có trễ(tín hiệu vào dạng bậc thang)
+Mô hình có trễTd ởđầu vào
+(
+) ;
+1, 2,
+; 0
+1
+d
+d
+d
+T
+d
+T
+d
+ε
+ε
+=
+−
+=
+≤
+<
+"
+( )
+{
+}
+(
+)
+,
+d
+d
+d
+d
+k
+d
+G
+z
+g
+z
+G z
+ε
+ε
+−
+−+
+= Ζ
+=
+Hệvới thời gian trễTd (Dead-Time):
+được mô tảbởi:
+(
+)
+0
+d
+k
+i
+k
+d
+i
+i
+x
+g
+u
+ε
+∞
+−+
+−
+=
+⎡
+⎤
+=
+⎢
+⎥
+⎣
+⎦
+∑
+Áp dụng các kiến thức vềbiến đổi z mởrộng và nguyên lý tịnh tiến của ảnh z, ta thu được hàm
+truyền đạt Gd(z) sau:
+Khi Td là sốnguyên
+lần của T, chỉcần bổ
+xung z-d. Khi Td không
+là sốnguyên lần của
+T, sửdụng εd (thay vì
+ε) đểtìm ảnh z mở
+rộng. Trong cả2
+trường hợp, sẽxuất
+hiện điểm cực lặp lại
+d lần tại gốc tọa độ.
+( )
+( )
+1
+k
+k
+k
+d
+T
+k
+k
+T
+T
++
+−
+=
++
+=
+q
+q
+h
+u
+x
+c q
+Φ
+( )
+( )
+1
+k
+k
+k
+T
+k
+d
+k
+T
+T
++
++
+=
++
+=
+q
+q
+h
+u
+x
+c q
+Φ
+Khi Td là sốnguyên lần của T:
+1) Td xuất hiện ởđầu vào:
+2) Td xuất hiện ởđầu ra:
+3) Trong cảhai trường hợp: Bậc của Φ nâng lên thành
+(n+d)×(n+d)
+=== page 22 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+22
+2. ĐK có hồi tiếp đại lượng ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.1 Ổn định truyền đạt
+( )
+(
+)
+(
+)
+adj
+det
+T
+z
+G z
+d
+z
+−
+=
++
+−
+I
+c
+h
+I
+Φ
+Φ
+( )
+(
+)
+(
+)
+adj
+det
+z
+z
+z
+−
+=
++
+−
+I
+G
+C
+H
+D
+I
+Φ
+Φ
+( )
+(
+)
+( )
+(
+)(
+)
+(
+)
+1
+1
+2
+det
+n
+i
+i
+n
+i
+B z
+B z
+c z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+=
+=
+=
+−
+−
+−
+−
+−
+∑
+I
+Φ
+"
+•HệSISO:
+•HệMIMO:
+Vềcơ bản, khi hệcó quán tính (d = 0, D = 0), hai
+cấu trúc đều có dạng phân thức như sau:
+1 1
+2
+2
+;
+0,1, 2,
+k
+k
+k
+k
+n
+n
+g
+c z
+c z
+c z
+k
+=
++
++
++
+=
+"
+…
+Biến đổi z ngược
+Theo định nghĩa vềổn định truyền đạt, dãy gk chỉcó giá trịhạn chếkhi |zi|<1.
+Tức là chỉkhi tất cảcác điểm cực (nghiệm của phương trình đặc tính) nằm bên
+trong đường tròn đơn vịcủa mặt phẳng z.
+2.1.2 Tiêu chuẩn đại số
+Sửdụng phép biến đổi w chuyển miền ổn định bên trong
+đường tròn đơn vịcủa mặt phẳng z sang bên trái mặt
+phẳng phức mới, gọi là mặt phẳng w, cho phép sửdụng
+các tiêu chuẩn đại sốROUTH và HURWITZ quen biết.
+Ví dụ:
+1
+1-
+w
+z
+w
++
+=
+1
+1-
+w
+z
+w
++
+= −
+hoặc:
+a) Sửdụng phép biến đổi tương đương
+=== page 23 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+23
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.2 Tiêu chuẩn đại số
+1. Ứng với mỗi điểm bất kỳthuộc miền ảnh z:
+z
+u
+jv
+=
++
+ta thu được một điểm mới trên miền ảnh w:
+2
+2
+2
+2
+2
+2
+1
+1
+2
+1
+1
+2
+1
+2
+z
+u
+v
+v
+w
+j
+z
+u
+v
+u
+u
+v
+u
++
++
+−
+=
+=
+−
+−
++
++ −
++
++ −
+2. Đường tròn đơn vị
+, biên giới ổn
+định trên miền ảnh z trởthành đường thẳng:
+2
+2
+1
+u
+v
++
+=
+1
+v
+w
+j
+u
+= −
+−
+3. Trước khi sửdụng tiêu chuẩn ROUTH hay HURWITZ ta phải chuyển đa thức đặc tính:
+( )
+'
+'
+'
+2
+'
+0
+1
+2
+n
+n
+N z
+a
+a z
+a z
+a z
+=
++
++
++
++
+"
+sang miền w:
+( )
+2
+'
+'
+'
+2
+0
+1
+2
+0
+1
+2
+1
+1
+0
+1
+1
+⎛
+⎞
++
++ ⎟
+⎜
+=
++
++
++
+=
++
++
++
+=
+⎟
+⎜
+⎟⎟
+⎜⎝
+⎠
+−
+−
+"
+"
+w
+w
+N w
+a
+a
+a
+h
+h w
+h w
+w
+w
+Nghiệm của đa thức
+đặc tính N(z) chỉnằm
+trong đường tròn
+đơn vịkhi và chỉkhi
+tất cảnghiệm của
+N(w) đều có phần
+thực âm.
+a) Sửdụng phép biến đổi tương đương (tiếp):
+=== page 24 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+24
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+(
+)
+(
+)
+(
+)
+(
+)
+1
+1
+0
+1
+1
+0
+2
+2
+0
+det
+;
+det
+;
+1, 2,
+,
+0
+0
+;
+0
+0
+0
+0
+k
+k
+k
+k
+k
+k
+n
+n
+n
+k
+k
+k
+n
+n
+k
+k
+k
+n
+C
+D
+k
+n
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+−
+−
+−
+−
+−
+−
+−
+=
++
+=
+−
+=
+⎡
+⎤
+⎡
+⎤
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+=
+= ⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+⎣
+⎦
+A
+B
+A
+B
+A
+B
+"
+"
+"
+"
+"
+#
+#
+%
+#
+#
+$
+#
+#
+"
+"
+2.1.2 Tiêu chuẩn đại số
+a) Sửdụng phép biến đổi tương đương
+(tiếp):
+b) Sửdụng tiêu chuẩn Schur-Cohn-Jury: Tương tựtiêu
+chuẩn HURWITZ, ta sẽphải thiết lập các định thức từ
+các hệsốcủa đa thức đặc tính N(z)
+1. Tính các định thức Ck, Dk:
+2. Điều kiện cần và đủ đểnghiệm của N(z) nằm trong
+    đường tròn đơn vịsẽlà
+và
+    đồng thời phải thỏa mãn:
+( )
+2
+1
+0
+1
+2
+1
+−
+−
+=
++
++
++
++
++
+"
+n
+n
+n
+n
+N z
+a
+a z
+a z
+a
+z
+a z
+2
+2
+4
+4
+6
+6
+0;
+0
+0;
+0
+0;
+0
+C
+D
+C
+D
+C
+D
+<
+<
+>
+>
+<
+<
+#
+1
+1
+3
+3
+5
+5
+0;
+0
+0;
+0
+0;
+0
+C
+D
+C
+D
+C
+D
+>
+<
+<
+>
+>
+<
+#
+k chẵn:
+k lẻ:
+( )
+1
+0
+N
+>
+(
+)
+(
+)
+1
+1
+0
+n N
+−
+−
+>
+=== page 25 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+25
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.3 Sửdụng quỹđạo điểm cực
+Hàm truyền
+đạt vòng hở
+Quỹđạo điểm cực
+trên miền z
+Phương trình
+đặc tính
+0
+1
+1
+K z
+z
+−
+1
+0
+1
+D
+z
+z
+K
+z
+z
+−
+−
+0
+1
+0
+1
+0
+z
+K
+z
+z
+K
+z
++
+−
+=
+= −
++
+(
+)
+0
+1
+1
+1
+0
+1
+0
+0
+1
+D
+D
+K
+z
+z
+z
+z
+z
+K z
+z
+K
+−
++ −
+=
++
+=
++
+=== page 26 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+26
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.3 Sửdụng quỹđạo điểm cực
+Hàm truyền
+đạt vòng hở
+Quỹđạo điểm cực
+trên miền z
+Phương trình
+đặc tính
+(
+)(
+)
+0
+1
+2
+1
+K
+z
+z
+z
+z
+−
+−
+(
+)(
+)
+1
+0
+1
+2
+D
+z
+z
+K
+z
+z
+z
+z
+−
+−
+−
+(
+)
+2
+1
+2
+1 2
+0
+2
+1
+2
+1
+2
+,
+0
+0
+2
+2
+a b
+z
+z z
+z
+z z
+K
+z
+z
+z
+z
+z
+K
+−
++
++
++
+=
+⎛
+⎞
++
+−
+⎟
+⎜
+=
++
+−
+⎟
+⎜
+⎟⎟
+⎜⎝
+⎠
+(
+)
+2
+1
+2
+0
+1 2
+0
+1
+0
+D
+z
+z z
+z
+K
+z z
+K z
+−
++
+−
++
+−
+=
+(
+)
+2
+2
+2
+r
+j
+z
+c
+z
+r
+−
++
+=
+(
+)
+1
+2
+1 2
+1
+1
+2
+1
+;
+r
+j
+D
+D
+D
+z
+z
+j z
+c
+z
+r
+z z
+z
+z
+z
+z
+=
++
+=
+=
+−
++
++
+Pt. đường tròn:
+Với:
+=== page 27 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+27
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.3 Sửdụng quỹđạo điểm cực
+Hàm truyền
+đạt vòng hở
+Quỹđạo điểm cực
+trên miền z
+Phương trình
+đặc tính
+(
+)(
+)
+(
+)(
+)
+1
+1
+0
+1
+2
+D
+D
+z
+z
+z
+z
+K
+z
+z
+z
+z
+−
+−
+−
+−
+(
+)
+(
+)
+2
+0
+1
+2
+0
+1
+2
+1 2
+0
+1
+2
+1
+0
+D
+D
+D
+D
+z
+K
+z z
+z
+K
+z
+z
+z z
+K z
+z
+⎡
+⎤
++
+−
++
++
++
+⎢
+⎥
+⎣
+⎦
++
++
+=
+(
+)
+2
+2
+2
+r
+j
+z
+c
+z
+r
+−
++
+=
+(
+) (
+)
+(
+)
+(
+)
+(
+) (
+)
+1 2
+1
+2
+1
+2
+1
+2
+1
+2
+1
+2
+1
+2
+1 2
+2
+1
+2
+1
+2
+r
+j
+D
+D
+D
+D
+D
+D
+D
+D
+D
+D
+z
+z
+j z
+z z
+z
+z
+c
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z z
+r
+c
+z
+z
+z
+z
+=
++
+−
+=
++
+−
++
++
+−
++
+=
++
++
+−
++
+Pt. đường tròn:
+Với:
+Khi khảo sát ổn định, bộtham sốhệthống tại giao điểm của đường tròn đơn vịvới
+quỹđạo điểm cực sẽlà bộtham sốcần được khảo sát kỹ. Khi tồn tại nhiều giao
+điểm, phải tìm ra vịtrí của điểm bất lợi nhất.
+=== page 28 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+28
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+a) Dựbáo quá trình quá độtrên cơ sởvịtrí điểm cực
+( )
+( ) ( )
+( )
+( )
+( )
+( )
+( )
+0
+0
+0
+1
+R
+w
+X z
+G
+z
+G
+z
+G
+z G z
+G
+z
+W z
+G
+z
+=
+⇒
+=
+= +
+( )
+0
+N z =
+Xét hệcó hàm truyền đạt sau:
+với phương trình đặc tính:
+•Đa thức N(z) là bậc 1:
+( )
+1
+N z
+z
+z
+=
+−
+với điểm cực thực:
+1
+z
+z
+=
+Tín hiệu ra có dạng:
+với giá trịban đầu:
+( )
+1
+1
+k
+k
+z
+X z
+x
+z
+z
+z
+=
+⇒
+=
+−
+0
+1
+x =
+1
+1
+0 :
+z
+−<
+<
+1
+0
+1:
+z
+<
+<
+Dạng điều hòa tắt dần
+Dạng không điều hòa tắt dần
+z1 ngoài đường tròn đơn vị: Hệmất ổn định
+Quá trình quá độkhi đa thức N(z)
+là bậc 1
+=== page 29 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+29
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+a) Dựbáo quá trình quá độtrên cơ sởvịtrí điểm cực
+•Đa thức N(z) là bậc 2:
+( )
+(
+)(
+)
+1
+2
+N z
+z
+z
+z
+z
+=
+−
+−
+Trường hợp 1: Có 2 điểm cực thực
+1
+2
+z
+z
+≠
+Tín hiệu ra có dạng:
+với giá trịban đầu:
+( )
+(
+)(
+)
+(
+)
+1
+2
+1
+2
+1
+2
+1
+k
+k
+k
+z
+X z
+z
+z
+z
+z
+x
+z
+z
+z
+z
+=
+−
+−
+⇒
+=
+−
+−
+0
+1
+0;
+1
+x
+x
+=
+=
+Đáp ứng ra có dạng tắt dần không có hoặc
+có thành phần điều hòa, tùy theo điểm cực
+dương hay điểm cực âm (|zi|<1) là trội.
+Quá trình quá độkhi đa thức N(z) là bậc 2
+với 2 nghiệm thực
+=== page 30 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+30
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+a) Dựbáo quá trình quá độtrên cơ sởvịtrí điểm cực
+•Đa thức N(z) là bậc 2:
+( )
+(
+)(
+)
+1
+2
+N z
+z
+z
+z
+z
+=
+−
+−
+Trường hợp 2: Có điểm cực thực kép
+1
+2
+z
+z
+=
+Tín hiệu ra có dạng:
+với giá trịban đầu:
+( )
+(
+)
+2
+1, 2
+1
+1, 2
+k
+k
+z
+X z
+z
+z
+x
+k z −
+=
+−
+⇒
+=
+0
+1
+0;
+1
+x
+x
+=
+=
+So với điểm cực thực đơn, điểm cực thực
+kép thểhiện rất rõ đặc điểm đáp ứng điều
+hòa. Điểm cực thực kép trên đường tròn
+vịbắt đầu gây mất ổn định.
+Quá trình quá độkhi đa thức N(z) là bậc 2
+với nghiệm thực kép
+=== page 31 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+31
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+a) Dựbáo quá trình quá độtrên cơ sởvịtrí điểm cực
+•Đa thức N(z) là bậc 2:
+Trường hợp 3: Có cặp điểm cực phức liên hợp
+1
+2
+;
+z
+j
+z
+j
+α
+β
+α
+β
+=
++
+=
+−
+Tín hiệu ra có dạng:
+với giá trịban đầu:
+( )
+(
+)
+(
+)
+2
+2
+2
+2
+1
+2
+sin
+;
+arctg
+2
+k
+k
+z
+X z
+z
+z
+x
+k
+α
+α
+β
+β
+ϕ
+ϕ
+α
+=
+−
++
++
+⎛
+⎞⎟
+⎜
+⎟
+⇒
+=
+=
+⎜
+⎟
+⎜
+⎟
+⎜⎝
+⎠
+0
+1
+0;
+1
+x
+x
+=
+=
+Khi tồn tại cặp điểm cực phức liên hợp với
+thành phần thực âm, hệcó xu hướng gây
+dao động và vì vậy cần phải rất chú ý.
+Quá trình quá độkhi đa thức N(z) là bậc 2
+với cặp nghiệm phức liên hợp.
+=== page 32 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+32
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+b) Dựbáo đặc tính hệthống trên cơ sởvịtrí
+của cặp điểm cực mang tính trội (dominant)
+•Xét khâu tỷlệcó quán tính bậc 2 (khâu dao động PT2):
+( )
+2
+2
+0
+0
+1
+1
+2
+1
+1
+1
+1
+e
+e
+e
+e
+G s
+D
+s
+s
+s
+s
+j
+j
+ω
+ω
+δ
+ω
+δ
+ω
+=
+= ⎛
+⎞⎛
+⎞
+⎟
+⎟
+⎜
+⎜
++
++
+⎟
+⎟
++
++
+⎜
+⎜⎟
+⎟
+⎜
+⎜⎟
+⎟
+⎟
+⎟
+⎜
+⎜
++
+−
+⎝
+⎠⎝
+⎠
+2
+2
+2
+2
+0
+0
+0
+1
+;
+cos
+(
+0khi
+1);
+e
+e
+e
+e
+D
+D
+D
+δ
+ω
+ω
+ϕ ϕ
+ω
+δ
+ω
+ω
+=
+−
+=
+=
+=
+≥
+=
++
+0
+ω
+δ
+ω
+e
+e
+D
+với:
+= Tần sốcủa thành phần sin
+= Tần sốriêng của hệtắt dần
+= Hệsốtắt dần
+•Công thức quy đổi:
+Ý nghĩa các tham sốcủa khâu PT2
+( )
+(
+)
+0
+1
+sin
+et
+e
+e
+h t
+e
+t
+δ
+ω
+ω
+ϕ
+ω
+−
+= −
++
+•Hàm quá độ:
+•Mức quá điều chỉnh:
+2
+exp
+exp
+1
+e
+e
+D
+h
+D
+δ
+π
+π
+ω
+⎛
+⎞
+⎛
+⎞
+⎟
+⎜
+⎟
+⎜
+⎟
+⎟
+⎜
+∆=
+−
+=
+−
+⎜
+⎟
+⎟
+⎜
+⎜
+⎟
+⎟
+⎜
+⎟
+⎜
+⎝
+⎠
+⎝
+⎠
+−
+∆h [%]   0    5     10   15   20   30   40   50
+ϕ
+[o]     0    46   54   59   63   69   74   78
+•Mức quá điều chỉnh (tính bằng %) phụthuộc ϕ
+•Thời gian xác lập:
+5%
+2%
+3
+4
+;
+e
+e
+T
+T
+δ
+δ
+≈
+≈
+•Thời gian quá ĐC:
+2
+0 1
+m
+e
+T
+D
+π
+π
+ω
+ω
+=
+=
+−
+= Hệsốquán tính
+=== page 33 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+33
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+b) Dựbáo đặc tính hệthống trên cơ sởvịtrí
+của cặp điểm cực mang tính trội (dominant)
+•Xét khâu tỷlệcó quán tính bậc 2 (khâu dao động PT2): Các nguyên tắc chọn vịtrí cho cặp điểm
+cực mang tính trội.
+•Nguyên tắc 1: Trên cơ sở∆hmin< ∆h < ∆hmax chọn
+Dmin< D < Dmax, tức là ϕmin< ϕ < ϕmax.
+•Nguyên tắc 2: Chọn T5%, T2% ⇒δe > δe min
+•Nguyên tắc 3: Chọn Tm ⇒ωe min < ωe
+•Nguyên tắc 4: Đểhạn chếđiều hòa có tần sốcao,
+cần thỏa mãn ωe < ωe max
+1. Vùng tô đậm (hình bên phải) chính là
+vùng ưu tiên đểgán cực cho hệthống
+2. Khi đã xác định được đặc tính của hệ
+liên tục (đã xác định được vùng ưu
+tiên) trên miền ảnh Laplace, ta có thể
+tính quy đổi qua miền ảnh z
+=== page 34 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+34
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+b) Dựbáo đặc tính hệthống trên cơ sởvịtrí
+của cặp điểm cực mang tính trội (dominant)
+Xuất phát từ
+ta hãy tìm
+ảnh của vùng tô đậm (trang 31) trên miền z:
+;
+sT
+z
+e
+s
+j
+δ
+ω
+=
+=
++
+a) Vùng có hệsốtắt dần là hằng (δe = const):
+(
+)
+e
+j
+T
+z
+e
+δ
+ω
+−
++
+=
+eT
+e δ
+−
+Thay vào z ta có:
+Dễdàng thấy ảnh sẽlà đường tròn
+có tâm tại gốc tọa độvà bán kính là:
+b) Vùng có tần sốlà hằng (ωe = const):
+e
+j
+T
+T
+z
+e
+e ω
+δ
+=
+eT
+ω
+Thay vào z ta có:
+Dễdàng thấy ảnh sẽlà đường thẳng qua
+gốc tọa độvới độdốc xác định bởi:
+=== page 35 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+35
+2. ĐK có phản hồi đầu ra
+2.1 Xét ổn định của hệthống ĐK số
+2.1.4 Dựbáo đặc tính của hệthống ĐK số
+b) Dựbáo đặc tính hệthống trên cơ sởvịtrí
+của cặp điểm cực mang tính trội (dominant)
+c) Vùng có hệsốtắt dần là hằng (D=const):
+(
+)
+(
+)
+2
+cotg
+2
+T
+T
+j
+z
+e
+e
+π ω ω
+ϕ
+π ω ω
+−
+−
+=
+Thay vào z ta có:
+Dễdàng thấy ảnh sẽlà đường xoắn
+logarith như hình bên
+Ta phải tìm ảnh của đường thẳng:
+cotg
+s
+j
+ω
+ϕ
+ω
+= −
++
+Khi ghép các ảnh con ta sẽ
+thu được vùng điểm cực trên
+miền z. Đây là kết quảcó ý
+nghĩa quan trọng khi phân
+tích chất lượng, thậm chí cả
+khi tổng hợp hệ(chọn vùng
+đểgán điểm cực).
+{ }
+Im z
+{ }
+Re z
+MiÒn s
+δ
+jω
+MiÒn z
+1
+1
+2
+T
+j ω
+2
+T
+j ω
+−
+max
+e
+jω
+−
+max
+e
+jω
+min
+e
+jω
+min
+e
+jω
+−
+min
+eδ
+2
+ωT
+2
+ω
+−
+T
+max
+e
+Tω
+max
+e
+Tω
+−
+min
+e
+Tω
+min
+e
+Tω
+−
+4
+T
+ω
+4
+T
+ω
+−
+T
+e
+δ
+−
+D
+=== page 36 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+36
+2. ĐK có phản hồi đầu ra
+2.2 Thiết kếtrên miền thời gian xấp xỉliên tục
+2.2.1 Khâu ĐC theo luật PID
+( )
+( )
+( )
+( )
+0
+1
+t
+R
+V
+C
+de t
+u t
+K
+e t
+e
+d
+T
+T
+dt
+τ
+τ
+⎡
+⎤
+⎢
+⎥
+=
++
++
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+∫
+Luật PID trên miền thời gian (liên tục) được mô tảbởi
+công thức sau:
+Các thuật toán PID sửdụng trong ĐK sốchỉkhác nhau bởi nỗlực khi thực hiện xấp xỉhai thành
+phần vi phân (D) và tích phân (I), tức là khác nhau ởđộchính xác.
+1. Xấp xỉthành phần I:
+( )
+( )
+0
+1
+;
+t
+I
+I
+C
+R
+I
+u
+t
+e
+d
+T
+T
+K
+T
+τ
+τ
+=
+=
+∫
+⇒Bản chất là phép tính xấp xỉdiện tích của hàm e(t)
+•Sửdụng phương pháp hình chữnhật:
+R
+C
+V
+K
+T
+T
+với:
+= Hệsốtỷlệ
+= Hằng sốthời gian chậm sau
+= Hằng sốthời gian vượt trước
+( )
+(
+)
+( )
+(
+)
+1
+1
+1
+1
+1
+1
+1
+1
+k
+k
+I
+i
+I
+i
+i
+i
+I
+I
+I
+I
+k
+I
+T
+T
+u
+k
+e
+u
+k
+e
+T
+T
+T
+u
+k
+u
+k
+e
+T
+−
+−
+−
+=
+=
+−
+≈
+⇒
+−
+≈
+≈
+−
++
+∑
+∑
+( )
+( )
+1
+1
+1
+I
+I
+U
+z
+T
+z
+E z
+T
+z
+−
+−
+≈
+−
+=== page 37 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+37
+2. ĐK có phản hồi đầu ra
+2.2 Thiết kếtrên miền thời gian xấp xỉliên tục
+2.2.1 Khâu ĐC theo luật PID
+1. Xấp xỉthành phần I (tiếp):
+•Sửdụng phương pháp hình thang:
+( )
+(
+)
+(
+)
+(
+)
+( )
+(
+)
+(
+)
+1
+1
+1
+1
+1
+1
+1
+1
+1
+2
+2
+1
+1
+2
+k
+k
+I
+i
+i
+I
+i
+i
+i
+i
+I
+I
+I
+I
+k
+k
+I
+T
+T
+u
+k
+e
+e
+u
+k
+e
+e
+T
+T
+T
+u
+k
+u
+k
+e
+e
+T
+−
+−
+−
+=
+=
+−
+⎡
+⎤
+⎡
+⎤
+⎢
+⎥
+⎢
+⎥
+≈
++
+⇒
+−
+≈
++
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+⎣
+⎦
+≈
+−
++
++
+∑
+∑
+( )
+( )
+1
+1
+1
+2
+1
+I
+I
+U
+z
+T
+z
+E z
+T
+z
+−
+−
++
+≈
+−
+2. Xấp xỉthành phần D:
+•Bước 1: Tìm giá trịxấp xỉcho de(t)/dt tại các thời điểm t = kT bằng cách đặt:
+( )
+0
+1
+1
+k
+k
+n
+k
+n
+t
+kT
+df t
+c f
+c f
+c f
+dt
+−
+−
+=
+≈
++
++
++
+"
+•Bước 2: Ảnh Laplace của công thức trên có dạng:
+( )
+( )
+0
+1
+sT
+s nT
+n
+s F s
+F s c
+c e
+c e
+−
+−
+⎡
+⎤
+≈
++
++
++
+⎢
+⎥
+⎣
+⎦
+"
+•Bước 3: Khai triển chuỗi cho các biểu thức e mũ, sau đó so sánh hệsố2 vếđểtìm c0, c1, c2, …
+=== page 38 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+38
+2. ĐK có phản hồi đầu ra
+2.2 Thiết kếtrên miền thời gian xấp xỉliên tục
+2.2.1 Khâu ĐC theo luật PID
+2. Xấp xỉthành phần D (tiếp):
+( )
+(
+)
+( )
+(
+)
+1
+1
+1
+D
+k
+k
+D
+k
+k
+t
+kT
+df t
+T
+f
+f
+u
+k
+e
+e
+dt
+T
+T
+−
+−
+=
+≈
+−
+⇒
+≈
+−
+Khi chọn n = 1 (xấp xỉbậc 1) ta sẽthu được theo cách tương tựcông thức quen biết sau:
+Ví dụ: chọn n = 2
+(xấp xỉbậc 2)
+0
+1
+2
+1
+2
+2
+2
+1
+2
+0
+2
+1
+2
+0
+2
+c
+c
+c
+Tc
+Tc
+T c
+T c
++
++
+=
+−
+−
+=
++
+=
+0
+1
+2
+3
+2
+1
+;
+;
+2
+2
+c
+c
+c
+T
+T
+T
+−
+=
+=
+=
+( )
+(
+)
+( )
+(
+)
+1
+2
+1
+2
+1
+3
+4
+3
+4
+2
+2
+D
+k
+k
+k
+D
+k
+k
+k
+t
+kT
+df t
+T
+f
+f
+f
+u
+k
+e
+e
+e
+dt
+T
+T
+−
+−
+−
+−
+=
+≈
+−
++
+⇒
+≈
+−
++
+3. Xấp xỉluật PID:
+Giảsửxấp xỉthành phần I theo phương pháp hình chữnhật và thành
+phần D bậc 1
+(
+)
+(
+)
+1
+1
+1
+1
+1
+1
+1
+2
+2
+k
+v
+k
+R
+k
+i
+k
+k
+i
+C
+v
+k
+k
+R
+k
+k
+k
+k
+k
+k
+C
+T
+T
+u
+K
+e
+e
+e
+e
+T
+T
+T
+T
+u
+u
+K
+e
+e
+e
+e
+e
+e
+T
+T
+−
+−
+=
+−
+−
+−
+−
+−
+⎡
+⎤
+⎢
+⎥
+=
++
++
+−
+⎢
+⎥
+⎣
+⎦
+⎡
+⎤
+⎢
+⎥
+⇒
+=
++
+−
++
++
+−
++
+⎢
+⎥
+⎣
+⎦
+∑
+( )
+( )
+( )
+1
+2
+0
+1
+2
+1
+1
+R
+U z
+r
+r z
+r z
+G
+z
+E z
+z
+−
+−
+−
++
++
+=
+=
+−
+0
+1
+2
+2
+1
+;
+1
+;
+v
+v
+v
+R
+R
+R
+C
+T
+T
+T
+T
+r
+K
+r
+K
+r
+K
+T
+T
+T
+T
+⎛
+⎞
+⎛
+⎞
+⎟
+⎜
+⎟
+⎜
+⎟
+=
++
+= −
++
+−
+=
+⎟
+⎜
+⎜
+⎟
+⎟
+⎜
+⎟
+⎜
+⎟
+⎜
+⎝
+⎠
+⎝
+⎠
+Với:
+=== page 39 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+39
+2. ĐK có phản hồi đầu ra
+2.2 Thiết kếtrên miền thời gian xấp xỉliên tục
+2.2.2 Một sốbiến dạng của thuật toán PID
+1. Thuật toán PID2:
+( )
+( )
+( )
+1
+2
+3
+0
+1
+2
+3
+1
+1
+R
+U z
+r
+r z
+r z
+r z
+G
+z
+E z
+z
+−
+−
+−
+−
++
++
++
+=
+=
+−
+0
+1
+2
+3
+7
+3
+5
+1
+;
+1
+;
+;
+2
+2
+2
+2
+2
+2
+v
+v
+v
+v
+R
+R
+R
+R
+C
+C
+T
+T
+T
+T
+T
+T
+r
+K
+r
+K
+r
+K
+r
+K
+T
+T
+T
+T
+T
+T
+⎛
+⎞
+⎛
+⎞
+⎟
+⎟
+⎜
+⎜
+⎟
+⎟
+=
++
++
+= −
++
+−
+=
+= −
+⎜
+⎜
+⎟
+⎟
+⎜
+⎜
+⎟
+⎟
+⎟
+⎟
+⎜
+⎜
+⎝
+⎠
+⎝
+⎠
+Với:
+Xấp xỉluật PID sửdụng phương pháp hình thang cho thành phần I và
+phân thức sai phân bậc 2 cho thành phần D.
+2. Biến dạng của thuật toán PID2:
+Theo Takahashi có thểlàm suy giảm bớt biên độ ĐLĐK khi ĐL chủđạo (giá trịđặt ) có đột
+biến nhanh bằng cách, thay vì
+chỉsửdụng
+. Từđó ta có:
+k
+k
+k
+e
+w
+x
+=
+−
+k
+k
+e
+x
+= −
+(
+)
+1
+1
+1
+1
+2
+2
+v
+k
+k
+R
+k
+k
+k
+k
+k
+k
+C
+T
+T
+u
+u
+K
+x
+x
+e
+x
+x
+x
+T
+T
+−
+−
+−
+−
+−
+⎡
+⎤
+⎢
+⎥
+=
++
+−
++
++
++
+−
++
+−
+⎢
+⎥
+⎣
+⎦
+=== page 40 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+40
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.1 Thiết kếtối ưu tham sốcho các hệSISO
+a) Mô tảhệSISO
+( )
+( )
+( )
+(
+)
+(
+)
+1
+1
+0
+1
+1
+1
+1
+1
+m
+d
+d
+m
+S
+n
+n
+B z
+X z
+b
+b z
+b z
+G
+z
+z
+z
+U z
+a z
+a z
+A z
+−
+−
+−
+−
+−
+−
+−
+−
++
++
++
+=
+=
+=
++
++
++
+"
+"
+( )
+( )
+( )
+(
+)
+(
+)
+1
+1
+0
+1
+1
+1
+1
+1
+R
+R z
+U z
+r
+r z
+r z
+G
+z
+E z
+p z
+p z
+P z
+ν
+ν
+µ
+µ
+−
+−
+−
+−
+−
+−
++
++
++
+=
+=
+=
++
++
++
+"
+"
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+1
+R
+S
+W
+R
+S
+X z
+G
+z G
+z
+G
+z
+W z
+G
+z G
+z
+=
+= +
+( )
+( )
+( )
+( )
+( )
+( )
+1
+S
+V
+R
+S
+X z
+G
+z
+G
+z
+V z
+G
+z G
+z
+=
+= +
+( )
+( )
+( )
+( )
+1
+1
+R
+S
+E z
+W z
+G
+z G
+z
+= +
+( )
+( )
+( )
+( )
+( )
+1
+R
+R
+S
+U z
+G
+z
+W z
+G
+z G
+z
+= +
+•Đối tượng ĐK có trễ:
+•Khâu ĐC:
+•Hàm truyền đạt
+chủđạo:
+•Hàm truyền đạt
+nhiễu:
+•Sai lệch ĐC
+phụthuộc w:
+•Đại lượng ĐK
+phụthuộc w:
+Cấu trúc của
+GR(z) đã xác
+định. Cần đi
+tìm bộtham
+sốtối ưu.
+=== page 41 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+41
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.1 Thiết kếtối ưu tham sốcho các hệSISO
+b) Tìm bộtham số ĐC trên cơ sởyêu cầu
+đặt ra cho chếđộtĩnh (chếđộxác lập)
+•Yêu cầu: đảm bảo triệt tiêu độdư sai lệch ĐC
+(
+) ( )
+1
+lim
+0
+lim
+1
+0
+k
+k
+z
+e
+z
+E z
+→∞
+→
+⎡
+⎤
+=
+⇒
+−
+=
+⎣
+⎦
+•Xuất phát từtác động chủđạo:
+( )
+( )
+( )
+( )
+1
+1
+R
+S
+E z
+W z
+G
+z G
+z
+= +
+với tín hiệu vào có
+dạng bước nhẩy:
+( )
+1
+z
+W z
+z
+=
+−
+( )
+(
+) (
+)
+(
+) (
+)
+(
+) (
+)
+1
+1
+1
+1
+1
+1
+1
+d
+P z
+A z
+z
+E z
+z
+P z
+A z
+B z
+R z
+z
+−
+−
+−
+−
+−
+−
+−
+=
+−
++
+Nếu ĐTĐK là khâu tỷlệcó quán tính,
+độdư sai lệch ĐC sẽtriệt tiêu khi:
+( )
+( )
+( )
+1
+0
+1
+1
+S
+P
+P
+K R
+=
++
+( )
+( )
+1
+1
+S
+B
+K
+A
+=
+Chú ý: Khi ĐTĐK là khâu I:
+với
+•Xuất phát từtác động nhiễu:
+( )
+( )
+( )
+( )
+( )
+1
+S
+R
+S
+E z
+G
+z
+V z
+G
+z G
+z
+=−+
+( )
+1
+z
+V z
+z
+=
+−
+với:
+Nếu ĐTĐK là khâu tỷlệcó quán tính, độdư sai lệch ĐC sẽtriệt tiêu khi:
+( )
+( )
+( )
+1
+0
+1
+1
+S
+S
+K P
+P
+K R
+−
+=
++
+( )
+1
+0
+A
+=
+Chú ý: Khi ĐTĐK là khâu I, do               ta có:
+( )
+1
+0
+A
+=
+( )
+( )
+1
+1
+0
+P
+R
+−
+=
+Đểbảo đảm khửđộdư ĐC, phải thỏa mãn P(1)=0.
+Nghĩa là, thuật toán ĐC cũng phải có thành phần
+tích phân I (như ĐK tương tự) với công thức sau:
+( )
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+1
+1
+1
+1
+'
+1
+Intergral Part
+1
+R
+R z
+R z
+G
+z
+P z
+z
+P z
+−
+−
+−
+−
+−
+=
+=
+−
+	
+=== page 42 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+42
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.1 Thiết kếtối ưu tham sốcho các hệSISO
+c) Tìm bộtham số ĐC trên cơ sở
+các tiêu chuẩn tích phân
+( )
+(
+)
+(
+)
+( )
+( )
+( )
+(
+)
+( )
+( )
+(
+)
+0
+0
+2
+2
+0
+0
+0
+0
+2
+0
+0
+2
+2
+2
+2
+0
+0
+k
+k
+k
+k
+k
+k
+k
+k
+k
+k
+k
+e t
+e
+dt
+T
+e
+e
+e
+t dt
+T
+e
+e t dt
+T
+e
+e t tdt
+T
+k e
+e
+t
+u
+t dt
+T
+e
+u
+λ
+λ
+∞
+∞
+∞
+=
+∞
+∞
+=
+∞
+∞
+=
+∞
+∞
+=
+∞
+∞
+=
+⎡
+⎤
+−
+∞
+−
+⎣
+⎦
+⎡
+⎤
+−
+−
+⎢
+⎥
+⎣
+⎦
+∑
+∫
+∑
+∫
+∑
+∫
+∑
+∫
+∑
+∫
+TC diện tích tuyến
+tính IL
+TC diện tích bình
+phương IQ
+TC trịtuyệt đối
+của diện tích IB
+TC trịtuyệt đối của diện
+tích IBT có trọng sốt
+TC diện tích bình
+phương mởrộng I
+Tên tiêu chuẩn
+Tiêu chuẩn trên
+miền t liên tục
+Tiêu chuẩn trên
+miền t gián đoạn
+Các bước tính:
+1. Tìm ảnh E(z) có
+chứa các tham
+sốcủa khâu ĐC
+2. Chuyển E(z) sang
+dạng sai phân để
+tìm công thức
+tính ek
+3. Lắp ek vào tiêu
+chuẩn và tìm cực
+tiểu của tổng, phụ
+thuộc bộtham số
+của khâu ĐC
+=== page 43 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+43
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.1 Thiết kếtối ưu tham sốcho các hệSISO
+d) Tìm bộtham số ĐC trên cơ sở
+tiêu chuẩn tối ưu module số
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+1
+R
+S
+W
+R
+S
+X z
+G
+z G
+z
+G
+z
+W z
+G
+z G
+z
+=
+= +
+Hãy tìm
+sao cho
+thỏa mãn
+trong dải tần
+sốcàng rộng càng tốt.
+( )
+R
+G
+z
+(
+)
+1
+W
+G
+j ω =
+Đặt vấn đề:
+Có thểviết lại công thức tổng quát ởtrang 39 cho các khâu ĐC sốthông dụng như sau:
+(
+)
+1
+1
+R
+V
+z−
+−
+(
+)
+(
+)
+1
+1
+1
+1
+1
+R
+V
+d z
+z
+−
+−
++
+−
+(
+)
+(
+)
+1
+2
+1
+2
+1
+1
+1
+R
+V
+d z
+d z
+z
+−
+−
+−
++
++
+−
+(
+)
+(
+)
+1
+2
+3
+1
+2
+3
+1
+1
+1
+R
+V
+d z
+d z
+d z
+z
+−
+−
+−
+−
++
++
++
+−
+I
+PI
+PID
+PID2
+Hệsốkhuếch đại VR theo TC tối ưu module cho sẵn trong bảng ởtrang kếtiếp. Các hệsốd1-3
+được tính theo công thức thuộc bảng sau đây:
+I
+PI
+PID
+PID2
+1
+1
+d
+a
+=
+1
+1
+2
+2
+1 2
+d
+a
+a
+d
+a a
+=
++
+=
+(
+)
+1
+1
+2
+3
+3
+1 2 3
+2
+1 2
+3
+1
+2
+;
+d
+a
+a
+a
+d
+a a a
+d
+a a
+a
+a
+a
+=
++
++
+=
+=
++
++
+=== page 44 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+44
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.1 Thiết kếtối ưu tham sốcho các hệSISO
+d) Tìm bộtham số ĐC trên cơ sở
+tiêu chuẩn tối ưu module số(tiếp)
+(
+)
+1
+1
+1
+1
+S
+V
+z
+a z
+−
+−
++
+(
+)
+(
+)
+1
+1
+1
+1
+1
+1
+1
+S
+V
+b z
+z
+a z
+−
+−
+−
++
++
+(
+)
+(
+)
+1
+2
+3
+1
+2
+3
+2
+1
+1
+1
+1
+S
+V
+b z
+b z
+b z
+z
+a z
+−
+−
+−
+−
+−
++
++
++
++
+(
+)
+(
+)(
+)
+1
+1
+1
+1
+1
+1
+1
+1
+1
+S
+V
+b z
+z
+z
+a z
+−
+−
+−
+−
++
+−
++
+(
+)
+(
+)(
+)
+1
+1
+1
+1
+1
+1
+2
+1
+1
+1
+S
+V
+b z
+z
+a z
+a z
+−
+−
+−
+−
++
++
++
+(
+)
+(
+)(
+)
+1
+2
+1
+2
+1
+1
+1
+1
+2
+1
+1
+1
+S
+V
+b z
+b z
+z
+a z
+a z
+−
+−
+−
+−
+−
++
++
++
++
+(
+)
+(
+)(
+)
+1
+2
+1
+2
+2
+1
+1
+1
+2
+1
+1
+1
+S
+V
+b z
+b z
+z
+a z
+a z
+−
+−
+−
+−
+−
++
++
++
++
+(
+)
+(
+)(
+)(
+)
+1
+2
+3
+1
+1
+2
+3
+1
+1
+1
+1
+2
+3
+1
+1
+1
+1
+S
+V
+b z
+b z
+b z
+z
+a z
+a z
+a z
+−
+−
+−
+−
+−
+−
+−
++
++
++
++
++
++
+(
+)
+(
+)(
+)(
+)
+1
+2
+3
+2
+1
+2
+3
+1
+1
+1
+1
+2
+3
+1
+1
+1
+1
+S
+V
+b z
+b z
+b z
+z
+a z
+a z
+a z
+−
+−
+−
+−
+−
+−
+−
++
++
++
++
++
++
+ĐTĐK
+Hệsốkhuếch đại VR
+ĐTĐK
+Hệsốkhuếch đại VR
+(
+)
+(
+)
+2
+1
+1
+1
+1
+:
+;
+:
+1
+S
+S
+a
+V
+a
+V
++
+−
+I
+PI
+(
+)
+(
+)
+(
+)
+(
+)
+2
+1
+1
+1
+1
+1
+1
+:
+1
+3
+1
+1
+:
+1
+3
+S
+S
+a
+V
+b
+a
+b
+V
+b
++
+⎡
+⎤
++
++
+−+
+⎣
+⎦
++
+I
+PI
+(
+)
+1
+2
+3
+1
+:
+3
+5
+7
+9
+S
+V
+b
+b
+b
++
++
++
+PI
+(
+)
+(
+)(
+)
+2
+1
+1
+1
+1
+1
+1
+4
+:
+1
+1
+4
+S
+a
+a
+V
+a
+b
+b
+−
++
+⎡
+⎤
+−
+−
++
+⎣
+⎦
+P
+(
+)
+(
+)
+(
+)
+(
+)
+2
+2
+1
+2
+1
+1
+1
+:
+1
+3
+1
+1
+:
+1
+3
+S
+S
+a
+V
+b
+a
+b
+V
+b
++
+⎡
+⎤
++
++
+−+
+⎣
+⎦
++
+PI
+PID
+(
+)
+(
+)
+(
+)
+(
+)
+2
+2
+1
+2
+2
+1
+2
+1
+2
+1
+:
+1
+3
+5
+1
+3
+1
+:
+1
+3
+5
+S
+S
+a
+V
+b
+b
+a
+b
+b
+V
+b
+b
++
+⎡
+⎤
++
++
++
+−+
++
+⎣
+⎦
++
++
+PI
+PID
+(
+)
+(
+)
+(
+)
+(
+)
+2
+2
+1
+2
+2
+1
+2
+1
+2
+1
+:
+3
+5
+7
+1
+3
+5
+1
+:
+3
+5
+7
+S
+S
+a
+V
+b
+b
+a
+b
+b
+V
+b
+b
++
+⎡
+⎤
++
++
++
++
++
+⎣
+⎦
++
++
+PI
+PID
+(
+)
+[
+]
+(
+)
+2
+3
+1
+3 2
+1
+1
+2
+3
+2
+1
+2
+3
+1
+2
+3
+1
+:
+1
+3
+5
+7
+1
+3
+5
+1
+:
+1
+3
+5
+7
+S
+S
+a
+V
+v
+a v
+v
+b
+b
+b
+v
+b
+b
+b
+V
+b
+b
+b
++
++
+= +
++
++
+=−+
++
++
++
++
++
+PID
+PID2
+(
+)
+1
+2
+3
+1
+:
+3
+5
+7
+9
+S
+V
+b
+b
+b
++
++
++
+PID2
+=== page 45 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+45
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.1 Thiết kếtối ưu tham sốcho các hệSISO
+e) Tìm bộtham số ĐC bằng phương
+pháp gán điểm cực cho vòng ĐC
+Hàm truyền đạt của cấu trúc SISO ở
+trang 39 có đa thức đặc tính như sau:
+( )
+( ) ( )
+( ) ( )
+(
+)(
+)
+(
+)(
+)
+1
+2
+1
+1
+1
+1
+1
+2
+1
+2
+0
+1
+1
+1
+2
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+N z
+P z A z
+R z B z
+z
+p z
+p
+z
+a z
+a
+r z
+r z
+r
+b z
+b z
+b
+−
+−
+−
+−
+−
+−
+−
+−
+−
+=
++
+=
++
++
++
++
++
++
++
++
++
++
++
++
++
+"
+"
+"
+"
+Dạng tổng quát của đa thức trên là:
+(
+)
+1
+2
+1
+1
+3
+1
+2
+1
+1
+1
+2
+1
+1
+1
+2
+1
+1
+columns
+1 columns
+0
+0
+0
+0
+0
+0
+0
+0
+.
+1
+0
+0
+1
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+p
+b
+a
+p
+b
+b
+a
+a
+a
+p
+a
+a
+r
+b
+b
+a
+a
+a
+b
+r
+b
+a
+r
+b
+−
+−
+−
+−
+−
+−
+−
+−
+⎡
+⎤
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥⎥
+⎢
+⎦⎥
+⎣
+"
+"
+"
+"
+#
+#
+#
+#
+#
+"
+#
+#
+#
+#
+"
+"
+	
+ 	
+'
+0
+'
+1
+'
+2
+'
+1
+'
+2
+3
+2
+'
+0
+2
+2
+1
+n
+n
+n
+n
+n
+a
+a
+a
+a
+a
+a
+a
+a
+a
+−
+−
+−
+−
+⎡
+⎤
+⎡
+⎤
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+=
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+−
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+−
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+−
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+#
+#
+( )
+(
+)
+2
+1
+'
+'
+'
+2
+2
+2
+1
+0
+1
+2
+2
+1
+n
+n
+n
+i
+n
+i
+N z
+z
+z
+a
+a z
+a
+z
+z
+−
+−
+−
+−
+=
+=
+−
+=
++
++
++
++
+∏
+"
+Trong đó, zi là các điểm cực ta dựkiến gán
+cho hệ, vì vậy các hệsố
+có thể
+được coi là đã biết.
+Các tham số
+của ĐTĐK là cho
+trước. Vì vậy, sau khi so sánh hệsốcủa hai
+công thức trên ta sẽthu được hệphương trình
+bên, cho phép tính bộtham sốcủa GR(z).
+'
+'
+0
+2
+2
+n
+a
+a
+−
+"
+1
+1
+;
+n
+n
+a
+b
+"
+"
+=== page 46 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+46
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.2 Thiết kếkhâu ĐC kiểu bù (tối ưu cấu trúc) cho hệSISO
+a) Nguyên lý
+Tối ưu cấu trúc: Đặc điểm của hệđược cho trước qua GW(z), cần tìm
+GR(z) ⇒vì vậy, cảcấu trúc lẫn tham sốcủa GR(z) đều chưa biết.
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+Term of Reliability
+1
+;
+1
+1
+1
+=
+⇒
+=
+≠
++
+−
+	
+R
+S
+W
+W
+R
+W
+R
+S
+S
+W
+G
+z G
+z
+G
+z
+G
+z
+G
+z
+G
+z
+G
+z G
+z
+G
+z
+G
+z
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+Term of Reliability
+1
+1
+−
+=
+⇒
+=
++
+	
+S
+S
+V
+V
+R
+R
+S
+S
+V
+G
+z
+G
+z
+G
+z
+G
+z
+G
+z
+G
+z G
+z
+G
+z
+G
+z
+•Thiết kếtrên cơ sởcho trước đặc điểm truyền đạt chủđạo:
+•Thiết kếtrên cơ sởcho trước đặc điểm
+truyền đạt nhiễu:
+Mệnh đềđặc trưng cho tính
+hiện thực của thiết kế
+Mệnh đềđặc trưng
+cho đặc tính bù
+=== page 47 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+47
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.2 Thiết kếkhâu ĐC kiểu bù (tối ưu cấu trúc) cho hệSISO
+b) Thiết kếkhâu ĐC kiểu bù (Compensation Feedback Controller)
+•Khi cho trước đặc điểm truyền đạt chủđạo:
+( )
+( )
+( )
+W
+X z
+G
+z W z
+=
+Đểđại lượng điều chỉnh (ĐLĐC) X(z) bám theo đại
+lượng chủđạo W(z) nhanh, hàm GW(z) phải là một
+đa thức có bậc thấp.
+Giảthiết, tín hiệu vào có dạng bước nhẩy, vậy:
+( )
+( )
+( )
+(
+)
+(
+)
+(
+)
+(
+)
+1
+1
+2
+1
+2
+1
+1
+1
+1
+2
+3
+1
+2
+1
+3
+2
+1
+1
+1
+1
+1
+1
+N
+N
+N
+W
+N
+N
+x z
+x z
+x
+z
+z
+X z
+z
+G
+z
+W z
+z
+x z
+x
+x
+z
+x
+x
+z
+x
+z
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
++
++
++
++
+−
+=
+=
+−
+=
++
+−
++
+−
++
++
+−
+"
+"
+1
+z−
+1
+2
+2z
+z
+−
+−
+−
+1
+z−
+1
+2
+2z
+z
+−
+−
+−
+Sốmũ N trong công thức trên nói lên: Sau N bước, giá
+trịcủa ĐLĐC sẽđuổi kịp giá trịđặt của đại lượng chủ
+đạo. Tuy nhiên, nguyên lý này cần được áp dụng thận
+trọng vì dễgây nên các biến động lớn cho ĐLĐC
+khi xẩy ra quá trình quá độ(xem ví dụ).
+Cải thiện bằng cách đặt:
+(
+)
+1
+2
+1
+1
+1
+x z
+x
+z
+−
+−
++
+−
+Hai ví dụtheo phương án tối giản
+=== page 48 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+48
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.3 Thiết kếkhâu ĐC kiểu Dead - Beat (tối ưu cấu trúc) cho hệSISO
+•Khâu Dead-Beat (DB) cho phép thực hiện quá trình quá độtrong khoảng thời gian hữu
+hạn định trước ⇒Sai lệch ĐC bịtriệt tiêu sau một lượng hữu hạn chu kỳtrích mẫu.
+•Có thểthiết kếtheo đặc tính chủđạo hay đặc tính nhiễu.
+•Nguyên lý điều chỉnh DB chỉcó thểthực hiện được trong các hệthống ĐK số.
+a) Thiết kếkhâu Dead-Beat theo đặc tính chủđạo
+Nguyên lý:
+•Sai lệch ĐC E(z) sẽbịtriệt tiêu sau
+đúng N chu kỳtính, nếu E(z) có dạng:
+( )
+(
+)
+1
+0
+N
+i
+i
+i
+E z
+e z
+−
+−
+=
+=∑
+tức là: ei = 0 với i ≥N
+•Điều đó, theo
+chỉxẩy ra khi GW(z) là một đa thức hữu hạn K(z-1) với
+tổng các hệsốbằng 1.
+( )
+( )
+( )
+1
+W
+E z
+G
+z W z
+⎡
+⎤
+=
+−
+⎣
+⎦
+•Với:
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( ) (
+)
+(
+)
+1
+1
+1
+u
+R
+W
+S
+u
+S
+u
+R
+S
+G
+z
+B z
+G
+z
+G
+z
+G
+z
+G
+z G
+z
+G
+z
+G
+z G
+z
+A z
+−
+−
+=
+=
+=
++
+	
+GW(z) chỉlà một đa thức hữu hạn K(z-1) khi có thểbiểu diễn Gu(z) dưới dạng một đa thức
+M(z-1) hữu hạn và có khảnăng khửA(z-1) ởmẫu số.
+=== page 49 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+49
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.3 Thiết kếkhâu ĐC kiểu Dead - Beat (tối ưu cấu trúc) cho hệSISO
+a) Thiết kếkhâu Dead-Beat theo đặc tính chủđạo (tiếp)
+•Vậy:
+( )
+(
+)
+(
+)
+( )
+( )
+(
+)
+(
+)
+(
+) (
+)
+(
+) (
+)
+( )
+(
+)
+(
+) (
+)
+( )
+(
+)
+(
+) (
+)
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+W
+S
+u
+W
+u
+B z
+K z
+L z
+B z
+G
+z
+G
+z
+G
+z
+A z
+M z
+L z
+A z
+G
+z
+K z
+L z
+B z
+G
+z
+M z
+L z
+A z
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+=
+=
+=
+=
+⎧⎪
+=
+=
+⎪⎪
+⇒⎨⎪
+=
+=
+⎪⎪⎪⎩
+L(z-1) là đa thức hữu hạn, cho
+phép thực hiện các yêu cầu về
+đặc tính ởchếđộxác lập, hay
+đặt trước biên độcủa ĐLĐK ở
+quá trình quá độ.
+( )
+(
+)
+(
+)
+( )
+( )
+(
+) (
+)
+(
+) (
+)
+1
+1
+1
+1
+1
+1
+1
+1
+u
+R
+W
+R z
+L z
+A z
+G
+z
+G
+z
+G
+z
+P z
+L z
+B z
+−
+−
+−
+−
+−
+−
+=
+=
+=
+−
+−
+•Khâu Dead-Beat ởtrên sẽđem lại hàm
+truyền đạt chủđạo như sau:
+( )
+(
+) (
+)
+(
+)
+1
+1
+1
+1
+0
+0
+1
+W
+m
+s
+m s
+m
+s
+m
+s
+m
+s
+G
+z
+L z
+B z
+K z
+k z
+k
+k
+k z
+k
+z
+z
+−
+−
+−
++
+−
+−−
++
++
++
+=
+=
++
++
+=
++
++
++
+=
+"
+"
+Hệthống với hàm truyền đạt
+chủđạo như bên có (m + s)
+điểm cực nằm tại gốc tọa độ
+của miền z. Trong đó, m là
+bậc của đa thức tửsốcủa
+hàm truyền đạt GS(z) của đối
+tượng điều khiển, s là bậc
+của đa thức L(z-1) do ta chọn.
+=== page 50 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+50
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.3 Thiết kếkhâu ĐC kiểu Dead - Beat (tối ưu cấu trúc) cho hệSISO
+a) Thiết kếkhâu Dead-Beat theo đặc tính chủđạo (tiếp)
+•Đểđảm bảo khửsai lệch ĐC khi
+wk = 1k (bước nhẩy) cần có:
+(
+)
+(
+) (
+)
+1
+1
+1
+1
+1
+1
+lim
+lim
+1
+1
+0
+1
+k
+k
+z
+e
+z
+L z
+B z
+z
+−
+−
+−
+−
+→∞
+→
+⎧
+⎫
+⎪
+⎪
+⎪
+⎪
+⎡
+⎤
+=
+−
+−
+=
+⎨
+⎬
+⎢
+⎥
+⎣
+⎦
+⎪
+⎪
+−
+⎪
+⎪
+⎩
+⎭
+•Điều kiện trên được thỏa mãn khi
+,
+tức là khi ta chọn các hệsốcủa L(z-1) thỏa mãn:
+( ) ( )
+1
+1
+1
+0
+L
+B
+−
+=
+0
+0
+1
+s
+m
+i
+j
+i
+j
+l
+b
+=
+=
+=
+∑
+∑
+1. Đa thức L(z-1) có dạng
+(
+)
+1
+0
+L z
+l
+−
+=
+( )
+(
+)
+(
+)
+1
+0
+1
+0
+0
+0
+1
+1
+−
+−
+=
+=
+−
+⇒
+=
+∑
+R
+m
+j
+j
+l A z
+G
+z
+l B z
+l
+b
+1. Đa thức L(z-1) có dạng
+(
+)
+1
+1
+0
+1
+L z
+l
+l z
+−
+−
+=
++
+Nhận xét: Do l0 chỉphụthuộc vào
+các hệsốcủa B(z-1), ta không thể
+tác động tới u0 (biên độcủa ĐLĐK
+khi k = 0) thông qua chọn l0.
+( )
+(
+) (
+)
+(
+) (
+)
+1
+1
+0
+1
+0
+1
+1
+1
+0
+0
+1
+1
+1
+−
+−
+−
+−
+=
++
+=
+⇒
++
+=
+−
++
+∑
+m
+R
+j
+j
+l
+l z
+A z
+G
+z
+l
+l
+b
+l
+l z
+B z
+( )
+(
+) (
+)
+( )
+(
+)
+1
+1
+0
+0
+0 1
+1 0
+1
+1
+1
+k
+k
+k
+n
+k
+n
+U z
+L z
+A z
+W z
+u
+l a w
+l a
+l a
+w
+l a w
+−
+−
+−
+−−
+=
+⇒
+=
++
++
++
++
+"
+Giá trịkhắc nghiệt nhất khi có wk = 1(k) là:
+0
+0 0
+u
+l a
+=
+•Chọn l0 sao cho u0
+không quá lớn:
+0
+1
+1
+2
+0
+1
+m
+u
+l
+b
+b
+b
+a
+⇒
+=
+−
++
++
++
+"
+•Dàn đều u0 = u1:
+0
+1
+0
+1
+l
+l a
+a
+⇒
+=−
+(
+)
+(
+)
+0
+1
+0
+1
+0
+1
+0
+1
+1
+1
+;
+m
+m
+j
+j
+j
+j
+a
+a
+l
+l
+a
+a
+b
+a
+a
+b
+=
+=
+−
+=
+=
+−
+−
+∑
+∑
+=== page 51 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+51
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.3 Thiết kếkhâu ĐC kiểu Dead - Beat (tối ưu cấu trúc) cho hệSISO
+b) Thiết kếkhâu Dead-Beat theo đặc tính nhiễu
+•Khi cần khửnhiễu theo nguyên lý Dead-Beat, có thểtiến hành thiết kếtương tự. Đại lượng
+điều chỉnh X(z) phải là một đa thức hữu hạn của z-1, có bậc xác định bởi B(z-1) và đa thức
+L(z-1):
+( )
+(
+) (
+)
+1
+1
+X z
+L z
+B z
+−
+−
+=
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+1
+1
+S
+V
+R
+R
+S
+S
+X z
+G
+z
+V z
+G
+z
+G
+z
+V z
+G
+z G
+z
+X z
+G
+z
+=
+=
+⇒
+=
+−
++
+•Từhàm truyền đạt nhiễu
+(trang 38) ta rút ra:
+•Khi nhiễu có dạng vk = 1k ta thu
+được khâu Dead-Beat sau:
+( )
+(
+) (
+) (
+)
+(
+) (
+) (
+)
+1
+1
+1
+1
+1
+1
+1
+1
+1
+R
+z
+L z
+A z
+G
+z
+z
+L z
+B z
+−
+−
+−
+−
+−
+−
+−
+−
+=
+−
+•Tham sốcủa L(z-1) được xác định theo phương pháp tương tựởmục 2.3.3a).
+•Dễdàng thấy rằng GR(z) có tác dụng khửcác điểm không của đối tượng (do
+mẫu sốchứa B(z-1)). Do các điểm không trong thực tiễn đôi khi nằm ngoài
+đường tròn đơn vị, khâu Dead-Beat có thểgây dao động và vì vậy bịhạn chế
+khảnăng sửdụng.
+=== page 52 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+52
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.4 Thiết kếhệthống ĐC sốnhiều mạch vòng cho đối tượng SISO
+a) Cấu trúc có vòng bù nhiễu
+Có tác dụng bù nhiễu v ởđầu
+vào của đối tượng khi nhiễu
+là đo được. Khâu ĐC chính
+được thiết kếnhư bình thường.
+b) Cấu trúc có vòng ĐC chặn nhiễu ngay
+từđầu vào của nhiễu
+Đòi hỏi nhiễu phải là đo được,
+đồng thời phải có khảnăng can
+thiệp ởđầu vào của nhiễu nhờ
+một thiết bị ĐK. Hai vòng ĐC
+được thiết kếhoàn toàn độc lập.
+=== page 53 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+53
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.4 Thiết kếhệthống ĐC sốnhiều mạch vòng cho đối tượng SISO
+c) Cấu trúc có nhiều vòng ĐC phân cấp
+Đây là giải pháp
+quen biết, rất hay
+được sửdụng
+trong thực tiễn.
+d) Cấu trúc có vòng ĐC phụhỗtrợổn định
+•Giảm tác động của nhiễu
+nhờđại lượng ĐK phụ.
+•Cải thiện động học và tăng
+dựtrữổn định
+=== page 54 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+54
+2. ĐK có phản hồi đầu ra
+2.3 Thiết kếtrên miền thời gian gián đoạn
+2.3.4 Thiết kếhệthống ĐC sốnhiều mạch vòng cho đối tượng SISO
+e) Cấu trúc có vòng
+ĐC bù trễ
+•Đối tượng có trễđược mắc song
+song với GRd, có hàm truyền đạt
+sao cho mô hình chung không
+còn trễ:
+( )
+( )
+( )
+( )
+(
+)
+( )
+1
+d
+s
+Rd
+s
+d
+Rd
+s
+G
+z z
+G
+z
+G
+z
+G
+z
+z
+G
+z
+−
+−
++
+=
+⇒
+=
+−
+•Hàm truyền đạt ban đầu:
+( )
+( )
+( )
+( )
+( )
+1
+d
+R
+S
+W
+d
+R
+S
+G
+z G
+z z
+G
+z
+G
+z G
+z z
+−
+−
+=
++
+( )
+( )
+( )
+( )
+( )
+1
+d
+R
+S
+W
+R
+S
+G
+z G
+z z
+G
+z
+G
+z G
+z
+−
+=
++
+•Sau khi bù sẽchỉcòn:
+Với đa thức mẫu sốkhông
+còn chứa z-d
+=== page 55 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+55
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.1 Mô hình trạng thái liên tục và các tính chất của đốI tượng
+Xét mô hình đã cho ởmục 1.3.2c:                                    với n biến trạng thái, m biến vào và
+r biến ra.
+( )
+( )
+( )
+t
+t
+t
+•
+=
++
+q
+Aq
+Bu
+a) Tính điều khiển được
+1
+,
+,
+,
+n
+C
+Q
+B AB
+A
+B
+"
+−
+⎡
+⎤
+= ⎣
+⎦
+HệMIMO nói trên sẽlà điều khiển được hoàn toàn khi và chỉkhi ma trận (n, nm) sau đây:
+có hạng là n. Nghĩa là, ma trận điều khiển QC phải chứa n vector cột độc lập tuyến tính. Khi
+đối tượng là SISO, ma trận điều khiển có kích cỡ(n, n) và công thức:
+1
+,
+,
+,
+n
+C
+Q
+b Ab
+A
+b
+"
+−
+⎡
+⎤
+= ⎣
+⎦
+và n vector cột Aib (i = 0, 1, 2, …) phải là các vector độc lập tuyến tính.
+b) Tính quan sát được
+HệMIMO nói trên sẽlà quan
+sát được hoàn toàn khi và chỉ
+khi ma trận (nr, n) bên có
+hạng là n. Nghĩa là, ma trận
+quan sát QO phải chứa n
+vector hàng độc lập tuyến tính.
+1
+O
+n
+C
+CA
+Q
+CA
+#
+−
+⎡
+⎤
+⎢
+⎥
+⎢
+⎥
+= ⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+Khi đối tượng là SISO, ma trận
+quan sát bên với kích cỡ(n, n)
+có hạng n và n vector hàng cTAi
+(i = 0, 1, 2, …) phải là các
+vector hàng độc lập tuyến tính:
+1
+T
+T
+O
+T
+n
+c
+c A
+Q
+c A
+#
+−
+⎡
+⎤
+⎢
+⎥
+⎢
+⎥
+= ⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+=== page 56 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+56
+( )t
+q
+•
+( )
+0t
+q
+( )t
+q
+( )t
+x
+Đối tượng ĐK
+Khâu ĐC
+trạng thái
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.2 Cấu trúc cơ sởcủa hệ ĐK trạng thái liên tục
+( )
+( )
+( )
+[
+] ( )
+( )
+( )
+MIMO :
+SISO
+:
+T
+t
+t
+t
+t
+t
+t
+u
+Rq
+q
+A
+BR q
+q
+A
+br
+q
+•
+•
+= −
+=
+−
+⎡
+⎤
+=
+−
+⎣
+⎦
+a) Thiết kếtheo phương pháp gán cực
+Phương trình đặc tính của vòng ĐC khép kín có dạng:
+(
+)
+(
+)
+1
+det
+n
+i
+i
+s
+s
+s
+I
+A
+BR
+=
+⎡
+⎤
+−
+−
+=
+−
+⎣
+⎦∏
+Khi cho trước si nhằm đạt được một đặc tính động học nhất định, nếu so sánh hệsốhai vếcủa
+phương trình trên ta sẽthu được một hệcó n phương trình của (m×n) phần tửthuộc R. Đó là
+hệphương trình phục vụtổng hợp khâu ĐC. Các thiết kếcó tên Ackermann (hệSISO), modale
+(hệMIMO).
+=== page 57 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+57
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.2 Cấu trúc cơ sởcủa hệ ĐK trạng thái liên tục
+b) Thiết kếtheo tiêu chuẩn chất lượng
+Hàm mục tiêu (hàm chất lượng) được định nghĩa:
+( )
+( )
+( )
+( )
+0
+T
+T
+I
+t
+t
+t
+t
+dt
+q
+Qq
+u
+Su
+∞
+⎡
+⎤
+=
++
+⎣
+⎦
+∫
+•Ma trận R cần được thiết kếsao cho I đạt được giá trịbé nhất. Hai vector trạng thái q(t) và đầu
+vào u(t) tham gia vào tiêu chuẩn chất lượng qua hai ma trận trọng sốQ và S. Đó là hai ma trận
+hằng, toàn phương và xác định dương (positive definite).
+•Khi chọn t = ∞ta thu được R là một ma trận hằng. Khi chọn t là một giá trịhữu hạn, ta thu được
+ma trận R(t). Khi tìm R sao cho I đạt giá trịtối thiểu ta sẽphải giải phương trình Riccati.
+3.1.3 Các cấu trúc mởrộng của hệ ĐK trạng thái liên tục
+a) Hệ ĐK trạng thái có khâu lọc đầu vào
+( )
+[
+] ( )
+( )
+VF
+t
+t
+t
+q
+A
+BR q
+BK
+w
+•
+=
+−
++
+Sau khi đã thiết lập đặc tính động học của hệthông qua thiết kếR, có thểbổsung thêm khâu (ma
+trận) lọc đầu vào KVF đểcải thiện đặc tính tĩnh (Ví dụ: xác lập điểm làm việc, phân kênh tĩnh).
+=== page 58 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+58
+( )t
+q
+•
+( )
+0t
+q
+( )t
+q
+( )t
+x
+Đối tượng ĐK
+Khâu ĐC
+trạng thái
+Khâu lọc
+đầu vào
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.3 Các cấu trúc mởrộng của hệ ĐK trạng thái liên tục
+a) Hệ ĐK trạng thái có khâu lọc đầu vào (tiếp)
+•Khi vector chủđạo w là hằng, sau khi quá trình quá độ– với động học do R quyết định – đã qua,
+vector trạng thái xác lập là q∞, với:
+( )
+0
+t
+q
+•
+=
+•Vậy ta đặt điều kiện:                              Điều kiện đó thỏa mãn khi chọn:
+x
+Cq
+w
+∞
+∞
+=
+=
+(
+)
+1
+1
+VF
+K
+C BR
+A
+B
+−
+−
+⎡
+⎤
+=
+−
+⎣
+⎦
+=== page 59 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+59
+( )t
+q
+•
+( )
+0t
+q
+( )t
+q
+( )t
+x
+( )
+( )
+t
+t
+e
+y
+•
+=
+( )t
+w
+y
+khâu PI 
+	
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.3 Các cấu trúc mởrộng của hệ ĐK trạng thái liên tục
+b) Kết hợp hệ ĐK trạng thái với ĐK có hồi tiếp vector biến ra
+Bằng khâu lọc đầu vào KVF ta không thểcải thiện được
+động học, không thểkhửđược nhiễu. Có thểsửdụng
+ĐC trạng thái ởvòng trong cùng, kết hợp với hồi tiếp
+vector biến ra và dùng một khâu PI (hình dưới) đểkhử
+nhiễu, hay bù biến động tham sốcủa đối tượng vv…
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+P
+I
+t
+t
+t
+t
+t
+t
+t
+t
+t
+t
+u
+Rq
+K Cq
+K y
+q
+Aq
+Bu
+y
+x
+Cq
+•
+•
+= −
+−
++
+=
++
+= −
+= −
+Khi w = 0, z = 0 ta có:
+=== page 60 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+60
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.3 Các cấu trúc mởrộng của hệ ĐK trạng thái liên tục
+b) Kết hợp hệ ĐK trạng thái với ĐK có hồi tiếp vector biến ra (tiếp)
+•Mô hình trạng thái mởrộng của đối tượng ĐK:
+( )
+( )
+( )
+( )
+( )
+t
+t
+t
+t
+t
+•
+•
+⎡
+⎤
+⎡
+⎤
+⎡
+⎤
+⎡⎤
+⎢
+⎥=
++
+⎢
+⎥
+⎢
+⎥
+⎢⎥
+⎢
+⎥
+⎣
+⎦
+⎣⎦
+⎣
+⎦
+⎢
+⎥
+⎣
+⎦
+q
+q
+A
+0
+B u
+y
+-C
+0
+0
+y
+( )
+[
+]
+( )
+( )
+,
+P
+I
+t
+t
+t
+⎡
+⎤
+= −
++
+⎢
+⎥
+⎣
+⎦
+q
+u
+R
+K C K
+y
+•Hàm ĐK trạng thái mới:
+•Ma trận ĐC mới có kích cỡ(m, n+r) có thểđược thiết kếtheo các phương pháp ởmục 3.1.2, áp
+dụng cho đối tượng mới với mô hình trạng thái mởrộng (n+r, n+r).
+•Điều kiện đểtìm được thiết kếlà tính ĐK được của mô hình mởrộng. Tính ĐK được tồn tại khi
+mô hình ban đầu
+là ĐK được hoàn toàn và ma trận:
+có hạng n + r (có rang n + r).
+•Trong cấu trúc mới, các thành phần tích phân I khửtriệt đểđộdư sai lệch ĐC. Vì vậy có thểbỏ
+qua khâu lọc đầu vào KVF.
+( )
+( )
+( )
+t
+t
+t
+•
+=
++
+q
+Aq
+Bu
+⎡
+⎤
+⎢
+⎥
+⎣
+⎦
+A
+0
+-C
+0
+=== page 61 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+61
+Khâu bù
+nhiễu
+Khâu ĐC
+trạng thái
+Đối tượng 
+ĐK bịnhiễu
+( )t
+q
+•
+( )
+0t
+q
+( )t
+q
+( )t
+x
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.3 Các cấu trúc mởrộng của hệ ĐK trạng thái liên tục
+c) Hệ ĐK trạng thái có bù nhiễu
+•Điều kiện đểcó thểthực hiện
+bù: Phải đo được nhiễu.
+Nhiễu tác động vào đối tượng
+qua ma  trận E (n, m). Việc
+bù được thực hiện bằng ma
+trận bù KAz.
+( )
+( )
+( )
+( )
+( )
+R
+z
+t
+t
+t
+t
+t
+q
+Aq
+Bu
+Bu
+Ez
+•
+=
++
++
++
+•Việc thiết kếkhâu ĐC trạng
+thái không thay đổi. Nhiễu
+bịtriệt tiêu khi:
+( )
+( )
+z t
+t
+Bu
+Ez
+0
++
+=
+•Ma trận bù KAz có dạng:
+(
+)
+1
+T
+T
+Az
+−
+= −
+K
+B B
+B E
+=== page 62 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+62
+Đối tượng ĐK
+Khâu QS trạng thái
+Luenberger
+( )t
+q
+•
+( )
+0t
+q
+( )t
+q
+( )t
+x
+( )t
+•
+q
+( )
+0t
+q
+( )t
+q
+( )t
+x
+( )t
+x
+( )t
+q
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.3 Các cấu trúc mởrộng của hệ ĐK trạng thái liên tục
+d) Hệ ĐK trạng thái sửdụng
+khâu quan sát (QS) trạng thái
+Khi không thểđo các biến trạng
+thái, ta phải dùng khâu QS
+Luenberger với cấu trúc ởhình
+bên phải đểtính các biến đó.
+Điều kiện: đối tượng ĐK phải
+bảo đảm tính quan sát được.
+( )
+( )
+( )
+( )
+( )
+( )
+( )
+t
+t
+t
+t
+t
+t
+t
+q
+Aq
+Bu
+q
+Aq
+Bu
+K x
+
+
+
+•
+•
+⎧⎪⎪
+=
++
+⎪⎪⎨⎪⎪⎪
+=
++
++
+⎪⎩
+( )
+( )
+( )
+( )
+( )
+( )
+(
+) ( )
+t
+t
+t
+t
+t
+t
+t
+q
+q
+q
+q
+q
+q
+A
+K C q
+
+
+
+
+
+•
+•
+•
+⎧⎪
+=
+−
+⎪⎪⎪⎨⎪⎪
+=
+−
+=
+−
+⎪⎪⎩
+•Mô hình trạng thái của đối
+tượng và của khâu QS:
+•Mô hình của sai sốQS:
+=== page 63 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+63
+3. ĐK có phản hồi trạng thái
+3.1 Ôn lại các kiến thức cơ sở
+3.1.3 Các cấu trúc mởrộng của hệ ĐK trạng thái
+d) Hệ ĐK trạng thái sửdụng khâu
+quan sát (QS) trạng thái (tiếp)
+•Ma trận K được thiết kếsao cho các giá trịriêng của ma trận
+có thành phần thực âm.
+Việc thiết kếtheo phương pháp gán cực chỉcó thểthực hiện khi đối tượng là QS được toàn phần.
+•Khi sửdụng vector          để ĐK ta có:
+(
+)
+A
+K C
+−
+( )
+( )
+( )
+[
+] ( )
+( )
+t
+t
+t
+t
+t
+•
+= −
+⇒
+=
+−
++
+u
+R q
+q
+A
+B R q
+B R q
+
+
+( )t
+q
+•Với phương trình đặc tính:
+( )
+( )
+( )
+( )
+t
+t
+t
+t
+•
+•
+⎡
+⎤
+⎡
+⎤
+−
+⎡
+⎤
+⎢
+⎥=
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+−
+⎣
+⎦⎢
+⎥
+⎣
+⎦
+⎢
+⎥
+⎣
+⎦
+q
+q
+A
+B R
+B R
+0
+A
+K C
+q
+q
+
+
+( )
+(
+)
+( )
+(
+)
+( )
+StateController:
+Observer: 
+det
+0
+SC
+O
+N
+s
+G
+N
+s
+s
+N
+s
+s
+⎡
+⎤
+−
+−
+−
+⎢
+⎥
+⎢
+⎥
+=
+=
+⎢
+⎥
+−
+−
+⎢
+⎥
+⎣
+⎦
+I
+A
+B R
+B R
+0
+I
+A
+K C
+	
+	
+•Vậy:
+( )
+( )
+( )
+(
+)
+(
+)
+det
+det
+0
+G
+SC
+O
+N
+s
+N
+s N
+s
+s
+s
+⎡
+⎤
+⎡
+⎤
+=
+=
+−
+−
+⋅
+−
+−
+=
+⎣
+⎦
+⎣
+⎦
+I
+A
+B R
+I
+A
+K C
+•Vậy mô hình hệthống tổng thểlà:
+Phương trình đặc tính mới cho thấy rõ: Điểm cực của vòng QS không hềdi chuyển vịtrí điểm
+cực của vòng ĐC. Việc gán điểm cực cho hai vòng ĐC và QS có thểthực hiện hoàn toàn độc
+lập với nhau (nguyên lý phân ly, Separation Principle).
+=== page 64 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+64
+3. ĐK có phản hồi trạng thái
+3.2 Mô hình trạng thái gián đoạn
+•Mục 1.3.2c) đã xây dựng mô hình trạng thái gián đoạn cho các đối
+tượng ĐK với bản chất liên tục (hình dưới: đối tượng MIMO) như
+bên cạnh:
+( )
+( )
+( )
+( )
+( )
+1
+0
+1
+;
+k
+k
+k
+k
+k
+k
+T
+T
+T
+e
+T
+d
+T
+T
+A
+q
+q
+Ηu
+x
+Cq
+Du
+Η
+Η
+B H
+A
+I B
+Φ
+Φ
+Φ
+Φ
+Φ
+ν
+ν
++
+−
+⎧
+=
++
+⎪⎪⎨⎪
+=
++
+⎪⎩
+=
+=
+=
+=
+⎡
+⎤
+=
+−
+⎢
+⎥
+⎣
+⎦
+∫
+•Khi đối tượng ĐK là hệSISO:
+( )
+( )
+( )
+( )
+( )
+1
+0
+1
+;
+k
+k
+k
+T
+k
+k
+k
+T
+T
+u
+x
+d u
+T
+e
+T
+d
+T
+T
+A
+q
+q
+h
+c q
+h
+h
+b
+h
+A
+I b
+Φ
+Φ
+Φ
+Φ
+Φ
+ν
+ν
++
+−
+⎧
+=
++
+⎪⎪⎨⎪
+=
++
+⎪⎩
+=
+=
+=
+=
+⎡
+⎤
+=
+−
+⎢
+⎥
+⎣
+⎦
+∫
+=== page 65 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+65
+3. ĐK có phản hồi trạng thái
+3.3 Tính điều khiển được và tính quan sát được
+3.3.1 Tính điều khiển được
+3.3.2 Tính quan sát được
+1
+k
+k
+k
+q
+q
+Ηu
+Φ
++ =
++
+1
+,
+,
+,
+n
+C
+−
+⎡
+⎤
+= ⎣
+⎦
+Q
+Η
+Η
+Η
+Φ
+Φ
+"
+•Một đối tượng MIMO mô tảbởi
+là ĐK được hoàn toàn khi và chỉkhi:
+Có thểđưa đối tượng chuyển từtrạng thái ban đầu bất kỳq(0) tới trạng thái cuối cùng q(N)
+sau đúng N chu kỳtrích mẫu T.
+•Đểbảo đảm điều đó, ma trận ĐK (n, n m) QC phải có hạng n. Tức là QC phải chứa n vector
+cột độc lập tuyến tính. Với:
+•Một đối tượng MIMO mô tảbởi
+và có vector biến
+ra
+là QS được hoàn toàn khi và chỉkhi: Có thểxác định được
+trạng thái ban đầu bất kỳq(0) sau một lượng hữu hạn chu kỳtrích mẫu T,
+khi ởthời điểm thứk biết vector biến vào uk và đo được vector biến ra xk.
+•Đểbảo đảm điều đó, ma trận QS (n r, n) QO phải có hạng n. Tức là QO
+phải chứa n vector hàng độc lập tuyến tính. Với:
+1
+O
+n−
+⎡
+⎤
+⎢
+⎥
+⎢
+⎥
+= ⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎣
+⎦
+C
+C
+Q
+C
+Φ
+Φ
+#
+1
+k
+k
+k
+q
+q
+Ηu
+Φ
++ =
++
+k
+k
+x
+Cq
+=
+=== page 66 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+66
+k
+q
+1
+k +
+q
+Φ
+1
+z−I
+−R
+3. ĐK có phản hồi trạng thái
+3.4 Cấu trúc cơ bản trên không gian trạng thái
+[
+]
+1
+1
+MIMO:
+SISO
+:
+k
+k
+k
+k
+T
+k
+k
++
++
+= −
+=
+−
+⎡
+⎤
+=
+−
+⎣
+⎦
+u
+Rq
+q
+H R q
+q
+hr
+q
+Φ
+Φ
+(
+)
+(
+)
+(
+)
+(
+)
+1
+1
+MIMO:det
+; SISO:det
+n
+n
+T
+i
+i
+i
+i
+z
+z
+z
+z
+z
+z
+=
+=
+⎡
+⎤
+⎡
+⎤
+−
+−
+=
+−
+−
+−
+=
+−
+⎣
+⎦
+⎣
+⎦
+∏
+∏
+I
+H R
+I
+hr
+Φ
+Φ
+•Vòng ĐC khép kín sẽcó hàm ĐK và
+phương trình chuyển trạng thái như sau:
+•Có thểtìm bộtham số ĐC bằng phương
+pháp gán cực trên cơ sởphương trình
+đặc tính sau:
+•Trường hợp đặc biệt: Khi đặt tất cảcác điểm cực zi tại gốc tọa độta sẽthu được đặc tính của
+khâu ĐC kiểu Dead – Beat (xem mục 2.3.3).
+•Khâu ĐC kiểu Dead – Beat trên không gian trạng thái thường có đặc điểm nhậy tham số. Đồng
+thời, biên độcủa đại lượng ĐK uk khá lớn.
+•Thông thường, không nên đặt tất cảmọi điểm cực tại gốc tọa độ.
+=== page 67 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+67
+k
+q
+1
+k+
+q
+k
+x
+k
+y
+1
+k+
+y
+1
+z−I
+1
+z−I
+Φ
+−R
+I
+K
+P
+K
+3. ĐK có phản hồi trạng thái
+3.5 Một sốdạng mởrộng
+3.5.1 Hệ ĐK trạng thái có lọc đầu vào
+[
+]
+1
+k
+k
+VF
+k
+k
+k
++
+⎧
+=
+−
++
+⎪⎨
+=
+⎪⎩
+q
+H R q
+HK
+w
+x
+Cq
+Φ
+(
+)
+1
+VF
+k
+k
+∞
++
+∞
+∞
+∞
+⎧
+−
++
+=
+⎪
+=
+=
+⇒
+⎨
+=
+⎪⎩
+I
+H R q
+HK
+w
+q
+q
+q
+x
+Cq
+Φ
+(
+)
+1
+1
+VF
+−
+−
+⎡
+⎤
+=
++
+−
+⎣
+⎦
+K
+C I
+H R
+H
+Φ
+•Mô hình hệnhư sau:
+•Ởtrạng thái xác lập, khi w = const:
+3.5.2 Hệ ĐK trạng thái có ĐC đầu ra theo luật PI
+•Vậy ta có KVF:
+Bằng việc kết hợp
+ĐC trạng thái với
+vòng ĐC ngoài sử
+dụng khâu PI ta có
+thểtheo đuổi các
+mục tiêu thiết kế
+như ởmục 3.1.3b.
+=== page 68 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+68
+3. ĐK có phản hồi trạng thái
+3.5 Một sốdạng mởrộng
+3.5.2 Hệ ĐK trạng thái có ĐC đầu ra theo luật PI
+•Vector đầu ra của khâu I được viết như sau:
+1
+1
+1
+1
+k
+k
+k
+k
+k
+k
+k
+k
+−
++
++
++
+=
++
+−
+⇒
+=
++
+−
+y
+y
+w
+x
+y
+y
+w
+x
+•Khi wk = vk = 0 ta có:
+1
+k
+k
+k
+k
++ = −
++
+−
+y
+C
+q
+y
+CΗu
+Φ
+1
+1
+k
+k
+k
+k
+k
++
++
+⎡
+⎤
+⎡
+⎤
+⎡
+⎤
+⎡
+⎤
+=
++
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+⎢
+⎥
+−
+−
+⎣
+⎦
+⎣
+⎦
+⎣
+⎦
+⎣
+⎦
+q
+q
+0
+Η
+u
+y
+y
+C
+I
+CΗ
+Φ
+Φ
+(
+),
+k
+k
+P
+I
+k
+⎡
+⎤
+⎡
+⎤
+= −
++
+⎢
+⎥
+⎣
+⎦⎣
+⎦
+q
+u
+R
+K C
+K
+y
+•Mô hình trạng thái mởrộng có dạng:
+•Từđó ta thu được vector ĐK:
+3.5.3 Hệ ĐK trạng thái có bù nhiễu
+1
+k
+k
+k
+k
+k
+k
+q
+q
+Ηu
+E v
+x
+Cq
+Φ
++
+⎧
+=
++
++
+⎪⎪⎨⎪
+=
+⎪⎩
+•Cho trước là đối tượng có nhiễu đo được như sau:
+•Tác động của nhiễu vk tới qk+1 sẽbịtriệt tiêu nếu ta bù bởi một vector sau đây:
+với:
+( )
+v
+Av
+k
+k =
+u
+K
+v
+(
+)
+1
+T
+T
+Av
+−
+= −
+K
+H H
+H E
+=== page 69 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+69
+Đối tượng ĐK
+Khâu QS
+trạng thái
+Luenberger
+k
+q
+k
+x
+k
+q
+k
+x
+k
+x
+k
+q
+1
+k+
+q
+1
+k+
+q
+z
+I
+z
+I
+Φ
+Φ
+3. ĐK có phản hồi trạng thái
+3.5 Một sốdạng mởrộng
+3.5.4 Hệ ĐK trạng thái sửdụng khâu QS trạng thái
+(
+)
+1
+1
+1
+k
+k
+k
+k
+k
+k
+k
+k
+k
+k
+k
+q
+q
+Hu
+q
+q
+Hu
+K x
+q
+K C q
+Hu
+K x
+Φ
+Φ
+Φ−
+
+
+
+
+
++
++
++
+⎧
+=
++
+⎪⎪⎨⎪
+=
++
++
+⎪⎪⎩
+⇒
+=
++
++
+(
+)
+1
+1
+1
+k
+k
+k
+k
+q
+q
+q
+K C q
+Φ−
+
+
+
++
++
++
+=
+−
+=
+•Từsơ đồcấu trúc bên ta
+viết hệphương trình sau:
+•Mô hình của sai lệch
+trạng thái có dạng:
+Phải thiết kếK sao cho mọi điểm
+cực của
+đều nằm trong
+đường tròn đơn vị. Nguyên lý
+Separation có hiệu lực giống như
+trường hợp hệliên tục.
+(
+)
+K C
+Φ−
+=== page 70 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+70
+4. Thực hiện kỹthuật hệthống ĐK số
+4.1 Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+4.1.1 Nguyên nhân gây sai sốlượng tửhóa
+Lượng tửhóa biên độ:
+1. Có thểxuất hiện trong: khâu ADC, đơn vịxửlý trung tâm (CPU), khâu DAC.
+2. Có thểgây nên: sai lệch tĩnh, dao động giá trị(bang-bang), đặc biệt khi bềrộng của Word xử
+lý không đủlớn.
+3. Có thểđược bỏqua đối với chếđộtín hiệu lớn (quá trình quá độ), nhưng khó có thểbỏqua ở
+chếđộtín hiệu nhỏ(dao động quanh điểm làm việc)
+=== page 71 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+71
+4. Thực hiện kỹthuật hệthống ĐK số
+4.1 Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+a) Nhập sốliệu dạng analog: Đặc tính phi tuyến bậc thang đầu tiên ởhình thuộc trang trước
+4.1.1 Nguyên nhân gây sai sốlượng tửhóa
+Ví dụ: Trích mẫu tín hiệu y nằm trong dải 0…10V, sau đó sốhóa nhờkhâu ADC với bềrộng
+word là WL (word length), độphân giải ∆(resolution) và dải giá trịNR (number range) thu được.
+32767
+0,00003
+0,003
+4095
+0,00024
+0,024
+1023
+0,00098
+0,098
+255
+0,00392
+0,392
+127
+0,00787
+0,787
+Dải giá trịNR
+Độphân giải ∆
+Độphân giải ∆[%]
+15
+12
+10
+8
+7
+Bềrộng word W L 
+[bit]
+WL
+NR
+2
+1
+=
+−
+WL
+WL
+1
+1
+1
+NR
+2
+1
+2
+∆=
+=
+≈
+−
+•Dải giá trị(thập phân):
+•Độphân giải:
+Ví dụ: Sốhóa dải điện áp 10V=10000mV với bềrộng từ7...15bit, lượng tửđiện áp (độphân giải
+điện áp) có thểbiểu diễn được ∆= 78,7...0,305mV. Nếu dải điện áp đó ứng với dải nhiệt độ100oC,
+độphân giải là ∆= 0,787...0,003oC.
+•L là sốnguyên lần lượng tử∆đã chia điện áp y:
+Q
+y
+L
+;
+L
+0,1, 2,
+, NR
+=
+∆
+=
+"
+•Sốdư δy < ∆được làm tròn lên, tròn xuống, hoặc cắt bỏ:
+Q
+y
+y
+y +δ
+=
+•Sai sốlượng tửhóa δy: –Khi làm tròn:
+(
+)
+y
+0,5
+0,5
+R
+δ
+−
+≤
+∆
+≤
+(
+)
+y
+0
+1
+C
+δ
+≤
+∆
+<
+–Khi cắt bỏ:
+=== page 72 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+72
+b) Đơn vịxửlý trung tâm (Central Processing Unit): Tín hiệu (yQ)AD do khâu ADC đưa tới thường
+được CPU xửlý với bềrộng word WLCPU lớn hơn. Các thuật toán ĐK tuyến tính gồm các bước:
+4.1.1 Nguyên nhân gây sai sốlượng tửhóa
+•Tính sai lệch ĐC:
+•Tính đáp ứng ĐC (hàm ĐK):
+( )
+( )
+(
+)
+( )
+( )
+(
+)
+(
+)
+( )
+(
+)
+Q
+Q
+Q
+AD
+Q
+1Q
+Q
+Q
+0Q
+Q
+Q
+Q
+e
+k = y
+k
+w
+k
+u
+k
+p u
+k
+1
+p
+k
++r e
+k +
++r e
+k
+µ
+ν
+µ
+ν
+−
+=−
+−
+−
+−
+−
+−
+"
+"
+Do bềrộng word WLCPU của CPU là hữu hạn, sẽxuất hiện sai sốlượng tửhóa các giá trịsau đây:
+( )
+(
+)
+(
+)
+(
+)
+( )
+Q
+Q
+iQ
+iQ
+iQ
+Q
+iQ
+Q
+Q
+w
+k
+u
+k
+i ,
+i=1, 2,…
+p , r
+,
+i=0,1, 2,…
+p u
+k
+i , r e
+k
+i
+u
+k
+−
+⎫⎪⎪⎬⎪
+−
+−⎪⎭
+•Giá trịđặt (set points):
+•Đại lượng ĐK:
+•Tham sốĐK:
+•Các tích số:
+•Tổng các tích số:
+Đối với CPU dấu phẩy tĩnh, độphân giải ∆được xác định
+như mục a). Khi là dấu phẩy động, nếu là CPU 16 bit,
+thường sửdụng nhiều words. Ví dụ: sốL = M.2E, được
+biểu diễn bởi 2 words loại 16 Bit, trong đó 7 bit cho số
+mũ E, 23 bit cho giá trịM. Phạm vi giá trịL sẽlà:
+128
+127
+39
+39
+38
+0,8388608 2
+L
+0,8388607 2
+0,24651902 10
+L
+0,14272476 10
+10
+−
+−
+−
+−
+⋅
+≤
+≤
+⋅
+−
+⋅
+≤
+≤
+⋅
+∆≈
+4. Thực hiện kỹthuật hệthống ĐK số
+4.1 Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+=== page 73 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+73
+c) Xuất sốliệu dạng analog: Tương tựkhâu nhập sốliệu dạng analog, sai sốlượng tửhóa của khâu
+xuất cũng phụthuộc vào bềrộng word. Khâu DAC cũng gây nên một đường đặc tính phi tuyến
+dạng bậc thang.
+4.1.1 Nguyên nhân gây sai sốlượng tửhóa
+d) Kết luận:
+•Đã xuất hiện nhiều khâu phi tuyến trong toàn bộvòng ĐC số. Việc khảo sát ảnh hưởng của chúng
+ đối với vòng ĐC là cực kỳkhó khăn.
+•Vềcơ bản tồn tại ba loại nguyên nhân sai sốchính sau đây:
+–Lượng tửhóa các biến (làm tròn sốcác biến ĐC và ĐK trong ADC, DAC và CPU)
+–Lượng tửhóa các tham số(làm tròn sốcác tham sốĐK)
+–Lượng tửhóa các kết quảtrung gian của thuật toán ĐK (làm tròn sốcác tích)
+•Đối với hệthống ĐK số, có thểxẩy ra các trường hợp sau:
+–Vòng ĐC „vẫn“ ổn định do tác động của lượng tửhóa là nhỏ. Khi bị đẩy ra khỏi trạng thái
+cân bằng ta có: 
+–Khi bị đẩy ra khỏi trạng thái cân bằng sẽxuất hiện sai sốtĩnh:
+–Khi giá trịđặt luôn biến động, sẽxuất hiện hiện tượng „tạp âm lượng tửhóa“, còn gọi là „tạp
+âm làm tròn số“.
+–Xuất hiện dao động dạng bang-bang với chu kỳM:
+( )
+lim
+0
+k
+e k
+→∞
+≈
+( )
+lim
+0
+k
+e k
+→∞
+≠
+( )
+(
+)
+lim
+lim
++M
+0
+k
+k
+e k
+e k
+→∞
+→∞
+=
+≠
+4. Thực hiện kỹthuật hệthống ĐK số
+4.1 Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+=== page 74 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+74
+4.1.2 Hiệu ứng lượng tửhóa các biến
+a) Tạp âm lượng tửhóa:
+•Theo mục 4.1.1a): Tín hiệu digital yQ
+gồm có tín hiệu  analog y, xếp chồng
+với tạp âm δ, phân bốđều như hình bên
+( )
+( )
+( )
+Q
+y
+k =y k
+k
+δ
+−
+•Kỳvọng của „tạp âm lượng tửhóa“:
+( )
+{
+}
+( )
+k
+0
+E
+p
+d
+δ
+δ δ δ
+∞
+−∞
+=
+=
+∫
+( )
+{
+}
+k
+2
+E δ
+= ∆
+–Khi làm tròn:
+–Khi cắt bỏ:
+•Phương sai của cả2 trường hợp trên:
+( )
+{
+}
+( )
+2
+2
+2
+k
+12
+E
+p
+d
+δ
+σ
+δ
+δ
+δ
+δ
+∞
+−∞
+⎡
+⎤
+=
+−
+= ∆
+⎣
+⎦
+∫
+•Nhận xét: Nếu tạp âm (ồn trắng) này xuất hiện trong khâu ADC, nó sẽcó tác dụng như tín hiệu
+nhiễu ngẫu nhiên n(k) vào đại lượng ĐC với phương sai không thểsuy giảm bằng công cụĐC.
+Nhiễu sẽgây nên các biến động của đại lượng ĐK với biên độlớn hơn 1 lượng tửcủa ADC (xem
+ví dụ4.1.1).
+b) Sai lệch tĩnh và dao động bang-bang: Sai lệch tĩnh và dao động do lượng tửhóa trong khâu ADC
+có biên độtối thiểu 1 lượng tử∆(xem ví dụ4.1.2, 4.1.3). Việc giảm hệsốkhuếch đại có thểgóp
+phần khửdao động bang-bang. Đểkhảo sát ta thường dùng công cụmô phỏng.
+4. Thực hiện kỹthuật hệthống ĐK số
+4.1 Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+=== page 75 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+75
+4.1.3 Hiệu ứng lượng tửhóa các tham số
+•Ảnh hưởng của tham sốđược làm tròn sốđối với hệthống - kểcảCPU dấu phẩy tĩnh – là nhỏ
+và có thểbỏqua, trừtrường hợp tham sốquá bé (ví dụ: có kích cỡchỉvài lượng tử).
+•Nếu cần thiết, có thểsửdụng các phương pháp phân tích độnhậy tham sốđểkhảo sát.
+4.1.4 Hiệu ứng lượng tửhóa các kết quảtính trung gian
+a) Sai lệch tĩnh và dao động bang-bang:
+–Trong thuật toán ĐK, kết quảtính trung gian là tích giữa các hệsốtrọng lượng (tham số ĐK)
+và các biến (sai lệch ĐC, hay đại lượng ĐK). Nguyên nhân gây sai sốlượng tửhóa là: Cảcác
+thừa sốcủa phép nhân lẫn kết quảnhân đều bịlàm tròn.
+Với: Q, E là sốnguyên lần lượng tử∆đã chia
+tham sốq, biến e; sai sốlàm tròn là δq, δe
+N
+2
+0
+;
+q
+e
+e
+q
+q
+e
+q
+Q
+e
+E
+qe
+QE
+Q
+E
+δ
+δ
+δ
+δ
+δ δ
+≈
+=
+∆+
+=
+∆+
+=
+∆+
+∆
++
+∆
++
+–Nếu sai sốlàm tròn δq, δe là độc lập vềmặt thống kê và có
+phương sai
+, đối với sai sốdo làm tròn thừa sốta có:
+2
+2 12
+δ
+σ = ∆
+(
+)
+2
+2
+2
+2
+2
+1
+Q
+E
+δ
+σ
+σ
+≈
++
+∆
+–Sai sốdo làm tròn tích sốlà:
+(
+)
+2
+QE
+Q
+QE
+QE
+δ
+=
+∆−
+∆
+–Phương sai sốcủa sai sốcuối cùng là:
+(
+)
+2
+2
+2
+2
+2
+2
+2
+2
+1
+1
+qe
+Q
+E
+q
+e
+δ
+δ
+δ
+σ
+σ
+σ
+⎡
+⎤
+⎡
+⎤
+≈
++∆
++
+≈
++
++
+⎢
+⎥
+⎣
+⎦
+⎣
+⎦
+Nhận xét: Công thức phương sai cho thấy, khi q và e có kích cỡlớn, sai
+sốsẽchủyếu bịgây nên bởi việc làm tròn các thừa sốcủa phép nhân.
+4. Thực hiện kỹthuật hệthống ĐK số
+4.1 Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+=== page 76 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+76
+4.1.4 Hiệu ứng lượng tửhóa các kết quảtính trung gian (tiếp)
+a) Sai lệch tĩnh và dao động bang-bang (tiếp):
+b) Vùng chết:
+•Chú ý, việc làm tròn cho từng tích riêng rẽ, hay sau khi tính tổng tích lũy, cũng có ý nghĩa quyết
+định tới sai số. Ví dụ: Nếu làm tròn riêng rẽcho thuật toán tìm hàm ĐK ởmục 4.1.1b) và sai số
+lượng tửcủa các tham sốlà δpui, δrei khi tính các tích piu(k-i), rie(k-i), sai sốcuối cùng sẽlà:
+( )
+(
+)
+(
+)
+( )
+(
+)
+1
+0
+1
+u
+pu
+pu
+re
+re
+k
+k
+k
+k
+k
+µ
+ν
+δ
+δ
+δ
+µ
+δ
+δ
+ν
+=−
+−
+−
+−
+−
++
++
++
+−
+"
+"
+với phương sai:
+2
+2
+2
+1
+0
+u
+pui
+rei
+i
+i
+µ
+ν
+δ
+δ
+δ
+σ
+σ
+σ
+=
+=
+=
++
+∑
+∑
+Nhận xét: Phương sai sẽtăng theo sốlượng phép nhân của tổng tích lũy và đối với các thuật toán
+ĐK bậc cao có thểlớn hơn phương sai do lượng tửhóa trong khâu ADC gây nên.
+(xem ví dụ4.1.4)
+4. Thực hiện kỹthuật hệthống ĐK số
+4.1 Ảnh hưởng của sốhóa (lượng tửhóa) biên độ
+=== page 77 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+77
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+4.2.1 Các phương pháp mô phỏng
+Hình 1 Nguyên lý mô phỏng Off-line
+Hình 2 Nguyên lý Software-in-the-Loop
+Hình 3 Nguyên lý Hardware-in-the-Loop
+(mô phỏng thời gian thực, real-time simulation)
+Hình 4 Nguyên lý Control Prototyping
+Xây dựng và tối giản mô hình đối tượng, xác định tham số
+của mô hình đểtừ đó thiết kếthuật toán ĐC. Diễn biến 
+thời gian trên mô hình không đúng với diễn biến thực.
+Mã nguồn ĐC (C, assembler) được thửtrên mô hình Offline. Hoặc mã C chạy trực tiếp, 
+hoặc sửdụng một phần mềm mô phỏng mạch phần cứng. Qua đó kiểm tra chức năng của 
+thiết bị ĐC (chưa cần chếtạo) trên mô hình ĐTĐK. Ví dụ: Các chức năng của vi điều 
+khiển (biến đổi AD, DA, điều chếbềrộng xung, cấu trúc ngắt vv...)
+Sửdụng hardware đểmô phỏng vòng ĐC. RTS cho phép kiểm tra chức năng
+phần cứng, và giúp đánh giá khả năng của phần mềm ĐC dưới điều kiện thời
+gian thực. Điều này cực kỳcó ý nghĩa khi phải kiểm tra các thiết bịhỗn hợp
+nhiều phần tử cơ-điện tử-phần mềm (hệthống mechatronic).
+Sửdụng môi trường phát triển thời gian thực, ghép với ĐTĐK thật, hay với
+mô hình vật lý thu nhỏ (khi đối tượng là thiết bịcó công suất, kích cỡlớn). 
+Thửnghiệm trên thiết bịthật cho phép kiểm tra ảnh hưởng của các hiệu ứng 
+không thểmô tả được bằng mô hình toán.
+=== page 78 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+78
+4.2.1 Các phương pháp mô phỏng (tiếp)
+Hình bên giới thiệu ví dụkhi sửdụng môi trường thiết kế
+trên nền MATLAB & Simulink với phần cứng có vi xửlý 
+tín hiệu (Digital Signal Processor: DSP) của tập đoàn 
+Texas Instruments. Sơ đồchỉra rõ ràng: kết hợp với 
+MATLAB và các Toolbox, ta có thểtiến hành các bước:
+–Bước 1: Mô phỏng Offline để bước đầu xác định tham số
+của thuật toán ĐC.
+–Bước 2: Bổxung thêm các khối xuất/nhập dữliệu (ví dụ: 
+các khối ADC hoặc DAC) vào sơ đồcấu trúc vòng ĐC.
+–Bước 3: Sửdụng C-compiler tạo mã C đểnạp xuống card 
+hardware, cài xen với hệthống phần mềm điều khiển theo 
+ngắt.
+Chú ý: Thư viện MLIB cung cấp các chức năng điều khiển 
+phần cứng từ môi trường MATLAB (sửdụng chương trình 
+Cockpit). Thư viện MTRACE có các chức năng giúp thu 
+thập sốliệu từphần cứng.
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+Mô phỏng thờI gian thực dùng Card
+DS1102 của dSPACE
+=== page 79 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+79
+4.2.2 Mô phỏng bằng MATLAB & Simulink
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+Mô hình gián đoạn về
+thời gian, chu kỳtrích
+mẫu chưa xác định
+Ts = -1
+Mô hình liên tục vềthời
+gian
+không khai Ts:
+Chu kỳtrích mẫu của hệgián đoạn
+Ts
+Mô hình dữliệu đặc tính tần số: Đáp
+ứng tần sốanswer, vector tần sốfreq, 
+unit là đơn vị(thứnguyên của tần số
+rad/s (mặc định) hoặc Hz 
+(unit=‘Units’,’rad/s’)
+frd (answer,freq,unit,Ts) 
+Mô hình trạng thái: Ma trận hệthống
+A, đầu vào B, đầu ra C, liên thông D
+ss (A,B,C,D,Ts)
+Biểu đồđiểm không - điểm cực: Vector 
+các điểm không z, điểm cực p, hệsố
+khuếch đại k
+zpk (z,p,k,Ts)
+Hàm truyền đạt: Vector các hệsốcủa
+đa thức tửsốnum, mẫu sốden
+tf (num,den,Ts)
+Khai báo mô hình gián đoạn của hệLTI
+•Nhóm lệnh khai báo mô hình gián
+đoạn (thuộc Control Toolbox)
+Mô hình TF:
+>> h = tf ([1 -0.5],[1 1 -2],0.01)
+Transfer function:
+z - 0.5
+-----------
+z^2 + z - 2
+Sampling time: 0.01
+Mô hình ZPK:
+>> h = zpk (0.5,[-2 1],1,0.01)
+Zero/pole/gain:
+(z-0.5)
+-----------
+(z+2) (z-1)
+Sampling time: 0.01
+Ví dụ:
+a) Mô phỏng bằng các lệnh trực tiếp từToolbox
+của MATLAB:
+=== page 80 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+80
+4.2.2 Mô phỏng bằng MATLAB & Simulink
+a) Mô phỏng bằng các lệnh trực tiếp từToolbox
+của MATLAB (tiếp):
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+Phương pháp gián đoạn hóa:
+’zoh’, ’foh’, ’tustin’, 
+’prewarp’, ’matched’
+method
+Thay đổi chu kỳtrích mẫu
+d2d(sys,Ts
+Chuyển hệgián đoạn thành hệliên tục
+d2c(sysd,method
+Chuyển hệliên tục thành hệgián đoạn
+c2d(sysc,Ts,method)
+Chuyển đổi giữa hai hệLTI liên tục và gián đoạn
+•Nhóm lệnh chuyển đổi giữa hai loại mô hình gián đoạn và liên tục (thuộc Control Toolbox)
+Ví dụ:
+>> sysc = tf(1,[1 1])
+Transfer function:
+1
+-----
+s + 1
+>> sysd = c2d (sysc,2)
+Transfer function:
+0.8647
+----------
+z - 0.1353
+Sampling time: 2
+>> sysdd =d2d (sysd,0.7)
+Transfer function:
+0.5034
+----------
+z - 0.4966
+Sampling time: 0.7
+>> step (sysc,'r-',sysd,'c-',sysdd,'g--')
+=== page 81 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+81
+4.2.2 Mô phỏng bằng MATLAB & Simulink
+a) Mô phỏng bằng các lệnh trực tiếp từToolbox
+của MATLAB (tiếp):
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+•Nhóm lệnh lọc sốFIR (Finite Impulse Response, thuộc Signal Processing Toolbox)
+Ví dụ:
+% T¹o tËp sè liÖu x cã chiÒu dµI
+% length(x)=101
+>> t = 0:0.005:0.5;
+>> x = 5 + 8*sin(2*pi*8*t) + 4*cos(2*pi*33*t);
+% ThiÕt kÕ bé läc FIR
+>> Bw = fir1(20,0.2,hamming(20+1));
+% Dïng Bw ®Ó läc x theo 2 c¸ch: filter
+% vµ filtfilt
+>> x_f = filter(Bw,1,x);
+>> x_ff = filtfilt(Bw,1,x);
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+( )
+( )
+(
+)
+(
+)
+(
+)
+(
+)
+1
+1
+1
+1
+1
+1
+2
+1
+2
+3
+1
+1
+2
+1
+2
+3
+1
+1
+1
+2
+1
+2
+1
+1
+1
+−
+−
+−
+−
+−
+−
+−
+−
++
+−
+−
+−
++
++
++
+=
+=
++
++
++
++
+=
++
++
++
++
+=
++
+−
++
++
+−
+−
+−
+−
+−
+−
+"
+"
+"
+"
+m
+m
+n
+n
+m
+n
+y z
+B z
+H z
+x z
+A z
+b
+b z
+b z
+b
+z
+a
+a z
+a z
+a
+z
+a y k
+b x k
+b x k
+b
+x k
+m
+a y k
+a
+y k
+n
+Đáp ứng tần sốgián 
+đoạn
+freqz(num,den,points,samplingfreq)
+Lọc sốliệu có hiệu
+chỉnh pha
+filtfilt(num,den,data)
+Lọc sốliệu
+filter(num,den,data)
+Thiết kếbộlọc FIR 
+(lọc thông thấp) 
+fir1(order,limitfrequency,window)
+Bộlọc FIR và hàm cửa sổ
+Công thức tổng quát:
+=== page 82 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+82
+4.2.2 Mô phỏng bằng MATLAB & Simulink
+a) Mô phỏng bằng các lệnh trực tiếp từToolbox
+của MATLAB (tiếp):
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+•Nhóm lệnh lọc sốIIR (Infinite Impulse Response, thuộc Signal Processing Toolbox)
+Ví dụ:
+>> t = 0.01:0.01:1;
+>> x = 5 + 8*sin(2*pi*8*t) + 4*cos(2*pi*40*t);
+>> [B,A] = butter(4,20/50);%ThiÕt kÕ bé läc IIR
+>> x_f = filter(B,A,x);
+%Läc tÝn hiÖu x
+>> x_ff = filtfilt(B,A,x);
+%Läc tÝn hiÖu x cã bï pha
+>> plot(t,x,'g-',t,x_f,'r-',t,x_ff,'b:');
+>> axis([0 0.5 -10 30]);
+>> title('Discrete Filter','FontSize',12);
+>> xlabel('Time [s]','FontSize',12);
+>> legend('non-filtered','IIR filter','IIR filtfilt');
+( )
+( )
+(
+)
+(
+)
+1
+1
+2
+1
+2
++1
+1
+0
++
+=
++
+−
++
++
+−
+=
+=
+=
+"
+"
+m
+n
+a y k
+b x k
+b x k
+b
+x k
+m
+a
+a
+Lọc Tschebyscheff Typ 1 
+cheby1(order,ripple,limitfreq)
+Lọc Tschebyscheff Typ 2 
+cheby2(order,ripple,limitfreq)
+Lọc Elliptic (Cauer) 
+ellip(order,ripple,attenuation,limitfreq)
+Đáp ứng tần sốgián đoạn
+freqz(num,den,points,samplingfreq)
+Lọc sốliệu có hiệu chỉnh pha
+filtfilt(num,den,data)
+Lọc sốliệu
+filter(num,den,data)
+Lọc Butterworth
+butter(order,limitfreq)
+Bộlọc IIR
+Công thức tổng quát:
+=== page 83 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+83
+4.2.2 Mô phỏng bằng MATLAB & Simulink
+b) Mô phỏng bằng sơ đồcấu trúc của Simulink:
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+Khối Discrete Transfer Function có đặc điểm giống khối Discrete Filter và được mô tảbởi hàm
+truyền đạt bên:
+Các hệsốcủa hai đa thức tửsốvà mẫu sốđược khai báo theo trình tựsốmũ của z giảm dần, bắt
+đầu từm (tửsố) và n (mẫu số).
+Discrete Transfer Function (scalar)
+Khối Discrete Filter mô tảmột khâu
+lọc sốcó hàm truyền đạt như bên:
+Các hệsốcủa đa thức tửsốvà mẫu sốđược khai báo theo trình tựsốmũ của z giảm dần, bắt đầu
+từhệsốcủa z0.
+Discrete Filter (scalar)
+Khối Discrete-Time Integrator (tích phân gián đoạn) vềcơ bản cũng giống như khối Integrator
+(tích phân) liên tục. Bên cạnh chu kỳtrích mẫu ta còn phải chọn cho mỗi khối thuật toán tích
+phân (tích phân Euler tiến, tích phân Euler lùi hay tích phân hình thang). Sau khi đã chọn thuật
+toán tích phân, biểu tượng (Icon) của khối lại thay đổi tương ứng.
+Discrete-Time Integrator
+Khối Unit Delay có tác dụng trích mẫu tín hiệu vào và cất giữgiá trịthu được trong một chu kỳ
+trích mẫu. Vì vậy, khối có đặc điểm như một phần tửcơ bản của các hệgián đoạn. Khối có thể
+được sửdụng như một khâu quá độtừtần sốtrích mẫu thấp sang tần sốtrích mẫu cao.
+Unit Delay
+( )
+( )
+( )
+1
+2
+1
+2
+3
+1
+1
+2
+1
+2
+3
+1
+−
+−
++
+−
+−
++
++
++
++
++
+=
+=
++
++
++
++
+"
+"
+m
+m
+m
+m
+n
+n
+n
+n
+B z
+b z
+b z
+b z
+b
+H z
+A z
+a z
+a z
+a z
+a
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+1
+1
+1
+2
+1
+1
+2
+3
+1
+1
+2
+1
+1
+1
+2
+3
+1
+−
+−
+−
+−
+−
+−
++
+−
+−
+−
+−
+−
++
++
++
++
++
+=
+=
+=
++
++
++
++
+"
+"
+m
+m
+n
+n
+y z
+B z
+b
+b z
+b z
+b
+z
+H z
+a
+a z
+a z
+a
+z
+x z
+A z
+=== page 84 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+84
+4.2.2 Mô phỏng bằng MATLAB & Simulink
+b) Mô phỏng bằng sơ đồcấu trúc của Simulink
+(tiếp):
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+Khối Zero-Order Hold trích mẫu tín hiệu đầu vào và giữgiá trịthu được đến thời điểm trích mẫu
+tiếp theo. Nên sửdụng khối Zero-Order Hold trong các hệtrích mẫu chưa có một trong các khối
+gián đoạn đã được mô tảởtrên (tức là những khối có sẵn khâu giữchậm bậc 0). Khi chọn buớc
+tích phân cứng, có thểsửdụng khối Zero-Order Hold tại các vịtrí chuyển từtần sốtrích mẫu cao
+sang tần sốtrích mẫu thấp hơn. 
+Zero-Order Hold
+Khối Discrete State Space mô tảmột hệthống gián đoạn bằng mô hình trạng thái. Khối
+có đặc điểm sửdụng giống như khối State Space của các hệliên tục.
+Discrete State Space
+Trong khối Discrete Zero-Pole, thay vì phải khai báo các hệsố, ta khai báo điểm cực - điểm không
+của hàm truyền đạt và một hệsốkhuếch đại.
+Discrete Zero-Pole (scalar)
+Chú ý: Một hệthống sốkỹthuật thường sửdụng nhiều chu kỳtrích mẫu khác nhau (gọi là hệ
+có chu kỳhỗn hợp), và cần phải được lưu ý đặc biệt khi mô phỏng. Hệlai là các hệcó chứa
+cảhai thành phần liên tục và gián đoạn.
+=== page 85 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+85
+4.2.2 Mô phỏng bằng MATLAB & Simulink
+4. Thực hiện kỹthuật hệthống ĐK số
+4.2 Thiết kếhệthống bằng máy tính
+b) Mô phỏng bằng sơ đồcấu trúc của Simulink
+(tiếp):
+Ví dụ:
+Mô phỏng khâu ĐC 2 chiều (2-
+dimensional, khâu MIMO) dùng 
+đểĐC vector dòng stator is của 
+động cơ xoay chiều 3 pha.
+Sơ đồcấu trúc
+khâu ĐC digital
+Sơ đồmô hình
+Simulink
+=== page 86 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+86
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+4.3.1 Phân loại vi xửlý
+º ¼ n v ▐ s Φ
+h Σ c v ╡ l ½ g i c
+( A L U
+)
+º ¼ n v ▐ x ÷ l ² t r u n g t ⌐m
+ ( C P U
+)
+K h ⌐u « i ╥u k h i ╙n
+K h ⌐u t ▌n h t o ╕n
+K h ⌐u « ╓m
+B u s t r ¬ n p h i ╒n
+T h a n h g h i
+s Φ l i ╓u
+T h a n h g h i
+« ▐a c h ╪
+G i ╢i m
+╖
+l ╓n h
+º ╒m
+ c h ¡ ¼ n g
+t r ╫n h
+º ╓m
+ B u s
+s Φ l i ╓u
+º ╓m
+ B u s
+« i ╥u k h i ╙n
+º ╓m
+ B u s
+« ▐a c h ╪
+Chữ“vi“ trong khái niệm trên có cội nguồn
+từchữ“micro“, ký hiệu là “µ“, có nghĩa là
+“một phần triệu“ hoặc “rất nhỏ“. Vi xửlý
+(Microprocessor) có nghĩa là “bộxửlý rất
+nhỏ“, ký hiệu là “µP“.
+•Khâu tính toán: gồm có đơn vịsốhọc và
+lôgic (Arithmetic Logic Unit: ALU), các
+thanh ghi sốliệu và địa chỉ.
+•Khâu điều khiển: gồm có bộgiải mã lệnh
+và bộđếm chương trình.
+•Khâu đệm: với các bộ đệm (thường là ba
+trạng thái: Tri-State), ghép nối Bus trên
+phiến của µP với các Bus điều khiển, số
+liệu và địa chỉnằm bên ngoài.
+a) Khái niệm “vi xửlý”
+Chú ý: Đểsửdụng trong các hệthống ĐK số, µP sẽ
+phải được bổsung thêm các phần tửngoại vi, phục
+vụviệc nhúng (embed) µP vào môi trường thiết bị.
+Hình trên: Cấu trúc bên trong của một µP
+=== page 87 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+87
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+4.3.1 Phân loại vi xửlý (tiếp)
+Vi xửlý tín hiệu = Digital Signal Processing (DSP).
+Được thiết kế để tăng tốc độxửlý, tính tổng tích lũy:
+•Bản chất DSP: là µP có thêm thanh ghi ACC (với
+bềrộng gấp đôi bềrộng của Bus) và bộnhân cứng.
+•Nhiều thao tác trong 1 lệnh: DSP cho phép thực
+hiện các thao tác (làm tròn, dịch trái/phải vv…) đó
+ đồng thời với nhân và tích lũy chỉtrong một nhịp
+lệnh duy nhất.
+•Cấu trúc Bus: Bus trên phiến (on-chip) được thực
+hiện theo cấu trúc Harward.
+b) Khái niệm “vi xửlý tín hiệu”
+V i x ÷
+ l ²
+N
+h φ c h ¡ ¼ n g t r ╫n h
+N
+h φ s Φ l i ╓u
+B u s « ▐a c h ╪
+B u s s Φ l i ╓u
+º i ╥u k h i ╙n
+V i x ÷
+ l ²
+N
+h φ c h ¡ ¼ n g t r ╫n h
+t r ¬ n c h i p
+N
+h φ s Φ l i ╓u
+t r ¬ n c h i p
+º i ╥u k h i ╙n
+B u s s Φ l i ╓u 1
+B u s s Φ l i ╓u 2
+B u s « ▐a c h ╪ 1
+B u s « ▐a c h ╪ 2
+a )
+b )
+P r o g r a m
+B u s
+D a t a B u s
+(
+)
+i
+i
+a x
+∑
+Hình bên: Cấu trúc Bus a) kiểu
+Von-Neumann; b) kiểu Harward
+=== page 88 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+88
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+4.3.1 Phân loại vi xửlý (tiếp)
+c) Khái niệm “vi điều khiển”
+Vi điều khiển = µP (hoặc DSP) + ngoại vi + ngắt không cần thủtục
+Chú ý: µC được phân biệt
+với µP là do các đặc điểm:
+a) có thêm các phần tửngoại
+vi cơ bản trên phiến
+(peripheries on-chip) và b) có
+cơ chếngắt không cần thủtục
+ngắt. Điều này cho phép nâng
+cao tốc độtính toán, tăng độ
+tin cậy, đồng thời giảm giá
+thành của hệthống.
+C 1 6 6 - C o r e
+C 1 6 6 - C o r e
+1 6 7
+P L L
+O S C
+2 K B
+X R A M
+P o r t 6
+P o r t 0
+P o r t 4
+P o r t 1
+P o r t 5
+P o r t 3
+P o r t 2
+P o r t 8
+P o r t 7
+C P U
+D u a l P o r t
+R A M
+2 K B y t e
+I n t e r r u p t C o n t r o l l e r
+W
+a t c h d o g
+P e r i p h e r a l D a t a
+E x t e r n a l
+I n s t r . / D a t a
+I n s t r . / D a t a
+U S A R T
+A S C
+B R G
+B R G
+S S C
+S y n c .
+C h a n n e l
+( S P I )
+G P T 1
+T 3
+T 4
+G P T 2
+T 2
+T 5
+T 6
+C A P C O M
+1 , 2
+3 2
+C h a n n e l s
+T i m
+e r 7
+T i m
+e r 1
+T i m
+e r 0
+T i m
+e r 8
+P W
+M
+ M
+o d u l e
+P T 1
+P T 2
+P T 3
+P T 4
+1 6
+1 6
+1 6
+1 6
+8
+8
+1 6
+8
+8
+1 6
+1 6
+1 6
+1 6
+3 2
+P E C
+I n t e r r u p t B u s
+D a t a
+D a t a
+E P R O M
+R O M
+/
+F l a s h
+u p t o
+1 2 8 K B y t e
+X B U S
+ ( 1 6 - b i t N O N M
+U X D a t a / A d d r e s s e s )
+E x t e r n a l B u s ,
+X B U S C o n t r o l ,
+5 * C S L o g i c
+M
+u l t i F u n k t i o n a l
+1 0 - B i t
+A D C
+1 6 C h a n n e l s
+3 6 e x t . I R
+X T A L
+Hình bên: Cấu trúc chi tiết của µC
+16 Bit loại SAB C167 (Siemens)
+=== page 89 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+89
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+4.3.1 Phân loại vi xửlý (tiếp)
+d) Khái niệm “DSP Controller”
+A ( 1 5 - 0 )
+D ( 1 5 - 0 )
+5 4 4 W
+x 1 6
+P r o g r a m
+ R O M
+/
+1 6 k W
+ x 1 6
+D a t a R A M
+C P U
+1 6 - B i t
+B a r r e l
+S h i f t e r
+1 6 - B i t T - r e g i s t e r
+1 6 x 1 6 M
+u l t i p l y
+3 2 - B i t P - r e g i s t e r
+S h i f t L ( 0 , 1 , 4 , - 6 )
+3 2 - B i t A L U
+3 2 - B i t A c c u m
+u l a t o r
+S h i f t L ( 0 - 7 )
+8 L e v e l H
+/ W
+ S t a c k
+2 S t a t u s R e g i s t e r s
+R e p e a t C o u n t
+8 A u x i l i a r y R e g i s t e r s
+F l a s h
+T h r e e I / O P o r t s
+8 - B i t
+1 0 - B i t A D C
+1 0 - B i t A D C
+W
+a t c h d o g
+T i m
+e r
+S P I
+S C I
+E v e n t M
+a n a g e r
+3 T i m
+e r s
+1 2 P W
+M
+O u t p u t s
+9 C o m
+p a r e
+O u t p u t s
+D e a d B a n d
+L o g i c
+I G R
+I n t e r f a c e
+Hình bên: Sơ đồkhối của DSP Controller ký
+hiệu TMS 320C/F240 (Texas Instruments)
+Cách định nghĩa µC như ta đã
+nêu ởmục 4.3.1c cũng có thể
+được áp dụng đối với DSP.
+Thay vì viết công thức:
+µC = µP + ngoại vi
++ ngắt không cần thủtục
+ta viết:
+µC = DSP + ngoại vi
++ ngắt không cần thủtục
+= DSP Controller
+=== page 90 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+90
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+4.3.2 Khái quát vềnhiệm vụthiết kế
+Minh họa nhiệm vụthiết kếthông qua ví dụcụthể: Hệthống ĐK sốcho truyền động điện xoay chiều 3 pha.
+Cần phải làm rõ các vấn đềcụthể:
+•Hardware: Lựa chọn vi xửlý (hệ1 hay nhiều µP, µC)? Cần những ngoại vi gì và với tính năng thếnào?
+•Software: Công cụ, quy trình và quản lý (management) phát triển? Chuẩn bịlập trình (thuật toán, chuẩn
+hóa, thư viện, test)?
+=== page 91 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+91
+4.3.3 Hardware: Yêu cầu đối với vi xửlý
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+• Chọn hệ1 vi xửlý (Single Processor System) khi Hardware chỉ
+phải thực hiện các bài toán ĐK. Nhiệm vụtruyền thông với môi 
+trường xung quanh ởmức rất hạn chế.
+• Chọn hệ2 vi xửlý (Double Processor System) khi Hardware 
+không chỉphải thực hiện các thuật toán thời gian thực mà còn 
+phải cho phép tích hợp vào một môi trường công nghệtựđộng 
+(ví dụ: nhờField Bus, ĐK qua giao diện vv...) phức hợp.
+• Vi xửlý/các vi xửlý cần phải có khảnăng đảm đương các 
+nhiệm vụcủa ngoại vi (ví dụ: ADC, điều chế, đo tốc độquay 
+vv...) tới mức tối đa. Vì vậy, nếu là hệ2 vi xửlý thì 1 sẽphải 
+được chọn là µC.
+=== page 92 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+92
+4.3.3 Hardware: Yêu cầu đối với vi xửlý (tiếp)
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+Ví dụvềmột hệ2 vi xử
+lý, bao gồm DSP loại
+TMS 320C25 (Texas
+Instruments) và µC loại
+SAB C167 (Siemens).
+•Tận dụng khảnăng tính
+toán của DSP đểthực
+hiện các thuật toán thời
+gian thực phức hợp.
+•Tận dụng ngoại vi phong
+phú của µC đểghép với
+môi trường công nghệ.
+=== page 93 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+93
+4.3.4 Hardware: Yêu cầu đối với ngoại vi (trên cơ sởví dụởmục 4.3.2)
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+• Phải có đơn vịPWM (Puls Width Modulation) với độphân giải 
+thời gian bé nhất (ví dụ: 50ns của SAB C167, TMS 320C/F240) 
+phục vụđiều chếvector điện áp.
+• Đo dòng stator với độphân giải 10...12bit. Đối với truyền động 
+chất lượng cao phải là 12bit-ADC với tốc độbiến đổi <10µs.
+• Đo tốc độquay bằng IE cần có các thanh ghi CAP/COM. Đo 
+bằng Resolver thường phải có mạch phụbên ngoài.
+• Đo điện áp UDC bằng 10-12bit-ADC.
+• Mạch phụđểghép Field Bus.
+• Mạch theo dõi/bảo vệmạch điện tửcông suất và động cơ.
+=== page 94 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+94
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+4.3.5 Software: Công cụphát triển và công tác quản lý
+a) Các bước chuẩn bịviết
+Software
+• Tập hợp tất cảcác công thức cần tính (các thuật toán) cùng với 
+các tham sốcủa đối tượng công nghệ(ví dụ: sốliệu động cơ).
+• Chuẩn hóa các công thức cần tính, xác định kích cỡcủa dữliệu
+(bềrộng word) cũng như độchính xác của dữliệu (sốbits sau 
+dấu phẩy).
+• Mô tảchu trình tính bằng lưu đồthuật toán (flow chart).
+• Xác định chương trình chính, chương trình con và chương trình 
+ngắt (chương trình con theo mảnh thời gian hay theo mức ưu 
+tiên khác nhau).
+• Xác định các module thư viện.
+=== page 95 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+95
+4.3.5 Software: Công cụphát triển và công tác quản lý
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+b) Chuẩn bịcông cụphát triển
+(môi trường phát triển)
+•
+Editor: Trình soạn thảo mã nguồn
+•
+C Compiler: Trình biên dịch mã nguồn C
+•
+Assembler: Trình thông dịch hợp ngữ
+•
+Linker, Locater: Hai trình ghép, định vị
+các modules. Đôi khi là 1 trình với 2 
+options khác nhau.
+•
+Librarian: Trình quản lý thư viện
+•
+Format Converter: Trình đảo định dạng
+•
+Object/Hex Converter: Trình đảo mã
+chạy/mã hexa
+•
+Debugger: Trình gỡrối
+•
+Emulator: Thiết bịmô phỏng chip
+•
+Target System: Hardware
+•
+EPROM Burner: Máy nạp EPROM
+=== page 96 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+96
+4.3.5 Software: Công cụphát triển và công tác quản lý
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+c) Chu trình và công
+cụphát triển
+Mục tiêu cần đạt:
+•
+Đạt tính năng theo yêu cầu của bài 
+toán
+•
+Cấu trúc rõ ràng, dễhiểu
+•
+Dễbảo dưỡng, cập nhật, nâng cấp
+•
+Dễsửdụng lặp lại
+Biện pháp nhằm đạt mục tiêu:
+•
+Định nghĩa rõ ràng giao diện giữa các 
+modules
+•
+Lập trình bằng ngôn ngữbậc cao (chủ
+yếu là C)
+•
+Cấu trúc thư mục và modules rõ ràng
+•
+Sửdụng Make Files trong quá trình tạo 
+Code
+=== page 97 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+97
+4.3.5 Software: Công cụphát triển và công tác quản lý
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+d) Các nguyên tắc thực hiện
+1) Các bước phát triển
+• Xây dựng danh mục yêu cầu đối với Software (theo nhu cầu
+của thịtrường)
+• Khẳng định khảnăng đáp ứng danh mục yêu cầu
+• Phân tích phương án, phân tích hệthống trên cơ sởHardware
+đã thiết kế
+• Xác định các modules phần mềm cần soạn thảo
+• Soạn thảo các modules cụthể
+• Thửnghiệm riêng rẽtừng module (Test Programs, Debugger, 
+Emulator, Hardware-in-the-Loop-Test)
+• Thửnghiệm tổng thểtrên thiết bị
+=== page 98 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+98
+4.3.5 Software: Công cụphát triển và công tác quản lý
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+d) Các nguyên tắc thực hiện (tiếp)
+2) Quản lý Files và ký hiệu
+•
+Cấu trúc thư mục trên PC: Source Files, .obj Files, vv…
+•
+Tên Files: mang ý nghĩa dễhiểu
+•
+Tên ký hiệu, tên biến: mang ý nghĩa dễhiểu, khai báo tập trung để
+dễquản lý (tránh lãng phí bộnhớ, tăng tốc độ)
+3) Quản lý và tạo phiên bản
+4) Cấu trúc của từng module
+• Chức năng của module
+• Môtảmodule
+• Giao diện với bên trong module
+• Lịch sửcủa module
+• Giao diện với bên ngoài module
+• Tên module
+=== page 99 ===
+16 June 2007
+Assoc. Prof. Hon.-Prof. Dr.-Ing. habil. Ng. Ph. Quang  
+Electrical Engineering - Automatic Control
+99
+4.3.5 Software: Công cụphát triển và công tác quản lý
+4. Thực hiện kỹthuật hệthống ĐK số
+4.3 Thiết kếhệthống vi điều khiển
+d) Các nguyên tắc thực hiện (tiếp)
+5) Con đường từthuật toán (Algorithms) tớI phần mềm (Software)
+•
+Tập hợp tất cảcác phương trình cần tính (thuật toán) và các tham số
+của đối tượng ĐK.
+•
+Chuyển tất cảphương trình và tham sốsang dạng không có thứ
+nguyên (Normalizing, chuẩn hóa).
+•
+Khi sửdụng µP, µC hay DSP dấu phẩy tĩnh: Xác định các hệsố
+trượt (Scaling) đối với tham sốvà biến. Không thực hiện động tác
+này đối với dấu phẩy động.
+•
+Xây dựng lưu đồ(Flowchart).
+•
+Phân thành chương trình mẹ, chương trình con hay thủtục ngắt
+(Interrupt Routines).
+•
+Xác định thư viện.

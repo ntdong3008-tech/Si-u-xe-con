@@ -1,0 +1,1802 @@
+=== page 1 ===
+Control Engineering Practice 98 (2020) 104390
+Contents lists available at ScienceDirect
+Control Engineering Practice
+journal homepage: www.elsevier.com/locate/conengprac
+Minimum-time S-curve commands for vibration-free transportation of an
+overhead crane with actuator limits
+Ho Duc Tho a,∗, Akihiro Kaneshige b, Kazuhiko Terashima a
+a Mechanical Engineering Department, Toyohashi University of Technology, 1-1 Hibarigaoka, Tempaku-cho, Toyohashi 441-8580, Japan
+b Mechanical Engineering Department, National Institute of Technology, Toyota College, 2-1 Eiseicho, Toyota, Aichi 471-8525, Japan
+A R T I C L E
+I N F O
+Keywords:
+Vibration control
+Crane control
+S-curve
+Input shaping
+Motion planning
+Underactuated system
+A B S T R A C T
+S-curve commands are ubiquitous in servo drives owing to their simplicity and smoothness. Nevertheless,
+they need to be adapted for use in flexible systems, where the problem of residual vibration must be
+addressed. This paper proposes a simple motion planning method for the vibration-free transfer process
+of an overhead crane using S-curve commands. Based on a position baseline S-curve, which is generated
+from a bang-off-bang acceleration profile, two approaches are proposed to build the vibration suppression
+capability. One is an embedding method that injects the essential terminal conditions for vibration-free
+transportation into the baseline S-curve command without altering its original form. The other is a shaping
+method inspired from the input shaping technique. In both schemes, the baseline S-curve is parameterized
+to establish minimum-time optimization problems, in which maximum velocity and maximum acceleration
+of the actuator are explicitly taken into consideration. The minimum-time solutions are successfully obtained
+by solving constrained (discrete) nonlinear programs. An online trajectory generation can be realized using
+the proposed approach. Both simulation and experimental results are given to verify the effectiveness of the
+proposed method.
+1. Introduction
+Overhead cranes are widely considered the most important means of
+transportation in various places such as factories, harbors, etc. to trans-
+fer heavy payloads point-to-point within the workspace. The payload
+is suspended under the trolley by rope and its height can be adjusted
+by a hoisting motion. The trolley actuator relocates the payload. This
+is always a linear motion, and for this reason, the overhead crane is
+usually described in a Cartesian coordinate. As the rope is flexible,
+the payload exhibits residual vibration during and after transporta-
+tion. This undesirable oscillation significantly reduces the safety and
+productivity of the overhead crane system in practice. Consequently,
+the control objectives for this system are bringing the trolley to its
+destination and suppressing the swing movement of the payload. This
+is a challenging task since the overhead crane is an underactuated
+system—it has only one control input (trolley actuation) and two
+control outputs. Therefore, considerable interests were mounting on the
+vibration control for the overhead crane system. They can be classified
+into two main categories: feedback and feedforward controls. These
+types can be combined to obtain a 2-DOF control system to improve
+control performance.
+An extensive background can be found in the feedback control cat-
+egory. Naturally, the vibration control of overhead cranes has evolved
+∗Corresponding author.
+E-mail addresses: ho_duc_tho@ise.me.tut.ac.jp (H.D. Tho), kanesige@toyota-ct.ac.jp (A. Kaneshige), terashima@tut.ac.jp (K. Terashima).
+along with the development of control theory. New designs of the linear
+controls and model predictive controls have been promptly employed
+on the overhead cranes (Galuppini, Magni, & Raimondo, 2018; Ileš,
+Matuško, & Kolonić, 2018; Mori & Tagawa, 2018; Sawodny, Asche-
+mann, & Lahres, 2002; Schlott, Geise, Grabmair, Fritzel, & Sawodny,
+2019). Feedback linearization and differential-flatness based method-
+ology (Rigatos, 2015), which aims at transforming a nonlinear model
+to a linear one to utilize well-established linear controls, have also been
+widely applied (Tuan, Lee, Hung, Moon, & Kim, 2013; Wu & He, 2016).
+The main disadvantage of the feedback linearization method is that it
+is not robust to parametric uncertainties and unmodeled dynamics. In
+order to deal with such circumstances, sliding-mode based controls (Al-
+mutairi & Zribi, 2009; Hieu & Hong, 2012; Tho & Terashima, 2019),
+adaptive controls (Fang, Ma, Wang, & Zhang, 2012; Sun, Fang, Chen, &
+He, 2015; Yang et al., 2018; Zhang et al., 2017), energy and passivity
+based nonlinear controls (Chen & Sun, 2019; Lu, Fang, & Sun, 2018;
+Sun, Yang, Fang, Wu, & Chen, 2019) are preferable. Intelligence—fuzzy
+and neural network—controls have also been successfully implemented
+on crane systems (Lee, Huang, Shih, Chiang, & Chang, 2014; Qiu &
+Zhang, 2019; Yang, Sun, Chen, & Fang, 2019). To sum up, feedback
+control techniques show excellent properties in handling paramet-
+ric uncertainties and external disturbances. However, they demand a
+https://doi.org/10.1016/j.conengprac.2020.104390
+Received 17 September 2019; Received in revised form 15 March 2020; Accepted 17 March 2020
+Available online 27 March 2020
+0967-0661/© 2020 Elsevier Ltd. All rights reserved.
+
+=== page 2 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Fig. 1. Description of the embedding (a) and the shaping (b) methods. The operator
+∗denotes the convolution between two signals.
+sophisticated and costly sensor structure that requires regular mainte-
+nance, and thus feedback controllers are still not popular in practical
+cranes. In numerous contexts, feedforward controls are preferable in
+industry due to their simplicity and ease of implementation, as well as
+no additional measurement system being required.
+Minimum-time trajectory planning is a crucial means to enhance
+transportation productivity of overhead crane systems. To obtain a
+universal minimum-time Zero Vibration (ZV) reference trajectory in the
+presence of both state and control input constraints, one can employ
+indirect (Auernig & Troger, 1987; Terashima, Shen, & Yano, 2007;
+Tho et al., 2019; Tho, Tasaki, Miyoshi, & Terashima, 2018) or direct
+methods (Alghanim, Alhazza, & Masoud, 2015; Cruz & Leonardi, 2013;
+Kolar, Rams, & Schlacher, 2017; Zhang, Fang, & Sun, 2014). Indirect
+approaches utilize the necessary condition for time-optimality based on
+the Pontryagin Minimum Principle, whereas direct methods discretize
+the system to formulate and solve linear/nonlinear programs by means
+of optimization solvers. However, the above-mentioned techniques re-
+quire high computational effort, and thus they can barely generate
+motion trajectories in an online fashion. To address this issue, one can
+limit the attention to a certain class of control inputs and establish
+an analytical minimum-time solution for that class. In this way, an
+online trajectory generation can be achieved. The class of bang-off-bang
+acceleration control inputs (Hoang, Lee, Kim, & Moon, 2014; Meckl &
+Arestides, 1998; Sun, Fang, Zhang, & Yuan, 2012) is the most basic
+and commonly used in industrial servo drives compared to other classes
+such as B-splines (Chen, Fang, & Sun, 2016), trigonometric (Sun et al.,
+2012; Uchiyama, Ouyang, & Sano, 2013), jerk-limited (Béarée, 2014),
+etc. In Meckl and Arestides (1998), a S-curve position command gener-
+ated from a bang-off-bang acceleration profile was proposed to suppress
+vibration for a flexible system. The excitation energy of the input forc-
+ing function was minimized by using frequency analysis. Unfortunately,
+the actuator limits were omitted in the design process. Recently, Sun
+et al. (2012) proposed a three-segment (i.e. bang-off-bang) acceleration
+profile and its modified versions for a 2D overhead crane. A geometric
+approach, based on the system phase portrait, is employed to derive
+vibration suppression conditions for the S-curve profile. Hoang et al.
+(2014) introduced a similar approach as Sun et al. (2012) and extended
+those results by considering a family of acceleration profiles in a
+stair form. A minimum-time solution, however, was not considered
+in the above-mentioned studies. In summary, to date, none of the
+existing studies have solved the minimum transferring time problem
+for ZV S-curve commands generated from the class of bang-off-bang
+acceleration profiles under restrictions imposed by actuator limitations.
+The present study aims to obtain a low-cost crane system with
+enhanced productivity, while maintaining a precise payload positioning
+and the vibration suppression capability. Therefore, in response to the
+previous discussions, this paper will establish minimum-time solutions
+for the ZV S-curve position commands for an overhead crane system
+considering both maximum velocity and maximum acceleration of
+the actuator. In this paper, the S-curve command is understood in
+the position level and it is created from a bang-off-bang acceleration
+trajectory. Two approaches will be introduced to enable the S-curve
+to admit the vibration cancellation capability. The embedding method
+directly injects the vibration suppression conditions at the end of ma-
+neuver into the baseline S-curve command. Consequently, the resultant
+S-curve command—named S-curve–Vibration Suppression Embedded
+(SC–VSE)—has internal constraints on the duration of acceleration,
+uniform, and deceleration intervals that strongly relate to the natural
+frequency of the system. On the other hand, the shaping method does
+not impose those internal constraints on the baseline S-curve but will
+use some add-on tools to modulate the original (baseline/unshaped)
+S-curve command to gain vibration-free transportation. In this pa-
+per, the most well-known add-on—ZV input shaper (Pereira, Trapero,
+Díaz, & Feliu, 2012; Singer, Singhose, & Kriikku, 1997; Singhose,
+Porter, Kenison, & Kriikku, 2000; Tho, Takemori, Tasaki, Miyoshi, &
+Terashima, 2016)—will be employed to convolute with the baseline
+S-curve. For clarification, the resultant S-curve command of the shaping
+method is termed S-curve–Input Shaped (SC–IS). Illustrations of the
+embedding and the shaping methods are shown in Fig. 1. In the
+SC–VSE establishment, the conditions of zero residual vibration are
+deficient, which leads to an underdetermined issue (see Section 3.1).
+This matter is resolved together with the minimum transferring time
+problem by formulating constrained discrete nonlinear programs (see
+Sections 3.2–3.3). The main challenge is to obtain a global optimal
+solution of those optimization problems in closed form, with which the
+computational effort is low, and thus online command generation can
+be realized. In addition, the design of the baseline S-curve command
+for the SC–IS scheme—to fulfill both minimum-time and actuator limits
+requirements—is not a trivial task because the convolution process may
+change the shape as well as the magnitude of the baseline S-curve.
+Thus, the main difficulty needing to be solved in the minimum-time
+SC–IS case is to enumerate all feasible shaped families, which is the
+crucial step to establish a sequence of optimization problems (see
+Section 4.1).
+To sum up, in comparison with previous studies, the contributions
+of this paper are as follows:
+1. The minimum-time solution of the class of bang-off-bang accel-
+eration inputs subject to both maximum velocity and maximum
+acceleration constraints is resolved, which fills a gap in the
+literature. Thus, compared with the related studies in Hoang
+et al. (2014) and Sun et al. (2012), the proposed ZV reference
+trajectory is faster.
+2. The proposed minimum-time ZV motion profile can be easily
+computed online, which is a strong advantage compared to
+universal minimum-time solutions (e.g. in Auernig and Troger
+(1987) and Kolar et al. (2017)).
+3. When infinite actuator limits are allowed, this paper shows
+that the SC–VSE is only two times slower than a discontinuous
+command formed by a step function and the ZV input shaper (or
+SC–IS in equivalence), not four times as suggested by Singhose,
+Eloundou, and Lawrence (2010).
+2. Problem formulation
+The swinging motion of the payload resulting from the trolley
+actuation is illustrated in Fig. 2, where 𝑥(𝑡) (m) and 𝜃(𝑡) (rad) are the
+trolley position and swing angle respectively. The net force driving
+the trolley is denoted as 𝐹(𝑡). Moreover, 𝑚(kg), 𝑀(kg), 𝑙(m), 𝑔
+(= 9.81 m/s2), respectively, represent the payload mass, trolley mass,
+rope length, and gravitational acceleration. The cable is assumed to be
+a massless rigid rod (i.e. all points of the rope lie on a straight line in
+the 𝑂𝑋𝑌plane), the payload is considered as a point mass, and the air
+resistance could be negligible. By utilizing the Euler–Lagrange method,
+the dynamic of the overhead crane system is described by
+(𝑀+ 𝑚)̈ 𝑥−𝑚𝑙̈𝜃cos 𝜃+ 𝑚𝑙̇𝜃2 sin 𝜃= 𝐹
+(1)
+𝑙̈𝜃+ 𝑔sin 𝜃=̈ 𝑥cos 𝜃.
+(2)
+2
+
+=== page 3 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Fig. 2. Mathematical model of the overhead crane system.
+From (1) and (2), it is recognized that one can either use 𝐹(𝑡) or̈
+𝑥(𝑡) as the control input. For the motion planning task,̈ 𝑥(𝑡) is the
+more appropriate choice for the following reasons: (i) the problematic
+frictional forces presented in 𝐹(𝑡) can be avoided, (ii) the first and
+second integration of̈ 𝑥(𝑡) will result in the velocitẏ 𝑥(𝑡) and the position
+𝑥(𝑡) commands, which can be easily realized by ubiquitous servo drives,
+and (iii) the system dynamic is only dependent on the rope length 𝑙,
+which can be easily measured in practice. Since the control input is
+chosen to bë 𝑥(𝑡), (2) is the only dynamical equation considered in
+the subsequent control design and analysis. By using the small angle
+approximation (Chen et al., 2016; Hoang et al., 2014; Sun et al., 2012),
+(2) can be linearized as
+𝑙̈𝜃(𝑡) + 𝑔𝜃(𝑡) =̈ 𝑥(𝑡).
+(3)
+From (3), the angular natural frequency 𝜔0 (rad/s) and the natural
+period 𝑇(s) of the overhead crane system are given by 𝜔0 =
+√
+𝑔∕𝑙and
+𝑇= 2𝜋∕𝜔0. Note that the model (3) will be employed to design the
+minimum-time SC–VSE and the minimum-time SC–IS in Sections 3 and
+4 respectively. Throughout the paper, it is assumed that the payload
+starts from rest, namely 𝑥(0) =̇ 𝑥(0) = 𝜃(0) =̇ 𝜃(0) = 0 (Béarée, 2014;
+Hoang et al., 2014; Sun et al., 2012; Uchiyama et al., 2013). More-
+over, to realize a vibration-free transportation, the following terminal
+conditions must be fulfilled:
+𝑥(𝑡𝑓) = 𝑥𝑟,̇ 𝑥(𝑡𝑓) = 0, 𝜃(𝑡𝑓) = 0,̇ 𝜃(𝑡𝑓) = 0.
+(4)
+In (4), 𝑥𝑟(m) is the reference value of the trolley position. Without loss
+of generality, 𝑥𝑟is a positive constant, namely 𝑥𝑟> 0. The terminal
+time 𝑡𝑓will be minimized to enhance the transportation productivity
+(see Sections 3 and 4).
+In order to ensure practical feasibility, the following maximum
+velocity and maximum acceleration of the trolley actuator must be
+strictly kept:
+|̇𝑥(𝑡)| ≤𝑣max,
+|̈𝑥(𝑡)| ≤𝑎max,
+(5)
+where 𝑣max > 0 and 𝑎max > 0. In the following section, the minimum-time
+SC–VSE will be formulated.
+3. Design of the minimum-time SC–VSE
+In this section, by embedding the conditions in (4) for vibration-free
+transportation into the baseline S-curve, the SC–VSE can be formed. It
+will be later shown that the no-residual-swing conditions 𝜃(𝑡𝑓) =̇ 𝜃(𝑡𝑓) =
+0 are deficient, which leads to an underdetermined issue. This can be
+solved together with the minimum-time problem by establishing con-
+strained discrete nonlinear programs. Simulation results are provided
+for various maneuvers with different values of 𝑣max and 𝑎max to verify
+the proposed minimum-time solution.
+Fig. 3. Parameterized bang-off-bang acceleration profile of the trolley.
+The position baseline S-curve trajectory is generated by integrating
+twice the bang-off-bang acceleration profile as depicted in Fig. 3. This
+piece-wise continuous function can be expressed by1̈
+𝑥(𝑡) =
+⎧
+⎪
+⎨
+⎪⎩
+𝑎,
+0 ≤𝑡< 𝑡1
+0,
+𝑡1 ≤𝑡< 𝑡1 + 𝑡2
+−𝑎,
+𝑡1 + 𝑡2 ≤𝑡≤𝑡𝑓
+(∶= 𝑡1 + 𝑡2 + 𝑡3
+) .
+(6)
+In (6), all of the parameters 𝑎, 𝑡1, 𝑡2, and 𝑡3 are unknowns, whose
+pre-conditions are given as 0 < 𝑎≤𝑎max, 𝑡1 > 0, 𝑡2 ≥0, and 𝑡3 > 0. Fur-
+thermore, it is easy to see that the baseline S-curve obtained from (6)
+reaches its highest velocity (= 𝑎𝑡1) at 𝑡= 𝑡1. Therefore, the maximum
+velocity constraint |̇𝑥(𝑡)| ≤𝑣max becomes 𝑎𝑡1
+≤𝑣max. The follow-
+ing subsection will establish additional constraints for these unknown
+variables to actively gain a vibration-free transferring process.
+3.1. Embedding vibration-free transportation conditions
+By exploiting the vibration-free transportation condition (4), es-
+sential constraints on 𝑎, 𝑡1, 𝑡2, and 𝑡3 can be further obtained. First,
+response of the system (3) under the action of the control input (6)
+will be derived.
+During the acceleration interval, namely 0 ≤𝑡< 𝑡1, by substituting̈
+𝑥(𝑡) = 𝑎into (3) and solving the second-order differential equation with
+a constant excitation, the following result is obtained:
+𝜃(𝑡) = 𝑎
+𝑔
+(1 −cos 𝜔0𝑡) ,̇
+𝜃(𝑡) = 𝑎𝜔0
+𝑔
+sin 𝜔0𝑡
+𝑥(𝑡) = 0.5𝑎𝑡2,̇
+𝑥(𝑡) = 𝑎𝑡.
+(7)
+Similarly, when 𝑡1 ≤𝑡< 𝑡1 + 𝑡2 (i.e. uniform interval),̈ 𝑥(𝑡) = 0 holds.
+Therefore
+𝜃(𝑡) = 𝑎
+𝑔
+[cos (𝜔0
+(𝑡−𝑡1
+)) −cos 𝜔0𝑡]̇
+𝜃(𝑡) = −𝑎𝜔0
+𝑔
+[sin (𝜔0
+(𝑡−𝑡1
+)) −sin 𝜔0𝑡]
+𝑥(𝑡) = 𝑎𝑡1𝑡−0.5𝑎𝑡2
+1̇
+𝑥(𝑡) = 𝑎𝑡1.
+(8)
+Finally, when 𝑡1 + 𝑡2 ≤𝑡≤𝑡𝑓(i.e. deceleration interval),̈ 𝑥(𝑡) = −𝑎.
+Hence
+𝜃(𝑡) = 𝑎
+𝑔
+[ 2
+∑
+𝑖=1
+cos
+(
+𝜔0
+(
+𝑡−
+𝑖∑
+𝑗=1
+𝑡𝑗
+))
+−cos 𝜔0𝑡−1
+]̇
+𝜃(𝑡) = −𝑎𝜔0
+𝑔
+[ 2
+∑
+𝑖=1
+sin
+(
+𝜔0
+(
+𝑡−
+𝑖∑
+𝑗=1
+𝑡𝑗
+))
+−sin 𝜔0𝑡
+]
+𝑥(𝑡) = −1
+2 𝑎𝑡2 + 𝑎(2𝑡1 + 𝑡2
+) 𝑡−𝑎
+(
+𝑡2
+1 + 𝑡1𝑡2 + 1
+2𝑡2
+2
+)̇
+𝑥(𝑡) = 𝑎(−𝑡+ 2𝑡1 + 𝑡2
+) .
+(9)
+1 Although the acceleration profile of the motion is only piece-wise contin-
+uous, the resultant position S-curve command is continuously differentiable.
+Thus, the motion’s smoothness is ensured.
+3
+
+=== page 4 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+From (9), the zero velocity condition of the trolley at 𝑡𝑓—̇𝑥(𝑡𝑓
+) =
+0—gives 𝑎(−𝑡𝑓+ 2𝑡1 + 𝑡2
+) = 0, which can be easily developed to 𝑡𝑓−
+2𝑡1 −𝑡2 = 0 since 𝑎> 0. Note that 𝑡𝑓= 𝑡1 + 𝑡2 + 𝑡3; thus, 𝑡1 = 𝑡3. This
+means that the duration of the acceleration and deceleration periods
+must be similar. Using this result, the condition on the target trolley
+position, namely 𝑥(𝑡𝑓
+) = 𝑥𝑟, can be exploited as
+𝑎𝑡1
+(𝑡1 + 𝑡2
+) = 𝑥𝑟.
+(10)
+The condition of zero swing angle at 𝑡𝑓can be further developed by
+setting 𝜃(𝑡𝑓
+) = 0 (in (9)). Consequently, it yields
+cos (𝜔0
+(𝑡1 + 𝑡2
+)) + cos 𝜔0𝑡1 = 1 + cos (𝜔0
+(2𝑡1 + 𝑡2
+)) .
+(11)
+Using the cosine sum-to-product trigonometric identity cos 𝑝+ cos 𝑞=
+2 cos ((𝑝+ 𝑞) ∕2) cos ((𝑝−𝑞) ∕2) on the left-hand-side (LHS) and cos 2𝑝=
+2 cos2 𝑝−1 on the right-hand-side (RHS) of (11) results in
+cos
+(
+𝜔0
+(2𝑡1 + 𝑡2
+)
+2
+) [
+cos
+(𝜔0𝑡2
+2
+)
+−cos
+(
+𝜔0
+(2𝑡1 + 𝑡2
+)
+2
+)]
+= 0.
+(12)
+Let N+ represent the set of positive integers. The solution of (12) can
+be found as
+⎡
+⎢
+⎢
+⎢⎣
+𝑡1 = 𝑘1𝑇
+𝑡1 + 𝑡2 = 𝑘1𝑇
+2𝑡1 + 𝑡2 = (𝑘1 −0.5) 𝑇
+, 𝑘1 ∈N+.
+(13)
+Lastly, to ensure the zero swing rate conditioṅ 𝜃(𝑡𝑓
+) = 0, from (9), it
+needs
+sin (𝜔0
+(𝑡1 + 𝑡2
+)) + sin 𝜔0𝑡1 = sin (𝜔0
+(2𝑡1 + 𝑡2
+)) .
+(14)
+The solution of (14) can be similarly obtained as follows:
+⎡
+⎢
+⎢
+⎢⎣
+𝑡1 = 𝑘2𝑇
+𝑡1 + 𝑡2 = 𝑘2𝑇
+2𝑡1 + 𝑡2 = 𝑘2𝑇
+, 𝑘2 ∈N+.
+(15)
+In sum, the zero residual vibration conditions 𝜃(𝑡𝑓
+) =̇ 𝜃(𝑡𝑓
+) = 0 can
+be obtained by subsuming (13) and (15). By using the set associative,
+commutative, and distributive laws (Rudin, 1976), the subsumption of
+(13) and (15) leads to either of the following cases:
+𝑡1 = 𝑘1𝑇, 𝑘1 ∈N+
+(16)
+or 𝑡1 + 𝑡2 = 𝑘2𝑇, 𝑘2 ∈N+.
+(17)
+According to the above analysis, two equations 𝜃(𝑡𝑓
+) = 0 anḋ 𝜃(𝑡𝑓
+) = 0
+are reduced to a single equation—either (16) or (17). Therefore, there
+are now only two equations ((10)&(16) or (10)&(17)) to solve for the
+three unknowns 𝑎, 𝑡1, and 𝑡2, which is clearly an underdetermined
+problem. Furthermore, the actuator limits represented by 𝑣max and 𝑎max
+must be taken into account. In order to resolve the above-mentioned
+underdetermined issue, the common strategy in the literature is to
+fix a specific quantity and utilize the constraints |̇𝑥(𝑡)| ≤𝑣max and
+|̈𝑥(𝑡)| ≤𝑎max to determine the value of 𝑎. For instance, Sun et al. (2012)
+set 𝑘1 (in (16)) to 𝑘1 = 1, namely 𝑡1 = 𝑇. Then, 𝑎is calculated by
+𝑎= 𝑣∕𝑇where the velocity of the uniform interval 𝑣is determined by
+𝑣= min {𝑣max, 𝑇𝑎max, 𝑥𝑟∕𝑇}. In contrast, Hoang et al. (2014) fixed 𝑣=
+𝑣max and varied the index 𝑘1 until the maximum acceleration constraint
+is fulfilled. These solutions, however, do not guarantee a time-optimal
+choice (see comparative results in Section 3.5). Therefore, this paper
+will establish constrained discrete nonlinear programs to solve both
+underdetermined and time-optimal problems while ensuring that the
+actuator limits are complied with. The results of these optimization
+problems are admitted in closed form, and thus no intensive compu-
+tation is required. The following subsection will discuss the optimal
+solution for the first case (i.e. 𝑡1 = 𝑘1𝑇, 𝑘1 ∈N+).
+3.2. Case I of SC–VSE: 𝑡1 = 𝑘1𝑇, 𝑘1 ∈N+
+To begin, the essential equality and inequality constraints needing
+to be taken into account are summarized as follows: (1) trajectory
+constraints: 𝑡1 > 0 and 𝑡2 ≥0, (2) actuator limits: 0 < 𝑎≤𝑎max and
+𝑎𝑡1 ≤𝑣max, and (3) vibration-free transportation conditions: 𝑡1 = 𝑘1𝑇,
+𝑘1 ∈N+ and 𝑎𝑡1
+(𝑡1 + 𝑡2
+) = 𝑥𝑟(see Section 3.1). By considering all of
+the above constraints and taking the total transferring time 𝑡𝑓as the
+cost function, the following optimization problem can be established:
+min
+𝑎,𝑡1,𝑡2
+𝑡𝑓= 2𝑡1 + 𝑡2
+(18)
+s.t.
+𝑎𝑡1
+(𝑡1 + 𝑡2
+) = 𝑥𝑟
+𝑡1 = 𝑘1𝑇(𝑘1 ∈N+), 𝑡2 ≥0
+0 < 𝑎≤𝑎max, 𝑎𝑡1 ≤𝑣max.
+Note that (18) is a discrete nonlinear program since 𝑡1 can only be
+a multiple of the natural period 𝑇, whereas 𝑎and 𝑡2 are continuous.
+Eliminating the two variables 𝑡1 and 𝑡2 using two equalities, (18)
+becomes the following mixed nonlinear-integer program:
+min
+𝑎,𝑘1
+𝑡𝑓= 𝑘1𝑇+
+𝑥𝑟
+𝑎𝑘1𝑇
+(19)
+s.t.
+𝑘1 ∈N+
+0 < 𝑎≤𝑎max, 𝑎≤
+𝑥𝑟
+(𝑘1𝑇)2 , 𝑎≤𝑣max
+𝑘1𝑇.
+In (19), the inequality constraint 𝑎≤𝑥𝑟∕(𝑘1𝑇)2 is a result of the
+condition 𝑡2 ≥0 in (18) applied to 𝑡2 = 𝑥𝑟∕(𝑎𝑘1𝑇) −𝑘1𝑇. For a fixed
+𝑘1, (19) is actually a quasi-linear program, i.e., the original nonlinear
+optimization problem (19) can be converted to a linear one through
+a suitable variable substitution (see the proof of Lemma 1). In order
+to solve (19), a two-step procedure is proposed. Denote a set 𝛥(𝑘1
+) as
+below
+𝛥(𝑘1) =
+{
+𝑘1𝑇,
+𝑥𝑟
+𝑘1𝑇𝑎max
+,
+𝑥𝑟
+𝑣max
+}
+.
+(20)
+In the first step, the optimal solution of (19) is established for each
+𝑘1 ∈N+ by the following lemma:
+Lemma 1.
+Consider the mixed nonlinear–integer optimization problem
+(19). For a fixed 𝑘1 (𝑘1 ∈N+), the minimizer 𝑎†(𝑘1) and the optimum cost
+function 𝑡†
+𝑓
+(𝑘1
+) of (19) are given by
+𝑎†(𝑘1) =
+𝑥𝑟
+𝑘1𝑇max 𝛥(𝑘1
+) and 𝑡†
+𝑓
+(𝑘1
+) = 𝑘1𝑇+ max 𝛥(𝑘1
+).
+Proof.
+By assigning 𝑧= 𝑥𝑟∕(𝑎𝑘1𝑇), the original nonlinear program
+(19) can be transformed to a linear optimization problem (21), where
+R+ is the set of positive real numbers.
+min
+𝑧∈R+
+𝑡𝑓= 𝑘1𝑇+ 𝑧
+(21)
+s.t.
+𝑧≥𝑘1𝑇, 𝑧≥
+𝑥𝑟
+𝑘1𝑇𝑎max
+, 𝑧≥
+𝑥𝑟
+𝑣max
+.
+It can be seen that the feasible region of (21) is 𝑧≥max 𝛥(𝑘1
+).
+Therefore, based on Fig. 4, the minimizer of (21) is 𝑧† = max 𝛥(𝑘1
+)
+and 𝑡†
+𝑓= 𝑘1𝑇+ 𝑧†. Using the relation 𝑧= 𝑥𝑟∕(𝑎𝑘1𝑇) leads to the
+results 𝑎† (𝑘1
+) = 𝑥𝑟∕(𝑘1𝑇max 𝛥(𝑘1
+)) and 𝑡†
+𝑓
+(𝑘1
+) = 𝑘1𝑇+ max 𝛥(𝑘1
+).
+This completes the proof.
+□
+In fact, through Lemma 1, the first step will provide all local minima
+of the optimization problem (19), which are infinite in number. In the
+second step, these local minima will be compared to each other to
+determine the global optimum one. The result of the second step is
+summarized in Theorem 1.
+4
+
+=== page 5 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Fig. 4. Optimal solution of the linear optimization problem (21).
+Theorem 1. The global minimizer 𝑘⋆
+1 and 𝑎⋆of the mixed nonlinear–integer
+program (19) are
+𝑘⋆
+1 =
+⎧
+⎪
+⎨
+⎪⎩
+1
+if̄ 𝑘1 = 1̄
+𝑘1
+if̄ 𝑘1 > 1 & 𝜇< 0̄
+𝑘1 −1
+if̄ 𝑘1 > 1 & 𝜇≥0
+; 𝑎⋆=
+𝑥𝑟
+𝑘⋆
+1 𝑇max 𝛥(𝑘⋆
+1
+),
+in which 𝜇= 𝑇+ max 𝛥(̄𝑘1
+) −max 𝛥(̄𝑘1 −1). The pivotal index is̄ 𝑘1 = 1
+if max 𝛥(1) ≠𝑥𝑟∕(𝑇𝑎max
+). Otherwise, namely max 𝛥(1) = 𝑥𝑟∕(𝑇𝑎max
+),̄ 𝑘1
+is given bȳ
+𝑘1 = max
+{
+𝑘1 ∈N+ ∶max 𝛥(𝑘1
+) =
+𝑥𝑟
+𝑘1𝑇𝑎max
+}
++ 1.
+Moreover, the global minimum cost function is
+𝑡⋆
+𝑓
+(𝑘⋆
+1
+) = 𝑘⋆
+1 𝑇+ max 𝛥(𝑘⋆
+1
+).
+The proof of Theorem 1 is given in Appendix A. The computation
+of the global optimal solution (for Case I) based on Theorem 1 should
+begin from the determination of the pivotal index̄ 𝑘1, and then 𝜇can
+be computed. From̄ 𝑘1 and 𝜇, the global optimum index 𝑘⋆
+1 can be
+determined. Finally, the optimal acceleration 𝑎⋆and the minimum
+transferring time 𝑡⋆
+𝑓
+(𝑘⋆
+1
+) can be calculated. The optimal values of 𝑡1
+and 𝑡2 are computed by 𝑡⋆
+1
+= 𝑘⋆
+1 𝑇and 𝑡⋆
+2
+= 𝑡⋆
+𝑓−2𝑡⋆
+1 respectively.
+Now the global minimum-time solution of SC–VSE in Case I has been
+established. Next, Case II (𝑡1 + 𝑡2 = 𝑘2𝑇, 𝑘2 ∈N+) will be investigated.
+Remark 1.
+In the first step of solving the mixed nonlinear–integer
+program (19), it was chosen to find the local minimum for each 𝑘1 ∈
+N+ rather than for each 𝑎. If the latter strategy is employed, the
+optimization problem needing to be solved in the second step becomes
+much more complex. Therefore, fixing 𝑘1 first is the more reasonable
+approach.
+3.3. Case II of SC–VSE: 𝑡1 + 𝑡2 = 𝑘2𝑇, 𝑘2 ∈N+
+In order to draw a distinction with Case I, in Case II, the unknown
+parameters 𝑎, 𝑡1, 𝑡2, and 𝑡𝑓are denoted as̃ 𝑎,̃ 𝑡1,̃ 𝑡2, and̃ 𝑡𝑓respectively.
+Similar to Case I, by gathering all essential trajectory, actuator lim-
+its, and vibration-free transportation constraints and taking the total
+transferring time as the cost function, the following discrete nonlinear
+program can be established:
+miñ
+𝑎,̃𝑡1,̃𝑡2̃
+𝑡𝑓= 2̃𝑡1 +̃ 𝑡2
+(22)
+s.t.̃
+𝑎̃𝑡1
+(̃𝑡1 +̃ 𝑡2
+) = 𝑥𝑟̃
+𝑡1 +̃ 𝑡2 = 𝑘2𝑇(𝑘2 ∈N+),̃ 𝑡1 > 0,̃ 𝑡2 ≥0
+0 <̃ 𝑎≤𝑎max,̃ 𝑎̃𝑡1 ≤𝑣max.
+By using the equality constraints, the two variables̃ 𝑡1 and̃ 𝑡2 can be
+eliminated, and thus (22) can be transformed into the following mixed
+nonlinear–integer program:
+miñ
+𝑎,𝑘2̃
+𝑡𝑓= 𝑘2𝑇+
+𝑥𝑟̃
+𝑎𝑘2𝑇
+(23)
+s.t.
+𝑘2 ≥
+𝑥𝑟
+𝑇𝑣max
+, 𝑘2 ≥1
+𝑇
+√𝑥𝑟
+𝑎max
+, 𝑘2 ∈N+
+𝑥𝑟
+(𝑘2𝑇)2 ≤̃ 𝑎≤𝑎max.
+By conducting an analogous procedure to Case I, the solution of the
+optimization problem (23) is stated in Theorem 2. To begin, a new set
+𝛽(𝑘2
+) is denoted as follows:
+𝛽(𝑘2
+) =
+{
+𝑘2,
+𝑥𝑟
+𝑇𝑣max
+, 1
+𝑇
+√𝑥𝑟
+𝑎max
+}
+.
+(24)
+Theorem 2.
+The global optimal solution of the mixed nonlinear–integer
+optimization problem (23) is
+𝑘⋆
+2 = min {𝑘2 ∈N+ ∶max 𝛽(𝑘2
+) = 𝑘2
+}̃
+𝑎⋆= 𝑎max.
+Moreover, the global minimum cost function is given bỹ
+𝑡⋆
+𝑓
+(𝑘⋆
+2
+) = 𝑘⋆
+2 𝑇+
+𝑥𝑟
+𝑘⋆
+2 𝑇𝑎max
+.
+The proof of Theorem 2 can be found in Appendix B. By using
+the result of Theorem 2, the global optimal solution of SC–VSE in
+Case II can be computed. Note that, the optimum values of̃ 𝑡1 and̃ 𝑡2
+are determined bỹ 𝑡⋆
+1 =̃ 𝑡⋆
+𝑓−𝑘⋆
+2 𝑇and̃ 𝑡⋆
+2 = 2𝑘⋆
+2 𝑇−̃ 𝑡⋆
+𝑓respectively.
+3.4. Comparison between Case I and Case II
+Although Case I (𝑡1 = 𝑘1𝑇) and Case II (𝑡1 + 𝑡2 = 𝑘2𝑇) will both
+result in a vibration-free transferring process, they exhibit some fun-
+damentally distinct properties, which will be clarified in the following
+discussion. In Case I, by substituting 𝑡1 = 𝑘1𝑇(𝑘1 ∈N+) into (8), it
+yields
+𝜃(𝑡) =̇ 𝜃(𝑡) = 0, ∀𝑡∈[𝑡1, 𝑡1 + 𝑡2
+) .
+(25)
+The condition of (25) implies that, in Case I, there is never any residual
+vibration during the uniform interval (i.e. 𝑡1 ≤𝑡< 𝑡1 + 𝑡2). In contrast,
+no similar property is present in Case II except when the resultant̃ 𝑡⋆
+𝑓is
+also a multiple of the natural period 𝑇.
+The second different property between Case I and Case II can be
+revealed by letting 𝑣max →+∞and 𝑎max →+∞, namely, when infinite
+maximum velocity and maximum acceleration are allowed. In such a
+context, for Case I, the following can be obtained:
+lim
+𝜆→+∞max
+{
+𝑇,
+𝑥𝑟
+𝑇𝑎max
+,
+𝑥𝑟
+𝑣max
+}
+= 𝑇,
+(26)
+where 𝜆is defined by 𝜆= min {𝑣max, 𝑎max
+}. Therefore, lim𝜆→+∞max 𝛥(1)
+= 𝑇. Consequently, according to Theorem 1, 𝑘⋆
+1 = 1 as 𝜆→+∞and
+hence
+lim
+𝜆→+∞𝑡⋆
+𝑓
+(𝑘⋆
+1
+) = 𝑇+ 𝑇= 2𝑇.
+(27)
+Similarly, for Case II, it can be shown that lim𝜆→+∞max 𝛽(𝑘2
+) = 𝑘2.
+Therefore, 𝑘⋆
+2 = 1 as 𝜆→+∞. As a result, based on Theorem 2
+lim
+𝜆→+∞̃𝑡⋆
+𝑓
+(𝑘⋆
+2
+) = 𝑇.
+(28)
+The results of (27) and (28) can be interpreted as follows: with infinite
+velocity and acceleration limits, the minimum transfer time for Case I is
+twice the natural period 𝑇, whereas it only requires one natural period
+for Case II. In other words, it is not possible to obtain a transfer time
+less than one natural period in the case of SC–VSE.
+5
+
+=== page 6 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Table 1
+Configuration of testcases (TCs).
+TC#
+𝑣max
+𝑎max
+Rope length
+Nat. period
+A1
+0.25 m∕s
+0.05 m/s2
+𝑙= 1.4 m
+𝑇= 2.37 s
+A2
+0.25 m∕s
+0.1 m/s2
+𝑙= 1 m
+𝑇= 2.01 s
+A3
+0.5 m∕s
+0.5 m/s2
+𝑙= 1.4 m
+𝑇= 2.37 s
+Table 2
+Computational results of the minimum-time SC–VSE.
+TC#
+Selection
+𝑎⋆|̃𝑎⋆
+𝑡⋆
+1 |̃𝑡⋆
+1
+𝑡⋆
+2 |̃𝑡⋆
+2
+𝑘⋆
+1 |𝑘⋆
+2
+𝑡⋆
+𝑓|̃𝑡⋆
+𝑓
+A1
+Case I
+0.05 m/s2
+4.75 s
+3.68 s
+𝑘⋆
+1 = 2
+13.17 s
+A2
+Case II
+0.1 m/s2
+2.49 s
+5.53 s
+𝑘⋆
+2 = 4
+10.52 s
+A3
+Case II
+0.5 m/s2
+0.84 s
+3.90 s
+𝑘⋆
+2 = 2
+5.59 s
+𝑥𝑟= 2 m. Case I: Section 3.2, Case II: Section 3.3.
+The vibration-free transportation using SC–VSE has two candidates:
+Case I and Case II. Therefore, in practice, the SC–VSE scheme will
+choose the one which produces a smaller optimal transferring time. For
+instance, as 𝑣max →+∞and 𝑎max →+∞, it holds that 𝑡⋆
+𝑓(→2𝑇) >̃ 𝑡⋆
+𝑓(→
+𝑇), and thus Case II should be selected. Note that, Singhose et al. (2010)
+stated that the position S-curve (including both triangular and trape-
+zoidal velocity profiles) must be four times longer than a command
+formed by shaping a step function with a ZV input shaper. The previous
+discussion showed that the above conclusion is not generally true,
+namely that it is only correct for Case I, but not for Case II. This can
+be explained as follows. When a step position command is employed as
+in Singhose et al. (2010), it automatically implies that infinite velocity
+and acceleration can be admitted. The shaping process between a step
+position command and the ZV input shaper therefore introduces a total
+transferring time of 𝑇∕2. Under the same conditions, Case II of SC–VSE
+can be selected, namely that a vibration-free transportation can be
+guaranteed with a total time of 𝑇(see (28)), which is only two times
+longer. The shortcoming of Singhose et al. (2010) stems from the fact
+that Case II is not fully considered in the analysis/design. In order
+to clearly verify the above argument, the minimum-time SC–VSE is
+computed for the following configuration: 𝑙= 1.4 m (𝑇= 2.37 s),
+𝑥𝑟= 1 m, 𝑣max = 5 m∕s, and 𝑎max = 5 m/s2 (high maximum velocity
+and maximum acceleration are allowed). By applying the results from
+Sections 3.2 and 3.3, Case II is finally selected. The optimal solution is̃
+𝑡⋆
+1 = 0.084 s,̃ 𝑡⋆
+2 = 2.289 s,̃ 𝑎⋆= 5 m/s2. The minimum transferring time
+of SC–VSE is̃ 𝑡⋆
+𝑓= 2.458 s, which is only 2.071 times longer than 𝑇∕2
+(less than four times).
+3.5. Simulation results of the minimum-time SC–VSE
+In this section, simulation results of the minimum-time SC–VSE and
+comparisons with the related studies in Hoang et al. (2014) and Sun
+et al. (2012) are given. In order to verify the established theoretical
+results, the simulation study is conducted under various conditions of
+the actuator limits, i.e., both maximum velocity 𝑣max and maximum
+acceleration 𝑎max will be varied. The transferring distance is 2 meters
+(𝑥𝑟= 2 m). Moreover, necessary parameters for all testcases are shown
+in Table 1. The computations are conducted on a personal computer
+with 2.7-GHz Intel Core i5-4310M and 8 GB of RAM. Computational
+results of the minimum-time SC–VSE are aggregated in Table 2. On
+average, it takes 0.013 s to compute the minimum-time SC–VSE for
+each testcase showing that online computation is feasible.
+The simulation results of all testcases are illustrated in Figs. 5–7. It
+is recognized that the larger the actuator limits, the smaller the total
+transferring time would be (with an increment of the peak value of
+swing angle). In all testcases, the trolley precisely arrives at the desired
+destination with no vibration after the transfer. Moreover, the maxi-
+mum velocity and maximum acceleration constraints are strictly com-
+plied with. Therefore, the effectiveness of the minimum-time SC–VSE
+scheme is confirmed.
+Fig. 5. Simulation result of the minimum time SC–VSE and its comparison with related
+studies (testcase A1).
+Fig. 6. Simulation result of the minimum time SC–VSE and its comparison with related
+studies (testcase A2).
+The proposed minimum-time SC–VSE is now compared to the
+related studies (Hoang et al., 2014; Sun et al., 2012) in the same
+bang-off-bang acceleration profile family. Note that, to draw a fair com-
+parison, the constraint of maximum allowable swing angle presented
+in Hoang et al. (2014) and Sun et al. (2012) are relaxed (i.e. setting
+𝜃max = +∞in Hoang et al. (2014) and 𝜃ub = +∞in Sun et al. (2012)).
+The comparative results are shown in Table 3 and Figs. 5–7. It can be
+seen that the proposed minimum-time SC–VSE provides considerably
+smaller transfer time than the existing studies. Specifically, it is 6.06 s
+and 1.95 s faster in testcase A1, 1.46 s and 1.49 s faster in testcase A2,
+and 0.78 s and 0.78 s faster in testcase A3, in comparison with Hoang
+et al. (2014) and Sun et al. (2012) respectively. Therefore, the proposed
+minimum-time SC–VSE demonstrated its advantage in terms of transfer
+time.
+6
+
+=== page 7 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Fig. 7. Simulation result of the minimum time SC–VSE and its comparison with related
+studies (testcase A3).
+Table 3
+Comparison of the min-time SC–VSE with related studies.
+TC#
+Transferring time (𝑥𝑟= 2 m)
+Proposed
+Sun et al. (2012)
+Hoang et al. (2014)
+A1
+𝟏𝟑.𝟏𝟕s
+19.23 s
+15.12 s
+A2
+𝟏𝟎.𝟓𝟐s
+11.98 s
+12.01 s
+A3
+𝟓.𝟓𝟗s
+6.37 s
+6.37 s
+4. Design of the minimum-time SC–IS
+4.1. Formulation
+In the SC–IS scheme, to gain a vibration-free transportation, the
+baseline S-curve is modulated by convolving with the well-known ZV
+input shaper, which is given by Pereira et al. (2012)
+𝐼(𝑡) = 0.5 [𝛿(𝑡) + 𝛿(𝑡−𝑇∕2)
+] ,
+(29)
+where 𝛿(.) is the Dirac’s delta generalized function. The position base-
+line S-curve is still generated by integrating twice a bang-off-bang
+acceleration profilē 𝑅(𝑡), which takes a similar form of (6), that is̄
+𝑅(𝑡) =
+⎧
+⎪
+⎨
+⎪⎩̄
+𝑎,
+0 ≤𝑡<̄ 𝑡1
+0,̄
+𝑡1 ≤𝑡<̄ 𝑡1 +̄ 𝑡2
+−̄𝑎,̄
+𝑡1 +̄ 𝑡2 ≤𝑡≤̄ 𝑡𝑓
+(∶= 2̄𝑡1 +̄ 𝑡2
+) .
+(30)
+The convolution product between (30) and the ZV input shaper will
+result in a shaped acceleration command, whose double integration is
+the SC–IS. As a matter of fact, the convolution process will possibly
+change the shape as well as the magnitude of the original command.
+Therefore, the present task is to design a baseline function in the form
+of (30), which ensures the resultant shaped command: (1) achieves a
+minimum transferring time and (2) respects the maximum allowable
+velocity and acceleration. This design task for the SC–IS scheme is not
+trivial.
+If̄ 𝑄(𝑡) is denoted as the shaped acceleration function in time do-
+main, it can be computed bȳ
+𝑄(𝑡) =̄ 𝑅(𝑡) ∗𝐼(𝑡),
+(31)
+where 𝐼(𝑡) and̄ 𝑅(𝑡) are given in (29) and (30) respectively. The operator
+∗denotes the convolution between two signals. In the case of SC–IS
+scheme, the actual acceleration input feeding to the crane system in
+(3) is̈̄ 𝑥(𝑡) =̄ 𝑄(𝑡), wherë 𝑥(𝑡) is replaced bÿ̄ 𝑥(𝑡) to draw a distinction
+with the SC–VSE technique. To computē 𝑄(𝑡) in an explicit form, the
+Laplace transformation method is employed. The Laplace transform of
+the baseline function̄ 𝑅(𝑡) and the input shaper 𝐼(𝑡) can be found as̄
+𝑅(𝑠) = −̄𝑎
+𝑠
+(
+𝑒−𝑠̄𝑡1 + 𝑒−𝑠(̄𝑡1+̄𝑡2) −𝑒−𝑠(2̄𝑡1+̄𝑡2) −1
+)
+(32)
+𝐼(𝑠) = 0.5
+(
+1 + 𝑒−𝑇
+2 𝑠)
+.
+(33)
+Performing the Laplace transform on both sides of (31) yields̄ 𝑄(𝑠) =̄
+𝑅(𝑠)𝐼(𝑠). By taking the inverse Laplace transform,̄ 𝑄(𝑡) can be calculated
+bȳ
+𝑄(𝑡) =̄ 𝑎
+2
+[−𝐻(𝑡−̄ 𝑡1) −𝐻(𝑡−̄ 𝑡1 −̄ 𝑡2) −𝐻(𝑡−̄ 𝑡1 −𝑇∕2)
+−𝐻(𝑡−̄ 𝑡1 −̄ 𝑡2 −𝑇∕2) + 𝐻(𝑡−2̄𝑡1 −̄ 𝑡2)
++𝐻(𝑡−𝑇∕2) + 𝐻(𝑡−2̄𝑡1 −̄ 𝑡2 −𝑇∕2) + 1] ,
+(34)
+where 𝐻(.) is the Heaviside function. According to (34) and the
+anti-symmetrical property of̄ 𝑄(𝑡) along the vertical line 𝑡= 0.5(̄𝑡𝑓+
+𝑇∕2), all possibilities of̄ 𝑄(𝑡) are listed in Table 4.
+The classification of shaped families P1–P6 in Table 4 depends
+entirely on how largē 𝑡1 and̄ 𝑡2 of the unshaped command̄ 𝑅(𝑡) compare
+with 𝑇∕2 (half of the natural period). For instance, in the case of P1
+(̄𝑡1 ≥𝑇∕2 and̄ 𝑡2 ≥𝑇∕2), the shaped command̄ 𝑄(𝑡) (bold blue line)
+reserves the maximum magnitudē 𝑎of the baseline function̄ 𝑅(𝑡) (light
+gray line). Moreover, the shaped velocity—obtained by integratinḡ
+𝑄(𝑡)—reaches its maximum valuē 𝑎̄𝑡1 at 𝑡=̄ 𝑡1 + 𝑇∕2. On the other
+hand, in the P4 family, the maximum value of̄ 𝑄(𝑡) is reduced to
+half compared with the original command; the peak of the shaped
+velocity attains at 𝑡=̄ 𝑡1 +̄ 𝑡2 with a magnitude of 0.5̄𝑎(2̄𝑡1 +̄ 𝑡2 −𝑇∕2).
+Such a classification is needed because essential inequality constraints
+generated from the actuator limits 𝑣max and 𝑎max are different for each
+family of shapes.
+For every family P1–P6, by letting the total transferring time of
+the shaped command as the cost function and collecting all necessary
+equality and inequality constraints (shown in Table 4), an optimization
+problem can be established to solve for unknowns̄ 𝑎,̄ 𝑡1, and̄ 𝑡2. Six
+nonlinear programs are formulated, and then sequentially solved by
+the fmincon routine of MATLAB. In fact, the optimal solutions of these
+nonlinear programs can also be analytically obtained by invoking the
+Karush–Kuhn–Tucker (KKT) optimality condition. However, the present
+problem has a considerably large number of families, and thus a
+numerical method is preferable. Finally, the (feasible) optimal solution
+of the family which produces the smallest transferring time will be
+chosen as the eventual answer for the minimum-time SC–IS scheme.
+4.2. Simulation results of the minimum-time SC–IS
+In an analogous manner to the SC–VSE scheme, simulation studies
+of the minimum-time SC–IS are conducted in three testcases with differ-
+ent values of 𝑣max and 𝑎max as shown in Table 1. In addition, to facilitate
+the subsequent experiments in Section 5, where the running length of
+the trolley is limited, the transferring distance is changed to 1 meter
+(i.e. 𝑥𝑟= 1 m). Computational results of the minimum-time SC–IS are
+summarized in Table 5, wherē (.)⋆denotes the resultant optimal value
+of̄ (.). On average, the computational time for each testcase is 0.26 s.
+Therefore, similar to the minimum-time SC–VSE, the minimum-time
+SC–IS can also be computed online.
+Simulation results of the minimum-time SC–IS are depicted in
+Figs. 8–10 for all testcases. Like the SC–VSE case, the total transfer time
+for the SC–IS scheme decreases when the values of 𝑣max and 𝑎max in-
+crease. The vibration is suppressed at the end of the transportation. All
+of the actuator limits are strictly adhered to. Hence, the effectiveness
+of the minimum-time SC–IS is verified.
+7
+
+=== page 8 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Table 4
+All possibilities of the shaped command̄ 𝑄(𝑡) and optimization configurations of the minimum-time SC–IS.
+Light gray line: unshaped/baseline command̄ 𝑅(𝑡) (in (30)). Bold blue line: shaped command̄ 𝑄(𝑡) (in (34)).
+Table 5
+Comparative results of the minimum-time SC–IS and the minimum-time SC–VSE.
+TC#
+Minimum-time SC–IS (𝑥𝑟= 1 m)
+Minimum-time SC–VSE (𝑥𝑟= 1 m)
+Selected familȳ
+𝑎⋆̄
+𝑡⋆
+1̄
+𝑡⋆
+2̄
+𝐽⋆
+Selection
+𝑎⋆|̃𝑎⋆
+𝑡⋆
+1 |̃𝑡⋆
+1
+𝑡⋆
+2 |̃𝑡⋆
+2
+𝑘⋆
+1 |𝑘⋆
+2
+𝑡⋆
+𝑓|̃𝑡⋆
+𝑓
+A1
+P2
+0.05 m/s2
+4.47 s
+0 s
+10.13 s
+Case II
+0.05 m/s2
+4.21 s
+0.53 s
+𝑘⋆
+2 = 2
+𝟖.𝟗𝟔s
+A2
+P3
+0.2 m/s2
+1.00 s
+3.98 s
+6.99 s
+Case II
+0.1 m/s2
+2.49 s
+1.52 s
+𝑘⋆
+2 = 2
+𝟔.𝟓𝟎s
+A3
+P5
+1 m/s2
+1.00 s
+0 s
+𝟑.𝟏𝟗s
+Case II
+0.5 m/s2
+0.84 s
+1.53 s
+𝑘⋆
+2 = 1
+3.22 s
+4.3. A brief comparison between SC–IS and SC–VSE
+At the first glance, the SC–IS scheme seems to be a generalization
+of the SC–VSE. However, it is not true. As a counterexample, no
+shape family (in Table 4) of the SC–IS can produce the SC–VSE in
+the following configuration: 𝑡1 + 𝑡2 = 2𝑇(Case II), 𝑣max = 0.5 m∕s,
+𝑎max = 0.05 m/s2, 𝑙= 1.4 m, and 𝑥𝑟= 1 m. Thus, the SC–IS does not
+encompass the SC–VSE in general, namely that they are complementary
+in relation.
+Testcases A1–A2 and testcase A3, respectively, are the instances
+when the minimum-time SC–VSE results in a faster and longer trans-
+fer time compared to the minimum-time SC–IS (see Table 5 and
+Figs. 8–10). Therefore, in practice, among SC–VSE and SC–IS, it is
+rational to pick the one which provides a faster transfer time. This is
+the ultimate choice presented in this paper. Considering the case that
+infinite actuator limits are permitted (𝑣max →+∞and 𝑎max →+∞), it
+is easy to see that the position baseline S-curve command of the SC–IS
+scheme comes close to a step function to realize the minimum-time
+solution. In such a circumstance, the minimum transfer time of the
+SC–IS scheme approaches 𝑇∕2, where the delay 𝑇∕2 is caused by the ZV
+input shaper. Therefore, the SC–IS is twice as fast as the SC–VSE when
+infinite actuator limits are allowed. Thus, the SC–IS will be ultimately
+chosen.
+Remark 2.
+Since both SC–VSE and SC–IS schemes only utilize the
+rope length 𝑙in their design process, the robustness to parametric
+uncertainties is not an issue. This can be explained by the fact that the
+rope length can be easily measured in practice.
+Remark 3.
+The linearized model of a three-dimensional overhead
+crane system can be decoupled into two independent linear subsystems
+in 𝑥and 𝑦directions (Cho & Lee, 2000). Each of them is identical to the
+model (3), which is used in the designs of the minimum-time ZV S-curve
+commands. Therefore, the proposed schemes (SC–VSE and SC–IS) can
+be straightforwardly applied on a three-dimensional overhead crane
+system.
+5. Experimental results
+The proposed motion planning schemes are now implemented on
+a real overhead crane system, which is illustrated in Fig. 11. The
+8
+
+=== page 9 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Fig. 8. Simulation result of the minimum-time SC–IS and its comparison with the
+minimum-time SC–VSE in testcase A1.
+Fig. 9. Simulation result of the minimum-time SC–IS and its comparison with the
+minimum-time SC–VSE in testcase A2.
+actuator is a YASKAWA USAFED-09C2L1K AC servo motor operating
+in position control mode. MATLAB/Simulink is utilized to compose the
+program and build the executing file via Real Time Workshop. A Linux
+PC operates the executing file in real time with a sampling period of
+10 ms through Real Time Application Interface (RTAI). Moreover, a
+pair of laser sensors KEYENCE VG-035 is used to measure the swing
+angle. Note that, the planned acceleration profile of the minimum-time
+SC–VSE (or SC–IS) is integrated twice to obtain a reference in the
+position level. The result is the actual feedforward command feeding
+to the servo driver to drive the trolley motion via a built-in motor’s
+position controller provided by the motor manufacturer.
+Three testcases A1–A3 (see Table 1) are employed to compute the
+minimum-time SC–VSE and the minimum-time SC–IS. Following the
+discussion in Section 4.3, among SC–VSE and SC–IS, the one which
+produces a smaller transferring time will be chosen. Hence, based on
+the computational results in Table 5, the minimum-time SC–VSE is
+chosen for testcases A1 and A2, and the minimum-time SC–IS is selected
+for testcase A3.
+Figs. 12–14 depict the experimental results. In all testcases, it can be
+seen that the trolley precisely reaches the desired destination while the
+Fig. 10. Simulation result of the minimum-time SC–IS and its comparison with the
+minimum-time SC–VSE in testcase A3.
+Fig. 11. Structure of the experimental overhead crane system.
+Fig. 12. Experimental result in testcase A1 (the minimum-time SC–VSE is chosen).
+Simulation and experimental results are in a complete agreement.
+9
+
+=== page 10 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+Fig. 13. Experimental result in testcase A2 (the minimum-time SC–VSE is chosen).
+Simulation and experimental results are in a complete agreement.
+Fig. 14. Experimental result in testcase A3 (the minimum-time SC–IS is chosen).
+Simulation and experimental results are in a complete agreement.
+vibration is nearly suppressed. Moreover, the maximum velocity and
+maximum acceleration constraints of the actuator are strictly complied
+with. The experimental results strongly agree with the simulation re-
+sults, which verifies the correctness of the entire modeling and control
+design process. Therefore, the effectiveness of the proposed method is
+strongly confirmed. Note that, there are slight differences between the
+simulations and the experimental results due to the following: (i) some
+physical factors (e.g. air friction, payload’s inertia) are neglected in
+the model of the overhead crane system, (ii) the actual rope lengths
+in practice are slightly different from those used in the simulations
+because of small measurement errors, and (iii) small tracking errors
+of the computed position commands exist in the experiments (see
+subfigure 𝑥of Figs. 12–14). Nevertheless, the differences are minor and
+the performances of the proposed minimum-time ZV S-curve commands
+have been demonstrated. Thus, such an issue is not critical.
+6. Conclusions and future work
+In this paper, minimum-time S-curve commands were proposed to
+obtain vibration-free transportation of an overhead crane system. In
+order to build the vibration suppression capability, two techniques were
+systematically established, on the basis of a parameterized baseline
+S-curve command. The first method directly embedded the terminal
+conditions of vibration-free transportation into the baseline function,
+whereas the second method employed the input shaping methodology.
+Minimum-time solutions were formulated for both schemes by solv-
+ing constrained (discrete) nonlinear optimization problems, in which
+maximum velocity and maximum acceleration of the actuator were
+elaborately considered. A comparison with related studies verified the
+advantage of the proposed minimum-time S-curve command in terms of
+transfer time, and thus the transportation productivity was enhanced.
+It was also shown that the online command generation is feasible with
+the proposed schemes. Both simulation and experimental results were
+provided to clarify the effectiveness of the proposed methods and they
+are in a complete agreement. Future studies are two-fold. First, the
+results of this paper will be extended to a three-dimensional crane with
+a time-varying rope length and state constraints. Second, the nonlinear
+transverse flexibility of the rope, which appears when the payload is
+very light and/or when disturbances (e.g. wind) exert on the cable, will
+be considered in the control design process.
+Declaration of competing interest
+The authors declare that they have no known competing finan-
+cial interests or personal relationships that could have appeared to
+influence the work reported in this paper.
+Acknowledgments
+The authors sincerely thank to editors and anonymous reviewers
+for their valuable comments and suggestions that greatly enhance the
+paper.
+Appendix A. Proof of Theorem 1
+This appendix provides the proof of Theorem 1. Based on the
+condition of the pivotal index̄ 𝑘1, the proof is divided into two cases:
+max 𝛥(1) ≠𝑥𝑟∕(𝑇𝑎max) and max 𝛥(1) = 𝑥𝑟∕(𝑇𝑎max) as follows.
+A.1. Case 1: max 𝛥(1) ≠𝑥𝑟∕(𝑇𝑎max)
+Since max 𝛥(1) ≠𝑥𝑟∕(𝑇𝑎max), it is true that either max 𝛥(1) = 𝑇or
+max 𝛥(1) = 𝑥𝑟∕𝑣max. In the case max 𝛥(1) = 𝑇, it holds that 𝑇≥𝑥𝑟∕𝑣max
+and 𝑇≥𝑥𝑟∕(𝑇𝑎max). Therefore, 𝑥𝑟∕𝑣max ≤𝑇< 2𝑇< ⋯and ⋯<
+𝑥𝑟∕(2𝑇𝑎max) < 𝑥𝑟∕(𝑇𝑎max) ≤𝑇< 2𝑇< ⋯. Thus, max 𝛥(𝑘1) = 𝑘1𝑇, which
+by Lemma 1 results in
+𝑡†
+𝑓(𝑘1) = 𝑘1𝑇+ max 𝛥(𝑘1) = 𝑘1𝑇+ 𝑘1𝑇= 2𝑘1𝑇.
+(A.1)
+From (A.1), since 𝑘1 ∈N+, 𝑡†
+𝑓
+(𝑘1 = 1) < 𝑡†
+𝑓
+(𝑘1 = 2) < 𝑡†
+𝑓
+(𝑘1 = 3) < ⋯.
+Consequently, 𝑘⋆
+1 = 1.
+For the remaining case, namely max 𝛥(1) = 𝑥𝑟∕𝑣max, the result
+𝑥𝑟∕𝑣max ≥𝑥𝑟∕(𝑇𝑎max) holds. As a consequence, 𝑥𝑟∕𝑣max ≥𝑥𝑟∕(𝑇𝑎max) >
+𝑥𝑟∕(2𝑇𝑎max) > ⋯. Therefore, max 𝛥(𝑘1) = max {𝑘1𝑇, 𝑥𝑟∕𝑣max
+} can be
+obtained. From that, for every 𝑛∈N+
+𝑡†
+𝑓
+(𝑘1 = 1 + 𝑛) −𝑡†
+𝑓
+(𝑘1 = 1) = 𝑛𝑇+ max
+{
+(1 + 𝑛)𝑇, 𝑥𝑟
+𝑣max
+}
+−
+𝑥𝑟
+𝑣max
+.
+(A.2)
+From (A.2), if max {(1 + 𝑛)𝑇, 𝑥𝑟∕𝑣max
+} = 𝑥𝑟∕𝑣max, then 𝑡†
+𝑓(𝑘1 = 1 + 𝑛) −
+𝑡†
+𝑓(𝑘1 = 1) = 𝑛𝑇> 0. Otherwise, max {(1 + 𝑛)𝑇, 𝑥𝑟∕𝑣max
+} = (1 + 𝑛)𝑇,
+and the result 𝑡†
+𝑓(𝑘1 = 1 + 𝑛) −𝑡†
+𝑓(𝑘1 = 1) = 𝑛𝑇+ (1 + 𝑛)𝑇−𝑥𝑟∕𝑣max
+holds. But in this circumstance, max {(1 + 𝑛)𝑇, 𝑥𝑟∕𝑣max
+} = (1+𝑛)𝑇, thus
+(1 + 𝑛)𝑇≥𝑥𝑟∕𝑣max; therefore, 𝑡†
+𝑓(𝑘1 = 1 + 𝑛) −𝑡†
+𝑓(𝑘1 = 1) ≥𝑛𝑇> 0.
+Consequently, it is concluded that when max 𝛥(1) = 𝑥𝑟∕𝑣max, the result
+𝑘⋆
+1 = 1 is also true. Summarizing from the above arguments, 𝑘⋆
+1 = 1
+whenever max 𝛥(1) ≠𝑥𝑟∕(𝑇𝑎max).
+10
+
+=== page 11 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+A.2. Case 2: max 𝛥(1) = 𝑥𝑟∕(𝑇𝑎max)
+Flow of the proof for this case is briefly explained as follows. First,
+it will be proven that the local minimum transferring times 𝑡†
+𝑓(𝑘1) (see
+Lemma 1) is a strictly decreasing sequence with respect to 𝑘1 when
+𝑘1 ≤̄ 𝑘1 −1. Second, it will be shown that the sequence 𝑡†
+𝑓(𝑘1) strictly
+increases for̄ 𝑘1 ≤𝑘1 < +∞. Finally, among 𝑡†
+𝑓(𝑘1 =̄ 𝑘1 −1) and
+𝑡†
+𝑓(𝑘1 =̄ 𝑘1), the smaller one is the global minimum.
+A.2.1. Subcase 1: 𝑘1 ≤̄ 𝑘1 −1 (𝑘1 ∈N+)
+By definition (see Theorem 1)̄
+𝑘1 −1 = max
+{
+𝑘1 ∈N+ ∶max 𝛥(𝑘1) =
+𝑥𝑟
+𝑘1𝑇𝑎max
+}
+.
+(A.3)
+From (A.3), it can be seen that̄ 𝑘1 ≥2. Moreover, max 𝛥(̄𝑘1 −1) =
+𝑥𝑟∕((̄𝑘1 −1)𝑇𝑎max
+). From this, it can be obtained that
+𝑥𝑟
+(̄𝑘1 −1) 𝑇𝑎max
+≥
+𝑥𝑟
+𝑣max
+(A.4)
+𝑥𝑟
+(̄𝑘1 −1) 𝑇𝑎max
+≥(̄𝑘1 −1) 𝑇.
+(A.5)
+The inequality (A.4) results in 𝑥𝑟∕(𝑇𝑎max) > 𝑥𝑟∕(2𝑇𝑎max) > ⋯>
+𝑥𝑟∕((̄𝑘1 −1)𝑇𝑎max
+) ≥𝑥𝑟∕𝑣max. Furthermore, (A.5) gives 𝑥𝑟∕(𝑇𝑎max) >
+𝑥𝑟∕(2𝑇𝑎max) > ⋯> 𝑥𝑟∕((̄𝑘1 −1)𝑇𝑎max
+) ≥(̄𝑘1 −1)𝑇> (̄𝑘1 −2)𝑇>
+⋯> 2𝑇> 𝑇. Therefore, max 𝛥(𝑘1) = 𝑥𝑟∕(𝑘1𝑇𝑎max). Since 𝑘1 = 0 is
+not a legitimate index, 𝑡†
+𝑓(𝑘1 = 0) = +∞is defined for the sake of
+convenience. Therefore, 𝑡†
+𝑓(𝑘1) −𝑡†
+𝑓(𝑘1 −1)|||𝑘1=1 < 0. In the case that
+𝑘1 ≥2, by using Lemma 1, it yields
+𝑡†
+𝑓(𝑘1) −𝑡†
+𝑓(𝑘1 −1) = 𝑘1𝑇+
+𝑥𝑟
+𝑘1𝑇𝑎max
+−(𝑘1 −1)𝑇−
+𝑥𝑟
+(𝑘1 −1)𝑇𝑎max
+.
+(A.6)
+The result of (A.6) can be simplified to
+𝑡†
+𝑓(𝑘1) −𝑡†
+𝑓(𝑘1 −1) = 𝑇−
+𝑥𝑟
+𝑘1(𝑘1 −1)𝑇𝑎max
+.
+(A.7)
+Since max 𝛥(𝑘1) = 𝑥𝑟∕(𝑘1𝑇𝑎max), ∀𝑘1 ≤̄ 𝑘1 −1, it holds that 𝑥𝑟∕(𝑘1𝑇𝑎max)
+≥𝑘1𝑇; therefore, 𝑥𝑟∕(𝑘1𝑇𝑎max) > (𝑘1−1)𝑇, so 𝑇< 𝑥𝑟∕(𝑘1(𝑘1 −1)𝑇𝑎max
+).
+Hence, (A.7) results in 𝑡†
+𝑓(𝑘1) −𝑡†
+𝑓(𝑘1 −1) < 0. In summary
+𝑡†
+𝑓(𝑘1) < 𝑡†
+𝑓(𝑘1 −1), ∀𝑘1 ≤̄ 𝑘1 −1 (𝑘1 ∈N+) .
+(A.8)
+The result in (A.8) implies that the sequence 𝑡†
+𝑓(𝑘1) of local minimum
+transferring times strictly decreases when 𝑘1 ≤̄ 𝑘1 −1.
+A.2.2. Subcase 2:̄ 𝑘1 ≤𝑘1 < +∞(𝑘1 ∈N+)
+From the definition of̄ 𝑘1 (see (A.3)), it is true that max 𝛥(̄𝑘1) ≠
+𝑥𝑟∕(̄𝑘1𝑇𝑎max), namely max 𝛥(̄𝑘1) = max {̄𝑘1𝑇, 𝑥𝑟∕𝑣max
+}. From this
+𝑥𝑟̄
+𝑘1𝑇𝑎max
+≤̄ 𝑘1𝑇and
+𝑥𝑟̄
+𝑘1𝑇𝑎max
+≤
+𝑥𝑟
+𝑣max
+.
+(A.9)
+From (A.9), the following results are obtained:
+⋯<
+𝑥𝑟
+(̄𝑘1 + 1)𝑇𝑎max
+<
+𝑥𝑟̄
+𝑘1𝑇𝑎max
+≤̄ 𝑘1𝑇< (̄𝑘1 + 1)𝑇< ⋯
+(A.10)
+⋯<
+𝑥𝑟
+(̄𝑘1 + 1)𝑇𝑎max
+<
+𝑥𝑟̄
+𝑘1𝑇𝑎max
+≤
+𝑥𝑟
+𝑣max
+.
+(A.11)
+It can be immediately seen from (A.10) and (A.11) that
+max 𝛥(𝑘1) = max
+{
+𝑘1𝑇,
+𝑥𝑟
+𝑣max
+}
+, ∀𝑘1 ≥̄ 𝑘1.
+(A.12)
+Therefore, ∀𝑘1 ≥̄ 𝑘1
+(𝑘1 ∈N+), by using Lemma 1
+𝑡†
+𝑓(𝑘1 + 1) −𝑡†
+𝑓(𝑘1) = 𝑇+ max
+{
+(𝑘1 + 1)𝑇,
+𝑥𝑟
+𝑣max
+}
+−max
+{
+𝑘1𝑇,
+𝑥𝑟
+𝑣max
+}
+.
+(A.13)
+From (A.13), two possibilities can be classified: max {𝑘1𝑇, 𝑥𝑟∕𝑣max
+} =
+𝑘1𝑇and max {𝑘1𝑇, 𝑥𝑟∕𝑣max
+} = 𝑥𝑟∕𝑣max. For the first possibility, that
+is to say, max {𝑘1𝑇, 𝑥𝑟∕𝑣max
+} = 𝑘1𝑇, the inequality 𝑥𝑟∕𝑣max ≤𝑘1𝑇<
+(𝑘1+1)𝑇holds, and thus max {(𝑘1 + 1)𝑇, 𝑥𝑟∕𝑣max
+} = (𝑘1+1)𝑇. Therefore,
+(A.13) becomes
+𝑡†
+𝑓(𝑘1 + 1) −𝑡†
+𝑓(𝑘1) = 𝑇+ (𝑘1 + 1)𝑇−𝑘1𝑇= 2𝑇> 0.
+(A.14)
+For the second possibility, that max {𝑘1𝑇, 𝑥𝑟∕𝑣max
+} = 𝑥𝑟∕𝑣max, (A.13)
+can be simplified to
+𝑡†
+𝑓(𝑘1 + 1) −𝑡†
+𝑓(𝑘1) = 𝑇+ max
+{
+(𝑘1 + 1)𝑇,
+𝑥𝑟
+𝑣max
+}
+−
+𝑥𝑟
+𝑣max
+.
+(A.15)
+From (A.15), it is not difficult to show that
+𝑡†
+𝑓(𝑘1 + 1) −𝑡†
+𝑓(𝑘1) ≥𝑇> 0.
+(A.16)
+From (A.14) and (A.16), the conclusion is
+𝑡†
+𝑓(𝑘1 + 1) > 𝑡†
+𝑓(𝑘1), ∀𝑘1 ≥̄ 𝑘1
+(𝑘1 ∈N+) .
+(A.17)
+The result of (A.17) implies that the local minimum transferring times
+𝑡†
+𝑓(𝑘1) is a strictly increasing sequence with respect to 𝑘1 when̄ 𝑘1 ≤
+𝑘1 < +∞.
+Summarizing the results in (A.8) and (A.17) gives
+{
+𝑡†
+𝑓(𝑘1) < 𝑡†
+𝑓(𝑘1 −1),
+∀𝑘1 ≤̄ 𝑘1 −1
+𝑡†
+𝑓(𝑘1) < 𝑡†
+𝑓(𝑘1 + 1),
+∀𝑘1 ≥̄ 𝑘1,
+𝑘1 ∈N+.
+(A.18)
+Therefore, the global optimal index of the mixed nonlinear–integer
+program (19) is the one amonḡ 𝑘1 −1 and̄ 𝑘1, which produces a smaller
+transferring time. Using the result of Lemma 1 results in
+𝑡†
+𝑓(𝑘1 =̄ 𝑘1) −𝑡†
+𝑓(𝑘1 =̄ 𝑘1 −1) = 𝑇+ max 𝛥(̄𝑘1) −max 𝛥(̄𝑘1 −1).
+(A.19)
+By utilizing the definition of 𝜇in Theorem 1 and (A.19), the conclusion
+is that when 𝜇≥0, namely 𝑡†
+𝑓(𝑘1 =̄ 𝑘1) ≥𝑡†
+𝑓(𝑘1 =̄ 𝑘1 −1), the global
+optimal index of (19) is 𝑘⋆
+1 =̄ 𝑘1−1. Otherwise, namely 𝜇< 0, the result
+𝑘⋆
+1 =̄ 𝑘1 holds. This completes the proof.
+Appendix B. Proof of Theorem 2
+The first step of the proof is to find local optimal solutions of (23)
+for each 𝑘2 ∈N+ satisfying 𝑘2 ≥max
+{
+𝑥𝑟∕(𝑇𝑣max), (1∕𝑇)
+√
+𝑥𝑟∕𝑎max
+}
+. In
+the second step, the local minima provided by the first step (which are
+infinite in number) will be compared to each other to justify the global
+optimum.
+The first step can be done as follows. For a fixed 𝑘2 ∈N+ with
+𝑘2 ≥max
+{
+𝑥𝑟∕(𝑇𝑣max), (1∕𝑇)
+√
+𝑥𝑟∕𝑎max
+}
+, by introducing a new variablẽ
+𝑧= 𝑥𝑟∕(̃𝑎𝑘2𝑇), (23) can be transformed into the following simple linear
+optimization problem:
+miñ
+𝑧∈R+̃
+𝑡𝑓= 𝑘2𝑇+̃ 𝑧
+(B.1)
+s.t.
+𝑥𝑟
+𝑘2𝑇𝑎max
+≤̃ 𝑧≤𝑘2𝑇.
+It is easy to show that the minimizer̃ 𝑧† and the minimum cost functioñ
+𝑡†
+𝑓of (B.1) arẽ 𝑧†(𝑘2) = 𝑥𝑟∕(𝑘2𝑇𝑎max) and̃ 𝑡†
+𝑓(𝑘2) = 𝑘2𝑇+̃ 𝑧†(𝑘2). Using
+the relatioñ 𝑧= 𝑥𝑟∕(̃𝑎𝑘2𝑇) results iñ 𝑎†(𝑘2) = 𝑎max and̃ 𝑡†
+𝑓= 𝑘2𝑇+
+𝑥𝑟∕(𝑘2𝑇𝑎max).
+Now, the second step can be proceeded by solving the following
+optimization problem:
+min
+𝑘2∈N+̃
+𝑡†
+𝑓(𝑘2) = 𝑘2𝑇+
+𝑥𝑟
+𝑘2𝑇𝑎max
+(B.2)
+s.t.
+𝑘2 ≥max
+{
+𝑥𝑟
+𝑇𝑣max
+, 1
+𝑇
+√𝑥𝑟
+𝑎max
+}
+.
+Consider a functioñ 𝑡†
+𝑓(𝑦) where 𝑦≥max
+{
+𝑥𝑟∕(𝑇𝑣max), (1∕𝑇)
+√
+𝑥𝑟∕𝑎max
+}
+and 𝑦∈R+. Taking the first derivative of̃ 𝑡†
+𝑓(𝑦) results in
+𝑑̃𝑡†
+𝑓(𝑦)
+𝑑𝑦
+= 𝑇−
+𝑥𝑟
+𝑦2𝑇𝑎max
+.
+(B.3)
+11
+
+=== page 12 ===
+H.D. Tho, A. Kaneshige and K. Terashima
+Control Engineering Practice 98 (2020) 104390
+However, the feasible region of 𝑦gives 𝑦≥(1∕𝑇)
+√
+𝑥𝑟∕𝑎max, thus 𝑇≥
+𝑥𝑟∕(𝑦2𝑇𝑎max
+). By applying this result on (B.3), 𝑑̃𝑡†
+𝑓(𝑦)∕𝑑𝑦≥0 can be
+obtained, which means that the functioñ 𝑡†
+𝑓(𝑦) monotonically increases
+with respect to 𝑦. By performing the substitution 𝑦= 𝑘2, it can also be
+concluded that the functioñ 𝑡†
+𝑓(𝑘2) monotonically increases with respect
+to 𝑘2. Therefore, the global optimal index 𝑘⋆
+2 of (B.2) is the minimum
+integer satisfying 𝑘⋆
+2 ≥max
+{
+𝑥𝑟∕(𝑇𝑣max), (1∕𝑇)
+√
+𝑥𝑟∕𝑎max
+}
+. In the set
+notation, it is equivalent to 𝑘⋆
+2 = min {𝑘2 ∈N+ ∶max 𝛽(𝑘2) = 𝑘2
+}. The
+proof is therefore completed.
+References
+Alghanim, K. A., Alhazza, K. A., & Masoud, Z. N. (2015). Discrete-time command profile
+for simultaneous travel and hoist maneuvers of overhead cranes. Journal of Sound
+and Vibration, 345, 47–57. http://dx.doi.org/10.1016/j.jsv.2015.01.042.
+Almutairi, N. B., & Zribi, M. (2009). Sliding mode control of a three-dimensional
+overhead crane. Journal of Vibration and Control, 15(11), 1679–1730. http://dx.
+doi.org/10.1177/1077546309105095.
+Auernig, J., & Troger, H. (1987). Time optimal control of overhead cranes with
+hoisting of the load. Automatica, 23(4), 437–447. http://dx.doi.org/10.1016/0005-
+1098(87)90073-2.
+Béarée, R. (2014). New damped-jerk trajectory for vibration reduction. Control En-
+gineering Practice, 28, 112–120. http://dx.doi.org/10.1016/j.conengprac.2014.03.
+010.
+Chen, H., Fang, Y., & Sun, N. (2016). Optimal trajectory planning and tracking control
+method for overhead cranes. IET Control Theory Applications, 10(6), 692–699.
+http://dx.doi.org/10.1049/iet-cta.2015.0809.
+Chen, H., & Sun, N. (2019). Nonlinear control of underactuated systems subject to
+both actuated and unactuated state constraints with experimental verification.
+IEEE Transactions on Industrial Electronics, 1. http://dx.doi.org/10.1109/TIE.2019.
+2946541.
+Cho, S. K., & Lee, H. H. (2000). An anti-swing control of a 3-dimensional overhead
+crane. In Proc. of the American control Conf., Vol. 2 (pp. 1037–1041). http://dx.doi.
+org/10.1109/ACC.2000.876658.
+Cruz, J. J. D., & Leonardi, F. (2013). Minimum-time anti-swing motion planning of
+cranes using linear programming. Optimal Control Applications & Methods, 34(2),
+191–201. http://dx.doi.org/10.1002/oca.2016.
+Fang, Y., Ma, B., Wang, P., & Zhang, X. (2012). A motion planning-based adaptive con-
+trol method for an underactuated crane system. IEEE Transactions on Control Systems
+Technology, 20(1), 241–248. http://dx.doi.org/10.1109/TCST.2011.2107910.
+Galuppini, G., Magni, L., & Raimondo, D. M. (2018). Model predictive control of
+systems with deadzone and saturation. Control Engineering Practice, 78, 56–64.
+http://dx.doi.org/10.1016/j.conengprac.2018.06.010.
+Hieu, N. Q., & Hong, K. S. (2012). Sliding-mode antisway control of an offshore
+container crane. IEEE/ASME Transactions on Mechatronics, 17(2), 201–209. http:
+//dx.doi.org/10.1109/TMECH.2010.2093907.
+Hoang, N. Q., Lee, S. G., Kim, H., & Moon, S. C. (2014). Trajectory planning for
+overhead crane by trolley acceleration shaping. Journal of Mechanical Science and
+Technology, 28(7), 2879–2888. http://dx.doi.org/10.1007/s12206-014-0641-1.
+Ileš, Š., Matuško, J., & Kolonić, F. (2018). Sequential distributed predictive control of a
+3d tower crane. Control Engineering Practice, 79, 22–35. http://dx.doi.org/10.1016/
+j.conengprac.2018.07.001.
+Kolar, B., Rams, H., & Schlacher, K. (2017). Time-optimal flatness based control of a
+gantry crane. Control Engineering Practice, 60, 18–27. http://dx.doi.org/10.1016/j.
+conengprac.2016.11.008.
+Lee, L. H., Huang, P. H., Shih, Y. C., Chiang, T. C., & Chang, C. Y. (2014). Parallel
+neural network combined with sliding mode control in overhead crane control
+system. Journal of Vibration and Control, 20(5), 749–760. http://dx.doi.org/10.
+1177/1077546312464681.
+Lu, B., Fang, Y., & Sun, N. (2018). Nonlinear control for underactuated multi-rope
+cranes: Modeling, theoretical design and hardware experiments. Control Engineering
+Practice, 76, 123–132. http://dx.doi.org/10.1016/j.conengprac.2018.04.005.
+Meckl, P. H., & Arestides, P. B. (1998). Optimized s-curve motion profiles for minimum
+residual vibration. In Proc. of the American Control Conf., Vol. 5 (pp. 2627–2631).
+http://dx.doi.org/10.1109/ACC.1998.688324.
+Mori, Y., & Tagawa, Y. (2018). Vibration controller for overhead cranes considering
+limited horizontal acceleration. Control Engineering Practice, 81, 256–263. http:
+//dx.doi.org/10.1016/j.conengprac.2018.09.009.
+Pereira, E., Trapero, J. R., Díaz, I. M., & Feliu, V. (2012). Adaptive input shaping
+for single-link flexible manipulators using an algebraic identification. Control
+Engineering Practice, 20(2), 138–147. http://dx.doi.org/10.1016/j.conengprac.2011.
+10.004.
+Qiu, Z. C., & Zhang, W. Z. (2019). Trajectory planning and diagonal recurrent neural
+network vibration control of a flexible manipulator using structural light sensor.
+Mechanical Systems and Signal Processing, 132, 563–594. http://dx.doi.org/10.1016/
+j.ymssp.2019.07.014.
+Rigatos, G. G. (2015). Nonlinear control and filtering using differential flatness approaches.
+Cham, Switzerland: Springer.
+Rudin, W. (1976). Principles of mathematical analysis (3rd ed.). USA: McGraw-Hill.
+Sawodny, O., Aschemann, H., & Lahres, S. (2002). An automated gantry crane as
+a large workspace robot. Control Engineering Practice, 10(12), 1323–1338. http:
+//dx.doi.org/10.1016/S0967-0661(02)00097-7.
+Schlott, P., Geise, A., Grabmair, G., Fritzel, T., & Sawodny, O. (2019). A crane-based
+five-axis manipulator for antenna tests. Control Engineering Practice, 85, 149–162.
+http://dx.doi.org/10.1016/j.conengprac.2019.01.014.
+Singer, N., Singhose, W., & Kriikku, E. (1997). An input shaping controller enabling cranes
+to move without sway: Technical Report, (p. 9). United States: WSRC-TR–97-0049.
+Singhose, W., Eloundou, R., & Lawrence, J. (2010). Command generation for flexible
+systems by input shaping and command smoothing. ASME Journal of Guidance,
+Control, and Dynamics, 33(6), 1697–1707. http://dx.doi.org/10.2514/1.50270.
+Singhose, W., Porter, L., Kenison, M., & Kriikku, E. (2000). Effects of hoisting on
+the input shaping control of gantry cranes. Control Engineering Practice, 8(10),
+1159–1165. http://dx.doi.org/10.1016/S0967-0661(00)00054-X.
+Sun, N., Fang, Y., Chen, H., & He, B. (2015). Adaptive nonlinear crane control
+with load hoisting/lowering and unknown parameters: Design and experiments.
+IEEE/ASME Transactions on Mechatronics, 20(5), 2107–2119. http://dx.doi.org/10.
+1109/TMECH.2014.2364308.
+Sun, N., Fang, Y., Zhang, X., & Yuan, Y. (2012). Transportation task-oriented trajectory
+planning for underactuated overhead cranes using geometric analysis. IET Con-
+trol Theory Applications, 6(10), 1410–1423. http://dx.doi.org/10.1049/iet-cta.2011.
+0587.
+Sun, N., Yang, T., Fang, Y., Wu, Y., & Chen, H. (2019). Transportation control
+of double-pendulum cranes with a nonlinear quasi-pid scheme: Design and ex-
+periments. IEEE Transactions on Systems, Man, and Cybernetics: Systems, 49(7),
+1408–1418. http://dx.doi.org/10.1109/TSMC.2018.2871627.
+Terashima, K., Shen, Y., & Yano, K. (2007). Modeling and optimal control of a rotary
+crane using the straight transfer transformation method. Control Engineering Practice,
+15(9), 1179–1192. http://dx.doi.org/10.1016/j.conengprac.2007.02.008.
+Tho, H. D., Suzuki, K., Tsume, M., Tasaki, R., Miyoshi, T., & Terashima, K. (2019). A
+switched optimal control approach to reduce transferring time, energy consump-
+tion, and residual vibration of payload’s skew rotation in crane systems. Control
+Engineering Practice, 84, 247–260. http://dx.doi.org/10.1016/j.conengprac.2018.11.
+018.
+Tho, H. D., Takemori, K., Tasaki, R., Miyoshi, T., & Terashima, K. (2016). Adaptive
+input shaping control of a rotary hook. In 2016 55th Annu. Conf. of the Soc. of
+instrument and control engineers of Japan (SICE) (pp. 596–602). http://dx.doi.org/
+10.1109/SICE.2016.7749231.
+Tho, H. D., Tasaki, R., Miyoshi, T., & Terashima, K. (2018). Optimal control of
+payload’s skew rotation in crane systems with state and control input constraints.
+In 2018 IEEE Conf. on control technology and applications (CCTA) (pp. 729–735).
+http://dx.doi.org/10.1109/CCTA.2018.8511443.
+Tho, H. D., & Terashima, K. (2019). Robust control designs of payload’s skew rotation
+in a boom crane system. IEEE Transactions on Control Systems Technology, 27(4),
+1608–1621. http://dx.doi.org/10.1109/TCST.2018.2834879.
+Tuan, L. A., Lee, S. G., Hung, D. V., Moon, S. C., & Kim, B. S. (2013). Partial feedback
+linearization control of a three-dimensional overhead crane. International Journal
+of Control, Automation and Systems, 11(4), 718–727. http://dx.doi.org/10.1007/
+s12555-012-9305-z.
+Uchiyama, N., Ouyang, H., & Sano, S. (2013). Simple rotary crane dynamics modeling
+and open-loop control for residual load sway suppression by only horizontal boom
+motion. Mechatronics, 23(8), 1223–1236. http://dx.doi.org/10.1016/j.mechatronics.
+2013.09.001.
+Wu, X., & He, X. (2016). Partial feedback linearization control for 3-d underactuated
+overhead crane systems. ISA Transactions, 65, 361–370. http://dx.doi.org/10.1016/
+j.isatra.2016.06.015.
+Yang, T., Sun, N., Chen, H., & Fang, Y. (2019). Neural network-based adaptive
+antiswing control of an underactuated ship-mounted crane with roll motions and
+input dead zones. IEEE Transactions on Neural Networks and Learning Systems, 1–14.
+Yang, Y. L., Wei, Y. D., Lou, J. Q., Fu, L., Fang, S., & Chen, T. H. (2018).
+Dynamic modeling and adaptive vibration suppression of a high-speed macro-micro
+manipulator. Journal of Sound and Vibration, 422, 318–342. http://dx.doi.org/10.
+1016/j.jsv.2018.02.034.
+Zhang, X., Fang, Y., & Sun, N. (2014). Minimum-time trajectory planning for underactu-
+ated overhead crane systems with state and control constraints. IEEE Transactions
+on Industrial Electronics, 61(12), 6915–6925. http://dx.doi.org/10.1109/TIE.2014.
+2320231.
+Zhang, M., Ma, X., Rong, X., Song, R., Tian, X., & Li, Y. (2017). A partially saturated
+adaptive learning controller for overhead cranes with payload hoisting/lowering
+and unknown parameters. Nonlinear Dynamics, 89(3), 1779–1791. http://dx.doi.
+org/10.1007/s11071-017-3551-9.
+12

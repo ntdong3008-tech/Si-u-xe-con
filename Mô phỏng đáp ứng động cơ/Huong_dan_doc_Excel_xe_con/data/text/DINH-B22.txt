@@ -1,0 +1,809 @@
+=== page 1 ===
+
+
+=== page 2 ===
+EE4332 - Thiết kếtruyền động điện
+HỆ TRUYỀN ĐỘNG ĐỘNG CƠ MỘT CHIỀU
+Người biên soạn
+PGS.TS.  Bùi Quốc Khánh
+TS. Nguyễn Duy Đỉnh
+
+=== page 3 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+3
+Nguyên lý làm việc
+•Nguyên lý
+N
+S
+aI
+
+f
+
+f
+
+2
+a
+U
+a
+I
+
+
+e(i+1)
+i(i)
+i(i+1)
+e(i)
+e(i+2)
+ωt 
+Ia
+Sức điện động
+Cổ góp 
+(phiến góp, vành góp)
+Chổi than
+Nam châm vĩnh cửu
+
+=== page 4 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+4
+Đặc tính cơ
+•Sơ đồthay thế
+• Đặc tính cơ
+FI
+F
+U
+( rad / s )
+
+0N
+
+N
+
+
+
+N
+M
+
+
+M Nm
+𝑈௔: điện áp phần ứng
+𝑅௔: điện trở phần ứng
+𝐼௔: dòng điện phần ứng
+𝐸௔: sức phản điện động
+𝜓௙: từ trường kích thích
+𝑈ி: điện áp kích từ
+𝑅ி: điện trở cuộn kích từ
+𝐼ி: dòng điện kích từ
+
+=== page 5 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+5
+Mô hình toán học
+•Phương trình cân bằng áp phần ứng
+•Điện áp kích từ
+•Phương trình động học
+
+=== page 6 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+6
+Các phương pháp điều khiển tốc độ
+E
+Eb
+I
+Rb
+U
+b)
+a)
+Ld
+BBĐ
++
+-
+Udk
+Ra
+Ia
+a
++
++
+-
+-
+ω01 
+ωdm  
+∆ω
+1/s)
+M(Nm)
+Mdm
+0
+Eb1
+Eb2
+Eb4
+Eb3
+ω02 
+ω04 
+ω03 
+(1/ )
+s
+
+(
+)
+M Nm
+fI
+aI
+f
+U
+dk
+u
+bdf
+E
+bf
+R
+CKT
+a
+E
+cb
+
+max
+
+2
+dm
+dm
+k.
+(k.
+)
+b
+b
+a
+E
+R
+R
+M
+
+
+
+
+
+
+a
+2
+k.
+(k.
+)
+b
+b
+E
+R
+R M
+
+
+
+
+
+
+
+
+Ua
+Điều chỉnh điện 
+áp phần ứng
+Điều chỉnh điện 
+áp kích từ
+
+=== page 7 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+7
+Các phương pháp điều khiển tốc độ
+M
+BBĐ 
+Phần ứng
+BBĐ 
+Kích từ
+CKT
+dkf
+u
+dka
+u
+1
+2
+*
+
+*
+1
+
+
+*
+min
+
+0
+1
+a
+u
+a
+u
+p
+m
+
+Điều chỉnh
+Từ thông
+Điều chỉnh áp
+Phần ứng
+m*=1
+P=1
+(1/ )
+s
+
+min
+
+max
+
+dm
+
+min
+
+~
+aE V hs
+
+M
+~
+aI
+T
+
+~
+a
+E
+V
+
+V
+CKT
+2
+2
+a
+M
+T
+k
+I
+d
+d
+
+
+
+2
+. .
+. .
+a
+V
+E
+k
+k
+d
+
+
+
+
+~
+~
+a
+hs
+d
+E
+V
+T
+I
+
+
+
+
+
+
+
+
+
+~
+aI
+T
+hs
+
+max
+d
+min
+d
+d
+
+T
+Điều chỉnh 
+đồng thời hai 
+vùng kế tiếp
+Điều chỉnh đồng thời 
+hai thông số đảm bảo 
+hs và 
+hs
+
+=== page 8 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+8
+Hệ truyền động Tiristor-DC motor
+
+
+
+
+
+R
+aIR
+fI
+R
+E
+R
+dN / dt
+
+*
+
+*
+M
+*
+E
+E
+*
+aI
+*
+fI
+Bộ biến đổi
+
+
+
+
+Sơ đồ đơn giản hóa
+Sơ đồ hệ thống truyền động hệ T-Đ điều khiển riêng
+
+=== page 9 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+9
+Hệ truyền động Tiristor-DC motor
+•Mô hình toán học
+Hàm truyền bộ biến đổi:
+Mô hình động cơ:
+
+=== page 10 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+10
+Mạch vòng dòng điện liên tục
+Ia
+R
+1
+CL
+CL
+k
+s
+
+
+1
+(
+1)
+a
+a
+R T s 
+1
+i
+i
+k
+s
+
+
+Ia
+U 
+aI
+a
+E
+
+FF
+G
+a
+E
+
+
+Cấu trúc điều khiển mạch vòng dòng điện
+(chế độ dòng điện liên tục)
+Bộ điều khiển kiểu PI
+Chọn tham số PI
+Hàm truyền hệ kín (tối ưu module)
+
+=== page 11 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+11
+Chế độ dòng điện gián đoạn
+1
+2
+
+0
+20 /
+(
+)
+T
+m ms
+
+it
+Tác động của các bộ điều khiển 
+trong từng chu kỳ lưới
+Đồ thị dòng 
+điện theo Udk
+Dòng điện bị gián đoạn khi tải nhẹ
+
+=== page 12 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+12
+Điều khiển dòng thích nghi
+Điều khiển dòng thích nghi
+I
+PI
+I
+U
+I
+U 
+SI
+F
+R
+K
+
+AD
+G
+R
+K
+dd
+K
+0
+i
+i
+t
+T
+
+1
+)
+b
+Sơ đồ khối điều khiển thích nghi
+Đồ thị đặc tính thích nghi
+
+=== page 13 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+13
+Ảnh hưởng của xung dòng điện
+Ảnh hưởng của xung dòng điện chỉnh lưu tới hệtruyền
+động
+-Dòng điện xoay chiều tần sốcao
+-Suy giảm dòng định mức
+-Tăng điện trởđộng cơ
+
+=== page 14 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+14
+Mạch vòng tốc độ
+R
+F
+km
+F
+cF
+c
+M
+dc
+M
+d
+F
+
+U
+U
+
+m
+1
+m
+m
+k
+s
+
+
+c
+c
+k
+T s
+1
+k
+s
+
+
+
+
+Sơ đồ cấu trúc mạch vòng tốc độ
+Bộ điều khiển kiểu P
+Bộ điều khiển kiểu PI
+
+=== page 15 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+15
+Đáp ứng động
+t(s)
+t(s)
+t1
+t2
+tdc
+Ia(A)
+Ic
+0
+0
+od
+Imax
+Đáp ứng dòng điện 
+(mô men)
+Đáp ứng tốc độ
+Dòng điện [A]
+Tốc độ góc 
+[rad/s]
+R
+F
+km
+F
+cF
+c
+M
+dc
+M
+d
+F
+
+U
+U
+
+m
+1
+m
+m
+k
+s
+
+
+c
+c
+k
+T s
+1
+k
+s
+
+
+
+
+Sơ đồ cấu trúc mạch vòng tốc độ
+Bộ điều khiển kiểu P
+Bộ điều khiển kiểu PI
+
+=== page 16 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+16
+Đáp ứng tốc độ
+-Bộđiều khiển P
+-Bộđiều khiển PI
+0
+
+
+
+0
+
+
+
+( )
+t s
+(
+)
+c
+M
+Nm
+
+(1/ )s
+
+
+Bộ điều khiển P
+Bộ điều khiển PI
+
+=== page 17 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+17
+Cấu trúc bù mô men 
+c
+c
+k
+T s
+1
+m
+m
+k
+s
+
+
+dk
+u
+FF
+u
+U
+
+R
+1
+k
+s
+
+
+
+
+F
+F
+c
+M
+G
+R
+F
+km
+F
+c
+F
+d
+F
+
+
+=== page 18 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+18
+Hệ T-Đ đảo chiều
+M
+
+~
+-1
+0I
+
+
+
+
+
+
+
+
+
+
+
+
+
++
++
+-
+-
+-
+FT
+-
+/
+dN dt
+Ik
+II
+k
+1
+B
+K
+2
+B
+K
+R
+IR
+T
+N
+LOG
+1
+k
+2
+k
+1
+B
+K
+2
+B
+K
+aI 
+1L
+2
+L
+3L
+BI
+BII
+-
+
+
+=== page 19 ===
+10/5/2021
+PGS. TS Bùi Quốc Khánh
+19
+Quá độkhi đảo chiều
+dc
+E
+d
+E
+d
+E
+d
+E
+dc
+E
+dc
+E
+dI
+1L
+1
+0
+t
+d
+E
+dc
+E
+dc
+E
+d
+E
+d
+E
+d
+E
+dc
+E
+dc
+E
+I
+II
+III
+0
+0
+IT
+d
+E
+1L
+2L
+3L
+1
+B
+K
+2
+B
+K
+Ik
+1
+1
+1
+1
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+d
+E
+dc
+E
+0
+0
+0
+0
+0
+1
+
+=== page 20 ===
+10/5/2021
+PGS Bùi Quốc Khánh
+20
+THANK 
+FOR 
+ATTENTIONS!!!

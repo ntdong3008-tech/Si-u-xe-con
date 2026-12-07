@@ -1,0 +1,3412 @@
+=== page 1 ===
+PGS Bùi Quốc khánh
+10/11/2021
+
+=== page 2 ===
+Bài giảng
+THIẾT KẾ TRUYỀN ĐỘNG ĐIỆN 
+Bài số4 Phương pháp thiết kế
+PGS. TS Bùi Quốc Khánh
+TS. Nguyễn Duy Đỉnh
+
+=== page 3 ===
+Thiết kếmạch lực
+•Các bước thiết kếmạch lực:
+-Xác định sơ đồnguyên lý mạch lực
+-Tính chọn công suất tải truyền động
+-Tính chọn bộbiến đổi
+-Tính chọn máy biến áp
+-Tính chọn thiết bịđóng cắt và cáp
+PGS Bùi Quốc khánh
+3
+10/11/2021
+
+=== page 4 ===
+Thiết kếmạch lực
+• Sơ đồnguyên lý mạch lực
+BBD
+kn
+MSX
+CCTL
+BA
+MC
+LF
+Phần cơ của 
+truyền đông điện
+Lưới điện cấp cho 
+hệ truyền động điện
+Phần lực của truyền 
+động điện
+M
+kn
+PGS Bùi Quốc khánh
+4
+10/11/2021
+
+=== page 5 ===
+Tính quy đổi tải vềtrục động cơ
+Tính quy đổi
+M
+V
+G
+dc
+
+T
+
+1
+2
+2
+3
+4
+5
+6
+c
+®
+F
+1
+.
+ = 
+.
+.
+c
+cq
+i
+i
+j
+F
+V
+M
+
+
+
+
+=
+2
+dc
+tt
+qd
+dc
+i
+V d
+P
+M
+.
+
+
+=
+=
+PGS Bùi Quốc khánh
+5
+10/11/2021
+
+=== page 6 ===
+Xây dựng đồthịphụtải truyền động
+1p
+2
+p
+3p
+4
+p
+5p
+n
+p
+1t
+2t
+3t
+4t
+nt
+5t
+01
+t
+02
+t
+03
+t
+04
+t
+0n
+t
+05
+t
+t( s )
+iT
+PGS Bùi Quốc khánh
+6
+10/11/2021
+
+=== page 7 ===
+Đồthịphụtải chính xác và tính công suất của TDD
+   
+ 
+      
+( )
+p t
+( )
+M t
+( )
+p t
+( )
+M t
+kt
+od
+t
+ht
+LV
+t
+Ng
+t
+T
+c
+M
+(t )
+
+t(s)
+(t )
+
+PGS Bùi Quốc khánh
+7
+10/11/2021
+Hiệu chỉnh thêm tính mô men và
+công suất lúc khởi động và hãm
+gt
+c
+gt
+gt
+d
+M (t )
+M (t )
+J dt
+P
+M (t ). (t )
+
+
+=
++
+=
+Tính toán công suất trong chu kỳ
+làm việc
+2
+2
+2
+k
+k
+od
+od
+h
+h
+T
+P .t
+P .t
+P .t
+P (t )
+T
++
++
+=
+
+=== page 8 ===
+Xác định đặc tính cơ của tải TDD
+ 
+( rad / s )
+
+( rad / s )
+
+( rad / s )
+
+N
+
+co
+M
+N
+M
+a)
+c)
+b)
+Mc
+Mc
+Mc
+Mc
+M(Nm)
+M(Nm)
+M(Nm)
+1
+2
+3
+1
+2
+4
+PGS Bùi Quốc khánh
+8
+10/11/2021
+𝑀𝑐= 𝑀𝑐0 + 𝑀𝑑𝑚−𝑀𝑐0
+𝜔
+𝜔𝑑𝑚
+𝛼
+
+=== page 9 ===
+Xác định đặc tính cơ của tải TDD
+-Đối với TDD có điều chỉnh tốc độ: 
+Vùng điều chỉnh
+Mô men khởi động
+Làm việc mấy góc phần tư
+Độchính xác
+Yêu cầu vềhãm
+min
+n
+max
+n
+max
+n
+min
+n
+(
+)
+M Nm
+n(v/p)
+Mkđ
+PGS Bùi Quốc khánh
+9
+10/11/2021
+
+=== page 10 ===
+Khái quát xác định tải của TDD
+Tải truyền động
+min
+n
+max
+n
+max
+n
+min
+n
+(
+)
+M Nm
+n(v/p)
+Mkđ
+Đặc tính cơ
+-Vùng điều chỉnh 
+max
+min
+n
+D
+n
+=
+-Vùng làm việc: Số góc phần tư
+-Mô men khởi động
+Đồ thị phụ tải 
+-Yêu cầu về hãm
+2
+2
+2
+2
+1 1
+2 2
+3 3
+1
+0
+1
+...
+(
+)
+n
+n n
+i
+yc
+n
+i
+i
+i
+p t
+p t
+p t
+p t
+P
+t
+t
+=
+=
++
++
++
++
+=
++
+
+
+Đặc tính 
+c
+(t ),M (t ), p(t )
+
+   
+ 
+      
+( )t
+
+c
+M
+p1
+p2
+p3
+p4
+p5
+t(s)
+P(t)
+M(t)
+t
+Tính chính xác 
+công suất tải
+T
+T
+Tính toán tải truyền động
+Đồ thị phụ 
+tải
+od
+
+kt
+ht
+od
+t
+LV
+t
+Ng
+t
+Mk
+Mh
+2
+2
+2
+2
+i
+i
+k
+k
+k
+od
+c
+od
+h
+h
+h
+p t
+(
+M ) t
+(
+M ) t
+(
+M ) t
+
+
+
+=
++
++
+Trong đó:
+PGS Bùi Quốc khánh
+10
+10/11/2021
+
+=== page 11 ===
+Chọn động cơ
+-P chọn= 1.05-1,15 Ptt đối chiếu với seri động cơ sản
+xuất, tốc độphù hợp
+-Cấp điện áp
+-Cấp cách điện
+-Cấp IP
+-Kết cấu mặt bích hay bệ
+-Làm mát động cơ
+-Loại trục động cơ kết nối với phần cơ TDD
+PGS Bùi Quốc khánh
+11
+10/11/2021
+
+=== page 12 ===
+Kiểm tra động cơ đã chọn
+-Phù hợp vềmô men và tốc độđịnh mức (công suất)
+-Mô men mởmáy và khảnăng quá tải
+-Kiểm tra phát nóng: Cấp cách điện động cơ phù hợp,
+lưu lượng gió của quạt cưỡng bức
+-Kết cấu động cơ: Đế, mặt bích. Trục then hay côn
+-Kiểm tra vềmôi trường làm việc: Nóng ẩm, gây nổ….
+Đánh giá IP phù hợp
+PGS Bùi Quốc khánh
+12
+10/11/2021
+
+=== page 13 ===
+Chọn phương án mạch lực truyền động
+Phân tích và chọn sơ đồnguyên lý mạch lực
+1-Chọn cấp điện áp nguồn và biến áp: 
+Công suất động cơ: P<350kW điện áp 400V ;Công suất
+350kW<P< 1MW chọn điện áp 690V;Công suất P từ1MW trở
+lên dùng cấp điên áp 6kV, 10kV..
+2-Thiết bịkhởi động (Không điều chỉnh tốc độ)
+3-Bộ biến đổi (Có điều chỉnh tốc độ)
+4-Thiết bịđống cắt
+PGS Bùi Quốc khánh
+13
+10/11/2021
+
+=== page 14 ===
+10/12/2021
+PGS Bùi Quốc khánh
+14
+TĐ công suất lớn tải nhẹkhông ĐC tốc độ
+•Các máy bơm hay 
+quạt gió công suất 
+cỡ vài MW 
+3~ 50Hz-22kV
+3~ 50Hz-
+6kV
+Cấu trúc mạch lực
+Biến áp
+Cuộn kháng 
+khởi động
+MCL
+MCS
+      Máy bơm, 
+quạt gió
+Nhiệm vụ thiết kế
+Tính chọn biến áp 
+và trạm biến áp
+                             
+Thiết kế tủ đầu vào
+Tính và thiết kế tủ 
+khởi động
+Tính chọn cáp 
+Tính chọn 
+động cơ
+n
+Bước tiến 
+hành
+B1
+B2
+B3
+B4
+B5
+Nhiệm vụ triển khai
+B6
+Thiết kế điều khiển
+ lô gic
+
+=== page 15 ===
+10/12/2021
+PGS Bùi Quốc khánh
+15
+TĐ công suất lớn tải năng không ĐC tốc độ
+•Các máy nghiền công 
+suất đến 6MW
+Cấu trúc mạch lực
+Nhiệm vụ thiết kế
+M
+MCL
+Na2CO3
+Servodrive
+MÁY NGHIỀN
+Điện trở nước 
+110kV/50HZ
+3~ 50Hz-6kV
+Tính chọn biến áp
+ và trạm biến áp
+                                   
+Thiết kế tủ đầu vào
+Tính chọn cáp 
+Tính chọn 
+động cơ
+Thiết kế bộ khởi động 
+dùng điện trở nước 
+Tải nặng
+n
+R( h )
+n
+S
+0( C )
+
+V
+h
+V .t
+=
+n
+h
+Bước tiến 
+hành
+B1
+B2
+B3
+B4
+B5
+Nhiệm vụ triển khai
+B6
+Thiết kế điều khiển
+
+=== page 16 ===
+10/12/2021
+PGS Bùi Quốc khánh
+16
+TĐ công suất lớn có ĐC tốc độ
+•Cho các máy bơm, quạt 
+gió trong dây chuyền 
+công nghệđiều khiển 
+áp suất hay lưu lượng
+3~ 50Hz-22kV
+Cấu trúc mạch lực
+3~ 50Hz-6kV
+Nhiệm vụ thiết 
+kế
+Tính chọn biến áp 
+và trạm biến áp
+MCL
+Lọc đầu 
+vào
+Biến tần
+Lọc đầu ra
+Thiết kế tủ đầu vào
+Tính chọn lọc đầu vào
+Tính chọn biến tần
+Tính chọn lọc đầu ra
+Tính chọn cáp
+Tính chọn động cơ
+Bước tiến 
+hành
+Nhiệm vụ triển khai
+B1
+B2.1
+B2.2
+B2.4
+B3
+B4
+B2.3
+B6
+Thiết kế điều khiển
+
+=== page 17 ===
+10/12/2021
+PGS Bùi Quốc khánh
+17
+TĐ công suất lớn có ĐC tốc độ
+•Cho các máy bơm, quạt 
+gió trong dây chuyền 
+công nghệđiều khiển 
+áp suất hay lưu lượng
+3~ 50Hz-22kV
+Cấu trúc mạch lực
+3~ 50Hz-6kV
+Nhiệm vụ thiết 
+kế
+Tính chọn biến áp 
+và trạm biến áp
+MCL
+Lọc đầu 
+vào
+Biến tần
+Lọc đầu ra
+Thiết kế tủ đầu vào
+Tính chọn lọc đầu vào
+Tính chọn biến tần
+Tính chọn lọc đầu ra
+Tính chọn cáp
+Tính chọn động cơ
+Bước tiến 
+hành
+Nhiệm vụ triển khai
+B1
+B2.1
+B2.2
+B2.4
+B3
+B4
+B2.3
+B6
+Thiết kế điều khiển
+
+=== page 18 ===
+Phương án TĐ có điều chỉnh tốc độ, hạáp
+M
+Công suất 
+ngắn mạch 
+Công suất 
+định mức   
+MVA
+ 
+m=6; m=12; 
+m=24
+Đi ốt;  Tiristo;  
+IGBT
+Ld-mH
+Chỉnh lưu
+Nghịch lưu
+IGBT; CSI
+Công suất   
+kW
+Lưới trung thế của nhà máy 6-10kV
+Tủ đầu vào 
+Incoming 
+M
+Chỉnh lưu
+Nghịch lưu
+•
+•
+•
+•
+PGS Bùi Quốc khánh
+18
+10/11/2021
+
+=== page 19 ===
+Khái quát vềthiết kếhệTDD dùng biến tần
+n(v/p)
+n(v/p)
+Mkđ
+M(Nm)
+M(Nm)
+n(v/p)
+Mc
+Mc
+I(A)
+Imax
+IN
+nmax
+nmin
+nmax
+nmax
+nmin
+nmin
+M
+MÁY SẢN 
+XUẤT
+TRÌNH TỰ
+NGUỒN - BIẾN ÁP
+BIẾN TẦN
+ĐỘNG CƠ
+TẢI
+1) Chọn điều kiện
+ đầu về nguồn và tải
+fN=50Hz,6oHz
+UN=380...600V
+2) Chọn động cơ:
+ -Quá tải về nhiệt
+           -Vùng điều chỉnh tốc 
+độ
+-Mô men cực đại 
+3) Chọn biến tần
+Loại tải,dòng điện liên
+ tục, dòng điện cực đại
+Điều kiện về nguồn
+~
+~
+PGS Bùi Quốc khánh
+19
+10/11/2021
+
+=== page 20 ===
+10/12/2021
+PGS Bùi Quốc khánh
+20
+Tính chọn biến tần
+-Với chỉnh lưu đi ôt hoặc tiristo: Điện áp nguồn cấp chon biến tần hạáp
+400V chọn điện áp định mức động cơ 360V (400x0,86). Với điện áp 690V 
+chọn điện áp định mức động cơ 593V
+-Chỉnh lưu IGBT điện áp định mức động cơ là 400V ta phải dùng chỉnh lưu
+IGBT với Udc đặt khoảng 650V. 
+-Chọn dòng chỉnh lưu theo dòng Id (một chiều) tính từdòng nghịch lưu
+Chọn công suất theo cấp điện áp và tính theo dòng điện: MN, Mmax và Mc là
+mô men định mức, mô men cực đại và mô men tải của động cơ, PN và Ptải là
+công suất định mức và công suất tải của động cơ Ptảimax = Mmax x N.
+Chọn
+(1,5 với tải khởi động nặng); Is=P tảimax/PN. Dòng
+Id=ksdxINL dòng chỉnh lưu tính theo dòng Id
+(1,2 1,5)
+NL
+s
+I
+I
+
+−
+
+=== page 21 ===
+10/12/2021
+PGS Bùi Quốc khánh
+21
+Tính chọn chỉnh lưu
+•Chọn chỉnh lưu phụ thuộc vào cấp điện áp động cơ, 
+dòng điện  và sóng điều hòa bậc cao
+•Chỉnh lưu đi ốt và tiristo số xung m=6
+•Chỉnh lưu đi ốt hoặc tiristo m=12 xung
+•Chỉnh lưu IGBT.
+• -
+
+=== page 22 ===
+Tính chọn chỉnh lưu so sánh vềcác chỉtiêu
+Bậc
+%
+Cơ bản
+100
+5
+7
+11
+13
+17
+19
+Bậc
+%
+Cơ bản
+100
+5
+7
+11
+13
+17
+19
+63
+54
+10
+6,1
+6,7
+4,8
+m=6 giá 100%
+m=6 có cuộn cảm giá 120%
+30
+12
+8,9
+5,6
+4,4
+4,1
+D
+PGS Bùi Quốc khánh
+22
+10/11/2021
+
+=== page 23 ===
+Tính chọn chỉnh lưu so sánh vềcác chỉtiêu
+Bậc
+%
+Cơ bản
+100
+5
+7
+11
+13
+17
+19
+Bậc
+%
+Cơ bản
+100
+5
+7
+11
+13
+17
+19
+CL: m=12 giá 200% polycon tranformer
+CL: m=12 biến áp hai cuộn dây giá 210%
+5,8
+6,2
+4,7
+1,7
+1,4
+11
+3,6
+2,6
+7,5
+5,2
+1.2
+1,3
+PGS Bùi Quốc khánh
+23
+10/11/2021
+
+=== page 24 ===
+Tính chọn chỉnh lưu so sánh vềcác chỉtiêu
+Bậc
+%
+Cơ bản
+100
+5
+7
+11
+13
+17
+19
+IGBT giá 250%
+2,6
+3,4
+3,0
+0,1
+2,1
+2,2
+PGS Bùi Quốc khánh
+24
+10/11/2021
+
+=== page 25 ===
+Tính chọn biến áp
+Máy biến áp cấp cho truyền động có chức năng
+-Tạo điện áp phù hợp với điện áp lưới
+-Cách ly giữa phần lực bộbiến đổi và lưới
+Công suất biến áp cấp cho một truyền động
+Hệsốksd phụthuộc vào sơ đồchỉnh lưu
+1
+ba
+sd
+dc
+d
+CL
+LF
+S
+k .U .I 
+=
+PGS Bùi Quốc khánh
+25
+10/11/2021
+
+=== page 26 ===
+Tính chọn biến áp
+Công suất máy biến áp cấp cho truyền động nhiều động cơ được tính
+Trong đó : 𝑷𝚺là công suất tổng của các truyền động
+• k là sốquá tải của biến áp, 1.05 hệsốtinh tới sụt áp, ηr hiệu suất chỉnh
+lưu
+• ηc hiệu suất cuộn chặn xoay chiều, ηi hiệu suất inverter, ηm hiệu suất
+tổng của motor, 
+hệsốcông suất trung bình
+• Chọn Sbac= 1.2 - 1.35 Sbatt
+1 05 1 1 1 1
+1
+batt
+r
+i
+c
+m
+TB
+.
+S
+P
+k
+cos
+
+
+
+=
+TB
+cos
+PGS Bùi Quốc khánh
+26
+10/11/2021
+
+=== page 27 ===
+Ảnh hưởng của sóng điều hòa
+Bộbiến đổi là nguồn phát tác sóng điều hòa lên lưới đánh giá qua;
+-Hệsốméo dòng điện
+Hệsốméo điện áp
+2
+n
+n=2
+2
+1
+I
+THD=
+I
+
+
+2
+n
+n=2
+2
+1
+U
+THD=
+U
+
+
+PGS Bùi Quốc khánh
+27
+10/11/2021
+
+=== page 28 ===
+Ảnh hưởng của sóng điều hòa
+-Dòng điện điều hòa do tổhợp biến tần (công thức kinh nghiệm)
+-Hệsốméo điện áp (công thức kinh nghiệm)
+(
+)
+−
+=
+2
+%
+20
+1
+1
+k
+v
+U
+vI
+I e
+v
+(
+)
+
+
+=
+−
+=
+=
+2
+%
+ax
+min
+10
+ax
+m
+k
+v v
+v
+U
+v v
+k
+m
+e
+S
+P
+PGS Bùi Quốc khánh
+28
+10/11/2021
+
+=== page 29 ===
+Ảnh hưởng của sóng điều hòa
+-Hệsốcos
+tăng
+Gây sụt áp lưới và các tổn thất phụ
+
+1
+1
+2
+1
+n
+n
+I
+cos
+cos
+I
+
+
+=
+
+1S
+S
+D
+1P
+1
+Q
+1
+
+
+𝐷=
+𝑆2 −𝑆1
+2 =
+𝑈2 ෍
+𝜈=1
+𝑛
+𝐼𝑛
+2
+𝑆1
+2 = 𝑃1
+2 + 𝑄1
+2; 𝑆2 = 𝑆1
+2 + 𝐷2; 𝑄2 = 𝑄1
+2 + 𝐷2
+max
+k
+Q
+U
+S
+
+=
+PGS Bùi Quốc khánh
+29
+10/11/2021
+
+=== page 30 ===
+Chọn thiết bịđóng cắt
+-Thiết bịđóng cắt : Chọn theo cấp điện áp và hai thông sốdòng định mức IN và
+dòng ngắn mạch Ik. Tính năng: Bảo vệngắn mạch, quá tải, mất pha có kết nối
+truyền thông, có cảnh báo quá nhiệt, điện trởtiếp xúc cách điện dòng dò (máy
+cắt).
+Công tắc tơ và rơ le tuân thủsốlần đóng cắt trong/ giờ
+Z sốlần đống cắt, Kkd sốlần khởi động
+0
+0
+0
+1
+1
+3600
+cp
+c
+N
+kd
+n
+i
+Z
+Z
+Z
+Z
+M T
+M
+k
+Z
+J
+k
+
+
+
+
++
+
+
+
+=
+
+
+
+PGS Bùi Quốc khánh
+30
+10/11/2021
+
+=== page 31 ===
+Chọn dây dẫn và cáp điện
+-Chọn tiết diện dây dẫn và cáp theo mật độdòng điện: 2 đến 4 A/mm2 dòng
+đòng điện lấy dòng định mức đểtính và cách điện dây dẫn theo cấp điện áp
+-Chọn theo cấp điện áp ghi trên max cáp.
+-Cáp trung thếchọn theo TCVN
+-Cáp cho biến tần: 1-vỏbảo vệ(sắt) vỏbọc
+chống nhiễu (lưới thép tiết địa)
+2-lớp vỏcách điện (cao su- nhựa PVC)
+3-Cách điện 4- ruột cáp được bốtrí dây trung
+Tính ởgiữa.
+ 
+A
+B
+C
+N
+1
+2
+3
+4
+PGS Bùi Quốc khánh
+31
+10/11/2021
+
+=== page 32 ===
+Thiết kếđiều khiển
+•Điều khiển của truyền động gồm hai vấn đề: 
+-Điều khiển thông sốcủa dây chuyền công nghệthông qua 
+thông sốcủa hệtruyền động.Điều khiển lô gic truyền động và
+dây chuyền công nghệliên quan tới truyền động
+Ngày nay phần lớn truyền động dùng động cơ không đồng bộ
+xoay chiều ba pha, điều khiển thông qua biến tần. Vì vậy
+thiết kếđiều khiển liên quan tới chọn biến tần và sửdụng
+cầu hình điều khiển của biến tần
+PGS Bùi Quốc khánh
+32
+10/11/2021
+
+=== page 33 ===
+Thiết kếcấu trúc ĐKTĐ Biến tần-IM 
+Biến tần công nghiệp có bốn loại cơ bản:
+Biến tần có điều khiển U/f giá rẻ(có 1mạch vòng và
+không có mạch vòng) thường được dùng cho truyền
+động tải bơm quạt.
++
+-
+(
+)
+M Nm
+th
+M
+*
+s
+s
+U ( f )
+PWM
+sf
+s
+U
+*
+sf
+s
+s
+I R
+PID
+Mc
+ω(rad/s)
+PGS Bùi Quốc khánh
+33
+10/11/2021
+
+=== page 34 ===
+Thiết kếcấu trúc ĐK áp suất dùng TĐ Biến tần-IM
+Ứng dụng biến tần U/f cho điều khiển áp suất
+Hệtruyền động cho quạt gió trong công nghiệp thường
+dùng đểđiều khiển áp suất, như áp suất buồng đốt lò
+hơi , lò nung clinker (Công suất các loại quạt này
+khoảng 1-2MW cấp điện áp trung thế) Quạt phân ly
+trong các máy nghiền công suất cỡ500kW (cấp điện áp
+690 V). Vì công suất quạt tỷlệvới bậc 3 tốc độnên
+điều khiến tốc độquạt sẽtiết kiệm điện năng.
+PGS Bùi Quốc khánh
+34
+10/11/2021
+
+=== page 35 ===
+Thiết kếcấu trúc ĐK áp suất dùng TĐ Biến tần-IM
+Ứng dụng biến tần U/f cho điều khiển áp suất
+Áp suất gió được tính
+Lưu lượng là đại lượng tác động.ĐK vào ta gọi là FD. 
+ĐK hút ra ta gọi là ID. Tốc độtỷlệvới lưu lượng
+
+
+
+co
+M
+k
+c
+c
+k
+T s
+
+dc
+M
+c
+M
+−
++
++
++
+
+1
+s
+
+i
+W
+o
+W
+−
+p
+K
+2
+c
+co
+c
+i
+o
+M
+M
+k
+d
+J
+M
+M
+dt
+p
+(W
+W )
+
+
+=
++
+=
+−
+=
+−
+
+PGS Bùi Quốc khánh
+35
+10/11/2021
+
+=== page 36 ===
+Thiết kếcấu trúc ĐK áp suất dùng TĐ Biến tần-IM
+Ứng dụng biến tần U/f cho điều khiển áp suất
+Ưu điểm của điều khiển
+Tốc độlà tiết kiệm điện
+năng, nhược điểm đáp
+Ứng chậm, mạch vòng
+áp suất cần đáp ứng
+nhanh, nên sẽgây dao
+động
+Speed
+P(kPa)
+W(kg/ s)
+100%
+nN
+n1
+M
+~
+~
+PT
+PC
+P*
+PGS Bùi Quốc khánh
+36
+10/11/2021
+
+=== page 37 ===
+Thiết kếcấu trúc ĐK áp suất dùng TĐ Biến tần-IM
+Ứng dụng biến tần U/f cho điều khiển áp suất
+Điều khiển kết hợp
+Biến tần-Dumper
+Ban đầubiến tần và
+Dumper 100%, sau đó
+Đặt dumper 90%
+Hạ tốc độđến điểm làm việc, chuyển điều khiển sang 
+Dumper ( 80-100%) nếu vượt giới hạn đặt lại n
+Dumper
+Speed
+P(kPa)
+W(kg/ s)
+100%
+50%
+M
+~
+~
+PT
+PC
+P*
+•
+•
+nN
+nmin
+100%
+80%
+n1
+PGS Bùi Quốc khánh
+37
+10/11/2021
+
+=== page 38 ===
+Thiết kếcấu trúc ĐK áp suất dùng TĐ Biến tần-IM
+Ứng dụng biến tần U/f cho điều khiển áp suất
+Công suất điện tiêu thụ
+Gần như không đổi
+Tổn thất rơi trên
+Dumper
+M
+*
+W
+FC
+FT
+Dumper
+W
+Dumper
+P(kPa)
+W(kg/ s)
+100%
+50%
+nN
+100%
+50%
+PGS Bùi Quốc khánh
+38
+10/11/2021
+
+=== page 39 ===
+Thiết kếcấu trúc ĐK lưu lượng dùng TĐ Biến tần-IM
+Ứng dụng biến tần cho điều khiển lưu lượng dung dịch
+Điều khiển lưu lượng nước có 4 phương án
+M
+M
+M
+i
+M
+~
+~
+PGS Bùi Quốc khánh
+39
+10/11/2021
+
+=== page 40 ===
+Thiết kếcấu trúc ĐK lưu lượng dùng TĐ Biến tần-IM
+•Điều khiển lưu lượng qua hộp số
+• Điều khiển tăng tốc độbơm qua i=1,6-2, 𝑃𝑑𝑐= 𝑀× 𝑛gần tương tựnhư ĐK 
+biến tần. Tuy nhiên chịu tổn thất hộp số 𝜂𝑖× 𝜂𝐵𝑇dùng cho bơm cấp nước lò
+hơi, có áp suất cao. Tốc độ 𝑛𝑚𝑎𝑥= 𝑖𝑚𝑎𝑥× 𝑛𝑁động cơ
+i
+bt
+
+
+M
+i
+M(Nm)
+100%
+n(v/p)
+3
+m / h
+Mcmax
+Mcmin
+P(bar)
+nmin
+nmax
+PGS Bùi Quốc khánh
+40
+10/11/2021
+
+=== page 41 ===
+Thiết kếcấu trúc ĐK lưu lượng dùng TĐ Biến tần-IM
+• Điều khiển lưu lượng biến tần
+• Lưu lượng tỷlệvới tốc độđộng cơ: Giới hạn tốc độnmin phụthộc vào đặc
+tính của bơm
+P(bar)
+100%
+nN
+nmin
+M
+~
+~
+FT
+FC
+F*
+3
+F( m / h )
+M(Nm)
+n(v/p)
+Mcmax
+Mcmin
+PGS Bùi Quốc khánh
+41
+10/11/2021
+
+=== page 42 ===
+Thiết kếcấu trúc ĐK lưu lượng TĐ Biến tần-IM 
+•Điều khiển lưu lượng dùng biến tần
+• Sơ đồkhối điều khiển lưu lượng dùng biến tần
+
+
+Gc
+Gm
+GBT
+M
+
+1
+Js
+Mco
+X
+Kc
+K
+Biến tần-Động cơ
+F*
+F
+
++
++
+-
+-
+PGS Bùi Quốc khánh
+42
+10/11/2021
+
+=== page 43 ===
+Thiết kếcấu trúc ĐKTĐ kéo dùng Biến tần-IM 
+• Truyền động kéo dùng BT-IM: Xe cấu xe con (cầu trục); xe cổng trục
+• Truyền lực ma sát trượt Fk=f.G
+• Mô men mởmáy lớn, cần thắng cảma sát nghỉgấp 1,5 đến 2 lần
+• Quy luật điều khiển tối ưu
+• Nguồn cấp là điện áp 3 pha (cuộn cáp)
+( rad / s )
+
+(
+)
+M Nm
+Fk=f.G
+V
+*
+*
+c
+M
+
+=
+PGS Bùi Quốc khánh
+43
+10/11/2021
+
+=== page 44 ===
+Thiết kếcấu trúc ĐKTĐ kéo dùng Biến tần-IM 
+• Truyền động kéo dùng một động cơ dùng trong xe cầu xe con trong cầu trục, 
+nguồn cấp ba pha (qua thanh góp), hãm điện dùng điện trở
+dc
+U
+h
+R
+U
+V
+W
+R
+S
+T
+1
+L
+2
+L
+3
+L
+C
+LF
+PGS Bùi Quốc khánh
+44
+10/11/2021
+
+=== page 45 ===
+10/11/2021
+PGS Bùi Quốc khánh
+45
+Thiết kế cấu trúc ĐKTĐ kéo dùng Biến tần-IM 
+• Truyền động kéo dùng nhiều động cơ xe kéo tải trọng lớn cổng trục 
+cảng, truyền động nhiều động cơ một biến tần
+• Cấu trúc điều khiển Master (speed control) - Slaver (Torque Control). 
+Hãm tái sinh hoặc điện trở
+•
+•
+M
+Chỉnh lưu
+Nghịch lưu
+•
+•
+M
+M
+•
+•
+
+=== page 46 ===
+Thiết kếcấu trúc ĐKTĐ thang máy dùng Biến tần-ACM 
+•Đồthịtốc độv(t), quãng đường h(t), da/dt và đặc tính cơ
+h    v, a, ρ 
+Mở máy
+Chạy ổn định
+Hãm xuống 
+tốc độ thấp
+Đến 
+tầng
+Hãm 
+dừng
+ρ 
+ρ 
+ρ 
+ρ 
+ρ 
+ρ 
+a
+a
+a
+v
+h
+0
+t
+1
+3
+4
+2
+5
+6
+7
+8
+( rad / s )
+
+M( Nm )
+PGS Bùi Quốc khánh
+46
+10/11/2021
+
+=== page 47 ===
+Thiết kếcấu trúc ĐKTĐ thang máy dùng Biến tần-IM 
+• Cho tòa nhà có nhiều thang 
+Dùng BT-IM hãm điện trởđiều khiển riêng biệt
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Hộp số
+IM
+F1
+F2
+M
+=
+~
+M
+=
+~
+•
+•
+PGS Bùi Quốc khánh
+47
+10/11/2021
+
+=== page 48 ===
+Thiết kếcấu trúc ĐKTĐ thang máy dùng Biến tần-IM 
+• Dùng BT-IM hãm tái sinh dùng IGBT, điều khiển
+riêng từng thang
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Hộp số
+IM
+F1
+F2
+dI
+CLTC
+NL
+C
+1L
+2
+L
+3L
+•
+•
+•
+•
+•
+•
+T
+P
+L
+P
+a
+b
+c
+L
+LI
+PGS Bùi Quốc khánh
+48
+10/11/2021
+
+=== page 49 ===
+Thiết kếcấu trúc ĐKTĐ thang máy dùng Biến tần-PM 
+• Dùng BT-PM hãm tái sinh dùng IGBT
+• Không dùng hộp giảm tốc, tần sốnguồn cấp thấp
+33Hz và nhiều sốđôi cực, tốc độđịnh mức khoảng 150v/p
+M
+Buồng 
+thang
+Đối 
+trọng
+V
+~
+~
+Puli
+Biến tần
+PM
+dI
+CLTC
+NL
+C
+1L
+2
+L
+3L
+•
+•
+•
+•
+•
+•
+T
+P
+L
+P
+a
+b
+c
+L
+LI
+S
+N
+PGS Bùi Quốc khánh
+49
+10/11/2021
+
+=== page 50 ===
+Thiết kếcấu trúc ĐKTĐ thang máy dùng Biến tần-ACM 
+• Dùng BT-ACM hãm tái sinh dùng CL IGBT theo sơ đồMultidrive
+•
+•
+M
+=
+~
+M
+=
+~
+•
+•
+PGS Bùi Quốc khánh
+50
+10/11/2021
+
+=== page 51 ===
+Cấu trúc điều khiển truyền động cầu trục Biến tần-IM 
+• Phương án truyền động nâng hạthang máy
+-Biến tần (FOC hoặc DTC-IM  với CL Điôt hãm điện trở; (truyền động riêng-
+single Drive)
+-Biến tần (FOC hoặc DTC-IM)  với CL IGBT hãm tái sinh (truyền động riêng-
+single Drive)
+-Biến tần (FOC hoặc DTC-PM) với CL IGBT (truyền động nhóm-Multidrive Drive) 
+-Cấu trúc điều khiển hai mạch vòng:  Mạch vòng mô men (trong) và tốc độ
+mạch vòng ngoài
+-Quá trình có 6 giai đoạn: Gia tốc (S)-Ổn đinh tốc độcao-Giảm tốc(S)-ổn định
+tốc độthấp-giảm tốc-hãm dừng phanh
+PGS Bùi Quốc khánh
+51
+10/11/2021
+
+=== page 52 ===
+Cấu trúc điều khiển truyền động cầu trục Biến tần-IM 
+• Cầu trục có các ba truyển động
+1-Truyền động xe cầu (truyền động kéo)
+2-Truyền động Xe con (truyền động kéo)
+3-Nâng hạ: Tải thếnăng
+PGS Bùi Quốc khánh
+52
+10/11/2021
+
+=== page 53 ===
+Cấu trúc điều khiển truyền động cầu trục Biến tần-IM 
+Tải truyền động nâng hạcầu trục ba góc phần tư
+Điểm A nâng định mức
+Điểm B nâng không tải (móc câu)
+Điểm C hạđầy tải
+Điểm D hạmóc câu
+PGS Bùi Quốc khánh
+53
+10/11/2021
+0
+0 2
+T
+n
+TT
+d
+M
+G .
+M
+i
+=
++ 
+M
+V
+G
+dc
+
+T
+
+1
+1
+2
+2
+3
+4
+5
+6
+G
+dT
+0
+2
+T
+nN
+T
+TT
+d
+M
+(G
+G )
+M
+i
+=
++
++ 
+0
+2
+T
+hN
+T
+TT
+d
+M
+(G
+G )
+M
+i
+=
++
+−
+0
+0
+0
+0
+2
+2
+T
+T
+h
+TT
+TT
+d
+d
+M
+G
+M
+;G
+M
+i
+i
+
+
+=
+−
+
+
+
+
+
+
+n(v/p)
+M(Nm)
+A
+B
+C
+D
+
+=== page 54 ===
+Cấu trúc điều khiển truyền động cầu trục Biến tần-IM 
+• Phương án truyền động nâng hạ
+-Biến tần (FOC&DTC)-IM  với CL Điôt hãm điện trở(công suất nhỏvài chục
+kW); 
+-Biến tần (FOC& DTC)-IM  với CL -IGBT hoặc CL hai bộCL –Tiristo đấu song song
+ngược (công suất lớn vài trăm kW);
+Cấu trúc điều khiển hai mạch vòng:Mạch vòng mô men (trong) và tốc độmạch
+vòng ngoài
+PGS Bùi Quốc khánh
+54
+10/11/2021
+
+=== page 55 ===
+Cấu trúc điều khiển truyền động cán ép Biến tần-IM 
+• Máy cán tôn, ép quang (xeo giấy), truyền lực ma sát
+• Cấu trúc điều khiển
+Master-slaver chia tải
+PGS Bùi Quốc khánh
+55
+10/11/2021
+1
+1
+1
+1
+2
+2
+2
+2
+c
+c
+d
+M
+M
+J
+dt
+d
+M
+M
+J
+dt
+
+
+
+−
+=
+
+
+−
+=
+
+%
+2
+%
+1
+. . .
+M
+(1
+) . .
+c
+c
+M
+C
+f r F
+C
+f r F
+
+=
+
+=
+−
+
+n
+F
+M1
+M2
+
++
+1
+km
+F
+2
+km
+F
+C%
+R
+
+1
+
+•
+••
+R
+
+2
+
++
+ 
+1
+2
+
+=== page 56 ===
+Cấu trúc điều khiển truyền động cán ép Biến tần-IM 
+• Giai đoạn 1: Fn=0, khóa chuyển mạch ở 1 hệcó hai kênh riêng biệt hai bộ
+điều khiển tốc độ.
+• -Giai đoạn 2: Khi tốc độ2 lô bằng nhau (sai lệch cho phép <1%), khóa chuyển
+mạch ở 2. TĐ lô dưới là Slave (Torque Control) với hệsốchia tải C%. Lô trên
+là TĐ Master. (Speed Control)
+PGS Bùi Quốc khánh
+56
+10/11/2021
+n
+F
+M1
+M2
+
++
+1
+km
+F
+2
+km
+F
+C%
+R
+
+1
+
+•
+••
+R
+
+2
+
++
+ 
+1
+2
+
+=== page 57 ===
+Cấu trúc điều khiển truyền động quay lô với hai TĐ
+• Yêu cầu đồng tốc độvà chia tải
+-Chia tải thông qua C% : TĐ1 Master
+(Speed Control),TĐ 2 Slaver (Torque
+Control)
+-Đồng tốc độđược bù
+PGS Bùi Quốc khánh
+57
+10/11/2021
+
+b
+K
+i
+i
+
+2
+
+1
+
+1
+
+2
+
+*
+
++
+−
++
+
+1
+2
+B
+M
+K (
+)
+
+
+
+=
+−
+
+=== page 58 ===
+Cấu trúc điều khiển truyền động cán tôn
+• Truyền động cán tôn tấm có hai truyền động: Tở(đầu đảm bảo sức căng-
+Torque Control); Cuộn (cuối đảm bảo tốc độdài V). Các truyền động thành
+phần Speed Control có bù dãn dài
+PGS Bùi Quốc khánh
+58
+10/11/2021
+M1
+Rv1
+i1
+v1
+Ftở
+M2
+Rv2
+i2
+v2
+F1
+Fcuộn
+Mn
+Rvn
+vn
+Fn-1
+Mtở
+Mcuộn
+Fnén n
+Fnén2
+Fnén1
+it
+in
+ic
+R cuộn
+R tở
+t
+
+1
+
+2
+
+n
+
+c
+
+v
+
+=== page 59 ===
+Điều khiển truyền động cán tôn
+PGS Bùi Quốc khánh
+59
+10/11/2021
+M1
+Rv1
+i1
+v1
+Ftở
+M2
+Rv2
+i2
+v2
+F1
+Fcuộn
+Mn
+Rvn
+vn
+Fn-1
+Mtở
+Mcuộn
+Fnén n
+Fnén2
+Fnén1
+it
+in
+ic
+R cuộn
+R tở
+t
+
+1
+
+2
+
+n
+
+c
+
+v
+1
+1
+1`
+1
+(1
+(
+)
+k
+k
+k
+k
+k
+k
+k
+d
+d
+V
+V
+V
+dt
+dt
+V
+
+−
+−
+−
+−
+
+=
+−
+=
++
+→
+k
+k
+k
+
+
+=
+→
+1
+1
+(
+1)
+1
+. .
+.1
+.
+k
+k
+k
+k
+V
+V
+F
+S E
+V
+s
+−
+−
+−
+−
+=
++
+1
+(
+)
+k
+k
+k
+ck
+k
+k
+k
+k
+R
+d
+M
+M
+F
+F
+J
+i
+dt
+
+−
+−
+−
+−
+=
+
+=== page 60 ===
+Cấu trúc điều khiển truyền động cán tôn
+PGS Bùi Quốc khánh
+60
+10/11/2021
+1
+1
+2
+1
+1
+1
+0
+0
+1
+1
+1
+(
+)
+. .
+1
+v
+v
+b
+R
+R
+V
+V
+M
+F
+F
+S E
+F
+i
+i
+V
+s
+
+
+
+−
+=
+−
+=
+−
+
+
++
+
+
+2
+3
+2
+2
+1
+2
+2
+1
+. .
+.1
+v
+b
+R
+V
+V
+M
+S E
+F
+i
+V
+s
+
+
+
+−
+=
+−
+
+
++
+
+
+1
+1
+1
+. .
+.1
+vk
+k
+k
+bk
+k
+k
+k
+R
+V
+V
+M
+S E
+F
+i
+V
+s
+
++
+−
+
+
+−
+=
+−
+
+
++
+
+
+M1
+Fkm1
+Fb1
+Rω1
+F0 V1 V2
+V
+Mn
+Fkmn
+Fbk
+Rωk
+k
+k
+1
++
++
+-
+-
+1
+kF −
+k
+V
+1
+kV +
+1
+b
+M
+bk
+M
+
+=== page 61 ===
+Cấu trúc điều khiển truyền động tấm lưới
+• Truyền động lưới trong dây
+chuyền xeo
+PGS Bùi Quốc khánh
+61
+10/11/2021
+M1
+M2
+M3
+M4
+V
+i
+i
+i
+i
+0T
+1
+T
+2
+2
+1
+0
+0
+(
+).
+(T
+)(
+1).
+n
+n
+f
+n
+n
+cn
+n
+n
+n
+n
+n
+n
+n
+R
+R
+M
+T
+T
+R
+e
+i
+i
+
+
+=
+−
+=
+−
+−
+1
+2
+1
+2
+1
+2
+...
+n
+n
+n
+R
+R
+R
+V
+i
+i
+i
+
+
+
+=
+=
+=
+=
+1
+1
+0
+1
+(
+) ................
+(T
+)
+n
+n
+n
+P
+T
+T V
+P
+T
+V
+−
+=
+−
+=
+−
+
+=== page 62 ===
+Cấu trúc điều khiển truyền động tấm lưới
+•Cấu trúc truyền động tâm lưới
+PGS Bùi Quốc khánh
+62
+10/11/2021
+Fkm1
+Rv 
+Fkm2
+Fkmn
+Mn
+M2
+M1
+%
+n
+C
+1%
+C
+V
+Vn-1
++-
++-
+-
+-
++
++
+-
+V1
+V2
+Vn
+Kb1
+Kbn
+1
+b
+M
+
+bn
+M
+
+
+=== page 63 ===
+Cấu trúc điều khiển truyền động cán nóng
+PGS Bùi Quốc khánh
+63
+10/11/2021
+M1
+Fkm1
+Rv1
+k1
++
+-
++
++
+Fb1
+M2
+Fkm2
+Rv2
+k2
++
+-
++
++
+Fb2
+Mn
+Fkmn
+Rvn
+kn
++
+-
++
++
+Fbn
+ST
+ST
+-
+-
+-
+Bộ biến đổi
+Bộ biến đổi
+Bộ biến đổi
+V
+1
+V
+1
+V 
+2
+V
+2
+V 
+n
+V
+n
+V 
+
+=== page 64 ===
+Cấu trúc ĐK truyền động tởvới biến sức căng T
+PGS Bùi Quốc khánh
+64
+10/11/2021
+(
+)
+M Nm
+(1/ )s
+
+max
+c
+M
+min
+c
+M
+max
+
+min
+
+max
+D
+min
+D
+ 
+(1/ )s
+
+(
+)
+M Nm
+( )
+D m
+0
+d
+m
+D
+max
+
+min
+
+min
+M
+max
+M
+T
+V
+M
++
++-
++
++
+d0 D
+i
++
+_
++
+D
+dV/dt
+dD/dt
+V
+G1
+G2
+Mdg
+m*
+RT
+G3
+Mms
+V
+D
+T
+T*
+Fkm
+V
+ST
+T
+ωdc
+
+=== page 65 ===
+Cấu trúc ĐK truyền động tởvới biến sức căng T
+PGS Bùi Quốc khánh
+65
+10/11/2021
+]
+[
+4
+4
+1
+0
+1
+2
+(
+)
+A (D
+)
+i
+G D
+J
+d
+D
+=
++
+-
+]
+[
+4
+4
+2
+2
+0
+1
+1
+2
+2. .
+(
+)
+A (D
+)
+4. . .
+i
+G D
+J
+d
+i A D
+D
+=
++
+-
++
+3( ,V)
+ms
+M
+G D
+=
+M
++
++-
++
++
+d0 D
+i
++
+_
++
+D
+dV/dt
+dD/dt
+V
+G1
+G2
+Mdg
+m*
+RT
+G3
+Mms
+V
+D
+T
+T*
+Fkm
+V
+ST
+T
+ωdc
+
+=== page 66 ===
+Cấu trúc ĐK truyền động cuộn với biến tốc độdài V
+PGS Bùi Quốc khánh
+66
+10/11/2021
+]
+[
+4
+4
+1
+0
+1
+2
+(
+)
+A (D
+)
+i
+G D
+J
+d
+D
+=
++
+-
+]
+[
+4
+4
+2
+2
+0
+1
+1
+2
+2. .
+(
+)
+A (D
+)
+4. . .
+i
+G D
+J
+d
+i A D
+D
+=
++
+-
++
+3( ,V)
+ms
+M
+G D
+=
+M
+Rv
+dv/dt
++
++-
++
++
++
+-
+T
+d0 D
+i
+dc
+
++
+G3
+V
+D
+Mms
+Mdg
+G1
+G2
+D
+dV/dt
+dD/dt
+V
+V*
+ωdc
+Fkm
+m*
+V
+SV
+
+=== page 67 ===
+Thiết kếĐK lô gic truyền động điện
+PGS Bùi Quốc khánh
+67
+10/11/2021
+Nhiệm vụ:
+1-Xác định yêu cầu khởi động, vận hành, 
+dừng bảo vệvà dừng khẩn cấp
+2-Xác định các biến lô gic
+3-Xác định đầu vào ra và chọn Controller
+4-Lập lưu đồđiều khiển
+5- Lập trình điều khiển
+
+=== page 68 ===
+Thiết kếĐK lô gic truyền động điện
+PGS Bùi Quốc khánh
+68
+10/11/2021
+Điều khiển lô gic gồm bốn hệ:
+1-Điều khiển lô gic khởi động Start Interlock System 
+2-Điều khiển lô gic vận hành Operational Interlock 
+System
+3- Điều khiển lô gic bảo vệProtectiv Interlock System
+4- Điều khiển lô gic an toàn Safety Interlock System
+
+=== page 69 ===
+10/12/2021
+PGS Bùi Quốc khánh
+69
+Thiết kếĐK lô gic truyền động điện
+•Xác định biến điều khiển:
+•1-Xác định biến lô gic đầu vào
+- Biến điều kiện 
+- Biến vận hành
+- Biến lệnh
+• 2- Biến lô gic đầu ra
+•-Biến tác động lên cơ cấu chấp hành
+• -Biến cảnh báo
+•-Biến tác động bảo vệ, an toàn
+
+=== page 70 ===
+10/12/2021
+PGS Bùi Quốc khánh
+70
+ĐK lô gic khởi động
+• Biến đầu vào:    Biến điều kiện cho khởi đông:
+• Biến điều kiện về nguồn: Biến áp nguồn tốt, thiết bị đóng cắt đảm bảo; Đã 
+có điện, Giá trị điện áp cho phép, thứ tự pha (đúng sai), đủ pha thiếu pha. 
+Nếu đủ điều kiện thì cho phép Start
+• Biến điều kiện về động cơ: Nhiệt độ (động cơ, gối trục, bối dây..) Zero 
+speed, Dò cách điện, làm mát đã chạy.. Đủ điều kiện cho phép khởi động
+• Biến điều kiện về máy sản xuất: Các điều kiện an toàn đã sẵn sàng
+• Biến điều kiện về liên động: Các tín hiệu liên động từ các phần máy kế cận 
+phía sau cho phép, các tín hiệu an toàn sản xuất…
+• Biến điều kiện về bộ biến đổi: Ready hay Alarm
+• Biến đầu ra: Tất cả các điều kiện khởi động đủ thì biến tần có lệnh 
+RUN nếu không đủ thì có biến báo động
+
+=== page 71 ===
+ĐK lô gic khởi động
+PGS Bùi Quốc khánh
+71
+10/11/2021
+&
+Ln biến áp
+Ln điện áp
+Ln TB đóng cắt
+&
+&
+&
+Lbbd mạch lực
+Lbbd  điều khiẻn
+Lbbd mạch đo
+Ltdd liên động
+Ldc zero speed
+Ldc quá nhiệt
+Ldc TB phụ trợ
+Ltdd máy công tác
+&
+L kđ=1
+L kđ=0
+Cho phép  khởi 
+động
+Không cho phép 
+khởi động cảnh 
+báo
+Ln
+Lbbd
+Ldc
+Ltdd
+Ltdd an toàn
+Ví dụvềlô gic điều kiện
+khởi động: Biến vào
+Biến ra
+
+=== page 72 ===
+10/12/2021
+PGS Bùi Quốc khánh
+72
+ĐK lô gic vận hành
+•Biến vận hành PM (Process Monitoring) để cảnh báo và dự 
+báo sự cố để đưa ra phương thức vận hành tránh sự cố:
+•Biến vào:
+• 1-Nguồn: Biến áp quá nhiệt, dò cách điện, áp suất dầu…
+• Thăng giáng điện áp, nháy điện áp, mất pha, tần số dao động..
+• 2-Bộ biến đổi: Phần lực, phần điều khiển có cảnh báo, phần điều 
+khiển, phần truyền thông, phần điều khiển mất phản hồi
+• 3-Động cơ: Quá dòng, quá tải, quá nhiệt, quá tốc, Zero speed, at 
+Speed, mất từ thông, dao động các biến cần điều khiển
+• 4- Đo lường điều khiển
+
+=== page 73 ===
+10/12/2021
+PGS Bùi Quốc khánh
+73
+ĐK lô gic vận hành
+•Biến vào:
+•5- Phần cơ: Bệ máy rung, dao động khớp nối, quá nhiệt…
+• 6-Phần máy và dây chuyền sản xuất Các thông số công 
+nghệ, liên quan tới truyền động
+
+=== page 74 ===
+10/12/2021
+PGS Bùi Quốc khánh
+74
+ĐK lô gic vận hành
+•Biến ra:
+•1-Tín hiệu: Kiểm tra các biến vận hành, Đèn xanh nằm 
+trong gới hạn, đèn vàng nhấp nháy , đỏ nhấp nháy kết 
+hợp âm thanh bíp), 2-Gửi đến bộ điều khiển công nghệ 
+• 3-Đồ thị thể hiện % của biến (Trend), biến MV và sai lệch 
+điều khiển…
+•4-Vào cơ sở dữ liệu
+• 5-Tác động vào biến tần để giảm công suất
+• 6-Gửi tín hiệu đến lô gic bảo vệ
+
+=== page 75 ===
+ĐK lô gic vận hành
+PGS Bùi Quốc khánh
+75
+10/11/2021
+Biến vào
+Biến ra
+Nguồn
+BB đổi
+Động cơ
+Phần cơ
+Thông số
+ công nghê
+Tín hiệu cảnh báo vận hành
+Cơ sở dữ liệu
+Trend
+Tới bảo vệ
+Gửi đến Controller
+Trạm vận hành
+Operation Station
+
+=== page 76 ===
+Điều khiển lô gic bảo vệ
+Tín hiệu vào:
+-Lấy tín hiệu từlô gic vận hành
+-Lấy từcác sensor phục vụcho lô gic bảo vệ
+-Lệnh dừng hoặc dừng khẩn cấp
+Tín hiệu ra:
+1-Bảo vệcó thời gian
+2-Bảo vệcắt nhanh
+3-Dừng khẩn cấp tựđộng
+PGS Bùi Quốc khánh
+76
+10/11/2021
+
+=== page 77 ===
+Điều khiển lô gic bảo vệ
+B1- Thống kê các phần tửtrong hệcó khảnăng sinh ra sựcốnhư: Máy sản
+xuất, động cơ truyền động, bộbiến đổi, mạch điều khiển bộbiến đổi và nguồn
+cung cấp.
+B2- Khảnăng và nguyên nhân phát sịnh sựcốtừcác phần tửtrên
+B3-Xác định sựcốxảy ra cho toàn hệkhi một trong các phần tửcủa hệtruyền
+động phát sinh sựcố
+B4- Thiết lập thiết bịvà mạch bảo vệ, sao cho các thiết bịsẽđảm bảo loại trừ
+tất cảsựcốđược sinh ra
+B5-Phân cấp bảo vệ: Tùy theo các loại sựcốvà mức độta có thểphân ra các
+nhóm loại bảo vệ
+PGS Bùi Quốc khánh
+77
+10/11/2021
+
+=== page 78 ===
+Điều khiển lô gic bảo vệ
+Xác định khảnăng gây sựcố:
+1- Nguồn điện
+2- Bộbiến đổi
+3- Động cơ
+4-Sự cốphần đo lường điều khiển
+5-Phần cơ
+6-Phần công nghệ
+PGS Bùi Quốc khánh
+78
+10/11/2021
+
+=== page 79 ===
+Điều khiển lô gic bảo vệ
+Sựcốvềnguồn
+-Thấp cao áp
+-Dao động điện áp , nháy điên.
+-Mất pha. Thay đổi thứtựpha
+-Máy biến áp
+-Máy cắt
+-Dò cách điện
+PGS Bùi Quốc khánh
+79
+10/11/2021
+
+=== page 80 ===
+Điều khiển lô gic bảo vệ
+Sựcốbộbiến đổi
+-Quá nhiệt
+-Quá dòng
+-Quá tải
+-Mất nguồn điều khiển
+-Mất nguồn, nháy điện
+-Cháy và hỏng thiết bịlực
+-Mất điều khiển ; Mất tín hiệu đo
+PGS Bùi Quốc khánh
+80
+10/11/2021
+
+=== page 81 ===
+Điều khiển lô gic bảo vệ
+Sựcốvềđộng cơ:
+Phần cơ truyển động: Mòn ổ bi hay bạc ;Khâu khớp
+nối;Khâu truyền lực;
+Phần điện: Mất từthông;Vành góp chổi than: mòn đánh
+lửa gây quá dòng ngắn mạch (động cơ một chiều);Mất
+pha, sai thứtựpha (động cơ xoay chiều)
+Sựcốthông sốvận hành: Dao động điện áp; Quá nhiệt, 
+Quá tải; Quá dòng; Ngắn mạch; Quá tốc; Nháy điện; Quá
+nhiệt: Bối dây, gối trục;Dò cách điện
+PGS Bùi Quốc khánh
+81
+10/11/2021
+
+=== page 82 ===
+Điều khiển lô gic bảo vệ
+Sựcốtừdây chuyền cộng nghệliên quan tới truyền
+động:
+-Chất lượng sản phẩm không đạt
+-Dao động đại lượng điều khiển công nghệ
+-Cơ cấu chấp hành của dây chuyền bịsựcố
+-Thiết bịđo lường của công nghệ
+-Dao động cơ
+PGS Bùi Quốc khánh
+82
+10/11/2021
+
+=== page 83 ===
+Điều khiển lô gic bảo vệ
+Sựcốtừdây chuyền công nghệliên quan tới truyền
+động:
+-Chất lượng sản phẩm không đạt
+-Dao động đại lượng điều khiển công nghệ
+-Cơ cấu chấp hành của dây chuyền bịsựcố
+-Thiết bịđo lường của công nghệ
+-Dao động cơ
+PGS Bùi Quốc khánh
+83
+10/11/2021
+
+=== page 84 ===
+Điều khiển lô gic bảo vệ
+PGS Bùi Quốc khánh
+84
+10/11/2021
+I 
+I
+
+I 
+0C
+LOG
+
+Máy cắt
+Cắt có 
+thời gian
+Bảo vệ
+ nguồn cấp
+Bảo vệ quá dòng cắt 
+nhanh có phần tử 
+nhiệt bảo vệ quá tải
+Bảo vệ so lệch 
+dọc
+Bảo vệ quá 
+dòng căt nhanh
+Cảnh báo dò 
+cách điện
+Bảo vệ quá 
+nhiệt động cơ
+Bảo vệ nhiệt  
+thermostat
+Bảo vệ dầu gối 
+trục
+Bảo vệ quá tốc
+Khóa các bộ 
+điều khiển 
+n 
+N
+R
+Thiết bi cảnh báo
+
+Đèn
+Còi
+TU cho mạch 
+đo và bảo vệ
+
+=== page 85 ===
+Điều khiển lô gic bảo vệ
+PGS Bùi Quốc khánh
+85
+10/11/2021
+3 ~ 50Hz
+1
+2
+Fa
+Fb
+MCa
+MCf
+B
+t
+3
+4
+5
+6
+7
+-
+-
+~
+RI
+U* Ia
+C
+LOG
+block
+M
+A
+d
+Ia 
+Fa
+F
+NM
+F
+BA
+F
+I
+
+QN
+QN
+BAa
+Ví dụvềbảo vệ
+lô gic hệT-Đ
+
+=== page 86 ===
+Điều khiển lô gic bảo vệ
+PGS Bùi Quốc khánh
+86
+10/11/2021
+Ví dụvềbảo vệ
+Động cơ IM trung thế
+I 
+I 
+N
+R
+
+6(10)kV-50Hz
+U
+0
+U
+I
+
+
+0C
+2
+1
+3
+4
+5
+6
+A
+B
+C
+7
+8
+MC
+
+=== page 87 ===
+Điều khiển lô gic bảo vệ
+PGS Bùi Quốc khánh
+87
+10/11/2021
+Ví dụvềbảo vệ
+Động cơ ĐB trung thế
+
+6(10)kV-50Hz
+3~
+~
+IF
+R
+LOG
+3~ 400
+50
+V
+Hz
+−
+N
+R
+I 
+I
+
+I 
+
+0C
+1
+2
+3
+4
+5
+6
+7
+B
+A
+C
+D
+8
+9
+MC
+
+=== page 88 ===
+Điều khiển lô gic bảo vệ
+PGS Bùi Quốc khánh
+88
+10/11/2021
+Tín hiệu tác động Từ vận hành
+Tín hiệu từ sensor Bảo vệ
+Lệnh dừng 
+Lệnh dừng khẩn cấp
+Bảo về có thời gian
+Bảo vệ cắt nhanh
+Dừng khẩn cấp
+Dây chuyền
+Đầu
+Cuối
+Khởi động
+Dừng
+
+=== page 89 ===
+Lưu đồđiều khiển lô gic
+PGS Bùi Quốc khánh
+89
+10/11/2021
+Start
+Start
+Kiểm tra nguồn
+Khởi động
+Đúng
+Sai
+Đúng
+Sai
+Cảnh báo
+Dừng
+Đúng
+Sai
+Tiếp tục chạy
+Đúng
+Sai
+Cảnh báo
+Kiểm tra bộ 
+biến đổi
+Kiểm tra động cơ
+Giám sát vận hành
+Kiểm tra truyền 
+động
+Khởi động
+Chạy tiếp tục
+Sai
+Sai
+Đúng
+Đúng
+Đúng
+Cảnh báo
+Cảnh báo
+Cảnh báo
+Cảnh báo
+Lô gic bảo vệ tác động
+Sai
+Đúng
+
+=== page 90 ===
+10/12/2021
+PGS Bùi Quốc khánh
+90
+Thiết kế lắp đặt
+• Chống nhiễu: Tín hiệu điều khiển có công suất rất nhỏ, nên cần chống nhiễu 
+cho tín hiệu điều khiển: 
+• Tất cả thiết bị điện, đo và điều khiển và tủ đều được nối với GND (có điện trở 
+tiếp địa = 0,4   ). Các dây tín hiệu điều khiển có bọc chống nhiễu và đặt riêng 
+vào một máng cáp (không chung với cáp lực). Các dây dẫn đầu vào ra của 
+Controller có thể dùng cáp xoắn (70 bước xoắn trên chiều dài dây 1m)
+• Các nguồn gây ra nhiễu: Nhiễu điện trường (Bức tường, dây điện cao áp…). 
+Nhiễu từ trường dây dẫn có dòng điện chạy qua, dây dẫn đầu ra biến tần…
+• Lắp đặt: Tủ điện cách tường  1m. Máng cáp điều khiển có chụp và tiếp địa 
+đặt cách cáp lực có dòng điện 200A và cáp cao thế khoảng 1m .
+
+=== page 91 ===
+Thiết kếlắp đặt
+PGS Bùi Quốc khánh
+91
+10/11/2021
+M
+M
+M
+M
+M
+TỦ ĐIỆN VÀ TỦ ĐIỀU KHIỂN
+Phòng lắp đặt tủ điện, điều khiển vận hành
+XƯỞNG SẢN XUÂT
+Máy 1
+Máy 2
+Máy 3
+Máy k-1
+Máy k
+
+=== page 92 ===
+Thiết kếlắp đặt
+PGS Bùi Quốc khánh
+92
+10/11/2021
+M
+M
+M
+M
+M
+M
+Phòng vận hành
+BT
+BT
+BT
+BT
+BT
+Trạm thao tác
+Truyền thông
+ cục bộ giữa các biến tần----
+BT
+Controller
+Control Bus
+Trạm thao tác
+Trạm thao tác
+
+=== page 93 ===
+10/11/2021
+PGS Bùi Quốc khánh
+93
+Thiết kếlắp đặt
+Tủ đầu vào
+ (Incomming)
+Tủ nguồn
+ điều khiển
+Tủ lắp thiết
+ bị điều khiển
+Tủ lắp
+biến tần
+Thiết bi 
+đóng cắt
+L1 L2 L3
+Thiết bi 
+Lọc
+Biến tần
+Biến tần
+Tủ lắp
+biến tần
+Gió lạnh
+Gió lạnh
+Gió nóng
+Ống gió
+ 
+Phòng máy
+Ngoài trời
+GND
+N
+
+=== page 94 ===
+10/12/2021
+PGS Bùi Quốc khánh
+94
+Xây dựng hồsơ thiết kế
+•A- Hồ sơ thuyết minh thiết kế:
+•1-Nêu yêu công công nghệ
+• 2-Xây dựng yêu cầu truyền động
+•3-Xây dựng nhiệm vụ thiết kế
+• 4-Thuyết minh tính toán phần tải của truyền động
+• 5-Lập và chọn phương án truyền động
+•6-Thiết kế tính toán mạch lực và chọn thiết bị lực
+• 7-Thiết kế điều khiển và chọn thiết bị điều khiển
+•8-Phần mềm
+
+=== page 95 ===
+10/12/2021
+PGS Bùi Quốc khánh
+95
+Xây dựng hồsơ thiết kế
+•B-Xây dựng hồ sơ bản vẽ
+• I-Bản vẽ nguyên lý
+• 1-Bản vẽ nguyên lý mạch lực
+• 2-Bản vẽ nguyên lý mạch điều khiển
+• 3-Danh mục thiết bị
+• II-Bản vẽ lắp ráp
+• 1-Mặt bằng sản xuất và dây chuyền thiết bị
+• 2-Thiết kế tủ điện và đi dây trong tủ điện
+• 3-Thiết kế đi dây lực 
+• 4-Thiết kế đi dây điều khiển và truyền thông
+
+=== page 96 ===
+10/12/2021
+PGS Bùi Quốc khánh
+96
+Xây dựng hồsơ thiết kế
+•C-Hồ sơ hoàn công
+•1-Hiệu chỉnh hồ sơ tính toán thiết kế
+• 2-Hiệu chỉnh bản vẽ nguyên lý
+•3- Hiệu chỉnh bản vẽ đi dây lắp đặt
+• 4-Danh mục thiết bị chi tiết
+• 5-Catalog thiết bị
+•6-Phần mềm đã hiệu chỉnh sau khi chạy bàn giao
+
+=== page 97 ===
+Xây dựng hồsơ thiết kế
+PGS Bùi Quốc khánh
+97
+10/11/2021
+Danh mục thiết bịtrong hồsơ thiết kếnguyên lý
+TT
+Tên 
+thiết bị
+Mã số
+Đặc tính kỹ thuật
+Ghi chú
+Số lượng
+Đơn vị
+tính
+Số 
+lượng
+
+=== page 98 ===
+Xây dựng hồsơ thiết kế
+PGS Bùi Quốc khánh
+98
+10/11/2021
+Danh mục thiết bịtrong hồsơ hoàn công
+TT
+Tên 
+thiết bị
+Mã số
+Đặc tính kỹ thuật
+Ghi chú
+Hãng SX
+Serial Number
+Thông sô kỹ 
+thuật
+Số lượng
+Đơn vị
+tính
+Số 
+lượng
+
+=== page 99 ===
+CHÚC LỚP TIẾP THU ĐƯỢC 
+NHIỀU KIẾN THỨC VÀ 
+ĐẠT KẾT QUẢ CAO TRONG 
+HỌC TẬP
+PGS Bùi Quốc khánh
+99
+10/11/2021

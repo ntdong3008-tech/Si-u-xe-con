@@ -1,0 +1,145 @@
+% Phụ lục C: Sơ đồ luồng tính toán toàn hệ thống (từ data/flow.md)
+% Chủ sở hữu: builder
+
+\chapter{Sơ đồ luồng tính toán toàn file Excel}
+\label{app:flow}
+
+Phụ lục này tổng hợp toàn bộ luồng phụ thuộc một chiều (không vòng lặp tuần hoàn) gồm \textbf{7 tầng tính toán} đi qua \textbf{8 sheet} trong file \excel{00_Tinh_toan_Xe_con_x2_v2.0_rut_gon.xlsx}, tương ứng với \textbf{187 mã} từ \ma{F-PA-01} đến \ma{F-KT-20}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.65cm and 0.65cm,
+    box/.style={
+      rectangle, rounded corners=3pt, draw=hustblue, thick,
+      fill=hustblue!5, text width=4.1cm, align=center,
+      font=\sffamily\scriptsize, inner sep=5pt, minimum height=1.05cm
+    },
+    inp/.style={box, draw=gdgray, fill=codebg, text width=13.5cm, minimum height=0.95cm},
+    req/.style={box, draw=srorange, fill=srorange!8, text width=13.5cm, minimum height=0.9cm},
+    sel/.style={box, draw=hustteal, fill=hustteal!7, text width=6.3cm},
+    chk/.style={box, draw=ttgreen, fill=ttgreen!8, text width=13.5cm, minimum height=0.95cm},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=hustblue!80}
+  ]
+
+  % Tầng 0
+  \node[inp] (L0) {
+    \textbf{Tầng 0 -- Đầu vào đề bài [A], giả định công nghệ [C] \& thông số Catalogue ban đầu}\\
+    \excel{Params} (\ma{F-PA-01..42}): $Q=\qty{12222}{kg}$, $m_{nh}=\qty{222}{kg}$, $m_{xc}=\qty{1800}{kg}$, $D_{bx}=\qty{0.25}{m}$, $w_0=0.015$, $\eta=0.9$, $\delta=1.15$, $a^*=\qty{0.1}{m/s^2}$, $\rho^*=\qty{0.4}{m/s^3}$, $i=155.34$
+  };
+
+  % Tầng 1 & Tầng 2
+  \node[box, below left=0.8cm and -4.2cm of L0] (L1) {
+    \textbf{Tầng 1 -- Tĩnh \& Bánh xe}\\
+    \excel{Phu\_tai} Mục A, A2 (\ma{F-PT-01..10})\\
+    $M_\Sigma=\qty{14244}{kg}$, $m_0=\qty{2022}{kg}$\\
+    $F_c=\qty{2096.0}{N}$, $F_{\text{bám}}=\qty{13973.4}{N}$\\
+    $R_{\max}=\qty{41037}{N} \le \qty{50000}{N}$
+  };
+
+  \node[box, right=0.55cm of L1] (L2B) {
+    \textbf{Tầng 2a -- Quy đổi cơ khí}\\
+    \excel{Phu\_tai} Mục B (\ma{F-PT-11..17})\\
+    $k_{q\text{đ}}=\num{8.047e-4}\text{ m/rad}$\\
+    $\omega_m=\qty{149.13}{rad/s}$ ($n_m=1424\text{ vg/ph}$)\\
+    $M_c=\qty{1.874}{N.m}$, $M_{c,0}=\qty{0.266}{N.m}$
+  };
+
+  \node[box, right=0.55cm of L2B] (L2C) {
+    \textbf{Tầng 2b -- Quỹ đạo S-curve}\\
+    \excel{Phu\_tai} Mục C (\ma{F-PT-18..24})\\
+    $T_j=\qty{0.25}{s}$, $T_a=\qty{0.95}{s}$\\
+    $t_{acc}=\qty{1.45}{s}$, $s_{acc}=\qty{0.087}{m}$\\
+    $f_2=0.7701$, $\theta_0=\qty{0.584}{\degree}$
+  };
+
+  % Tầng 3
+  \node[box, below=0.8cm of L2B, text width=9.0cm] (L3) {
+    \textbf{Tầng 3 -- Mô-men động, Chu trình S3-40\% \& Đẳng trị nhiệt}\\
+    \excel{Phu\_tai} Mục D--G (\ma{F-PT-25..48}): $M_{\text{đg}}=\qty{1.790}{N.m}$, $M_{\max}=\qty{3.664}{N.m}$, $M_h=+\qty{0.084}{N.m}$\\
+    $T_{ck}=\qty{600}{s}$ ($\Sigma t_{lv}=\qty{240}{s}$), 230 điểm đồ thị $\implies M_{\text{đt}}=\qty{1.3505}{N.m}$, $P_{\text{đt}}=\qty{201.40}{W}$
+  };
+
+  % 3 Giá trị yêu cầu
+  \node[req, below=0.75cm of L3] (REQ) {
+    \textbf{Đầu ra Tầng 3 -- Ba giá trị yêu cầu chọn động cơ (\ma{F-PT-40..42})}\\
+    Công suất định mức: $P_{N,yc} = \qty{0.2417}{kW}$ \quad|\quad
+    Mô-men giữ tải: $M_{N,yc} = \qty{1.8740}{N.m}$ \quad|\quad
+    Mô-men tới hạn: $M_{K,yc} = \qty{4.3970}{N.m}$
+  };
+
+  % Tầng 4
+  \node[sel, below=0.75cm of REQ] (L4) {
+    \textbf{Tầng 4 -- So sánh 4 ứng viên \& Chọn động cơ}\\
+    \excel{Catalogue} + \excel{Chon\_DC} (\ma{F-CA-01..02}, \ma{F-CD-01..14})\\
+    $M_K(-10\%)$, hệ số dự trữ $k_{dt}, k_\lambda$, độ nhạy $a^*$\\
+    $\implies$ Chọn \textbf{SEW DRN71M4} (\qty{0.37}{kW}, $I_N=\qty{1.02}{A}$, $M_N=\qty{2.50}{N.m}$)
+  };
+
+  % Tầng 5 & Tầng 6
+  \node[sel, below left=0.85cm and -2.9cm of L4] (L5) {
+    \textbf{Tầng 5 -- 14 tham số \& Mạch hình T}\\
+    \excel{Tham\_so\_DC} (\ma{F-TS-01..40})\\
+    14 CT ước lượng (\texttt{DINH-C3} / \texttt{QUANG-TDD})\\
+    Tách $R_{s,\text{hc}}=\qty{17.247}{\ohm}$ + Solver $(R_r', L_\sigma, L_m)$\\
+    Kiểm chứng mạch T: $\varepsilon_{\max} = \qty{1.86}{\percent} \le \qty{5}{\percent}$
+  };
+
+  \node[sel, right=0.8cm of L5] (L6) {
+    \textbf{Tầng 6 -- Thiết bị công suất \& Cơ khí}\\
+    \excel{Thiet\_bi} (\ma{F-CA-03..05}, \ma{F-TB-01..18})\\
+    Biến tần \textbf{ABB ACS380-01A8-4} ($I_{\text{đỉnh}}=\qty{1.327}{A}$)\\
+    Điện trở hãm \textbf{Danotherm} $R_h=\qty{210}{\ohm}$ ($200\text{ W}$)\\
+    Phanh \textbf{SEW BE1} ($\qty{5}{N.m}$), HGT \textbf{SEW R87}, cầu chì \qty{4}{A}
+  };
+
+  % Tầng 7
+  \node[chk, below=4.55cm of L4] (L7) {
+    \textbf{Tầng 7 -- Bảng kiểm tra nghiệm thu tổng hợp (\excel{Kiem\_tra}, \ma{F-KT-01..20})}\\
+    19 tiêu chí \ma{KT-01}..\ma{KT-19} (S-curve, trượt bánh, chọn ĐC, biến tần, $R_h$, phanh, HGT, sai số mạch T, bánh xe) $\implies$ \textbf{19/19 ĐẠT} (\texttt{COUNTIF = 0})
+  };
+
+  % Arrows
+  \draw[arr] (L0.south -| L1.north) -- (L1.north);
+  \draw[arr] (L0.south -| L2B.north) -- (L2B.north);
+  \draw[arr] (L0.south -| L2C.north) -- (L2C.north);
+  \draw[arr] (L1.east) -- (L2B.west);
+  \draw[arr] (L1.south) |- ([yshift=0.32cm]L3.north -| L1.south) -| (L3.160);
+  \draw[arr] (L2B.south) -- (L3.north);
+  \draw[arr] (L2C.south) |- ([yshift=0.32cm]L3.north -| L2C.south) -| (L3.20);
+  \draw[arr] (L3.south) -- (REQ.north);
+  \draw[arr] (REQ.south) -- (L4.north);
+  \draw[arr] (L4.south) -- ++(0,-0.35) -| (L5.north);
+  \draw[arr] (L4.south) -- ++(0,-0.35) -| (L6.north);
+  \draw[arr] (L5.south) -- ++(0,-0.35) -| (L7.155);
+  \draw[arr] (L6.south) -- ++(0,-0.35) -| (L7.25);
+  \draw[arr] (L1.west) -- ++(-0.48,0) |- (L7.west);
+
+  \end{tikzpicture}%
+  }
+  \caption{Sơ đồ luồng tính toán 7 tầng từ đầu vào đề bài đến 19 tiêu chí nghiệm thu.}
+  \label{fig:app_flow}
+\end{figure}
+
+\section*{Bảng đối chiếu các sheet Excel, dải mã công thức và chương trình bày}
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.8cm}l@{}}
+    \toprule
+    \textbf{Sheet Excel} & \textbf{Dải mã} & \textbf{Nội dung chính} & \textbf{Chương} \\
+    \midrule
+    \excel{Info}, \excel{Params} & \ma{F-PA-01..42} & Đầu vào đề bài [A], giả định [C], hằng số & Chương 0, 1 \\
+    \excel{Phu\_tai} (Mục A, A2, B) & \ma{F-PT-01..17} & Lực cản lăn, kiểm tra bánh xe, quy đổi trục ĐC & Chương 1 \\
+    \excel{Phu\_tai} (Mục C--G) & \ma{F-PT-18..48} & S-curve 7 đoạn, mô-men động, S3-40\%, $P_{N,yc}, M_{N,yc}, M_{K,yc}$ & Chương 2 \\
+    \excel{Catalogue}, \excel{Chon\_DC} & \ma{F-CA-01..05}, \ma{F-CD-01..14} & So sánh 4 ứng viên, hệ số dự trữ, độ nhạy $a^*$ & Chương 3 \\
+    \excel{Tham\_so\_DC} & \ma{F-TS-01..40} & 14 CT ước lượng, tách $R_s$, Solver, mạch T & Chương 4 \\
+    \excel{Thiet\_bi} & \ma{F-TB-01..18} & Biến tần, điện trở hãm $R_h$, phanh BE1, hộp số R87 & Chương 5 \\
+    \excel{Kiem\_tra} & \ma{F-KT-01..20} & Tổng hợp 19 điều kiện nghiệm thu \ma{KT-01..19} & Chương 5 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Ánh xạ các sheet Excel sang dải mã công thức và các chương của tài liệu.}
+  \label{tab:app_sheet_map}
+\end{table}

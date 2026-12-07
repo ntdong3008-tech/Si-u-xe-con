@@ -1,0 +1,399 @@
+% Chương 5 — Chọn thiết bị và kiểm tra tổng hợp (chủ sở hữu: writer-3)
+\chapter[Chọn thiết bị và kiểm tra tổng hợp]{Chọn thiết bị phụ trợ và kiểm tra tổng hợp hệ thống}
+\label{ch:c5}
+
+\section{Chương này trả lời câu hỏi gì?}
+
+Có động cơ \textbf{SEW DRN71M4} (\qty{0.37}{kW}) và bộ tham số điện--từ chuẩn hóa từ Chương~4 rồi, nhưng một động cơ không thể tự chạy êm theo quỹ đạo S-curve hay tự giữ xe con \qty{14.24}{tấn} đứng yên trên ray khi mất điện. Để hệ thống vận hành hoàn chỉnh và an toàn, chúng ta phải chọn và kiểm chứng toàn bộ các thiết bị phần cứng đi kèm trên sheet \excel{Thiet_bi}, rồi tổng hợp nghiệm thu toàn bộ dây chuyền tính toán trên sheet \excel{Kiem_tra}.
+
+Chương này trả lời năm câu hỏi thiết thực:
+\begin{enumerate}
+  \item \textbf{Biến tần} \texttt{ABB ACS380-04xS-01A8-4} ($I_{Hd} = \qty{1.2}{A}$) có đủ sức cấp dòng điện đỉnh khi xe con tăng tốc đầy tải không? Làm sao tính dòng đỉnh đó bằng ``sơ đồ vòng tròn'' mà không cần mô phỏng?
+  \item Khi xe con giảm tốc, năng lượng quán tính đổ ngược về tụ DC-link biến tần là bao nhiêu, và chọn \textbf{điện trở hãm} $R_h$ trong khoảng nào để không cháy mạch chopper mà cũng không nổ tụ do quá áp?
+  \item \textbf{Phanh cơ điện từ} \texttt{SEW BE1} cần mô-men kẹp tối thiểu bao nhiêu để giữ chắc tải và tối đa bao nhiêu để không khóa cứng bánh xe gây trượt lết trên ray?
+  \item \textbf{Hộp giảm tốc} \texttt{SEW R87}, cầu chì và contactor nguồn có chịu nổi mô-men và dòng điện cực đại không?
+  \item Toàn bộ hệ truyền động có vượt qua cả \textbf{19 tiêu chí nghiệm thu} \texttt{KT-01..KT-19} hay không?
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/c5_flow}}
+  \caption{Luồng tính toán chọn thiết bị phụ trợ (sheet \excel{Thiet_bi}) và kiểm tra 19 tiêu chí nghiệm thu (sheet \excel{Kiem_tra}).}
+  \label{fig:c5_flow}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/c5_power_circuit}}
+  \caption{Sơ đồ khối mạch lực và truyền động cơ khí hoàn chỉnh của xe con cầu trục ($x = 2$).}
+  \label{fig:c5_power_circuit}
+\end{figure}
+
+% ====================================================================
+\section{Biến tần và dòng đỉnh theo sơ đồ vòng tròn (\ma{F-TB-01}--\ma{F-TB-06})}
+\label{sec:c5_inverter}
+
+Một sai lầm rất phổ biến của người mới là nghĩ rằng: ``Nếu mô-men tăng gấp rưỡi thì dòng điện động cơ cũng tăng gấp rưỡi, tức $I_{\text{đỉnh}} \approx I_N \cdot \frac{M_{\max}}{M_N}$.'' Điều này \textbf{sai} với động cơ xoay chiều! Lý do là dòng điện tổng $I$ gồm hai thành phần vuông góc nhau:
+\begin{itemize}
+  \item \textbf{Dòng từ hóa $I_0$ (hiệu dụng):} dùng để tạo ra từ trường quay trong lõi thép; nó hầu như \emph{không đổi} dù xe chạy không tải hay đầy tải.
+  \item \textbf{Dòng sinh mô-men $I_q$ (hiệu dụng):} tỷ lệ thuận với mô-men kéo trên trục.
+\end{itemize}
+Khi mô-men tăng từ $M_N = \qty{2.50}{N.m}$ lên $M_{\max} = \qty{3.664}{N.m}$, chỉ có $I_q$ tăng theo tỷ lệ $M_{\max}/M_N$, còn $I_0$ đứng yên, và tổng dòng tuân theo định lý Pytago $\sqrt{I_0^2 + I_q^2}$!
+
+Để tìm được $I_0$ chỉ từ nhãn máy ($I_N, \cos\varphi_N, \lambda_K$), bảng tính dùng phương pháp \textbf{sơ đồ vòng tròn Heyland đơn giản hóa} minh họa trên \Cref{fig:c5_circle_diagram}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.94\textwidth}{!}{\input{figures/c5_circle_diagram}}
+  \caption{Sơ đồ vòng tròn đơn giản hóa của động cơ không đồng bộ: giải thích hình học các công thức \ma{F-TB-01}--\ma{F-TB-05}.}
+  \label{fig:c5_circle_diagram}
+\end{figure}
+
+\subsection{Góc pha định mức và hệ số vòng tròn (\ma{F-TB-01}, \ma{F-TB-02})}
+
+\begin{ynghia}[Đọc góc lệch pha và độ cao của ``vòng tròn mô-men'']
+  Hệ số công suất $\cos\varphi_N = 0.66$ cho biết góc lệch pha $\varphi_N$ giữa điện áp và dòng điện. Trong sơ đồ vòng tròn (\Cref{fig:c5_circle_diagram}), đỉnh cao nhất của nửa đường tròn ứng với mô-men tới hạn $M_K = \lambda_K M_N$. Từ tỷ số $\lambda_K = M_K/M_N$, hình học tam giác vuông trên đường tròn cho ra một hằng số phụ trợ gọi là \textbf{hệ số vòng tròn} $b$, cho biết mức độ ``mập'' hay ``dẹt'' của đường tròn dòng điện.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TB-01} \& \ma{F-TB-02} --- Biến tần chọn, góc pha và hệ số vòng tròn]
+  \begin{align}
+    \varphi_N &= \arccos(\cos\varphi_N) \label{eq:F-TB-01} \\
+    b &= \lambda_K + \sqrt{\lambda_K^2 - 1} \label{eq:F-TB-02}
+  \end{align}
+  Trong đó: biến tần được liên kết từ \excel{Catalogue!H17} (\texttt{ACS380-04xS-01A8-4}); $\cos\varphi_N$ [-] (\excel{Catalogue!H11}) và $\lambda_K$ [-] (\excel{Catalogue!H14}) lấy từ thông số động cơ đang chọn; $\varphi_N$ [\si{rad}] là góc pha định mức; $b$ [-] là hệ số vòng tròn (không thứ nguyên).
+\end{congthuc}
+
+\nguon{SR}{WEB-TYPICAL}{}{Suy từ phương trình Kloss rút gọn ($b = s_k/s_N = \lambda_K + \sqrt{\lambda_K^2 - 1}$) và đồ thị vòng tròn Heyland/Ossanna có đường kính $D_c = 2\lambda_K I_N\cos\varphi_N$ (xem \Cref{fig:c5_circle_diagram}); lưu ý Excel ghi ``Bài 4 [R5]'' nhưng \texttt{DINH-B4} tr.\,20 không trình bày tường minh các công thức vòng tròn này.}
+
+\noindent\textbf{Vì sao dùng:} Làm hai biến trung gian giúp công thức tính $I_0$ ở bước tiếp theo ngắn gọn và dễ kiểm tra từng bước trên Excel. Hãy kiểm chứng nhanh phép biến đổi hình học: trên \Cref{fig:c5_circle_diagram}, bán kính đường tròn là $R = \lambda_K I_N \cos\varphi_N$, điểm định mức $N$ có tọa độ $(I_N\sin\varphi_N,\; I_N\cos\varphi_N)$ nằm trên đường tròn tâm $(I_0 + R,\; 0)$, suy ra:
+\[
+  (I_N\sin\varphi_N - I_0 - R)^2 + (I_N\cos\varphi_N)^2 = R^2 \implies I_0 = I_N\sin\varphi_N - I_N\cos\varphi_N\left(\lambda_K - \sqrt{\lambda_K^2 - 1}\right).
+\]
+Nhân liên hợp $\lambda_K - \sqrt{\lambda_K^2 - 1} = \dfrac{1}{\lambda_K + \sqrt{\lambda_K^2 - 1}} = \dfrac{1}{b}$, ta thu được ngay công thức \ma{F-TB-03}!
+
+\begin{vidu}[\ma{F-TB-01}, \ma{F-TB-02} --- \excel{Thiet_bi!D3:D5}]
+  Với động cơ \texttt{DRN71M4} ($\cos\varphi_N = 0.66$, $\lambda_K = 2.8$) và biến tần \texttt{ACS380-04xS-01A8-4} (\excel{D3}):
+  \begin{align*}
+    \varphi_N &= \arccos(0.66) = \qty{0.8500}{rad} \ (\approx 48.70^\circ) \quad (\text{Excel \excel{Thiet_bi!D4}: } \texttt{0.8500}), \\
+    b &= 2.8 + \sqrt{2.8^2 - 1} = 2.8 + \sqrt{6.84} = 5.4153 \quad (\text{Excel \excel{Thiet_bi!D5}: } \texttt{5.4153}).
+  \end{align*}
+\end{vidu}
+
+\subsection{Dòng từ hóa $I_0$, dòng mô-men $I_{q,N}$ và dòng đỉnh $I_{\text{đỉnh}}$ (\ma{F-TB-03}--\ma{F-TB-06})}
+
+\begin{ynghia}[Động cơ ngốn bao nhiêu am-pe khi kéo mạnh nhất?]
+  Dựa trên \Cref{fig:c5_circle_diagram}, ta tách dòng định mức $I_N = \qty{1.02}{A}$ thành hai cạnh góc vuông: cạnh nằm ngang $I_0$ (dòng nuôi từ trường) và cạnh thẳng đứng $I_{q,N}$ (dòng tạo mô-men định mức). Khi xe con tăng tốc đầy tải ở mô-men đỉnh $M_{\max} = \qty{3.664}{N.m}$ (gấp $1.466$ lần mô-men định mức), thành phần tạo mô-men tăng lên $1.466\, I_{q,N}$, ghép Pytago với $I_0$ cho ra dòng đỉnh thực sự mà biến tần phải chịu.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TB-03}--\ma{F-TB-06} --- Dòng từ hóa, dòng mô-men, dòng đỉnh và giới hạn quá tải biến tần]
+  \begin{align}
+    I_0 &= I_N \left(\sin\varphi_N - \frac{\cos\varphi_N}{b}\right) \label{eq:F-TB-03} \\
+    I_{q,N} &= \sqrt{I_N^2 - I_0^2} \label{eq:F-TB-04} \\
+    I_{\text{đỉnh}} &= \sqrt{I_0^2 + \left(I_{q,N} \cdot \frac{M_{\max}}{M_N}\right)^2} \label{eq:F-TB-05} \\
+    I_{ol} &= 1.5 \cdot I_{Hd} \label{eq:F-TB-06}
+  \end{align}
+  Trong đó: $I_N$ [\si{A}] là dòng định mức động cơ (\excel{Catalogue!H10}); $M_{\max}$ [\si{N.m}] là mô-men đỉnh tăng tốc đầy tải (\excel{Phu_tai!D34}); $M_N$ [\si{N.m}] là mô-men định mức động cơ (\excel{Catalogue!H8}); $I_{Hd}$ [\si{A}] là dòng làm việc nặng (\textit{Heavy Duty}) của biến tần (\excel{Catalogue!H19}); các kết quả $I_0, I_{q,N}, I_{\text{đỉnh}}, I_{ol}$ đều có đơn vị là Ampe [\si{A}].
+\end{congthuc}
+
+\nguon{SR}{ABB-ACS380}{tr.\,12}{Giới hạn quá tải $150\%\,I_{Hd}$ trong $1\text{ phút}/10\text{ phút}$ lấy trực tiếp \texttt{[TT]} từ \texttt{ABB-ACS380} tr.\,12 (\excel{Catalogue!J19}); công thức $I_0, I_{q,N}, I_{\text{đỉnh}}$ suy từ sơ đồ vòng tròn \texttt{DINH-B4} (xem chứng minh ở \ma{F-TB-01}--\ma{F-TB-02}).}
+
+\noindent\textbf{Vì sao dùng:} Để kiểm tra hai điều kiện chọn biến tần:
+\begin{enumerate}
+  \item \textbf{Chế độ dài hạn (\texttt{KT-10}):} dòng định mức động cơ $I_N = \qty{1.02}{A} \le I_{Hd} = \qty{1.20}{A}$.
+  \item \textbf{Chế độ quá tải ngắn hạn (\texttt{KT-11}):} dòng đỉnh khi tăng tốc $I_{\text{đỉnh}} = \qty{1.327}{A} \le I_{ol} = 1.5\,I_{Hd} = \qty{1.80}{A}$ (và còn nhỏ hơn ngưỡng ngắt bảo vệ cực đại $I_{\max} = \qty{2.20}{A}$ của biến tần).
+\end{enumerate}
+
+\begin{vidu}[\ma{F-TB-03}--\ma{F-TB-06} --- \excel{Thiet_bi!D6:D9}]
+  Với $I_N = \qty{1.02}{A}$, $\sin\varphi_N = \sin(0.8500) = 0.7513$, $\cos\varphi_N = 0.66$, $b = 5.4153$, $M_{\max} = \qty{3.6642}{N.m}$, $M_N = \qty{2.50}{N.m}$ và $I_{Hd} = \qty{1.20}{A}$:
+  \begin{align*}
+    I_0 &= 1.02 \times \left(0.751266 - \frac{0.66}{5.415339}\right) = \qty{0.6420}{A} \quad (\text{Excel \excel{D6}: } \texttt{0.6420}), \\
+    I_{q,N} &= \sqrt{1.02^2 - 0.641977^2} = \qty{0.7926}{A} \quad (\text{Excel \excel{D7}: } \texttt{0.7926}), \\
+    I_{\text{đỉnh}} &= \sqrt{0.641977^2 + \left(0.792632 \times \frac{3.664205}{2.5}\right)^2} = \qty{1.3273}{A} \quad (\text{Excel \excel{D8}: } \texttt{1.3273}), \\
+    I_{ol} &= 1.5 \times 1.2 = \qty{1.8000}{A} \quad (\text{Excel \excel{D9}: } \texttt{1.8000}).
+  \end{align*}
+  (So sánh nhanh với bộ tham số mạch T ở Chương~4: $I_0 = \qty{0.642}{A}$ hiệu dụng ứng với biên độ $I_{sd} = \sqrt{2}\times 0.642 = \qty{0.908}{A}$, rất gần mức $I_{sd,n} = \qty{0.841}{A}$!).
+\end{vidu}
+
+\begin{canxemlai}[Tính $I_{\text{đỉnh}}$ theo nhãn \qty{400}{V} trong khi điện áp lưới là \qty{380}{V}]
+  Ở Chương~3 (\excel{Chon_DC!E6:H6}), mô-men tới hạn $M_K$ đã được giảm theo tỷ số $(342/400)^2$ khi lưới \qty{380}{V} sụt áp $-10\%$. Tuy nhiên, tại \excel{Thiet_bi!D6:D8}, $I_0, I_{q,N}, I_{\text{đỉnh}}$ vẫn dùng trực tiếp $I_N = \qty{1.02}{A}$ trên nhãn \qty{400}{V}. Ngay cả khi xét suy giảm từ thông ở cuối dải tăng tốc ($f \approx \qty{50}{Hz}$) lúc lưới tụt còn \qty{342}{V}, dòng $I_{\text{đỉnh}}$ tăng lên khoảng $\qty{1.47}{A}$ vẫn nhỏ hơn nhiều so với $1.5\,I_{Hd} = \qty{1.80}{A}$ (\texttt{KT-11} vẫn ĐẠT), nên biến tần \texttt{ACS380-04xS-01A8-4} vẫn dư an toàn.
+\end{canxemlai}
+
+% ====================================================================
+\section{Điện trở hãm $R_h$ và bài toán tiêu tán năng lượng (\ma{F-TB-07}--\ma{F-TB-13})}
+\label{sec:c5_brake_resistor}
+
+Khi xe con đang chạy và bắt đầu giảm tốc để dừng lại, toàn bộ động năng tích trữ trong khối lượng \qty{14.24}{tấn} và trong rotor đang quay đẩy ngược lại trục động cơ. Lúc này động cơ chuyển sang làm việc như một \textbf{máy phát điện}: nó bơm dòng điện qua các diode nghịch lưu đi ngược vào tụ điện trung gian DC-link của biến tần. Vì bộ chỉnh lưu diode ở đầu vào biến tần chỉ cho điện đi một chiều từ lưới vào mà không cho trả ngược ra lưới, điện áp trên tụ DC-link ($V_{dc}$) sẽ vọt lên rất nhanh. Nếu để $V_{dc}$ vượt quá \qty{800}{V}, biến tần sẽ ngắt báo lỗi quá áp hoặc hỏng tụ!
+
+Giải pháp là lắp một bộ \textbf{chopper hãm} (công tắc bán dẫn tích hợp sẵn trong \texttt{ACS380}) nối với \textbf{điện trở hãm} $R_h$ bên ngoài: hễ $V_{dc}$ chạm ngưỡng $U_{chop} = \qty{700}{V}$, chopper đóng lại để đốt năng lượng thừa thành nhiệt trên $R_h$.
+
+\subsection{Lực hãm và công suất hãm đỉnh về DC-link (\ma{F-TB-07}--\ma{F-TB-09})}
+
+\begin{ynghia}[Ma sát đã tự hãm giúp phần lớn, chỉ khi hãm gấp hoặc không tải mới dư năng lượng]
+  Khi giảm tốc, ma sát lăn trên ray ($F_c$) vốn luôn chống lại chuyển động --- tức là ma sát đang \emph{hãm giúp} ta! Chỉ khi lực quán tính muốn đẩy xe lao tiếp lớn hơn lực cản $F_c$ thì động cơ mới phải ghìm lại (tạo ra lực hãm $F_h > 0$). Ở vận hành êm hàng ngày với $a^* = \qty{0.1}{m/s^2}$, ma sát đầy tải đủ hãm xe ($M_h = +0.084 > 0$) nên không có điện trả về; chỉ khi chạy không tải mới phát sinh một ít công suất hãm $P_{dc}^* = \qty{29.9}{W}$ do quán tính rotor. Nhưng để an toàn tuyệt đối, bảng tính kiểm tra $R_h$ ở kịch bản xấu nhất là phanh gấp ở gia tốc giới hạn đề bài $a_{\max} = \qty{0.5}{m/s^2}$!
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TB-07}--\ma{F-TB-09} --- Lực hãm cực đại và công suất hãm về DC-link]
+  \begin{align}
+    F_h &= \delta \cdot M_\Sigma \cdot a_{\max} - F_c \label{eq:F-TB-07} \\
+    P_{dc} &= F_h \cdot v_{\max} \cdot \eta \cdot \eta_{\text{đc}} \cdot \eta_{inv} \label{eq:F-TB-08} \\
+    P_{dc}^* &= \max\!\left(0,\, -M_{h,0}\right) \cdot \omega_m \cdot \eta_{\text{đc}} \cdot \eta_{inv} \label{eq:F-TB-09}
+  \end{align}
+  Trong đó: $\delta = 1.15$ [-] (\excel{Params!D28}); $M_\Sigma = \qty{14244}{kg}$ (\excel{Params!D6}); $a_{\max} = \qty{0.5}{m/s^2}$ (\excel{Params!D13}); $F_c = \qty{2096.00}{N}$ (\excel{Phu_tai!D5}); $v_{\max} = \qty{0.12}{m/s}$ (\excel{Params!D12}); $\eta = 0.90$, $\eta_{\text{đc}} = 0.773$, $\eta_{inv} = 0.97$ là hiệu suất hộp số, động cơ và biến tần; $M_{h,0} = \qty{-0.2675}{N.m}$ (\excel{Phu_tai!D37}) và $\omega_m = \qty{149.1264}{rad/s}$ (\excel{Phu_tai!D17}); $F_h$ [\si{N}], $P_{dc}, P_{dc}^*$ [\si{W}].
+\end{congthuc}
+
+\nguon{SR}{SHEVCHENKO}{tr.\,33, 37}{Eq\,(2.12) về lực hãm khi giảm tốc và bảo toàn năng lượng truyền ngược qua $\eta\,\eta_{\text{đc}}\,\eta_{inv}$ về DC-link (xem thêm \texttt{KHANH-CAUTRUC} tr.\,27, 213 và \texttt{DINH-B4} tr.\,7, 20); lấy tại $v_{\max}$ là cận trên bảo thủ.}
+
+\noindent\textbf{Vì sao dùng:} Lưu ý vì sao lần này ta \textbf{nhân} với $\eta \cdot \eta_{\text{đc}} \cdot \eta_{inv}$ thay vì chia: khi kéo tải, điện từ biến tần chảy ra bánh xe nên động cơ phải bù cả tổn thất; ngược lại khi hãm tái sinh, năng lượng chảy ngược từ bánh xe về tụ DC-link, bị tổn thất cơ khí và tổn thất điện ``ăn bớt'' dọc đường nên công suất thật sự đổ về tụ DC-link nhỏ hơn công suất cơ tại bánh xe! Con số $P_{dc}$ dùng để kiểm tra ngưỡng chịu đựng của chopper biến tần (\texttt{KT-12}: $P_{dc} \le P_{BRmax} = \qty{560}{W}$) và tìm cận trên của điện trở hãm.
+
+\begin{vidu}[\ma{F-TB-07}--\ma{F-TB-09} --- \excel{Thiet_bi!D11:D13}]
+  \begin{align*}
+    F_h &= 1.15 \times 14244 \times 0.5 - 2096.0046 = \qty{6094.2954}{N} \quad (\text{\excel{D11}: } \texttt{6094.2954}), \\
+    P_{dc} &= 6094.2954 \times 0.12 \times 0.9 \times 0.773 \times 0.97 = \qty{493.5129}{W} \quad (\text{\excel{D12}: } \texttt{493.5129}), \\
+    P_{dc}^* &= \max(0,\, 0.267470) \times 149.1264 \times 0.773 \times 0.97 = \qty{29.9075}{W} \quad (\text{\excel{D13}: } \texttt{29.9075}).
+  \end{align*}
+\end{vidu}
+
+\begin{canxemlai}[Công thức \ma{F-TB-07}/\ma{F-TB-08} bỏ sót quán tính rotor + phanh $J_{BMot}$ ở kịch bản $a_{\max}$]
+  Khi tính mô-men động $M_{\text{đg}}$ ở sheet \excel{Phu_tai!D32} (và cả $P_{dc}^*$ ở \excel{Thiet_bi!D13}), bảng tính có cộng thành phần quán tính rotor kèm phanh $J_{BMot} \cdot a / k_{q\text{đ}}$ ($J_{BMot} = \qty{0.00262}{kg.m^2}$). Nhưng tại \excel{Thiet_bi!D11:D12}, công thức $F_h$ chỉ tính phần động năng tải tịnh tiến $P_{\text{tải}} = F_h v_{\max} \eta = \qty{658.18}{W}$ mà \textbf{bỏ qua động năng của rotor + phanh} ngay trên trục động cơ (không qua hộp số nên không nhân $\eta$):
+  \[
+    P_{\text{rotor}} = \frac{J_{BMot}\, a_{\max}}{k_{q\text{đ}}} \cdot \omega_m = \frac{0.00262 \times 0.5}{0.00080469} \times 149.1264 = \qty{242.77}{W}.
+  \]
+  Cộng đủ và nhân $\eta_{\text{đc}}\eta_{inv} = 0.773 \times 0.97$ cho công suất về DC-link là $P_{dc,\text{đúng}}(a_{\max}) = (658.18 + 242.77)\times 0.74981 = \qty{675.54}{W}$ (tăng $+\qty{182.03}{W}$), \textbf{vượt ngưỡng $P_{BRmax} = \qty{560}{W}$ của biến tần} (\texttt{KT-12} sẽ KHÔNG ĐẠT nếu phanh gấp bằng biến tần ở đúng $a_{\max}$), và mô-men hãm trên trục đạt $\qty{6.04}{N.m} > M_K(-10\%) = \qty{5.12}{N.m}$. Tuy nhiên, ở lượng đặt vận hành thực tế $a^* = \qty{0.10}{m/s^2}$, công suất hãm chỉ có $P_{dc}^* = \qty{29.91}{W} \ll \qty{560}{W}$ nên hoàn toàn an toàn, và cận trên điện trở $R_{up,\text{đúng}} = 700^2/675.54 = \qty{725.3}{\ohm}$ vẫn lớn hơn nhiều so với $R_h = \qty{210}{\ohm}$ đã chọn.
+\end{canxemlai}
+
+\subsection{Cửa sổ chọn điện trở hãm $[R_{h,\min}, R_{h,\max}]$ và công suất chopper (\ma{F-TB-10}--\ma{F-TB-13})}
+
+\begin{ynghia}[Tại sao $R_h$ không được quá nhỏ mà cũng không được quá lớn?]
+  Chọn điện trở hãm giống như chọn kích thước van xả nước trên đập thủy điện khi lũ về:
+  \begin{itemize}
+    \item Nếu $R_h$ \textbf{quá nhỏ} ($R_h < R_{\min}$), lúc van chopper mở với điện áp \qty{700}{V}, dòng điện $I = U_{chop}/R_h$ sẽ vọt qua mức chịu đựng và làm \textbf{cháy transistor chopper} bên trong biến tần.
+    \item Nếu $R_h$ \textbf{quá lớn} ($R_h > R_{up}$), ngay cả khi chopper đóng $100\%$ thời gian, công suất xả tối đa $U_{chop}^2 / R_h$ vẫn nhỏ hơn công suất lũ $P_{dc}$ đổ vào --- nước không thoát kịp, điện áp DC-link tiếp tục dâng và \textbf{nổ tụ} (hoặc biến tần ngắt lỗi)!
+  \end{itemize}
+  Do đó $R_h$ phải nằm gọn trong cửa sổ an toàn như hình minh họa ở \Cref{fig:c5_windows}.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TB-10}--\ma{F-TB-13} --- Khoảng chọn $R_h$ và công suất tức thời khi chopper dẫn]
+  \begin{align}
+    R_{up} &= \frac{U_{chop}^2}{P_{dc}} \label{eq:F-TB-10} \\
+    R_{h,\max} &= \min\!\left(R_{up},\; R_{\max,\text{catalogue}}\right), \qquad R_{h,\min} = R_{\min,\text{catalogue}} \label{eq:F-TB-11} \\
+    P_{\text{chop}} &= \frac{U_{chop}^2}{R_h} \label{eq:F-TB-13}
+  \end{align}
+  Trong đó: $U_{chop} = \qty{700}{V}$ là ngưỡng đóng chopper (\excel{Params!D41}); $P_{dc}$ [\si{W}] là công suất hãm đỉnh (\excel{D12}); $R_{\min,\text{catalogue}} = \qty{99}{\ohm}$ và $R_{\max,\text{catalogue}} = \qty{933}{\ohm}$ tra từ tài liệu biến tần (\excel{Catalogue!H22:H23}); $R_h$ [\si{\ohm}] là điện trở thực tế chọn (\excel{Catalogue!D31}, ứng với \ma{F-TB-12}); $P_{\text{chop}}$ [\si{W}] là công suất tức thời tiêu tán trên $R_h$ trong khoảng thời gian chopper dẫn.
+\end{congthuc}
+
+\nguon{TT}{ABB-ACS380}{tr.\,24}{Bảng thông số chopper cho \texttt{ACS380-04xS-01A8-4} quy định $R_{\min} = \qty{98.8}{\ohm}$ (Excel làm tròn $\qty{99}{\ohm}$), $R_{\max} = \qty{933}{\ohm}$ và điện trở mẫu Danotherm \qty{210}{\ohm}; công thức $R_{up} = U_{chop}^2 / P_{dc}$ suy từ \texttt{ABB-ACS880-CRANE} tr.\,53, 444 \texttt{[SR]}.}
+
+\noindent\textbf{Vì sao dùng:} Xác lập dải trị số hợp lệ $[99,\; 933]\,\Omega$ cho kiểm tra \texttt{KT-13} và \texttt{KT-14}, đồng thời kiểm chứng $P_{\text{chop}} \ge P_{dc}$. Cần phân biệt rõ hai con số công suất của điện trở \texttt{Danotherm CBH 360 C T 406 210R}: $P_{\text{chop}} = \qty{2333.3}{W}$ là công suất \emph{tức thời} lúc chopper đang đóng ($100\%$ duty), còn $P_{Rh} = \qty{200}{W}$ ghi ở \excel{Catalogue!D32} là công suất tỏa nhiệt \emph{liên tục} trung bình ở \qty{40}{\celsius}. Mặc dù sheet \excel{Kiem_tra} chưa lập riêng một dòng kiểm tra công suất nhiệt trung bình cho \excel{Catalogue!D32}, nhưng vì mỗi pha giảm tốc chỉ kéo dài $t_{acc} = \qty{1.45}{s}$ trong một chu kỳ \qty{600}{s}, công suất trung bình thực tế trên $R_h$ chỉ khoảng $\bar{P}_{Rh} \approx \qty{0.04}{W} \ll \qty{200}{W}$ --- nên điện trở \qty{200}{W} dư sức tản nhiệt!
+
+\begin{vidu}[\ma{F-TB-10}--\ma{F-TB-13} --- \excel{Thiet_bi!D14:D18}]
+  Với $U_{chop} = \qty{700}{V}$, $P_{dc} = \qty{493.5129}{W}$, $R_{\min} = \qty{99}{\ohm}$, $R_{\max,\text{catalogue}} = \qty{933}{\ohm}$, và chọn $R_h = \qty{210}{\ohm}$:
+  \begin{align*}
+    R_{up} &= \frac{700^2}{493.5129} = \qty{992.8819}{\ohm} \quad (\text{Excel \excel{D14}: } \texttt{992.8819}), \\
+    R_{h,\max} &= \min(992.8819,\; 933) = \qty{933}{\ohm} \quad (\text{Excel \excel{D15}: } \texttt{933}), \\
+    R_{h,\min} &= \qty{99}{\ohm} \ (\excel{D16}), \qquad R_h = \qty{210}{\ohm} \in [99,\; 933]\,\Omega \ (\excel{D17}), \\
+    P_{\text{chop}} &= \frac{700^2}{210} = \qty{2333.3333}{W} \ge P_{dc} = \qty{493.51}{W} \quad (\text{Excel \excel{D18}: } \texttt{2333.3333}).
+  \end{align*}
+\end{vidu}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.96\textwidth}{!}{\input{figures/c5_windows}}
+  \caption{Minh họa cửa sổ giá trị an toàn khi chọn điện trở hãm $R_h$ (trên) và mô-men phanh cơ $M_B$ (dưới).}
+  \label{fig:c5_windows}
+\end{figure}
+
+% ====================================================================
+\section{Phanh cơ điện từ, hộp giảm tốc và khí cụ đóng cắt (\ma{F-TB-14}--\ma{F-TB-18})}
+\label{sec:c5_brake_gearbox}
+
+\subsection{Phanh cơ điện từ SEW BE1 (\ma{F-TB-14}--\ma{F-TB-16})}
+
+\begin{ynghia}[Nguyên tắc ``mất điện là kẹp'' và lý do phanh quá mạnh cũng nguy hiểm]
+  Phanh điện từ lắp ở đuôi động cơ hoạt động theo cơ chế an toàn thụ động (\textit{fail-safe}): các lò xo luôn ép má phanh kẹp chặt trục động cơ; chỉ khi có lệnh chạy và cấp điện vào cuộn hút, lực từ mới thắng lò xo để nhả phanh. Lựa chọn mô-men phanh $M_B$ phải nằm trong ``hai gọng kìm'' (\Cref{fig:c5_windows}):
+  \begin{itemize}
+    \item \textbf{Không được quá yếu ($M_B \ge M_{B,\min}$):} phải giữ chặt được tải tĩnh với hệ số an toàn $k_p = 1.25$ theo tiêu chuẩn cầu trục, đồng thời chịu được bước \emph{thử mô-men} $M_{hold}$ ngay trước khi nhả phanh lúc khởi động.
+    \item \textbf{Không được quá mạnh ($M_B \le M_{B,\max}$):} nếu phanh kẹp quá gắt (khi dừng khẩn cấp), lực hãm truyền ra bánh xe vượt quá lực bám giữa bánh thép và ray thép thì bánh sẽ \textbf{khóa cứng trượt lết} gây mòn vẹt bánh xe và giật mạnh cáp tải!
+  \end{itemize}
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TB-14}--\ma{F-TB-16} --- Giới hạn mô-men phanh tối thiểu, tối đa và mô-men chọn]
+  \begin{align}
+    M_{B,\min} &= \max\!\left(k_p \cdot M_c,\;\; k_{\text{thử}} \cdot \frac{M_{hold}}{M_N} \cdot M_N\right) \label{eq:F-TB-14} \\
+    M_{B,\max} &= F_{\text{bám}} \cdot k_{q\text{đ}} \cdot \eta \label{eq:F-TB-15} \\
+    M_B &= M_{B,\text{catalogue}} \in [M_{B,\min},\; M_{B,\max}] \label{eq:F-TB-16}
+  \end{align}
+  Trong đó: $k_p = 1.25$ [-] là hệ số an toàn phanh giữ (\excel{Params!D37}); $M_c = \qty{1.874}{N.m}$ (\excel{Phu_tai!D19}); $M_{hold}/M_N = 1$ [-] và $k_{\text{thử}} = 1.2$ [-] là tỷ số mô-men thử trước khi nhả phanh và hệ số dự trữ (\excel{Params!D38:D39}); $F_{\text{bám}} = \qty{13973.36}{N}$ (\excel{Phu_tai!D8}); $k_{q\text{đ}} = \qty{8.0469e-4}{m/rad}$ (\excel{Phu_tai!D16}); $\eta = 0.90$ (\excel{Params!D18}); các kết quả $M_{B,\min}, M_{B,\max}, M_B$ đều tính bằng [\si{N.m}].
+\end{congthuc}
+
+\nguon{SR}{KHANH-CAUTRUC}{tr.\,19, 48}{Eq\,(2.10) ($M^H = M_c\eta_{\text{cơ}}$) và Eq\,(4.13)--(4.14) cho $M_{B,\min}$ và $M_{B,\max}$; \texttt{TCVN4244} \S 1.5.3.3 tr.\,15 quy định hệ số tối thiểu $\ge 1.1$, còn chọn $k_p = 1.25$ là giả định an toàn của nhóm \texttt{[GD]} (nằm trong dải $1.1\text{--}1.25$ ở \texttt{KHANH-CAUTRUC} tr.\,48); thử mô-men trước nhả phanh từ \texttt{SIMOCRANE} tr.\,98; cấp $5/7/10\text{ N}\cdot\text{m}$ của \texttt{BE1} từ \texttt{SEW-BE} \texttt{[TT]}.}
+
+\noindent\textbf{Vì sao dùng:} Đảm bảo hai tiêu chí kiểm tra \texttt{KT-15} ($M_B \ge M_{B,\min}$) và \texttt{KT-16} ($M_B \le M_{B,\max}$). Hãy chú ý vị trí nhân $\eta$ ở \eqref{eq:F-TB-15}: khi phanh cơ trên trục động cơ kẹp để hãm xe đang trôi, dòng năng lượng truyền ngược từ bánh xe qua hộp số về phanh nên ma sát hộp số \emph{giúp} hãm bánh xe ($M_B = \eta\, F_{\text{phanh}}\, k_{q\text{đ}} \implies F_{\text{phanh}} = \frac{M_B}{k_{q\text{đ}}\eta} \le F_{\text{bám}}$), do đó nhân $\eta$ ở tử số là \textbf{chính xác về mặt vật lý}!
+
+\begin{vidu}[\ma{F-TB-14}--\ma{F-TB-16} --- \excel{Thiet_bi!D20:D22}]
+  \begin{align*}
+    M_{B,\min} &= \max(1.25 \times 1.8740,\;\; 1.2 \times 1 \times 2.5) = \max(2.3425,\; 3.0) = \qty{3.0}{N.m} \quad (\text{\excel{D20}: } \texttt{3}), \\
+    M_{B,\max} &= 13973.364 \times 0.000804686 \times 0.9 = \qty{10.1198}{N.m} \quad (\text{\excel{D21}: } \texttt{10.1198}), \\
+    M_B &= \qty{5}{N.m} \quad (\text{chọn cấp 3 lò xo của phanh \texttt{SEW BE1} tại \excel{D22}}).
+  \end{align*}
+\end{vidu}
+
+\begin{canxemlai}[Thiếu kiểm tra trượt phanh cơ khi chạy không tải (\ma{F-TB-15}, \texttt{KT-16})]
+  Công thức \ma{F-TB-15} và \texttt{KT-16} chỉ kiểm tra điều kiện chống trượt bánh--ray lúc \textbf{đầy tải} ($M_{B,\max} = \qty{10.12}{N.m} \ge M_B = \qty{5}{N.m}$), nhưng \textbf{bỏ sót trường hợp không tải} ($m_0 = \qty{2022}{kg}$). Khi không tải, lực bám giảm gần $7$ lần còn $F_{\text{bám},0} = \varphi k_{\text{dẫn}} m_0 g = \qty{1983.58}{N}$, kéo cận trên chống trượt xuống còn:
+  \[
+    M_{B,\max,0} = F_{\text{bám},0} \cdot k_{q\text{đ}} \cdot \eta = \qty{1.4365}{N.m} < M_B = \qty{5}{N.m}.
+  \]
+  Trong vận hành chuẩn (biến tần hãm xe về $v = 0$ rồi mới đóng phanh giữ), bánh xe không trượt; nhưng nếu mất điện đột ngột kích hoạt phanh khẩn cấp khi xe đang chạy không tải ở $v_{\max} = \qty{0.12}{m/s}$, bánh dẫn sẽ trượt lết một đoạn rất ngắn $\approx \dfrac{v_{\max}^2}{2\varphi k_{\text{dẫn}} g} \approx \qty{7.3}{mm}$ trước khi dừng hẳn.
+\end{canxemlai}
+
+\subsection{Hộp giảm tốc SEW R87, cầu chì và contactor (\ma{F-TB-17}, \ma{F-TB-18})}
+
+\begin{ynghia}[Kiểm tra ``sức bền răng bánh răng'' ở đầu ra hộp số]
+  Hộp giảm tốc giống như một đòn bẩy khuếch đại lực gấp $155.34$ lần: đầu vào động cơ chỉ có $M_{\max} = \qty{3.664}{N.m}$, nhưng đầu ra trục bánh xe nhận mô-men hàng trăm \si{N.m}. Nếu mô-men đầu ra vượt quá ngưỡng chịu tải cơ học cho phép $M_{a,\max}$ của vỏ và bánh răng, hộp số sẽ nhanh hỏng răng hoặc gãy trục.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-TB-17} \& \ma{F-TB-18} --- Mô-men đầu ra hộp số và thiết bị đóng cắt]
+  \begin{equation}
+    M_{\text{ra}} = M_{\max} \cdot i_{\text{thực}} \cdot \eta
+    \label{eq:F-TB-17}
+  \end{equation}
+  Trong đó: $M_{\max}$ [\si{N.m}] là mô-men đỉnh trục động cơ khi tăng tốc đầy tải (\excel{Phu_tai!D34}); $i_{\text{thực}} = 155.34$ [-] là tỷ số truyền thực tế của hộp giảm tốc (\excel{Params!D42}); $\eta = 0.90$ [-] là hiệu suất cơ khí (\excel{Params!D18}); $M_{\text{ra}}$ [\si{N.m}] phải nhỏ hơn mô-men cho phép catalogue $M_{a,\max}$ (\ma{F-TB-18}, \excel{Thiet_bi!D25}).
+\end{congthuc}
+
+\nguon{TT}{SEW-R}{catalogue R87}{Thông số $i_{\text{thực}} = 155.34$ và $M_{a,\max} = \qty{1550}{N.m}$ tra từ \texttt{SEW-R}; cầu chì \texttt{OFAF000H4} ($4\text{ A}$) và contactor \texttt{ABB AF09-30-10-13} ($9\text{ A}$) tra từ \texttt{ABB-ACS380} \texttt{[TT]}. Công thức \eqref{eq:F-TB-17} theo \texttt{KHANH-CAUTRUC} tr.\,19 Eq\,(2.9) \texttt{[SR]}.}
+
+\noindent\textbf{Vì sao dùng:} Khép lại phần cơ khí và đóng cắt nguồn:
+\begin{itemize}
+  \item \textbf{Hộp giảm tốc (\texttt{KT-17}):} $M_{\text{ra}} = \qty{512.28}{N.m} \le M_{a,\max} = \qty{1550}{N.m}$ (dư hơn $3$ lần --- như Excel tự ghi chú ở \excel{Thiet_bi!F25}, thực tế hoàn toàn có thể hạ xuống một cỡ hộp số nhỏ hơn để tiết kiệm chi phí nếu chạy lại phần mềm SEW Drive Selection để chọn tỷ số truyền $i_{\text{thực}}$ mới).
+  \item \textbf{Cầu chì gG \texttt{OFAF000H4 (4 A)} (\excel{Thiet_bi!D26}):} bảo vệ ngắn mạch cho nhánh biến tần ($I_{N,inv} = \qty{1.8}{A}$), phù hợp cáp $3\times 1.5 + 1.5\text{ mm}^2$ theo khuyến nghị của ABB.
+  \item \textbf{Contactor nguồn \texttt{ABB AF09-30-10-13} (\excel{Thiet_bi!D27}):} cấp dòng định mức AC-3 là \qty{9}{A} tại \qty{400}{V}, dùng để đóng/cắt nguồn chính theo mạch liên động an toàn (E-Stop).
+\end{itemize}
+
+\begin{vidu}[\ma{F-TB-17}, \ma{F-TB-18} --- \excel{Thiet_bi!D24:D27}]
+  \[
+    M_{\text{ra}} = 3.664205 \times 155.34 \times 0.9 = \qty{512.2779}{N.m} \le M_{a,\max} = \qty{1550}{N.m} \quad (\text{Excel \excel{D24}: } \texttt{512.2779}).
+  \]
+  Cầu chì chọn: \texttt{OFAF000H4 (4 A)} (\excel{D26}); Contactor chọn: \texttt{ABB AF09-30-10-13} (\excel{D27}).
+\end{vidu}
+
+% ====================================================================
+\section{Kiểm tra tổng hợp 19 tiêu chí nghiệm thu (\ma{F-KT-01}--\ma{F-KT-20})}
+\label{sec:c5_kiemtra}
+
+Sheet \excel{Kiem_tra} đóng vai trò như một ``bảng kiểm tra trước khi xuất xưởng'' (\textit{checklist}), gom toàn bộ các điều kiện từ Chương~1 đến Chương~5 về cùng một bảng $19$ dòng (\texttt{KT-01}..\texttt{KT-19}). Mỗi dòng gồm $3$ ô công thức lặp theo cấu trúc thống nhất:
+\begin{itemize}
+  \item Cột \texttt{C\{r\}}: Giá trị thực tế tính ra (liên kết từ các sheet trước).
+  \item Cột \texttt{D\{r\}}: Ngưỡng cho phép từ đề bài, tiêu chuẩn hoặc catalogue.
+  \item Cột \texttt{E\{r\}}: Hàm điều kiện \texttt{=IF(..., "ĐẠT", "KHÔNG ĐẠT")}.
+\end{itemize}
+Cuối bảng, ô \excel{Kiem_tra!E22} (\ma{F-KT-20}) dùng công thức \texttt{=COUNTIF(E2:E20,"KHÔNG ĐẠT")} để đếm tự động số tiêu chí bị trượt; hệ thống chỉ được nghiệm thu khi ô này bằng $0$.
+
+Để người đọc dễ nắm bắt, ta chia $19$ tiêu chí thành \textbf{5 nhóm vật lý} trong \Cref{tab:c5_19kt}:
+\begin{enumerate}
+  \item \textbf{Nhóm quỹ đạo S-curve (\ma{F-KT-01}--\ma{F-KT-03}):} bảo đảm xe chạy êm đủ $7$ đoạn ($v_{\lim} = a^{*2}/\rho^* = \qty{0.025}{m/s} < v_{\max} = \qty{0.12}{m/s}$) và gia tốc, độ giật đặt nằm gọn trong giới hạn đề bài ($a^* \le 0.5$, $\rho^* \le 2$).
+  \item \textbf{Nhóm cơ khí bánh xe \& chống trượt (\ma{F-KT-04}--\ma{F-KT-06}, \ma{F-KT-19}):} bảo đảm bánh xe không trượt quay tại chỗ khi tăng tốc ở cả $a^*$ lẫn $a_{\max}$, bánh xe $D_{bx} = \qty{0.25}{m}$ chịu được áp lực tiếp xúc lệch ray ($R_{\max} \le R_{cp}$), và sai lệch vận tốc xe do dùng $i_{\text{thực}} = 155.34$ chỉ là $0.64\% \le 5\%$.
+  \item \textbf{Nhóm động cơ \& mô hình (\ma{F-KT-07}--\ma{F-KT-09}, \ma{F-KT-18}):} ba điều kiện chọn \texttt{DRN71M4} (phát nhiệt, chạy đều, quá tải ở lưới sụt $-10\%$) và sai số nhận dạng tham số mạch hình T ($\varepsilon_{\max} = 1.86\% \le 5\%$).
+  \item \textbf{Nhóm biến tần \& điện trở hãm (\ma{F-KT-10}--\ma{F-KT-14}):} bảo đảm dòng liên tục, dòng đỉnh, công suất chopper và dải điện trở $R_h \in [99,\; 933]\,\Omega$.
+  \item \textbf{Nhóm phanh \& hộp giảm tốc (\ma{F-KT-15}--\ma{F-KT-17}):} bảo đảm phanh \texttt{BE1} ($\qty{5}{N.m}$) nằm trong cửa sổ $[3.0,\; 10.12]\text{ N}\cdot\text{m}$ và mô-men đầu ra hộp số \texttt{R87} nhỏ hơn ngưỡng bền \qty{1550}{N.m}.
+\end{enumerate}
+
+\begin{canxemlai}[Sự khác nhau về hệ số $\delta = 1.15$ giữa \texttt{KT-04} (\ma{F-KT-04}) và \texttt{KT-05} (\ma{F-KT-05})]
+  Khi tính hệ số an toàn chống trượt bánh--ray $k_{\text{bám}} = F_{\text{bám}}/F_{\text{kéo}}$:
+  \begin{itemize}
+    \item Tại \excel{Kiem_tra!C5} (\texttt{KT-04}, ứng với $a^* = \qty{0.1}{m/s^2}$), mẫu số \textbf{có nhân} $\delta = 1.15$: $F_c + \delta M_\Sigma a^* \implies k_{\text{bám}} = 3.742$.
+    \item Tại \excel{Kiem_tra!C6} (\texttt{KT-05}, ứng với $a_{\max} = \qty{0.5}{m/s^2}$), mẫu số \textbf{không nhân} $\delta$: $F_c + M_\Sigma a_{\max} \implies k_{\text{bám}} = 1.516$. (Nếu nhân $\delta = 1.15$ giống \texttt{KT-04}, kết quả giảm xuống còn $1.358$, vẫn $\ge 1.2$).
+  \end{itemize}
+  Về mặt vật lý, $\delta$ kể quán tính quay của hộp số và khớp nối nằm \emph{phía trước} bánh xe; lực bám tại mặt tiếp xúc bánh--ray chỉ phải thắng lực cản $F_c$ và quán tính tịnh tiến $M_\Sigma a$ của thân xe con. Vì vậy công thức của \texttt{KT-05} đúng bản chất cơ học hơn, còn \texttt{KT-04} thiên về tính bảo thủ. (Lưu ý thêm: vì cả $F_{\text{bám}}$ lẫn $F_c + M a$ đều tỷ lệ thuận với khối lượng $M$, hệ số $k_{\text{bám}}$ không đổi giữa đầy tải và không tải).
+\end{canxemlai}
+
+\begin{center}
+  \scriptsize
+  \begin{longtable}{ll>{\raggedright\arraybackslash}p{4.7cm}rrrl}
+    \caption{Tổng hợp 19 tiêu chí nghiệm thu trên sheet \excel{Kiem_tra} ($x = 2$, \ma{F-KT-01}--\ma{F-KT-20}).} \label{tab:c5_19kt} \\
+    \toprule
+    \textbf{Mã} & \textbf{KT} & \textbf{Điều kiện kiểm tra} & \textbf{Giá trị} & \textbf{Ngưỡng} & \textbf{Đơn vị} & \textbf{Kết quả} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Mã} & \textbf{KT} & \textbf{Điều kiện kiểm tra} & \textbf{Giá trị} & \textbf{Ngưỡng} & \textbf{Đơn vị} & \textbf{Kết quả} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \ma{F-KT-01} & \texttt{KT-01} & S-curve đủ 7 đoạn: $a^{*2}/\rho^* < v_{\max}$ & $0.025$ & $< 0.12$ & \si{m/s} & ĐẠT (\excel{C2:E2}) \\
+    \ma{F-KT-02} & \texttt{KT-02} & Gia tốc đặt: $a^* \le a_{\max}$ & $0.10$ & $\le 0.50$ & \si{m/s^2} & ĐẠT (\excel{C3:E3}) \\
+    \ma{F-KT-03} & \texttt{KT-03} & Độ giật đặt: $\rho^* \le \rho_{\max}$ & $0.40$ & $\le 2.00$ & \si{m/s^3} & ĐẠT (\excel{C4:E4}) \\
+    \midrule
+    \ma{F-KT-04} & \texttt{KT-04} & Chống trượt ở $a^*$: $F_{\text{bám}}/(F_c + \delta M_\Sigma a^*) \ge 1.2$ & $3.742$ & $\ge 1.20$ & - & ĐẠT (\excel{C5:E5}) \\
+    \ma{F-KT-05} & \texttt{KT-05} & Chống trượt ở $a_{\max}$: $F_{\text{bám}}/(F_c + M_\Sigma a_{\max}) \ge 1.2$ & $1.516$ & $\ge 1.20$ & - & ĐẠT (\excel{C6:E6}) \\
+    \ma{F-KT-06} & \texttt{KT-06} & Sai lệch vận tốc do $i_{\text{thực}}$: $|i_{yc}/i_{\text{thực}} - 1| \le 5\%$ & $0.64\%$ & $\le 5\%$ & - & ĐẠT (\excel{C7:E7}) \\
+    \ma{F-KT-19} & \texttt{KT-19} & Tải bánh xe $D_{bx}=\qty{0.25}{m}$: $R_{\max} \le R_{cp}$ & $41037.2$ & $\le 50000$ & \si{N} & ĐẠT (\excel{C20:E20}) \\
+    \midrule
+    \ma{F-KT-07} & \texttt{KT-07} & ĐK 1 ĐC --- phát nhiệt: $P_N \ge P_{N,yc}$ & $0.370$ & $\ge 0.242$ & \si{kW} & ĐẠT (\excel{C8:E8}) \\
+    \ma{F-KT-08} & \texttt{KT-08} & ĐK 2 ĐC --- chạy đều: $M_N \ge M_c$ & $2.500$ & $\ge 1.874$ & \si{N.m} & ĐẠT (\excel{C9:E9}) \\
+    \ma{F-KT-09} & \texttt{KT-09} & ĐK 3 ĐC --- quá tải lưới $-10\%$: $M_K(-10\%) \ge M_{K,yc}$ & $5.117$ & $\ge 4.397$ & \si{N.m} & ĐẠT (\excel{C10:E10}) \\
+    \ma{F-KT-18} & \texttt{KT-18} & Tham số hiệu chỉnh ĐC: $\varepsilon_{\max} \le 5\%$ & $1.86\%$ & $\le 5\%$ & - & ĐẠT (\excel{C19:E19}) \\
+    \midrule
+    \ma{F-KT-10} & \texttt{KT-10} & Biến tần --- dòng liên tục: $I_N \le I_{Hd}$ & $1.020$ & $\le 1.200$ & \si{A} & ĐẠT (\excel{C11:E11}) \\
+    \ma{F-KT-11} & \texttt{KT-11} & Biến tần --- dòng đỉnh: $I_{\text{đỉnh}} \le 1.5\,I_{Hd}$ & $1.327$ & $\le 1.800$ & \si{A} & ĐẠT (\excel{C12:E12}) \\
+    \ma{F-KT-12} & \texttt{KT-12} & Hãm --- công suất DC-link: $P_{dc}(a_{\max}) \le P_{BRmax}$ & $493.51$ & $\le 560.00$ & \si{W} & ĐẠT (\excel{C13:E13}) \\
+    \ma{F-KT-13} & \texttt{KT-13} & Điện trở hãm cận dưới: $R_h \ge R_{\min}$ & $210$ & $\ge 99$ & \si{\ohm} & ĐẠT (\excel{C14:E14}) \\
+    \ma{F-KT-14} & \texttt{KT-14} & Điện trở hãm cận trên: $R_h \le R_{h,\max}$ & $210$ & $\le 933$ & \si{\ohm} & ĐẠT (\excel{C15:E15}) \\
+    \midrule
+    \ma{F-KT-15} & \texttt{KT-15} & Phanh cơ cận dưới: $M_B \ge M_{B,\min}$ & $5.00$ & $\ge 3.00$ & \si{N.m} & ĐẠT (\excel{C16:E16}) \\
+    \ma{F-KT-16} & \texttt{KT-16} & Phanh cơ cận trên: $M_B \le M_{B,\max}$ & $5.00$ & $\le 10.12$ & \si{N.m} & ĐẠT (\excel{C17:E17}) \\
+    \ma{F-KT-17} & \texttt{KT-17} & Hộp số \texttt{R87}: $M_{\text{ra}} \le M_{a,\max}$ & $512.28$ & $\le 1550.00$ & \si{N.m} & ĐẠT (\excel{C18:E18}) \\
+    \midrule
+    \ma{F-KT-20} & Tổng & Số tiêu chí \texttt{KHÔNG ĐẠT} (\texttt{COUNTIF}) & \multicolumn{3}{c}{$0 / 19$ lỗi} & \textbf{ĐẠT (\excel{E22})} \\
+  \end{longtable}
+\end{center}
+
+% ====================================================================
+\section{Tóm tắt Chương 5 và Bảng các đại lượng tính ra}
+\label{sec:c5_summary}
+
+Chương~5 đã hoàn tất khâu chọn và kiểm chứng toàn bộ phần cứng phụ trợ cho cơ cấu di chuyển xe con cầu trục ($x = 2$):
+\begin{itemize}
+  \item \textbf{Biến tần \texttt{ABB ACS380-04xS-01A8-4}:} dòng định mức $I_{Hd} = \qty{1.20}{A}$ đáp ứng $I_N = \qty{1.02}{A}$; dòng đỉnh tính theo sơ đồ vòng tròn $I_{\text{đỉnh}} = \qty{1.327}{A}$ có biên dự trữ $26\%$ so với ngưỡng quá tải $1.5\,I_{Hd} = \qty{1.80}{A}$.
+  \item \textbf{Điện trở hãm} (\texttt{Danotherm CBH 360 C T 406 210R}): $R_h = \qty{210}{\ohm}$ nằm gọn trong dải cho phép $[99,\; 933]\,\Omega$; tuy nhiên công thức $P_{dc}$ ở $a_{\max}$ chưa cộng quán tính rotor $J_{BMot}$ (sẽ tăng từ $\qty{493.5}{W}$ lên $\qty{675.5}{W}$ nếu phanh gấp ở đúng $a_{\max}$).
+  \item \textbf{Phanh điện từ \texttt{SEW BE1} (\qty{5}{N.m}), hộp giảm tốc \texttt{SEW R87} ($i = 155.34$),} cầu chì \texttt{4 A} (\texttt{OFAF000H4}) và contactor \texttt{AF09}: đều đạt an toàn cơ--điện và vượt qua \textbf{19/19 tiêu chí} trên sheet \excel{Kiem_tra}.
+\end{itemize}
+
+\begin{center}
+  \footnotesize
+  \begin{longtable}{l>{\raggedright\arraybackslash}p{4.2cm}llrl}
+    \caption{Tổng hợp các đại lượng tính ra và thiết bị chọn trong Chương~5 (sheet \excel{Thiet_bi}, $x = 2$).} \label{tab:c5_summary} \\
+    \toprule
+    \textbf{Mã CT} & \textbf{Tên đại lượng / Thiết bị} & \textbf{Ký hiệu} & \textbf{Ô Excel} & \textbf{Giá trị} & \textbf{Đơn vị} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Mã CT} & \textbf{Tên đại lượng / Thiết bị} & \textbf{Ký hiệu} & \textbf{Ô Excel} & \textbf{Giá trị} & \textbf{Đơn vị} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \ma{F-TB-01} & Biến tần chọn & — & \excel{Thiet_bi!D3} & \texttt{ACS380-04xS-01A8-4} & — \\
+    \ma{F-TB-01} & Góc pha định mức & $\varphi_N$ & \excel{Thiet_bi!D4} & $0.8500$ & \si{rad} \\
+    \ma{F-TB-02} & Hệ số vòng tròn & $b$ & \excel{Thiet_bi!D5} & $5.4153$ & - \\
+    \ma{F-TB-03} & Dòng từ hóa hiệu dụng & $I_0$ & \excel{Thiet_bi!D6} & $0.6420$ & \si{A} \\
+    \ma{F-TB-04} & Thành phần dòng mô-men định mức & $I_{q,N}$ & \excel{Thiet_bi!D7} & $0.7926$ & \si{A} \\
+    \ma{F-TB-05} & Dòng đỉnh khi tăng tốc đầy tải & $I_{\text{đỉnh}}$ & \excel{Thiet_bi!D8} & $1.3273$ & \si{A} \\
+    \ma{F-TB-06} & Dòng quá tải cho phép biến tần & $1.5\,I_{Hd}$ & \excel{Thiet_bi!D9} & $1.8000$ & \si{A} \\
+    \midrule
+    \ma{F-TB-07} & Lực hãm cực đại ($a_{\max}$, đầy tải) & $F_h$ & \excel{Thiet_bi!D11} & $6094.2954$ & \si{N} \\
+    \ma{F-TB-08} & Công suất hãm đỉnh về DC-link ($a_{\max}$) & $P_{dc}$ & \excel{Thiet_bi!D12} & $493.5129$ & \si{W} \\
+    \ma{F-TB-09} & Công suất hãm tại $a^*$ (không tải) & $P_{dc}^*$ & \excel{Thiet_bi!D13} & $29.9075$ & \si{W} \\
+    \ma{F-TB-10} & Cận trên $R_h$ theo công suất & $R_{up}$ & \excel{Thiet_bi!D14} & $992.8819$ & \si{\ohm} \\
+    \ma{F-TB-11} & Cận trên $R_h$ hiệu dụng & $R_{h,\max}$ & \excel{Thiet_bi!D15} & $933$ & \si{\ohm} \\
+    \ma{F-TB-12} & Cận dưới $R_h$ / Giá trị chọn & $R_{h,\min}$ / $R_h$ & \excel{Thiet_bi!D16:D17} & $99$ / $210$ & \si{\ohm} \\
+    \ma{F-TB-13} & Công suất tức thời khi chopper dẫn & $P_{\text{chop}}$ & \excel{Thiet_bi!D18} & $2333.3333$ & \si{W} \\
+    \midrule
+    \ma{F-TB-14} & Mô-men phanh tối thiểu & $M_{B,\min}$ & \excel{Thiet_bi!D20} & $3.0000$ & \si{N.m} \\
+    \ma{F-TB-15} & Mô-men phanh tối đa không trượt & $M_{B,\max}$ & \excel{Thiet_bi!D21} & $10.1198$ & \si{N.m} \\
+    \ma{F-TB-16} & Mô-men phanh chọn (\texttt{SEW BE1}) & $M_B$ & \excel{Thiet_bi!D22} & $5.0000$ & \si{N.m} \\
+    \midrule
+    \ma{F-TB-17} & Mô-men ra hộp số khi tăng tốc & $M_{\text{ra}}$ & \excel{Thiet_bi!D24} & $512.2779$ & \si{N.m} \\
+    \ma{F-TB-18} & Mô-men ra cho phép (\texttt{R87}) & $M_{a,\max}$ & \excel{Thiet_bi!D25} & $1550$ & \si{N.m} \\
+    \ma{F-TB-18} & Cầu chì gG / Contactor nguồn & — & \excel{Thiet_bi!D26:D27} & \texttt{4 A} / \texttt{AF09} & — \\
+  \end{longtable}
+\end{center}

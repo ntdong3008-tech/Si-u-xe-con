@@ -1,0 +1,124 @@
+<mxfile version="24.0.0">
+  <diagram id="dtc_diagram" name="Sơ đồ DTC">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="1" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Summing Junctions -->
+        <mxCell id="sum1" value="×" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=24;" vertex="1" parent="1"><mxGeometry x="140" y="130" width="30" height="30" as="geometry" /></mxCell>
+        <mxCell id="sum2" value="×" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=24;" vertex="1" parent="1"><mxGeometry x="140" y="220" width="30" height="30" as="geometry" /></mxCell>
+
+        <!-- Hysteresis Blocks -->
+        <mxCell id="h_box1" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="200" y="115" width="60" height="60" as="geometry" /></mxCell>
+        <mxCell id="hx1" style="endArrow=none;html=1;strokeColor=#cccccc;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="205" y="145" as="sourcePoint" /><mxPoint x="255" y="145" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hy1" style="endArrow=none;html=1;strokeColor=#cccccc;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="230" y="120" as="sourcePoint" /><mxPoint x="230" y="170" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl1" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="210" y="160" as="sourcePoint" /><mxPoint x="220" y="160" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl2" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="220" y="160" as="sourcePoint" /><mxPoint x="220" y="145" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl3" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="220" y="145" as="sourcePoint" /><mxPoint x="240" y="145" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl4" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="240" y="145" as="sourcePoint" /><mxPoint x="240" y="130" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl5" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="240" y="130" as="sourcePoint" /><mxPoint x="250" y="130" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="h_box2" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="200" y="205" width="60" height="60" as="geometry" /></mxCell>
+        <mxCell id="hx2" style="endArrow=none;html=1;strokeColor=#cccccc;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="205" y="235" as="sourcePoint" /><mxPoint x="255" y="235" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hy2" style="endArrow=none;html=1;strokeColor=#cccccc;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="230" y="210" as="sourcePoint" /><mxPoint x="230" y="260" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl2_1" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="210" y="250" as="sourcePoint" /><mxPoint x="230" y="250" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl2_2" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="230" y="250" as="sourcePoint" /><mxPoint x="230" y="220" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="hl2_3" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="230" y="220" as="sourcePoint" /><mxPoint x="250" y="220" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Main Process Blocks -->
+        <mxCell id="vector_table" value="Bảng chọn&lt;br&gt;véctơ&lt;br&gt;điện áp" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="310" y="110" width="140" height="160" as="geometry" /></mxCell>
+        <mxCell id="inverter" value="Bộ&lt;br&gt;biến tần" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="530" y="110" width="120" height="160" as="geometry" /></mxCell>
+        <mxCell id="flux_calc" value="Tính toán biên&lt;br&gt;độ &amp; góc quay&lt;br&gt;từ thông" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="380" y="380" width="200" height="80" as="geometry" /></mxCell>
+        <mxCell id="torque_calc" value="Tính toán&lt;br&gt;mô men" style="rounded=0;whiteSpace=wrap;html=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="380" y="500" width="200" height="70" as="geometry" /></mxCell>
+
+        <!-- 3/2 Transform Block -->
+        <mxCell id="b32" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="690" y="300" width="60" height="60" as="geometry" /></mxCell>
+        <mxCell id="b32_l" style="endArrow=none;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="690" y="360" as="sourcePoint" /><mxPoint x="750" y="300" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="t3" value="3" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1"><mxGeometry x="690" y="305" width="20" height="20" as="geometry" /></mxCell>
+        <mxCell id="t2" value="2" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1"><mxGeometry x="725" y="335" width="20" height="20" as="geometry" /></mxCell>
+
+        <!-- Motor Symbol -->
+        <mxCell id="motor_out" value="" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="780" y="130" width="100" height="100" as="geometry" /></mxCell>
+        <mxCell id="motor_in" value="" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="795" y="145" width="70" height="70" as="geometry" /></mxCell>
+
+        <!-- Wires Inverter to Motor -->
+        <mxCell id="w1" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="650" y="155" as="sourcePoint" /><mxPoint x="786" y="155" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="w2" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="650" y="180" as="sourcePoint" /><mxPoint x="780" y="180" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="w3" style="endArrow=none;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="650" y="205" as="sourcePoint" /><mxPoint x="786" y="205" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- IEC Standard Current Transformers (Rings) -->
+        <mxCell id="ct1_ring" value="" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fillColor=none;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="700" y="145" width="20" height="20" as="geometry" /></mxCell>
+        <mxCell id="sig1" style="endArrow=classic;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="710" y="165" as="sourcePoint" /><mxPoint x="710" y="300" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="ct2_ring" value="" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fillColor=none;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="730" y="170" width="20" height="20" as="geometry" /></mxCell>
+        <mxCell id="sig2" style="endArrow=classic;html=1;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="740" y="190" as="sourcePoint" /><mxPoint x="740" y="300" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Forward Signals -->
+        <!-- Te* -->
+        <mxCell id="e_te" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="60" y="145" as="sourcePoint" /><mxPoint x="140" y="145" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="l_te" value="$$T_e^*$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="70" y="110" width="40" height="30" as="geometry" /></mxCell>
+        <mxCell id="l_p1" value="+" style="text;html=1;fontSize=18;" vertex="1" parent="1"><mxGeometry x="110" y="145" width="20" height="20" as="geometry" /></mxCell>
+        
+        <!-- lamda_s* -->
+        <mxCell id="e_lam" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="60" y="235" as="sourcePoint" /><mxPoint x="140" y="235" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="l_lam" value="$$\lambda_s^*$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="70" y="200" width="40" height="30" as="geometry" /></mxCell>
+        <mxCell id="l_p2" value="+" style="text;html=1;fontSize=18;" vertex="1" parent="1"><mxGeometry x="110" y="200" width="20" height="20" as="geometry" /></mxCell>
+
+        <!-- Minus labels -->
+        <mxCell id="l_m1" value="-" style="text;html=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="160" y="150" width="20" height="20" as="geometry" /></mxCell>
+        <mxCell id="l_m2" value="-" style="text;html=1;fontSize=20;" vertex="1" parent="1"><mxGeometry x="160" y="240" width="20" height="20" as="geometry" /></mxCell>
+
+        <!-- Sum to Hysteresis -->
+        <mxCell id="s_to_h1" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="170" y="145" as="sourcePoint" /><mxPoint x="200" y="145" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s_to_h2" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="170" y="235" as="sourcePoint" /><mxPoint x="200" y="235" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Hyst to Table -->
+        <mxCell id="h1_to_t" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="260" y="145" as="sourcePoint" /><mxPoint x="310" y="145" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="h2_to_t" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="260" y="235" as="sourcePoint" /><mxPoint x="310" y="235" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Bold arrow Table to Inverter -->
+        <mxCell id="t_to_inv" style="endArrow=classic;html=1;strokeWidth=5;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="450" y="190" as="sourcePoint" /><mxPoint x="530" y="190" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Feedback & Inter-block Signals -->
+        
+        <!-- theta_s -->
+        <mxCell id="e_theta" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="380" y="400" as="sourcePoint" /><mxPoint x="310" y="260" as="targetPoint" /><Array as="points"><mxPoint x="280" y="400" /><mxPoint x="280" y="260" /></Array></mxGeometry></mxCell>
+        <mxCell id="l_theta" value="$$\hat{\theta}_s$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="300" y="370" width="40" height="30" as="geometry" /></mxCell>
+
+        <!-- lambda_s feedback -->
+        <mxCell id="e_lam_fb" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="380" y="430" as="sourcePoint" /><mxPoint x="155" y="250" as="targetPoint" /><Array as="points"><mxPoint x="120" y="430" /><mxPoint x="120" y="280" /><mxPoint x="155" y="280" /></Array></mxGeometry></mxCell>
+        <mxCell id="l_lam_fb" value="$$\hat{\lambda}_s$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="270" y="400" width="40" height="30" as="geometry" /></mxCell>
+
+        <!-- Te feedback -->
+        <mxCell id="e_te_fb" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="380" y="535" as="sourcePoint" /><mxPoint x="155" y="160" as="targetPoint" /><Array as="points"><mxPoint x="80" y="535" /><mxPoint x="80" y="180" /><mxPoint x="155" y="180" /></Array></mxGeometry></mxCell>
+        <mxCell id="l_te_fb" value="$$T_e$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="200" y="505" width="40" height="30" as="geometry" /></mxCell>
+
+        <!-- uds, uqs inputs to Flux -->
+        <mxCell id="e_uds" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="640" y="390" as="sourcePoint" /><mxPoint x="580" y="390" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="e_uqs" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="640" y="410" as="sourcePoint" /><mxPoint x="580" y="410" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="l_uds" value="$$u_{ds}^{s*}$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="640" y="375" width="40" height="30" as="geometry" /></mxCell>
+        <mxCell id="l_uqs" value="$$u_{qs}^{s*}$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="680" y="375" width="40" height="30" as="geometry" /></mxCell>
+
+        <!-- 3/2 outputs to Flux and Torque -->
+        <mxCell id="e_ids" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="710" y="360" as="sourcePoint" /><mxPoint x="580" y="520" as="targetPoint" /><Array as="points"><mxPoint x="710" y="520" /></Array></mxGeometry></mxCell>
+        <mxCell id="e_ids_branch" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="630" y="520" as="sourcePoint" /><mxPoint x="580" y="440" as="targetPoint" /><Array as="points"><mxPoint x="630" y="440" /></Array></mxGeometry></mxCell>
+        <mxCell id="dot_ids" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="627" y="517" width="6" height="6" as="geometry" /></mxCell>
+        <mxCell id="l_ids" value="$$i_{ds}^s$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="720" y="480" width="40" height="30" as="geometry" /></mxCell>
+
+        <mxCell id="e_iqs" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="740" y="360" as="sourcePoint" /><mxPoint x="580" y="550" as="targetPoint" /><Array as="points"><mxPoint x="740" y="550" /></Array></mxGeometry></mxCell>
+        <mxCell id="e_iqs_branch" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="550" as="sourcePoint" /><mxPoint x="580" y="460" as="targetPoint" /><Array as="points"><mxPoint x="660" y="460" /></Array></mxGeometry></mxCell>
+        <mxCell id="dot_iqs" style="shape=ellipse;fillColor=#000000;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="657" y="547" width="6" height="6" as="geometry" /></mxCell>
+        <mxCell id="l_iqs" value="$$i_{qs}^s$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="750" y="530" width="40" height="30" as="geometry" /></mxCell>
+
+        <!-- Flux down to Torque -->
+        <mxCell id="e_lam_ds" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="450" y="460" as="sourcePoint" /><mxPoint x="450" y="500" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="l_lam_ds" value="$$\hat{\lambda}_{ds}$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="400" y="465" width="40" height="30" as="geometry" /></mxCell>
+
+        <mxCell id="e_lam_qs" style="endArrow=classic;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="510" y="460" as="sourcePoint" /><mxPoint x="510" y="500" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="l_lam_qs" value="$$\hat{\lambda}_{qs}$$" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1"><mxGeometry x="515" y="465" width="40" height="30" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

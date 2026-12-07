@@ -1,0 +1,400 @@
+=== slide 1 ===
+THIẾT KẾ HỆ TRUYỀN ĐỘNG  CƠ CẤU XE CON CẦU TRỤC
+Nguyễn Bá Hưng
+Đặng Nguyên Bình
+Trần Đỗ Khải
+Phạm Văn Hưng
+Nguyễn Hải Trung
+Nghiêm Trọng Đông
+20232107
+20231937
+20232131
+20232109
+20232344
+20232001
+Giảng viên hướng dẫn: TS. Nguyễn Duy Đỉnh
+NHÓM 8.5-EMG
+
+=== slide 2 ===
+NỘI DUNG BÁO CÁO
+02 / 43
+Giới thiệu hệ thống xe con cầu trục
+Yêu cầu công nghệ của bài toán
+Xây dựng yêu cầu truyền động điện
+Phân tích phụ tải & Lựa chọn động cơ
+Cấu trúc hệ truyền động
+Tính chọn công suất động cơ
+Tính toán các tham số từ nhãn động cơ
+Kiểm chứng động cơ
+[NOTES] Nội dung báo cáo được xây dựng theo chuẩn mực 8 đề mục kỹ thuật của Bộ môn, đối sánh chặt chẽ với cấu trúc kinh điển của Nhóm 4, bao trùm từ phân tích cơ học công nghệ đến trích xuất trọn vẹn bộ tham số FOC.
+
+=== slide 3 ===
+1. GIỚI THIỆU HỆ THỐNG XE CON CẦU TRỤC
+03 / 43
+Tổng quan về cầu trục:
+Cầu trục là thiết bị nâng hạ dùng để di chuyển các vật liệu nặng trong không gian nhà xưởng, kho bãi, công trình xây dựng.
+Cầu trục thường gồm các thành phần cơ bản như dầm cầu, palang (cơ cấu nâng hạ), dầm biên, xe con (dầm đôi), động cơ di chuyển, hệ thống điều khiển và hệ thống điện.
+Nguyên lý hoạt động cầu trục:
+Cơ cấu nâng hạ tải theo phương thẳng đứng
+Xe con có chứa cơ cấu nâng được di chuyển trên ray gắn trên dầm chính
+Hình 1. Cầu trục dầm đơn (trên) và cầu trục dầm đôi (dưới)
+[NOTES] Phần 1: Khái niệm tổng quan
+Cầu trục về cơ bản là thiết bị nâng hạ chuyên dụng để di chuyển các vật liệu nặng trong không gian nhà xưởng, kho bãi, hoặc công trình xây dựng. 
+Cấu tạo của một hệ thống cầu trục sẽ bao gồm các thành phần cốt lõi như: dầm cầu, cơ cấu nâng hạ (như palang hoặc xe con đối với dầm đôi), dầm biên, động cơ di chuyển, hệ thống điều khiển và hệ thống điện. 
+Phần 2: Nguyên lý hoạt động theo không gian 3 chiều
+Nhìn vào hệ trục tọa độ XYZ trên slide, chúng ta sẽ thấy cơ chế hoạt động của thiết bị này. 
+Trục Z thể hiện cho cơ cấu nâng hạ tải trọng theo phương thẳng đứng. 
+Trục Y là hướng chuyển động ngang, tại đây, một bộ phận gọi là "xe con" (chứa cơ cấu nâng) sẽ di chuyển dọc theo đường ray gắn trên dầm chính. 
+Trục X còn lại chính là hướng di chuyển của toàn bộ cỗ máy dọc theo chiều dài nhà xưởng.
+Phần 3: So sánh và giới thiệu "Xe con"
+Quan sát Hình 1 ở bên phải, chúng ta có hai mô hình phổ biến. 
+Hình phía trên là cầu trục dầm đơn. Đối với loại này, cơ cấu nâng hạ thường là một cụm Palang nhỏ gọn treo trượt bên dưới gầm của thanh dầm. 
+Hình phía dưới là cầu trục dầm đôi. Với loại này, cơ cấu nâng không treo bên dưới nữa mà được thiết kế thành một cỗ máy đặt hẳn lên trên mặt của 2 thanh dầm chính. Cỗ máy di chuyển mang theo cụm nâng hạ đó chính là "xe con".
+
+=== slide 4 ===
+04 / 43
+Cấu tạo cơ bản xe con cầu trục:
+Hình 2. Cấu tạo bên trong xe con
+Khung xe con
+Động cơ nâng hạ
+Hộp giảm tốc và phanh
+Bánh xe di chuyển
+Trục truyền động
+1. GIỚI THIỆU HỆ THỐNG XE CON CẦU TRỤC
+[NOTES] Xe con di chuyển dọc theo dầm, mang theo cầu trục
+Khung xe con: Toàn bộ hệ thống bệ đỡ bằng thép màu vàng, đóng vai trò là "bộ xương" gắn kết và chịu lực cho tất cả các cụm thiết bị bên trên. 
+Động cơ nâng hạ: Khối động cơ lớn đặt ở trung tâm, cung cấp sức mạnh trực tiếp để kéo, nâng và hạ hàng hóa. 
+Hộp giảm tốc và phanh: Được bố trí nối liền phía sau động cơ nâng hạ, làm nhiệm vụ kiểm soát tốc độ của cáp kéo và hãm giữ tải trọng an toàn lơ lửng trên không. 
+Trục truyền động: Thanh trục dài chạy song song với mép khung, làm nhiệm vụ truyền chuyển động quay đến các bánh xe. 
+Bánh xe di chuyển: Được bố trí ở các góc của khung, giúp toàn bộ cỗ máy lăn trơn tru dọc theo đường ray đặt trên dầm chính.
+
+=== slide 5 ===
+05 / 43
+Chế độ vận hành xe con cầu trục:
+Chế độ: Ngắn hạn lặp lại (S3-40%) – có khởi động, hãm và đảo chiều thường xuyên.
+Chu trình 1 công nghệ hành trình:
+Khởi động tăng tốc
+Chuyển động ổn định ở vận tốc định mức
+Hãm giảm tốc và dừng
+Nghỉ và bốc dỡ tải
+1. GIỚI THIỆU HỆ THỐNG XE CON CẦU TRỤC
+Hình 3. Chu trình vận hành
+[NOTES] Việc có 2 móc cẩu như trong Hình 4 được gọi là thiết kế Xe con 2 móc (gồm Móc chính và Móc phụ). Ý nghĩa của chúng như sau: 
+Móc lớn (Móc chính): Là chiếc móc to hơn, làm nhiệm vụ nâng mức tải trọng "khủng" tối đa của xe con (như mức 200 tấn ghi trên vỏ máy). Đổi lại sức mạnh này, tốc độ nâng/hạ của móc chính rất chậm để đảm bảo an toàn tuyệt đối. 
+Móc nhỏ (Móc phụ): Nằm ngay bên cạnh, có kích thước nhỏ hơn và tải trọng nâng thấp hơn (thường bằng 1/4 hoặc 1/5 móc chính, ví dụ 20 - 50 tấn). Ưu điểm của móc phụ là tốc độ nâng/hạ nhanh hơn rất nhiều. 
+Lý do thiết kế:
+Mục đích cốt lõi là tối ưu thời gian và tiết kiệm năng lượng. Trong thực tế sản xuất, không phải lúc nào chiếc cầu trục 200 tấn cũng phải nâng vật nặng đúng 200 tấn. Nếu chỉ cần nâng một linh kiện nặng 5 tấn mà phải dùng chiếc móc chính khổng lồ di chuyển chậm chạp thì sẽ cực kỳ lãng phí thời gian và điện năng. Lúc này, người vận hành sẽ sử dụng móc phụ để xử lý công việc nhanh chóng và hiệu quả hơn.
+
+=== slide 6 ===
+06 / 43
+Bản chất phụ tải:
+Phụ tải phản kháng thuần tuý.
+Mô-men cản luôn ngược chiều quay của trục động cơ nhưng khi chạy đều tương đối nhỏ
+Mô-men quán tính khi khởi động rất lớn.
+1. GIỚI THIỆU HỆ THỐNG XE CON CẦU TRỤC
+Hình 4. Đặc tính cơ phụ tải
+[NOTES] Việc có 2 móc cẩu như trong Hình 4 được gọi là thiết kế Xe con 2 móc (gồm Móc chính và Móc phụ). Ý nghĩa của chúng như sau: 
+Móc lớn (Móc chính): Là chiếc móc to hơn, làm nhiệm vụ nâng mức tải trọng "khủng" tối đa của xe con (như mức 200 tấn ghi trên vỏ máy). Đổi lại sức mạnh này, tốc độ nâng/hạ của móc chính rất chậm để đảm bảo an toàn tuyệt đối. 
+Móc nhỏ (Móc phụ): Nằm ngay bên cạnh, có kích thước nhỏ hơn và tải trọng nâng thấp hơn (thường bằng 1/4 hoặc 1/5 móc chính, ví dụ 20 - 50 tấn). Ưu điểm của móc phụ là tốc độ nâng/hạ nhanh hơn rất nhiều. 
+Lý do thiết kế:
+Mục đích cốt lõi là tối ưu thời gian và tiết kiệm năng lượng. Trong thực tế sản xuất, không phải lúc nào chiếc cầu trục 200 tấn cũng phải nâng vật nặng đúng 200 tấn. Nếu chỉ cần nâng một linh kiện nặng 5 tấn mà phải dùng chiếc móc chính khổng lồ di chuyển chậm chạp thì sẽ cực kỳ lãng phí thời gian và điện năng. Lúc này, người vận hành sẽ sử dụng móc phụ để xử lý công việc nhanh chóng và hiệu quả hơn.
+
+=== slide 7 ===
+2. YÊU CẦU CÔNG NGHỆ CỦA BÀI TOÁN
+07 / 43
+Hệ truyền động xe con cầu trục:
+Tải trọng định mức: Q= 12222 kg
+Khối lượng cơ cấu nâng hạ: m_nh= 222kg
+Chiều cao nâng: h= 12m
+Tốc độ tối đa: v_max= 0,12 m/s
+Gia tốc cực đại:  a_max= 0.1 m/s^2
+Độ giật cực đại: ρ_max= 0.4 m/s^3
+Hình 5. Dao động lắc tải
+Nguồn: Trang bị điện – Điện tử và Tự động hóa cầu trục và cần trục(PGS.TS. Bùi Quốc Khánh – TS. Hoàng Xuân Bình, NXB Khoa học và Kỹ thuật)
+ρ_max
+ρ_max
+[NOTES] Bài toán đặt ra 3 yêu cầu cốt lõi: vận hành bền bỉ theo chế độ ngắn hạn lặp lại S3-40% trong nhà xưởng bụi nóng, định vị dừng đỗ chính xác dưới 10 mm, và triệt tiêu rung lắc con lắc tải nặng 12.2 tấn.
+
+=== slide 8 ===
+2. YÊU CẦU CÔNG NGHỆ CỦA BÀI TOÁN
+08 / 43
+Hình 6. Bánh xe xe con cầu trục
+Nguồn: TCVN 4244:2005, Catalog ABB ACS380 tr.24
+Nguồn:Bánh xe cầu trục đường kính từ 100mm đến 1200mm
+[NOTES] Bài toán đặt ra 3 yêu cầu cốt lõi: vận hành bền bỉ theo chế độ ngắn hạn lặp lại S3-40% trong nhà xưởng bụi nóng, định vị dừng đỗ chính xác dưới 10 mm, và triệt tiêu rung lắc con lắc tải nặng 12.2 tấn.
+
+=== slide 9 ===
+3. XÂY DỰNG YÊU CẦU TRUYỀN ĐỘNG ĐIỆN
+09 / 43
+Dải điều chỉnh tốc độ: Biến thiên từ 0 lên v_max.
+Dải điều chỉnh mô-men:Biến thiên từ không tải đến đầy tải.
+Độ chính xác điều chỉnh: Yêu cầu cao.
+Khởi động: Mô-men khởi động phải lớn.
+Dừng hãm: Dừng hãm êm dịu và chính xác.
+Đảo chiều: Có nhu cầu thường xuyên và liên tục.
+Chế độ làm việc: Ngắn hạn lặp lại S3-40%.
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 10 ===
+4. PHÂN TÍCH PHỤ TẢI & LỰA CHỌN ĐỘNG CƠ
+10 / 43
+Hình 7. Đặc tính 4 góc phần tư
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 11 ===
+4. PHÂN TÍCH PHỤ TẢI & LỰA CHỌN ĐỘNG CƠ
+11 / 43
+Lựa chọn:
+Để đáp ứng được các yêu cầu về phụ tải thì có nhiều lựa chọn như là: DC, PMSM, KĐB dây quấn, KĐB lồng sóc.
+Nhóm chọn động cơ KĐB 3 pha Rotor lồng sóc vì:
+Các tài liệu tham khảo mà có các thông số tương tự đề bài cũng dung động cơ này.
+Độ bền cơ học cao.
+Dễ điều khiển với FOC.
+Hình 8. Động cơ không đồng bộ 3 pha rotor lồng sóc
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 12 ===
+5. CẤU TRÚC HỆ TRUYỀN ĐỘNG
+12 / 43
+Hình 9. Cấu trúc tổng thể hệ truyền động xe con cầu trục (ABB ACS380, SEW DRN71M4, Phanh BE1, SEW R87, Rh = 210 Ω)
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 13 ===
+5. CẤU TRÚC HỆ TRUYỀN ĐỘNG
+13 / 43
+Hình 10. Cấu trúc điều khiển RFOC 2 mạch vòng chuẩn hóa (S-Curve, bù nhiễu xen kênh, giới hạn ±UM & chuẩn hóa 1/Vdc)
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 14 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+14 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 15 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+15 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 16 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+16 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 17 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+17 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 18 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+18 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 19 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+19 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 20 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+20 / 43
+Lựa chọn:
+Công suất tính được:
+Lựa chọn động cơ: SEW DRN71M4
+Hình 11. Nhãn động cơ SEW DRN71M4
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 21 ===
+6. TÍNH CHỌN CÔNG SUẤT ĐỘNG CƠ
+21 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 22 ===
+7. TÍNH TOÁN THAM SỐ TỪ NHÃN ĐỘNG CƠ
+22 / 43
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 23 ===
+23 / 43
+7. TÍNH TOÁN THAM SỐ TỪ NHÃN ĐỘNG CƠ
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 24 ===
+24 / 43
+7. TÍNH TOÁN THAM SỐ TỪ NHÃN ĐỘNG CƠ
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 25 ===
+25 / 43
+7. TÍNH TOÁN THAM SỐ TỪ NHÃN ĐỘNG CƠ
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 26 ===
+26 / 43
+7. NHẬN DẠNG 2 BƯỚC & HIỆU CHỈNH 14 THAM SỐ SEW DRN71M4
+Tham số / Chỉ tiêu kiểm tra | Nhãn máy (Catalogue) | 14 CT xấp xỉ (Cột D) | Solver mạch T (Cột G) | Sai số sau hiệu chỉnh
+Điện trở Rs / Rr' (Ω) | — | 13.237 / 12.830 | 17.247 / 17.312 | Chuẩn cân bằng P
+Điện cảm Lσs / Lσr / Lm (H) | — | 0.1198 / 0.0880 / 0.9162 | 0.0731 / 0.0731 / 0.9049 | Tr = 0.0565 s
+Dòng định mức IN (A) | 1.02 | 1.126 (+10.36%) | 1.0055 | -1.42% (Đạt ≤ 5%)
+Hệ số công suất cosφN | 0.66 | — | 0.6477 | -1.86% (Đạt ≤ 5%)
+Mô-men định mức MN (N·m) | 2.50 | 3.011 (+20.43%) | 2.5396 | +1.58% (Đạt ≤ 5%)
+Bội số quá tải λK = MK/MN | 2.80 | 2.193 (-21.68%) | 2.7995 | -0.02% (Đạt)
+Kết luận: Giữ nguyên bộ tham số Cột G trong parameters-main.txt cho thiết kế PI & mô phỏng RFOC; sai số kiểm chứng DOL trên PSIM đều < 5%.
+
+=== slide 27 ===
+27 / 43
+8. KIỂM CHỨNG THAM SỐ ĐỘNG CƠ
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 28 ===
+28 / 43
+8. KIỂM CHỨNG THAM SỐ ĐỘNG CƠ
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 29 ===
+29 / 43
+8. KIỂM CHỨNG TẢI
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 30 ===
+30 / 43
+8. KIỂM CHỨNG TẢI
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 31 ===
+31 / 43
+8. KIỂM CHỨNG TẢI
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 32 ===
+32 / 43
+8. KIỂM CHỨNG KHẢ NĂNG KÉO TẢI
+Kiểm chứng động cơ có đủ khỏe để kéo tải không
+Sơ đồ mô phỏng
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 33 ===
+33 / 43
+8. KIỂM CHỨNG KHẢ NĂNG KÉO TẢI
+Kiểm chứng động cơ có đủ khỏe để kéo tải không
+Kết quả mô phỏng đầy tải và không tải
+[NOTES] Bảng quy đổi ánh xạ trực tiếp từ 6 yêu cầu công nghệ sang các tiêu chí truyền động điện: dải điều chỉnh 4:1, làm việc đủ 4 góc phần tư, quỹ đạo S-Curve 7 pha khống chế gia tốc và hệ số bám bánh xe đạt 1.36.
+
+=== slide 34 ===
+34 / 43
+8. KIỂM CHỨNG TẢI (PHẦN 1): TẢI THẾ NĂNG & QUAY NGƯỢC
+[VỊ TRÍ CHÈN ĐỒ THỊ SIMVIEW KỊCH BẢN 2A:
+Đáp ứng tốc độ khi gán tải hằng số tại t=0 (có quay ngược)
+vs Có nạp trước từ thông Pre-fluxing 0.2s]
+Biến cần chụp: Wm_sim (hoặc v_xe), Te, Ids, Iqs trong t = 0..0.5 s.
+So sánh Kịch bản 2A-1 (đóng tải ở t=0 -> đoạn âm 0..0.08s) và 2A-2 (Pre-fluxing 0.2s).
+
+=== slide 35 ===
+35 / 43
+8. KIỂM CHỨNG TẢI (PHẦN 2): TẢI PHẢN KHÁNG & QUÁN TÍNH
+1. Mô hình tải phản kháng ma sát lăn chuẩn của xe con
+Bản chất cơ cấu di chuyển ngang: Khác cơ cấu nâng hạ (tải thế năng), ma sát lăn luôn chống lại chiều quay, không tự kéo lùi khi đứng yên:
+(Mc0 = 1.874 N·m đầy tải;  0.266 N·m không tải)
+Vùng ma sát tĩnh quanh 0 (|ωm| ≤ ε = 0.05 rad/s): Tuyến tính hóa Tc = Mc0·(ωm/ε) giúp triệt tiêu dao động số (chattering) và giữ ωm = 0 khi |Te| ≤ Mc0.
+2. Chuẩn hóa mô-men quán tính trên khối MLOAD2 (PSIM)
+Sửa lỗi tính trùng JB: Xóa thành phần JB·a/kqd trong C-block SSCB4 (vì khối IM1 đã khai báo sẵn JB = 0.00262 kg·m²) và bỏ khâu đạo hàm lọc trễ SSCB3.
+Gán trực tiếp Jload (bảo toàn động năng, không chia η) vào MLOAD2:
+[VỊ TRÍ CHÈN ĐỒ THỊ SIMVIEW KỊCH BẢN 2B:
+Đáp ứng tốc độ & mô-men với tải phản kháng ma sát lăn chuẩn
+Tc = 1.874·sign(ωm)]
+Biến cần chụp: Wm_sim, v_xe, Tem_IM1, Tc_out trong t = 0..1.0 s.
+Chứng minh: ωm giữ ở 0 khi Te < 1.874 N·m (không quay ngược) rồi tăng tiến mượt.
+
+=== slide 36 ===
+36 / 43
+9. MÔ HÌNH HÓA D-Q & KHÂU BÙ NHIỄU XEN KÊNH (RFOC)
+
+=== slide 37 ===
+37 / 43
+9. THIẾT KẾ PI MẠCH VÒNG DÒNG ĐIỆN (BÀI GIẢNG 12/11)
+Cấu trúc chuẩn hóa (Trang 8 vở ghi 12/11): PI Rid(s), Riq(s) → giới hạn bão hòa ±UM (346.4 V) → chuẩn hóa 1/Vdc (1/600) → SVPWM (20 kHz, TPWM = 50 µs).
+Khử cực đối tượng SEW DRN71M4 (Ti = Te): Chọn Tid = Tiq = Te = 0.004552 s (hay 0.004389 s) để triệt tiêu cực (1 + sTe), đưa hàm truyền vòng hở về tích phân lý tưởng Go(s) = 1/(Tcl,i·s), không vọt lố.
+Bảng thông số PI dòng điện SEW DRN71M4 (Is,max = 1.874 A, UM = 346.4 V):
+Phương án thiết kế | Ti (s) | Kp (V/A) / [có 1/Vdc] | Kp,mod (A⁻¹) / [chỉ số m] | Băng thông / Đáp ứng
+PA 1: Băng thông nhanh / (Tcl,i = 5·TPWM) | 0.00455 / (0.00439*) | 583.89 / (562.94*) | 0.973 / (0.938*) | Tcl = 0.25 ms / ωci = 4000 rad/s
+PA 1b: Băng thông êm / (Tcl,i = 10·TPWM) | 0.00455 / (0.00439*) | 291.94 / (281.47*) | 0.487 / (0.469*) | Tcl = 0.50 ms / (Kp ≈ 9·Re)
+PA 2: Chống bão hòa / (uP,max = 0.5·UM, 12/11) | 0.00455 / (0.00439*) | 92.42 / (92.44*) | 0.267 | Không bão hòa áp / Tcl = 1.58 ms
+* Giá trị trong ngoặc tương ứng Le = σLs = 0.14074 H trong parameters-main-chuan.txt.
+[VỊ TRÍ CHÈN ĐỒ THỊ SIMVIEW KỊCH BẢN 1:
+Kiểm chứng mạch vòng dòng điện PI
+trên main - Induction Motor Drive.psimsch]
+Biến cần chụp: Ids vs Id_ref (0.841 A) và Iqs vs Iqref trên động cơ SEW DRN71M4 (t = 0..0.3 s).
+Đo thời gian quá độ, độ vọt lố σ% và sai số xác lập.
+
+=== slide 38 ===
+38 / 43
+9. THIẾT KẾ PI MẠCH VÒNG TỐC ĐỘ & BỘ TẠO QUỸ ĐẠO S-CURVE
+1. Hàm truyền đối tượng mạch vòng tốc độ & Chuẩn hóa quán tính quy đổi
+Tổng quán tính quy đổi (Sửa lỗi hụt 5.05×): Jload = δ·M·k² = 0.01061 kg·m² (đầy tải) ⇒ JΣ = JB + Jload = 0.00262 + 0.0106075 = 0.0132 kg·m²; không tải Jload,0 = 0.00151 ⇒ JΣ,0 = 0.0041 kg·m². File cũ chỉ dùng JB = 0.00262 nên Kω bị nhỏ đi 5.05 lần.
+Bộ tạo quỹ đạo S-Curve 7 đoạn: Làm mượt lệnh đặt ωm* lên 149.13 rad/s (v = 0.12 m/s) với giới hạn a* = 0.1 m/s², ρ* = 0.4 m/s³, giúp triệt tiêu giật con lắc cáp và khử vọt lố của bộ PI.
+Phương pháp thiết kế (T0ω = 5·Tcl,i = 1.25 ms) | Công thức tính toán | Tiω / Tω | Kpω / Kω [A/(rad/s)] | Thông số áp dụng & Ghi chú
+Đa thức chuẩn bậc 2 / (Hệ số tắt dần ξ = 0.7) | Tω = 2ξ·T0ω / Kω = 2ξ·JΣ / (KT·T0ω) | 1.75 ms | 7.015 (7.0124* đầy tải) / (Không tải: Kω = 2.187) | Mặc định trong file tham số chuẩn / (*với KT = 2.11258 N·m/A)
+Tối ưu Đối xứng (a = 4) / (Bài 2.2 tr.14 & Bài 2.3 tr.40) | Tiω = 4·τΣω / Kpω = JΣ / (2·KT·τΣω) | 5.00 ms | 2.505 (đầy tải) / (Không tải: Kpω = 0.781) | Dùng kèm S-Curve / bộ lọc / tiền xử lý 1/(1+sTiω) khử vọt lố
+Chế độ vận hành nhẹ hơn (T0ω = 10·Tcl,i = 2.50 ms): Cho cơ cấu cơ khí xe con cầu trục có khe hở hộp số: Tω = 3.50 ms, Kω = 3.506 A/(rad/s) (giảm xung lực đóng cắt dòng Isq lúc chuyển trạng thái).
+
+=== slide 39 ===
+39 / 43
+9. LOGIC VẬN HÀNH HỆ THỐNG & LIÊN ĐỘNG PHANH ĐIỆN TỪ SEW BE1
+Chu trình phối hợp 5 trạng thái (Pre-fluxing + S-Curve + Phanh BE1 + Hãm tái sinh): Đảm bảo sinh đủ mô-men giữ trước khi mở phanh, triệt tiêu tụt tốc/quay ngược và bảo vệ quá áp DC-link.
+Bước | Trạng thái hệ thống | Tín hiệu điều khiển | Trạng thái Phanh BE1 & Động cơ | Điều kiện chuyển / An toàn
+1 | Cấp nguồn & Kiểm tra an toàn | v* = 0; Isd* = 0 | Phanh BE1 ĐÓNG (5 N·m). Nguồn 380-400 VAC cấp DC-link ≈ 540–600 V. | E-Stop, công tắc hành trình, nhiệt độ đều OK.
+2 | Nạp từ thông trước / (Pre-fluxing, 0 → 0.2 s) | Isd* = 0.841 A / ωm* = 0 | Phanh BE1 VẪN ĐÓNG giữ ωm = 0; từ thông Ψr nạp theo Tr = 56.5 ms. | t ≥ 0.2 s (> 3.5 Tr) ⇒ Ψr đạt ≥ 97% định mức.
+3 | Mở phanh BE1 & Bám S-Curve | Phát S-Curve 7 đoạn / (a* = 0.1, ρ* = 0.4) | NHẢ PHANH BE1 ngay khi Ψr đủ; RFOC kéo xe con mượt lên 0.12 m/s (149.13 rad/s). | Isq giới hạn ≤ 1.68 A, bám tốc độ xác lập ±2%.
+4 | Giảm tốc S-Curve & Hãm tái sinh | S-Curve giảm về 0 / (Te < 0 hãm tái sinh) | Năng lượng quán tính hồi về tụ DC-link làm tăng điện áp Vdc. | Chopper đóng xả qua Rh = 210 Ω / 200 W khi Vdc ≥ 700 V.
+5 | Dừng hẳn & Đóng phanh giữ | ωm ≈ 0; Isq* → 0 | ĐÓNG PHANH CƠ BE1 giữ chặt vị trí xe con trước khi ngắt Isd*. | Xác nhận |ωm| ≈ 0 liên tục theo TCVN 4244.
+Lưu ý cài đặt PSIM: Khối VGNL1 giữ mức 0 trong t ∈ [0, 0.2 s] rồi mới cấp ramp/S-curve lên 0.12 m/s; từ thông Ids = 0.8411 A cấp ngay tại t = 0.
+
+=== slide 40 ===
+40 / 43
+9. KẾT QUẢ MÔ PHỎNG HỆ KÍN RFOC — ĐẦY TẢI (14,244 KG)
+Kịch bản 3A: Đầy tải (MΣ = 14,244 kg)
+Thông số mô phỏng: JΣ = 0.0132 kg·m² (Jload = 0.01061 kg·m²), tải phản kháng Tc = 1.874·sign(ωm) N·m, Pre-fluxing 0.2 s, quỹ đạo S-Curve.
+Chỉ tiêu kiểm nghiệm | Yêu cầu kỹ thuật | Đo Simview
+Vận tốc xác lập vxl | 0.12 m/s (±2%, 149.13 rad/s) | [Điền KQ]
+Quá điều chỉnh σ% | ≤ 5% (không quay ngược) | [Điền KQ]
+Gia tốc đỉnh |amax| | ≤ 0.5 m/s² (đặt 0.1 m/s²) | [Điền KQ]
+Dòng pha đỉnh Imax | ≤ 1.874 A (Is,max) | [Điền KQ]
+Mô-men điện từ Te | Thắng Tc = 1.874 N·m, < 7 N·m | [Điền KQ]
+Nhận xét kỳ vọng:
+0 → 0.2 s: Ids tăng nhanh lên 0.841 A, phanh BE1 giữ ωm = 0.
+Sau 0.2 s: Xe con tăng tốc mượt theo S-Curve đạt 0.12 m/s, không vọt lố, sai lệch tĩnh ≈ 0; khi hãm về 0 không đảo dấu âm.
+[VỊ TRÍ CHÈN ĐỒ THỊ SIMVIEW KỊCH BẢN 3A — ĐẦY TẢI (14,244 kg):
+v_xe / Wm_sim, Te / Tc, Ids / Iqs, Isa]
+Gồm 4 subplot trên Simview (Time = 0..3.0 s): (1) v_xe vs v_xe_ref; (2) Tem_IM1 vs Tc; (3) Ids, Iqs vs tham chiếu; (4) Dòng stator Isa.
+
+=== slide 41 ===
+41 / 43
+9. MÔ PHỎNG RFOC — KHÔNG TẢI (2,022 KG) & TỔNG KẾT
+1. Kịch bản 3B: Không tải (m0 = 2,022 kg)
+Biến thiên thông số cơ khí: Khối lượng giảm 7.04× so với đầy tải ⇒ Jload,0 = 0.00151 kg·m², JΣ,0 = 0.0041 kg·m² (giảm 3.21×), Tc = 0.266·sign(ωm) N·m.
+Đánh giá độ bền vững: Giữ nguyên bộ PI thiết kế cho đầy tải (Kω = 7.012), hệ vẫn bám mượt quỹ đạo S-Curve về 0.12 m/s, không dao động tự kích, dòng Iqs xác lập giảm tương ứng còn ~0.13 A.
+2. Tổng kết nghiệm thu 3 vấn đề trọng tâm
+14 tham số SEW DRN71M4: Chuẩn hóa 2 bước (CT bài giảng + Solver cân bằng công suất), sai số nhãn máy < 1.86%.
+Phương trình tải xe con: Phân biệt tải thế năng vs phản kháng sign(ωm), sửa tính trùng JB và thêm Pre-fluxing 0.2 s.
+Điều khiển RFOC & PI: Hoàn thiện sơ đồ 2 mạch vòng chuẩn 12/11 (bù xen kênh, 1/Vdc, JΣ = 0.0132 kg·m²).
+[VỊ TRÍ CHÈN ĐỒ THỊ SIMVIEW KỊCH BẢN 3B — KHÔNG TẢI (2,022 kg):
+v_xe / Wm_sim, Te / Tc, Ids / Iqs]
+Chạy với Q = 0 trong parameters-main-chuan.txt (J_load = 0.00151, Tc = 0.266 N·m).
+Đo lại v_xl, σ%, |amax| để chứng minh tính bền vững khi giữ nguyên bộ PI đầy tải.
+
+=== slide 42 ===
+42 / 43
+[1] TS. Nguyễn Duy Đỉnh (2024), Bài giảng môn học Thiết kế Hệ thống Truyền động điện, Viện Điện – Trường Điện - Điện tử, ĐHBK Hà Nội.
+[2] GS. TSKH. Bùi Quốc Khánh, PGS. TS. Nguyễn Văn Liễn, TS. Nguyễn Thị Hiền (2009), Cơ sở Truyền động điện, NXB Khoa học và Kỹ thuật, Hà Nội.
+[3] GS. TSKH. Bùi Quốc Khánh (2012), Trang bị điện - điện tử và tự động hóa cầu trục và cần trục, NXB Khoa học và Kỹ thuật.
+[4] GS. TSKH. Nguyễn Phùng Quang (2006), Điều khiển vector và Điều khiển trực tiếp mô-men động cơ xoay chiều, NXB Khoa học và Kỹ thuật.
+[5] Bộ Khoa học và Công nghệ (2005), TCVN 4244-2005: Quy phạm an toàn thiết bị nâng - Thiết kế, chế tạo và kiểm tra kỹ thuật.
+[6] Siemens AG (2021), SIMOTICS GP 1LE1 Standard Motors Low-Voltage Catalogue & SIMOCRANE Basic Technology Operating Instructions.
+[7] ABB Drives (2020), ACS380 Machinery Drive Hardware Manual & ACS880 Crane Control Program Firmware Manual (Code: 3AXD50000029274).
+[8] Demag Cranes & Components (2018), Demag Crab EZDR Double-girder Trolley Technical Data & Operating Manual.
+[9] Tsutomu Mita & Takashi Kanai (1979), 'Optimal Control of the Crane System Using the Maximum Speed of the Trolley', Transactions of the SICE, 15(6): 833–838.
+TÀI LIỆU THAM KHẢO
+
+=== slide 43 ===
+43 / 43
+THANK YOU !

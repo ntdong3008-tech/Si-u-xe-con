@@ -1,0 +1,581 @@
+% Chương 1: Thông số đầu vào và phụ tải tĩnh (chủ sở hữu: writer-1)
+\chapter{Thông số đầu vào và phụ tải tĩnh}
+\label{ch:c1}
+
+\begin{ynghia}[Chương này trả lời câu hỏi gì?]
+Mọi phép tính chọn động cơ đều phải xuất phát từ một câu hỏi thực tế: \emph{``Cỗ xe con nặng hơn 14 tấn chạy trên ray tạo ra lực cản bao nhiêu, bánh xe có chịu nổi không, và lực đó nhìn từ trục quay của động cơ bằng bao nhiêu?''}
+Chương này giải thích trọn vẹn ba phần đầu tiên của file Excel:
+\begin{enumerate}
+  \item \textbf{Sheet \excel{Info} và \excel{Params}:} Phân biệt đâu là số liệu đề bài bắt buộc (\texttt{[A]}), đâu là giả định thiết kế (\texttt{[C]}), và 5 công thức tính sơ bộ đầu tiên (\texttt{[B]}, mã \ma{F-PA-01}--\ma{F-PA-42}).
+  \item \textbf{Sheet \excel{Phu_tai}, Mục A và A2 (\ma{F-PT-01}--\ma{F-PT-10}):} Tính tốc độ bánh xe, lực cản lăn đầy tải/không tải, công suất cản tĩnh, lực bám chống trượt và kiểm tra độ bền tiếp xúc bánh xe đường kính $D_{bx} = \qty{0.25}{m}$.
+  \item \textbf{Sheet \excel{Phu_tai}, Mục B (\ma{F-PT-11}--\ma{F-PT-17}):} Quy đổi vận tốc, lực cản và khối lượng xe con qua hộp giảm tốc SEW R87 ($i = 155.34$) về trục động cơ để làm đầu vào trực tiếp cho Chương~\ref{ch:c2}.
+\end{enumerate}
+\end{ynghia}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c1_flow}
+  \caption{Luồng tính toán trong Chương~1: từ \excel{Params} qua các mục A, A2, B của \excel{Phu_tai}.}
+  \label{fig:c1-flow}
+\end{figure}
+
+% ====================================================================
+\section{Tổng quan sheet \excel{Info} và bảng thông số \excel{Params}}
+\label{sec:c1-params}
+% ====================================================================
+
+\subsection{Quy ước đọc file trong sheet \excel{Info}}
+
+Sheet \excel{Info} là trang mục lục của file tính toán (không chứa công thức). Ba quy ước quan trọng nhất được ghi tại \excel{Info!A6:A15} mà bạn cần nhớ trước khi dựng lại bảng tính:
+\begin{itemize}
+  \item \textbf{Thứ tự tính một chiều:} Các sheet nối đuôi nhau theo trình tự \excel{Params} $\to$ \excel{Phu_tai} $\to$ \excel{Catalogue} $\to$ \excel{Chon_DC} $\to$ \excel{Tham_so_DC} $\to$ \excel{Thiet_bi} $\to$ \excel{Kiem_tra}. Không có vòng lặp tham chiếu ngược.
+  \item \textbf{Ý nghĩa màu ô và mã nguồn:} Trong \excel{Params}, 37 ô nền vàng (\excel{D3..D46}, trừ 5 ô công thức) là \textbf{ô nhập tay}. Ký hiệu \texttt{[A]} chỉ số liệu đề bài, \texttt{[B]} là đại lượng tính trực tiếp từ \texttt{[A]}, \texttt{[C]} là giả định thiết kế hoặc số liệu lấy từ catalogue (\texttt{[W-xx]}) và tài liệu tham khảo (\texttt{[R..]}).
+  \item \textbf{Mã nội bộ thay cho Defined Names:} File Excel này không tạo \emph{Named Ranges}, mà đặt tên mã ngắn ở cột \texttt{A} mỗi sheet (như \texttt{Q}, \texttt{Fc}, \texttt{k}) để dễ tra cứu chéo.
+\end{itemize}
+
+\subsection{Phân loại 37 thông số đầu vào và giả định trong \excel{Params}}
+
+Với chữ số hàng đơn vị số thứ tự nhóm $x = 2$, \cref{tab:c1-params-inputs} tập hợp toàn bộ 37 ô nền vàng trong \excel{Params} (chia thành Mục A: thông số gốc; Mục B: giả định thiết kế; Mục C: giả định kiểm tra bánh xe). Riêng 5 ô công thức \texttt{[B]} sẽ được giải thích theo khung 5 bước ngay ở \cref{subsec:c1-params-formulas}.
+
+\begin{longtable}{@{}l l l l r l >{\raggedright\arraybackslash}p{4.4cm}@{}}
+  \caption{Toàn bộ 37 hằng số đầu vào và giả định trong sheet \excel{Params} ($x = 2$).}
+  \label{tab:c1-params-inputs} \\
+  \toprule
+  \textbf{Mã} & \textbf{Ký hiệu} & \textbf{Ô} & \textbf{Loại} & \textbf{Giá trị} & \textbf{Đơn vị} & \textbf{Căn cứ / Lý do chọn} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Mã} & \textbf{Ký hiệu} & \textbf{Ô} & \textbf{Loại} & \textbf{Giá trị} & \textbf{Đơn vị} & \textbf{Căn cứ / Lý do chọn} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \multicolumn{7}{@{}l}{\textit{Mục A: Thông số gốc SSoT (P-01..P-20)}} \\
+  \ma{F-PA-01} & $Q$ & \excel{Params!D3} & \texttt{[A]} & \num{12222} & \unit{kg} & Đề bài $1x,xxx\text{ kg}$ ($x=2$) \cite{DEBAI} \\
+  \ma{F-PA-02} & $m_{nh}$ & \excel{Params!D4} & \texttt{[A]} & \num{222} & \unit{kg} & Đề bài $2xx\text{ kg}$ ($x=2$) \cite{DEBAI} \\
+  \ma{F-PA-03} & $m_{xc}$ & \excel{Params!D5} & \texttt{[C]} & \num{1800} & \unit{kg} & Khung xe con $\approx 15\%\,Q$ \\
+  \ma{F-PA-06} & $h$ & \excel{Params!D8} & \texttt{[A]} & \num{12} & \unit{m} & Đề bài $1x\text{ m}$ ($x=2$) \cite{DEBAI} \\
+  \ma{F-PA-07} & $g$ & \excel{Params!D9} & \texttt{[C]} & \num{9.81} & \unit{m/s^2} & Gia tốc trọng trường chuẩn \\
+  \ma{F-PA-10} & $v_{\max}$ & \excel{Params!D12} & \texttt{[A]} & \num{0.12} & \unit{m/s} & Đề bài $0.1x\text{ m/s}$ ($\pm 5\%$) \\
+  \ma{F-PA-11} & $a_{\max}$ & \excel{Params!D13} & \texttt{[A]} & \num{0.5} & \unit{m/s^2} & Giới hạn trên đề bài ($a \le 0.5$) \\
+  \ma{F-PA-12} & $\rho_{\max}$ & \excel{Params!D14} & \texttt{[A]} & \num{2} & \unit{m/s^3} & Giới hạn trên đề bài ($\rho \le 2$) \\
+  \ma{F-PA-13} & $D_{bx}$ & \excel{Params!D15} & \texttt{[C]} & \num{0.25} & \unit{m} & Bánh xe chuẩn $\varnothing 250\text{ mm}$ \\
+  \ma{F-PA-14} & $w_0$ & \excel{Params!D16} & \texttt{[C]} & \num{0.015} & -- & Suất cản lăn dải $0.013$--$0.018$ \\
+  \ma{F-PA-15} & $\varphi$ & \excel{Params!D17} & \texttt{[C]} & \num{0.2} & -- & Hệ số bám bánh thép/ray thép \\
+  \ma{F-PA-16} & $\eta$ & \excel{Params!D18} & \texttt{[C]} & \num{0.9} & -- & Hiệu suất cơ khí hộp số + bánh \\
+  \ma{F-PA-17} & $CD$ & \excel{Params!D19} & \texttt{[C]} & \num{0.4} & -- & Chế độ S3-40\% (IEC 60034-1) \\
+  \ma{F-PA-18} & $T_{ck}$ & \excel{Params!D20} & \texttt{[C]} & \num{600} & \unit{s} & Chu kỳ chuẩn 10 phút (IEC) \\
+  \ma{F-PA-19} & $U_{\text{lưới}}$ & \excel{Params!D21} & \texttt{[C]} & \num{380} & \unit{V} & Điện áp lưới 3 pha Việt Nam \\
+  \ma{F-PA-20} & $\Delta U$ & \excel{Params!D22} & \texttt{[C]} & \num{0.1} & -- & Dao động lưới cho phép $\pm 10\%$ \\
+  \ma{F-PA-21} & $f$ & \excel{Params!D23} & \texttt{[C]} & \num{50} & \unit{Hz} & Tần số lưới điện \\
+  \midrule
+  \multicolumn{7}{@{}l}{\textit{Mục B: Giả định thiết kế và thông số catalogue sơ bộ}} \\
+  \ma{F-PA-23} & $a^*$ & \excel{Params!D26} & \texttt{[C]} & \num{0.1} & \unit{m/s^2} & Gia tốc đặt S-curve ($\le a_{\max}$) \\
+  \ma{F-PA-24} & $\rho^*$ & \excel{Params!D27} & \texttt{[C]} & \num{0.4} & \unit{m/s^3} & Độ giật đặt S-curve ($T_j = 0.25\text{ s}$) \\
+  \ma{F-PA-25} & $\delta$ & \excel{Params!D28} & \texttt{[C]} & \num{1.15} & -- & Kể quán tính HGT, khớp ($J_B$ riêng) \\
+  \ma{F-PA-26} & $k_{\text{dẫn}}$ & \excel{Params!D29} & \texttt{[C]} & \num{0.5} & -- & 2 trên 4 bánh là bánh dẫn động \\
+  \ma{F-PA-27} & $n_{ht}$ & \excel{Params!D30} & \texttt{[C]} & \num{2} & -- & 1 lượt Tiến đầy + 1 Lùi không tải \\
+  \ma{F-PA-28} & $k_{\text{bám},\min}$ & \excel{Params!D31} & \texttt{[C]} & \num{1.2} & -- & Hệ số an toàn chống trượt ray \\
+  \ma{F-PA-29} & $k_{dt,\min}$ & \excel{Params!D32} & \texttt{[C]} & \num{1.2} & -- & Hệ số dự trữ nhiệt động cơ \\
+  \ma{F-PA-30} & $k_{\lambda,\min}$ & \excel{Params!D33} & \texttt{[C]} & \num{1.2} & -- & Dự trữ mô-men tới hạn ở $-10\%$ \\
+  \ma{F-PA-31} & $U_N$ & \excel{Params!D34} & \texttt{[C]} & \num{400} & \unit{V} & Điện áp nhãn ĐC SEW DRN \\
+  \ma{F-PA-32} & $p$ & \excel{Params!D35} & \texttt{[C]} & \num{2} & -- & Số đôi cực (động cơ 4 cực) \\
+  \ma{F-PA-33} & $\eta_{inv}$ & \excel{Params!D36} & \texttt{[C]} & \num{0.97} & -- & Hiệu suất biến tần điển hình \\
+  \ma{F-PA-34} & $k_p$ & \excel{Params!D37} & \texttt{[C]} & \num{1.25} & -- & An toàn phanh giữ (TCVN 4244) \\
+  \ma{F-PA-35} & $M_{\text{hold}}/M_N$ & \excel{Params!D38} & \texttt{[C]} & \num{1} & -- & Mô-men giữ trước khi nhả phanh \\
+  \ma{F-PA-36} & $k_{\text{thử}}$ & \excel{Params!D39} & \texttt{[C]} & \num{1.2} & -- & Hệ số thử phanh cơ khi giữ tải \\
+  \ma{F-PA-37} & $k_{Fe}$ & \excel{Params!D40} & \texttt{[C]} & \num{0.3} & -- & Tỷ lệ tổn hao sắt+cơ/$\sum \Delta P$ \\
+  \ma{F-PA-38} & $U_{\text{chop}}$ & \excel{Params!D41} & \texttt{[C]} & \num{700} & \unit{V} & Ngưỡng mở chopper xả qua $R_h$ \\
+  \ma{F-PA-39} & $i_{\text{thực}}$ & \excel{Params!D42} & \texttt{[C]} & \num{155.34} & -- & Tỉ số truyền thực hộp số SEW R87 \\
+  \midrule
+  \multicolumn{7}{@{}l}{\textit{Mục C: Giả định kiểm tra tải trọng bánh xe}} \\
+  \ma{F-PA-40} & $k_{\text{lệch}}$ & \excel{Params!D44} & \texttt{[C]} & \num{0.6} & -- & Tỷ lệ tải treo dồn về 1 phía ray \\
+  \ma{F-PA-41} & $p_{cp}$ & \excel{Params!D45} & \texttt{[C]} & \num{5} & \unit{N/mm^2} & Áp lực đường cho phép thép đúc \\
+  \ma{F-PA-42} & $b_{hd}$ & \excel{Params!D46} & \texttt{[C]} & \num{40} & \unit{mm} & Bề rộng đầu ray hữu ích \\
+\end{longtable}
+
+\subsection{Năm công thức tính sơ bộ \texttt{[B]} trong \excel{Params}}
+\label{subsec:c1-params-formulas}
+
+% --- F-PA-04 & F-PA-05 ---
+\subsubsection{Tổng khối lượng đầy tải \ma{F-PA-04} và không tải \ma{F-PA-05}}
+
+\begin{ynghia}
+Khi tính lực cản ma sát trên đường ray, mặt ray phải gánh toàn bộ mọi thứ lăn trên nó, chứ không riêng gì cục hàng $Q$. Vì thế ta phải cộng ba thành phần: hàng hóa ($Q$), cụm móc cẩu + tang cáp ($m_{nh}$) và bản thân khung xe con ($m_{xc}$). Ở lượt chạy về lấy hàng tiếp theo, móc cẩu chạy rỗng ($Q = 0$), xe nhẹ đi rất nhiều nên phải tính riêng khối lượng không tải $m_0$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PA-04} và \ma{F-PA-05} --- Tổng khối lượng vận hành]
+\begin{align}
+  M_\Sigma &= Q + m_{nh} + m_{xc} \label{eq:f-pa-04} \\
+  m_0      &= m_{nh} + m_{xc} \label{eq:f-pa-05}
+\end{align}
+Trong đó: $Q$ (\unit{kg}) là tải trọng nâng định mức; $m_{nh}$ (\unit{kg}) là khối lượng cơ cấu nâng hạ; $m_{xc}$ (\unit{kg}) là khối lượng khung xe con; $M_\Sigma$ (\unit{kg}) là tổng khối lượng đầy tải; $m_0$ (\unit{kg}) là tổng khối lượng không tải.
+\end{congthuc}
+
+\nguon{SR}{DEBAI}{tr.~1}{Suy trực tiếp từ thông số đề bài $Q$, $m_{nh}$ kết hợp giả định tự trọng xe con $m_{xc} \approx 15\%\,Q$ theo kinh nghiệm thiết kế cầu trục.}
+
+\textbf{Vì sao dùng ở bước này:} $M_\Sigma$ và $m_0$ là hai ``trạng thái cực biên'' (nặng nhất và nhẹ nhất) làm gốc cho mọi phép tính lực cản, kiểm tra bánh xe, mô-men động và chu trình S3 về sau.
+
+\begin{vidu}
+Tại \excel{Params!D6} (\texttt{=Params!\$D\$3+Params!\$D\$4+Params!\$D\$5}):
+\[
+  M_\Sigma = 12222 + 222 + 1800 = \qty{14244}{kg}.
+\]
+Tại \excel{Params!D7} (\texttt{=Params!\$D\$4+Params!\$D\$5}):
+\[
+  m_0 = 222 + 1800 = \qty{2022}{kg}.
+\]
+Khớp chính xác với \excel{Params!D6:D7}. (Lưu ý tải không tải chỉ nhẹ bằng $2022/14244 \approx 14.2\%$ lúc đầy tải --- đây chính là nguyên nhân khiến xe dễ bị hãm tái sinh khi chạy không tải ở Chương~\ref{ch:c2}!).
+\end{vidu}
+
+% --- F-PA-08 & F-PA-09 ---
+\subsubsection{Tần số góc \ma{F-PA-08} và chu kỳ con lắc \ma{F-PA-09}}
+
+\begin{ynghia}
+Khối hàng $Q$ treo dưới dây cáp dài $h = \qty{12}{m}$ giống hệt một quả lắc đồng hồ khổng lồ. Nếu xe con giật cục đúng nhịp đung đưa tự nhiên của quả lắc đó, hàng hóa sẽ văng biên độ lớn cực kỳ nguy hiểm. Dù ở bài toán chọn công suất động cơ ta tạm coi tải gắn cứng với xe con, Excel vẫn tính sẵn tần số góc $\omega_p$ và chu kỳ lắc $T_p$ để chuẩn bị cho bước thiết kế bộ điều khiển chống lắc khi mô phỏng.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PA-08} và \ma{F-PA-09} --- Động học con lắc đơn]
+\begin{align}
+  \omega_p &= \sqrt{\frac{g}{h}} \label{eq:f-pa-08} \\
+  T_p      &= \frac{2\pi}{\omega_p} \label{eq:f-pa-09}
+\end{align}
+Trong đó: $g = \qty{9.81}{m/s^2}$ là gia tốc trọng trường; $h$ (\unit{m}) là chiều dài cáp treo lớn nhất; $\omega_p$ (\unit{rad/s}) là tần số góc dao động riêng con lắc; $T_p$ (\unit{s}) là chu kỳ một lần đung đưa qua lại.
+\end{congthuc}
+
+\nguon{TT}{SCURVE}{tr.~3 (sau CT~(3))}{Công thức tần số góc tự nhiên $\omega_0 = \sqrt{g/l}$ và chu kỳ $T = 2\pi/\omega_0$ (đồng bộ với \cite{CRANE-JP} tr.~1 và \cite{DYN-CRANE} tr.~7, CT~(12)--(14)).}
+
+\textbf{Vì sao dùng ở bước này:} Hai ô này thuộc nhánh phụ phục vụ phần thiết kế điều khiển (chống lắc tải) và kiểm tra đặt gia tốc S-curve, không nối tiếp vào chuỗi chọn cỡ động cơ.
+
+\begin{vidu}
+Tại \excel{Params!D10} (\texttt{=SQRT(Params!\$D\$9/Params!\$D\$8)}):
+\[
+  \omega_p = \sqrt{\frac{9.81}{12}} = \sqrt{0.8175} \approx \qty[group-digits=integer]{0.9042}{rad/s} \quad (\text{giá trị Excel: } 0.904157).
+\]
+Tại \excel{Params!D11} (\texttt{=2*PI()/Params!\$D\$10}):
+\[
+  T_p = \frac{2\pi}{0.904157} \approx \qty{6.949}{s} \quad (\text{giá trị Excel: } 6.949219).
+\]
+Hàng lắc rất chậm ($\approx \qty{7}{s}$ một chu kỳ toàn phần) nên tăng tốc êm trong $t_{acc} = \qty{1.45}{s}$ giúp hạn chế lắc mạnh.
+\end{vidu}
+
+% --- F-PA-22 ---
+\subsubsection{Lực cản tĩnh đầy tải \ma{F-PA-22}}
+
+\begin{ynghia}
+Một cỗ xe nặng \qty{14.2}{tấn} đặt trên ray thép phẳng: để kéo nó lăn đều trên mặt ngang, bạn không phải nâng trọng lượng \qty{140}{kN} của nó lên trời, mà chỉ cần thắng lực ma sát lăn ở chỗ bánh thép tỳ trên ray và ma sát trong ổ bi trục bánh xe. Toàn bộ các ma sát đó được gộp gọn vào một con số gọi là \emph{suất cản lăn} $w_0 = 0.015$ (tức lực kéo chỉ cần bằng $1.5\%$ tổng trọng lượng!).
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PA-22} --- Lực cản tĩnh đầy tải]
+\begin{equation}
+  F_c = M_\Sigma \cdot g \cdot w_0
+  \label{eq:f-pa-22}
+\end{equation}
+Trong đó: $M_\Sigma$ (\unit{kg}) là tổng khối lượng đầy tải; $g$ (\unit{m/s^2}) là gia tốc trọng trường; $w_0$ (không thứ nguyên) là suất cản lăn tương đương; $F_c$ (\unit{N}) là lực cản chuyển động tĩnh đầy tải.
+\end{congthuc}
+
+\nguon{TT}{KHANH-CAUTRUC}{tr.~51 (PDF tr.~50), CT~(4.24)--(4.25)}{Công thức trực tiếp $F_n = G_0 w_0$; đối chiếu với \cite{TCVN4244} tr.~99, 109 (§2.4.7.2.2, §2.5.2) về thành phần lực cản di chuyển và suất cản lăn $15\text{ N/kN} = 0.015$.}
+
+\textbf{Vì sao dùng ở bước này:} $F_c$ là đại lượng kết nối giữa bảng thông số \excel{Params} và trang tính phụ tải \excel{Phu_tai!D5}, quyết định trực tiếp mô-men chạy đều $M_c$ và cỡ động cơ.
+
+\begin{vidu}
+Tại \excel{Params!D24} (\texttt{=Params!\$D\$6*Params!\$D\$9*Params!\$D\$16}):
+\[
+  F_c = 14244 \times 9.81 \times 0.015 = \qty[group-digits=integer]{2096.0046}{N} \approx \qty{2.096}{kN}.
+\]
+Cần lực kéo xấp xỉ \qty{210}{kgf} để giữ cho khối xe hơn \qty{14}{tấn} lăn đều trên ray thép!
+\end{vidu}
+
+% ====================================================================
+\section{Động học bánh xe và phụ tải tĩnh (\excel{Phu_tai} Mục A)}
+\label{sec:c1-static}
+% ====================================================================
+
+Từ \excel{Phu_tai!D3} đến \excel{Phu_tai!D8}, Excel xác định chuyển động của bánh xe và các lực cơ bản tác dụng lên xe con trên đường ray (\cref{fig:c1-forces}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c1_forces}
+  \caption{Phân tích lực cản lăn $F_c$ và lực bám giới hạn $F_{\text{bám}}$ trên các bánh xe con.}
+  \label{fig:c1-forces}
+\end{figure}
+
+% --- F-PT-01 & F-PT-02 ---
+\subsection{Tốc độ góc \ma{F-PT-01} và tốc độ quay bánh xe \ma{F-PT-02}}
+
+\begin{ynghia}
+Xe con tiến thẳng với vận tốc tối đa $v_{\max} = \qty{0.12}{m/s}$ nhờ bánh xe tròn lăn không trượt trên ray. Mỗi vòng bánh xe lăn đi một đoạn đúng bằng chu vi $\pi D_{bx}$, nên tốc độ quay của trục bánh xe tỷ lệ thuận với $v_{\max}$ và tỷ lệ nghịch với bán kính bánh $R_{bx} = D_{bx}/2$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-01} và \ma{F-PT-02} --- Động học bánh xe]
+\begin{align}
+  \omega_{bx} &= \frac{2\,v_{\max}}{D_{bx}} \label{eq:f-pt-01} \\
+  n_{bx}      &= \frac{60\,\omega_{bx}}{2\pi} \label{eq:f-pt-02}
+\end{align}
+Trong đó: $v_{\max}$ (\unit{m/s}) là vận tốc di chuyển lớn nhất; $D_{bx}$ (\unit{m}) là đường kính bánh xe; $\omega_{bx}$ (\unit{rad/s}) là tốc độ góc trục bánh xe; $n_{bx}$ (\unit{vg/ph}) là tốc độ quay của bánh xe.
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~5}{Công thức $\omega_{dc} = 2Vi/d$ (áp dụng tại trục bánh xe $i=1$) và quy đổi $\omega = 2\pi n/60$ (\cite{DINH-C1} slide~33); đồng bộ \cite{KHANH-CAUTRUC} tr.~48, CT~(4.7).}
+
+\textbf{Vì sao dùng ở bước này:} Cho người thiết kế hình dung tốc độ rất chậm ở đầu ra cơ khí ($\approx \qty{9.17}{vg/ph}$) để hiểu vì sao cần hộp giảm tốc tỉ số truyền lớn ($i \approx 155$). (Ô \excel{Phu_tai!D4} tính $n_{bx}$ để đối chiếu trực quan, không được ô khác tham chiếu).
+
+\begin{vidu}
+Tại \excel{Phu_tai!D3} (\texttt{=2*Params!\$D\$12/Params!\$D\$15}):
+\[
+  \omega_{bx} = \frac{2 \times 0.12}{0.25} = \qty{0.96}{rad/s}.
+\]
+Tại \excel{Phu_tai!D4} (\texttt{=Phu\_tai!\$D\$3*60/(2*PI())}):
+\[
+  n_{bx} = \frac{60 \times 0.96}{2\pi} \approx \qty{9.167}{vg/ph} \quad (\text{giá trị Excel: } 9.167325).
+\]
+Bánh xe quay chưa tới $10$ vòng mỗi phút!
+\end{vidu}
+
+% --- F-PT-03 & F-PT-04 ---
+\subsection{Lực cản tĩnh đầy tải \ma{F-PT-03} và không tải \ma{F-PT-04}}
+
+\begin{ynghia}
+Ngoài lực cản khi chở đầy hàng $F_c$ (lấy lại từ \ma{F-PA-22}), khi xe chạy lùi không tải trở về, trọng lượng đè lên ray chỉ còn $m_0 g$, nên lực cản ma sát giảm xuống còn $F_{c,0}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-03} và \ma{F-PT-04} --- Lực cản tĩnh hai chế độ tải]
+\begin{align}
+  F_c     &= M_\Sigma \cdot g \cdot w_0 \label{eq:f-pt-03} \\
+  F_{c,0} &= m_0 \cdot g \cdot w_0 \label{eq:f-pt-04}
+\end{align}
+Trong đó: $m_0 = \qty{2022}{kg}$ là tổng khối lượng không tải; $F_c$ (\unit{N}) là lực cản tĩnh đầy tải; $F_{c,0}$ (\unit{N}) là lực cản tĩnh không tải.
+\end{congthuc}
+
+\nguon{TT}{KHANH-CAUTRUC}{tr.~51 (PDF tr.~50), CT~(4.24)--(4.25)}{Áp dụng công thức lực cản di chuyển cho cả hai trường hợp đầy tải và không tải; đối chiếu \cite{TCVN4244} tr.~99, 109 (§2.4.7.2.2, §2.5.2) và \cite{SHEVCHENKO} tr.~32, CT~(2.6).}
+
+\textbf{Vì sao dùng ở bước này:} $F_c$ và $F_{c,0}$ dùng ngay ở Mục B để quy đổi thành hai mô-men cản tĩnh $M_c$ và $M_{c,0}$ trên trục động cơ.
+
+\begin{vidu}
+Tại \excel{Phu_tai!D5} (\texttt{=Params!\$D\$24}): $F_c = \qty[group-digits=integer]{2096.0046}{N}$. \\
+Tại \excel{Phu_tai!D6} (\texttt{=Params!\$D\$7*Params!\$D\$9*Params!\$D\$16}):
+\[
+  F_{c,0} = 2022 \times 9.81 \times 0.015 = \qty[group-digits=integer]{297.5373}{N}.
+\]
+Khớp chính xác với \excel{Phu_tai!D5:D6}.
+\end{vidu}
+
+% --- F-PT-05 ---
+\subsection{Công suất cản tĩnh đầy tải \ma{F-PT-05}}
+
+\begin{ynghia}
+Công suất là ``tốc độ sinh công'': lực cản $F_c$ nhân với vận tốc di chuyển $v_{\max}$ cho biết công suất cơ học thực sự cần thiết trên đường ray. Vì hộp giảm tốc và ổ đỡ chỉ truyền được $\eta = 90\%$ công suất từ động cơ ra bánh xe, công suất tại trục động cơ khi chạy đều phải chia cho $\eta$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-05} --- Công suất cản tĩnh đầy tải]
+\begin{equation}
+  P_{\text{tĩnh}} = \frac{F_c \cdot v_{\max}}{\eta}
+  \label{eq:f-pt-05}
+\end{equation}
+Trong đó: $F_c$ (\unit{N}) là lực cản tĩnh đầy tải; $v_{\max}$ (\unit{m/s}) là vận tốc di chuyển tối đa; $\eta = 0.9$ là hiệu suất truyền động cơ khí; $P_{\text{tĩnh}}$ (\unit{W}) là công suất tĩnh quy về trục động cơ.
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~5}{Công thức công suất cản tĩnh quy về trục động cơ $P_{qd} = F \cdot V / \eta$.}
+
+\textbf{Vì sao dùng ở bước này:} $P_{\text{tĩnh}}$ đóng vai trò \emph{mức ước lượng ban đầu} (giúp bạn nhìn ngay cỡ công suất vài trăm watt chứ không phải vài kilowatt), không nối trực tiếp vào bước chọn cuối vì động cơ còn chịu tải động khi tăng tốc và chạy theo chu trình S3-40\% (sẽ tính $P_{\text{đt}}$ ở Chương~\ref{ch:c2}).
+
+\begin{vidu}
+Tại \excel{Phu_tai!D7} (\texttt{=Phu\_tai!\$D\$5*Params!\$D\$12/Params!\$D\$18}):
+\[
+  P_{\text{tĩnh}} = \frac{2096.0046 \times 0.12}{0.9} = \qty[group-digits=integer]{279.46728}{W}.
+\]
+Nhìn con số $\approx \qty{279.5}{W}$ này, ta lập tức hiểu tại sao các ứng viên động cơ đều nằm quanh dải $0.25$--\qty{0.75}{kW}.
+\end{vidu}
+
+% --- F-PT-06 ---
+\subsection{Lực bám bánh dẫn đầy tải \ma{F-PT-06}}
+
+\begin{ynghia}
+Giống như ô tô đi trên mặt đường trơn: động cơ có khỏe mấy mà bánh xe không bám mặt đường thì bánh chỉ quay tít tại chỗ chứ xe không tiến được. Xe con có 4 bánh nhưng chỉ có 2 bánh được nối với hộp số để truyền lực kéo ($k_{\text{dẫn}} = 2/4 = 0.5$). Lực kéo tối đa mà mặt ray chịu truyền cho 2 bánh dẫn động trước khi bị trượt lết là $F_{\text{bám}}$.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-06} --- Lực bám giới hạn của bánh dẫn động]
+\begin{equation}
+  F_{\text{bám}} = \varphi \cdot k_{\text{dẫn}} \cdot M_\Sigma \cdot g
+  \label{eq:f-pt-06}
+\end{equation}
+Trong đó: $\varphi = 0.2$ là hệ số bám ma sát tĩnh giữa bánh thép và ray thép; $k_{\text{dẫn}} = 0.5$ là tỷ lệ trọng lượng xe dồn lên các bánh dẫn động; $M_\Sigma g$ (\unit{N}) là tổng trọng lượng đầy tải; $F_{\text{bám}}$ (\unit{N}) là lực bám cực đại trên hai bánh dẫn.
+\end{congthuc}
+
+\nguon{TT}{DINH-B4}{tr.~43}{Slide truyền động kéo dùng lực ma sát $F_k = f \cdot G$; đối chiếu \cite{KHANH-CAUTRUC} CT~(4.17)--(4.18), tr.~49 (PDF tr.~48) ($T = G k_{bn} \mu$).}
+
+\textbf{Vì sao dùng ở bước này:} $F_{\text{bám}}$ là trần giới hạn vật lý để kiểm tra chống trượt bánh khi tăng tốc ở \texttt{KT-04}, \texttt{KT-05} (Sheet \excel{Kiem_tra}) và kiểm tra mô-men phanh tối đa $M_{B,\max}$ không làm trượt lết xe ở Chương~\ref{ch:c5}.
+
+\begin{vidu}
+Tại \excel{Phu_tai!D8} (\texttt{=Params!\$D\$17*Params!\$D\$29*Params!\$D\$6*Params!\$D\$9}):
+\[
+  F_{\text{bám}} = 0.2 \times 0.5 \times 14244 \times 9.81 = \qty{13973.364}{N} \approx \qty{13.97}{kN}.
+\]
+So với lực cản tĩnh $F_c = \qty{2.10}{kN}$, lực bám lớn gấp hơn $6.6$ lần nên bánh xe dư sức bám ray khi kéo và tăng tốc.
+\end{vidu}
+
+% ====================================================================
+\section{Kiểm tra đường kính bánh xe (\excel{Phu_tai} Mục A2)}
+\label{sec:c1-wheel}
+% ====================================================================
+
+Trong Mục A2 (\excel{Phu_tai!D10:D14}), bảng tính trả lời hai câu hỏi thực tế: \emph{bánh xe đường kính $D_{bx} = \qty{0.25}{m}$ có bị bẹp/nứt ray dưới tải \qty{14.2}{tấn} không}, và \emph{nếu đổi đường kính bánh xe thì có phải đổi công suất động cơ không?}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/c1_wheel_load}
+  \caption{Mô hình phân bố tải trọng bánh xe lệch tâm ($k_{\text{lệch}} = 0.6$) và vùng tiếp xúc trên đầu ray.}
+  \label{fig:c1-wheel-load}
+\end{figure}
+
+% --- F-PT-07 & F-PT-08 ---
+\subsection{Tải trọng bánh xe trung bình \ma{F-PT-07} và lớn nhất \ma{F-PT-08}}
+
+\begin{ynghia}
+Nếu hàng treo chính giữa hai thanh dầm chính, 4 bánh xe sẽ chia đều trọng lượng xe ($R_{tb}$). Nhưng trong thực tế, xe con có thể lệch nhẹ hoặc cơ cấu nâng bố trí lệch tâm làm móc cẩu dồn nhiều trọng lượng về một bên ray hơn. Nhóm giả định bảo thủ $k_{\text{lệch}} = 60\%$ trọng lượng hàng và móc ($Q + m_{nh}$) dồn sang một ray (chia cho 2 bánh trên ray đó), cộng thêm nửa tự trọng khung xe $0.5\,m_{xc}$ (\cref{fig:c1-wheel-load}(a)).
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-07} và \ma{F-PT-08} --- Tải trọng thẳng đứng trên một bánh xe]
+\begin{align}
+  R_{tb}   &= \frac{M_\Sigma \cdot g}{4} \label{eq:f-pt-07} \\
+  R_{\max} &= \frac{\left[k_{\text{lệch}}\,(Q + m_{nh}) + 0.5\,m_{xc}\right] g}{2} \label{eq:f-pt-08}
+\end{align}
+Trong đó: $k_{\text{lệch}} = 0.6$ là tỷ lệ tải treo dồn về phía ray nặng hơn; $R_{tb}$ (\unit{N}) là tải trọng trung bình mỗi bánh; $R_{\max}$ (\unit{N}) là tải trọng lớn nhất lên một bánh khi móc lệch tâm.
+\end{congthuc}
+
+\nguon{SR}{CRANE-ID}{tr.~6}{Phân bố tĩnh học tải trọng đều lên 4 bánh xe ($R_{tb} = M_\Sigma g / 4$); $R_{\max}$ suy từ giả định bảo thủ \texttt{WEB-TYPICAL} phân tải lệch tâm $60\%/40\%$ giữa hai ray dầm đôi.}
+
+\textbf{Vì sao dùng ở bước này:} Phải kiểm tra bánh chịu lực nặng nhất $R_{\max}$ (chứ không dùng $R_{tb}$) để đảm bảo an toàn cơ khí khi lựa chọn bánh xe đường kính $\qty{0.25}{m}$.
+
+\begin{vidu}
+Tại \excel{Phu_tai!D10} (\texttt{=Params!\$D\$6*Params!\$D\$9/4}):
+\[
+  R_{tb} = \frac{14244 \times 9.81}{4} = \qty{34933.41}{N} \approx \qty{34.93}{kN}.
+\]
+Tại \excel{Phu_tai!D11} với công thức \\
+\texttt{=(Params!\$D\$44*(Params!\$D\$3+Params!\$D\$4)+0.5*Params!\$D\$5)*Params!\$D\$9/2}:
+\[
+  R_{\max} = \frac{[0.6 \times (12222 + 222) + 0.5 \times 1800] \times 9.81}{2} = \frac{8366.4 \times 9.81}{2} = \qty{41037.192}{N}.
+\]
+Khi lệch tâm $60\%$, tải trọng mỗi bánh phía nặng tăng từ \qty{34.93}{kN} lên \qty{41.04}{kN} ($+17.5\%$).
+\end{vidu}
+
+% --- F-PT-09 & F-PT-10 ---
+\subsection{Tải trọng bánh xe cho phép \ma{F-PT-09} và hệ số dự trữ \ma{F-PT-10}}
+
+\begin{ynghia}
+Khi một bánh xe trụ đường kính $D_{bx}$ tỳ lên mặt ray phẳng có bề rộng tiếp xúc hữu ích $b_{hd}$, tải trọng cho phép $R_{cp}$ tỷ lệ với diện tích quy ước $D_{bx} \cdot b_{hd}$ nhân với áp lực đường tiếp xúc cho phép $p_{cp}$ (\cref{fig:c1-wheel-load}(b)). Nếu hệ số dự trữ $k_{bx} = R_{cp}/R_{\max} \ge 1$, bánh xe không bị quá tải tiếp xúc.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-09} và \ma{F-PT-10} --- Kiểm tra sức chịu tải bánh xe]
+\begin{align}
+  R_{cp} &= p_{cp} \cdot (1000\,D_{bx}) \cdot b_{hd} \label{eq:f-pt-09} \\
+  k_{bx} &= \frac{R_{cp}}{R_{\max}} \ge 1 \label{eq:f-pt-10}
+\end{align}
+Trong đó: $p_{cp} = \qty{5}{N/mm^2}$ là áp lực đường tiếp xúc cho phép; $1000\,D_{bx}$ (\unit{mm}) là đường kính bánh xe đổi sang milimét; $b_{hd} = \qty{40}{mm}$ là bề rộng tiếp xúc hữu ích của đầu ray; $R_{cp}$ (\unit{N}) là tải trọng bánh xe cho phép; $k_{bx}$ là hệ số dự trữ bánh xe.
+\end{congthuc}
+
+\nguon{SR}{WEB-TYPICAL}{DIN~15070 / FEM~1.001}{Suy từ công thức chuẩn tiếp xúc đường bánh trụ/ray phẳng $R \le p_{zul}\,c_2\,c_3\,d_1\,(k - 2r_1)$ bằng cách giản lược $c_2 = c_3 = 1$, lấy $p_{zul} = p_{cp} = \qty{5}{N/mm^2}$, $d_1 = 1000 D_{bx}$ và $(k-2r_1) = b_{hd} = \qty{40}{mm}$; hệ số dự trữ $k_{bx} = R_{cp}/R_{\max}$ suy trực tiếp từ điều kiện này.}
+
+\textbf{Vì sao dùng ở bước này:} Kết quả $k_{bx} \ge 1$ xác nhận kích thước bánh $D_{bx} = \qty{0.25}{m}$ dùng trong quy đổi ở Mục B là khả thi về mặt cơ khí, đồng thời là nguồn số liệu cho tiêu chí \texttt{KT-19} (\ma{F-KT-19}).
+
+\begin{vidu}
+Tại \excel{Phu_tai!D12} (\texttt{=Params!\$D\$45*Params!\$D\$15*1000*Params!\$D\$46}):
+\[
+  R_{cp} = 5 \times (1000 \times 0.25) \times 40 = 5 \times 250 \times 40 = \qty{50000}{N} = \qty{50}{kN}.
+\]
+Tại \excel{Phu_tai!D13} (\texttt{=Phu\_tai!\$D\$12/Phu\_tai!\$D\$11}):
+\[
+  k_{bx} = \frac{50000}{41037.192} \approx 1.2184 \ge 1 \quad (\text{ĐẠT tại \texttt{KT-19}}).
+\]
+\end{vidu}
+
+\begin{canxemlai}[Đơn giản hóa công thức áp lực đường bánh xe \ma{F-PT-09} và thông số $p_{cp} = \qty{5}{N/mm^2}$ (\ma{F-PA-41})]
+  Ngay tại ô \excel{Params!G45}, tác giả bảng tính đã ghi chú: \emph{``Giả định nhóm -- cần đối chiếu giáo trình máy trục''}. Khi đối chiếu với chuẩn DIN~15070 / FEM~1.001 ($R \le p_{zul}\,c_2\,c_3\,d_1\,(k - 2r_1)$), mức $p_{cp} = \qty{5}{N/mm^2}$ nằm ở cận dưới dải tiêu chuẩn ($5.0$--\qty{5.6}{N/mm^2}) cho thép đúc thường và $b_{hd} = \qty{40}{mm}$ ứng với bề rộng đầu ray $\approx \qty{45}{mm}$ trừ hai bán kính lượn mép. Tuy nhiên, công thức rút gọn trong Excel đặt ẩn hai hệ số hiệu chỉnh tốc độ quay ($c_2$) và chế độ làm việc ($c_3$) bằng $1$ (bỏ qua yếu tố có lợi ở tốc độ rất thấp $n_{bx} \approx \qty{9.17}{vg/ph}$), và chưa gắn mác thép cụ thể của bánh xe hay ray thực tế.
+\end{canxemlai}
+
+\subsection{Bánh xe lớn hay nhỏ có làm thay đổi cỡ động cơ không?}
+
+Ô \excel{Phu_tai!D14} ghi rõ \texttt{Dnote = "Không"}. Thoạt nghe có vẻ lạ: chẳng phải bánh xe càng to thì cần mô-men trên trục bánh xe càng lớn ($M_{bx} = F_c D_{bx}/2$) hay sao? Đúng là trên \emph{trục bánh xe} thì mô-men tỷ lệ thuận với $D_{bx}$, nhưng nếu bạn giữ nguyên vận tốc xe $v_{\max}$ và vẫn chọn động cơ quay quanh tốc độ định mức $\omega_N$, thì tỷ số truyền hộp số bắt buộc phải thay đổi tỷ lệ thuận theo $D_{bx}$:
+\[
+  i_{yc} = \frac{\omega_N}{\omega_{bx}} = \frac{\omega_N\,D_{bx}}{2\,v_{\max}} \quad \Longrightarrow \quad M_c = \frac{F_c\,D_{bx}}{2\,i_{yc}\,\eta} = \frac{F_c\,v_{\max}}{\eta\,\omega_N}
+\]
+Đường kính $D_{bx}$ đã \textbf{tự triệt tiêu hoàn toàn} khỏi mô-men $M_c$ trên trục động cơ! Do đó, $D_{bx}$ chỉ làm thay đổi tỷ số truyền hộp số $i$ cần đặt hàng và tải trọng bánh xe $R_{cp}$, chứ \textbf{không làm đổi cỡ công suất động cơ}.
+
+% ====================================================================
+\section{Quy đổi các đại lượng cơ học về trục động cơ (\excel{Phu_tai} Mục B)}
+\label{sec:c1-refer}
+% ====================================================================
+
+Đây là phần cầu nối quan trọng nhất của Chương~1: biến mọi lực (Newton), vận tốc (\unit{m/s}) và khối lượng (\unit{kg}) của xe con thành mô-men (\unit{N\cdot m}), tốc độ góc (\unit{rad/s}) và mô-men quán tính (\unit{kg\cdot m^2}) đặt ngay trên trục động cơ qua hộp giảm tốc SEW R87 ($i_{\text{thực}} = 155.34$).
+
+% --- F-PT-11 ---
+\subsection{Hệ số quy đổi tịnh tiến -- quay \ma{F-PT-11}}
+
+\begin{ynghia}
+Hệ số quy đổi $k_{\text{qđ}}$ trả lời câu hỏi đơn giản: \emph{``Mỗi khi trục động cơ quay được đúng $1\text{ radian}$ (khoảng $57.3^\circ$), xe con tiến được bao nhiêu mét trên ray?''} Nó chính là ``cánh tay đòn tương đương'' nối giữa chuyển động thẳng của xe và chuyển động quay của động cơ.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-11} --- Hệ số quy đổi tịnh tiến -- quay]
+\begin{equation}
+  k_{\text{qđ}} = \frac{D_{bx}}{2\,i_{\text{thực}}}
+  \label{eq:f-pt-11}
+\end{equation}
+Trong đó: $D_{bx} = \qty{0.25}{m}$ là đường kính bánh xe; $i_{\text{thực}} = 155.34$ là tỷ số truyền thực tế của hộp giảm tốc SEW R87; $k_{\text{qđ}}$ (\unit{m/rad}) là hệ số quy đổi.
+\end{congthuc}
+
+\nguon{TT}{DINH-B3}{tr.~5--6}{Hệ số tỷ lệ $v/\omega_{dc} = D_{bx}/(2i)$ dùng trong quy đổi mô-men và mô-men quán tính.}
+
+\textbf{Vì sao dùng ở bước này:} Một khi đã tính $k_{\text{qđ}}$, mọi phép quy đổi tiếp theo ($\omega_m, M_c, M_{c,0}, J_{\text{tải}}, M_{\text{đg}}$) chỉ còn là phép nhân hoặc chia cực gọn với $k_{\text{qđ}}$.
+
+\begin{vidu}
+Tại \excel{Phu_tai!D16} (\texttt{=Params!\$D\$15/(2*Params!\$D\$42)}):
+\[
+  k_{\text{qđ}} = \frac{0.25}{2 \times 155.34} = \frac{0.25}{310.68} \approx \qty[group-digits=integer]{8.046865e-4}{m/rad} \quad (\text{Excel: } 0.000804686494).
+\]
+Trục động cơ quay $1\text{ vòng}$ ($2\pi\text{ rad}$), xe con chỉ nhích đi $2\pi \times 0.0008047 \approx \qty{5.06}{mm}$!
+\end{vidu}
+
+% --- F-PT-12 & F-PT-13 ---
+\subsection{Tốc độ góc \ma{F-PT-12} và tốc độ quay động cơ \ma{F-PT-13} khi chạy \texorpdfstring{$v_{\max}$}{v_max}}
+
+\begin{ynghia}
+Khi xe chạy đạt vận tốc thiết kế $v_{\max} = \qty{0.12}{m/s}$, trục động cơ phải quay ở tốc độ bao nhiêu? Ta chỉ việc chia $v_{\max}$ cho quãng đường ứng với mỗi radian là $k_{\text{qđ}}$. Kết quả này cho phép kiểm tra xem hộp số $i_{\text{thực}} = 155.34$ có đưa động cơ về làm việc sát tốc độ định mức $n_N = \qty{1415}{vg/ph}$ hay không.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-12} và \ma{F-PT-13} --- Tốc độ động cơ tại $v_{\max}$]
+\begin{align}
+  \omega_m &= \frac{v_{\max}}{k_{\text{qđ}}} \label{eq:f-pt-12} \\
+  n_m      &= \frac{60\,\omega_m}{2\pi} \label{eq:f-pt-13}
+\end{align}
+Trong đó: $v_{\max}$ (\unit{m/s}) là vận tốc di chuyển lớn nhất của xe; $k_{\text{qđ}}$ (\unit{m/rad}) là hệ số quy đổi; $\omega_m$ (\unit{rad/s}) và $n_m$ (\unit{vg/ph}) là tốc độ góc và tốc độ quay yêu cầu trên trục động cơ.
+\end{congthuc}
+
+\nguon{TT}{DINH-B3}{tr.~5}{Từ $v = \omega_m \cdot D_{bx}/(2i) = \omega_m k_{\text{qđ}}$ suy ra $\omega_m = v/k_{\text{qđ}}$ và quy đổi $\omega \leftrightarrow n$.}
+
+\textbf{Vì sao dùng ở bước này:} $\omega_m$ dùng để tính công suất đẳng trị $P_{\text{đt}} = M_{\text{đt}}\,\omega_m$ ở Chương~\ref{ch:c2}, còn $n_m$ là dữ liệu đối chiếu với $n_N$ của động cơ (tiêu chí sai lệch vận tốc \texttt{KT-06}).
+
+\begin{vidu}
+Tại \excel{Phu_tai!D17} (\texttt{=Params!\$D\$12/Phu\_tai!\$D\$16}):
+\[
+  \omega_m = \frac{0.12}{0.000804686494} = \qty[group-digits=integer]{149.1264}{rad/s}.
+\]
+Tại \excel{Phu_tai!D18} (\texttt{=Phu\_tai!\$D\$17*60/(2*PI())}):
+\[
+  n_m = \frac{60 \times 149.1264}{2\pi} \approx \qty{1424.05}{vg/ph} \quad (\text{Excel: } 1424.052222).
+\]
+Ngược lại, khi động cơ DRN71M4 quay đúng $n_N = \qty{1415}{vg/ph}$, xe sẽ chạy ở tốc độ $1415/1424.05 \times 0.12 = \qty[group-digits=integer]{0.11924}{m/s}$, chỉ lệch $-0.64\%$ so với $\qty{0.12}{m/s}$ (đạt xa ngưỡng $\pm 5\%$ tại \texttt{KT-06}).
+\end{vidu}
+
+% --- F-PT-14 & F-PT-15 ---
+\subsection{Mô-men cản đầy tải \ma{F-PT-14} và không tải \ma{F-PT-15} quy về trục động cơ}
+
+\begin{ynghia}
+Nhờ hộp số $i = 155.34$, lực cản hơn \qty{2096}{N} trên ray được khuếch đại nhỏ lại gần $1242$ lần (cánh tay đòn $k_{\text{qđ}}$), nhưng phải chia thêm cho hiệu suất $\eta = 0.90$ vì bản thân các cặp bánh răng trong hộp số cũng gây hao hụt ma sát.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-14} và \ma{F-PT-15} --- Mô-men cản tĩnh quy đổi]
+\begin{align}
+  M_c     &= \frac{F_c \cdot k_{\text{qđ}}}{\eta} \label{eq:f-pt-14} \\
+  M_{c,0} &= \frac{F_{c,0} \cdot k_{\text{qđ}}}{\eta} \label{eq:f-pt-15}
+\end{align}
+Trong đó: $F_c, F_{c,0}$ (\unit{N}) là lực cản tĩnh đầy tải và không tải; $k_{\text{qđ}}$ (\unit{m/rad}) là hệ số quy đổi; $\eta = 0.9$ là hiệu suất cơ khí; $M_c, M_{c,0}$ (\unit{N\cdot m}) là mô-men cản tĩnh quy về trục động cơ.
+\end{congthuc}
+
+\nguon{TT}{DINH-B3}{tr.~5}{Công thức quy đổi mô-men $M_{\text{qđ}} = \dfrac{F V}{\eta_T \eta_{hs} \omega_{dc}} = \dfrac{F}{\eta}\dfrac{d_T}{2i}$.}
+
+\textbf{Vì sao dùng ở bước này:} $M_c$ chính là \textbf{giá trị yêu cầu thứ hai} ($M_{N,yc} = M_c$ tại \excel{Phu_tai!D50}) để động cơ chạy đều suốt \qty{117.1}{s} không quá tải, và cùng với $M_{c,0}$ tạo thành khung cơ sở cho biểu đồ phụ tải ở Chương~\ref{ch:c2}.
+
+\begin{vidu}
+Tại \excel{Phu_tai!D19} (\texttt{=Phu\_tai!\$D\$5*Phu\_tai!\$D\$16/Params!\$D\$18}):
+\[
+  M_c = \frac{2096.0046 \times 0.000804686494}{0.9} \approx \qty[group-digits=integer]{1.8740}{N\cdot m} \quad (\text{Excel: } 1.874030).
+\]
+Tại \excel{Phu_tai!D20} (\texttt{=Phu\_tai!\$D\$6*Phu\_tai!\$D\$16/Params!\$D\$18}):
+\[
+  M_{c,0} = \frac{297.5373 \times 0.000804686494}{0.9} \approx \qty[group-digits=integer]{0.2660}{N\cdot m} \quad (\text{Excel: } 0.266027).
+\]
+\end{vidu}
+
+% --- F-PT-16 & F-PT-17 ---
+\subsection{Quán tính tải quy đổi đầy tải \ma{F-PT-16} và không tải \ma{F-PT-17}}
+
+\begin{ynghia}
+Như đã dẫn giải ở Chương~\ref{ch:c0} (\cref{eq:c0-jtai}), bảo toàn động năng cho thấy khối lượng tịnh tiến khi quy về trục quay tỷ lệ với \textbf{bình phương} hệ số quy đổi $k_{\text{qđ}}^2$, nhân thêm $\delta = 1.15$ để kể phần quán tính của các bánh răng hộp số và bánh xe.
+\end{ynghia}
+
+\begin{congthuc}[\ma{F-PT-16} và \ma{F-PT-17} --- Quán tính tải quy đổi (dạng hình học)]
+\begin{align}
+  J_{\text{tải}}   &= \delta \cdot M_\Sigma \cdot k_{\text{qđ}}^2 \label{eq:f-pt-16} \\
+  J_{\text{tải},0} &= \delta \cdot m_0 \cdot k_{\text{qđ}}^2 \label{eq:f-pt-17}
+\end{align}
+Trong đó: $\delta = 1.15$ là hệ số kể quán tính hộp số và khớp nối; $M_\Sigma, m_0$ (\unit{kg}) là khối lượng đầy tải và không tải; $k_{\text{qđ}}$ (\unit{m/rad}) là hệ số quy đổi; $J_{\text{tải}}, J_{\text{tải},0}$ (\unit{kg\cdot m^2}) là mô-men quán tính tải quy về trục động cơ.
+\end{congthuc}
+
+\nguon{TT}{SHEVCHENKO}{tr.~33, CT~(2.8)--(2.9)}{Công thức quy đổi quán tính theo bảo toàn động năng $J_{\text{tải}} = \delta M_\Sigma k_{\text{qđ}}^2$ (đồng bộ với \cite{KHANH-CAUTRUC} tr.~25, CT~(2.28), (2.31); không chia $\eta$).}
+
+\textbf{Vì sao dùng ở bước này:} Dùng để đánh giá độ lớn quán tính tải so với quán tính rotor động cơ ($J_B = \num[group-digits=integer]{0.00262}\;\unit{kg\cdot m^2}$): lúc đầy tải $J_{\text{tải}}$ gấp hơn $4$ lần $J_B$, còn lúc không tải $J_{\text{tải},0}$ lại \emph{nhỏ hơn} $J_B$!
+
+\begin{vidu}
+Tại \excel{Phu_tai!D21} (\texttt{=Params!\$D\$28*Params!\$D\$6*Phu\_tai!\$D\$16\^{}2}):
+\[
+  J_{\text{tải}} = 1.15 \times 14244 \times (0.000804686494)^2 \approx \num[group-digits=integer]{0.010607}\;\unit{kg\cdot m^2} \quad (\text{Excel: } 0.010606772).
+\]
+Tại \excel{Phu_tai!D22} (\texttt{=Params!\$D\$28*Params!\$D\$7*Phu\_tai!\$D\$16\^{}2}):
+\[
+  J_{\text{tải},0} = 1.15 \times 2022 \times (0.000804686494)^2 \approx \num[group-digits=integer]{0.001506}\;\unit{kg\cdot m^2} \quad (\text{Excel: } 0.001505679).
+\]
+\end{vidu}
+
+\begin{canxemlai}[Ô chết $J_{\text{tải}}$ (\ma{F-PT-16}) và sự khác biệt với \ma{F-PT-25} ($M_{\text{đg}}$) và \texttt{context.md}]
+  Cần phân biệt rạch ròi ba điểm sau khi đọc sang Chương~\ref{ch:c2} và khi chạy mô phỏng:
+  \begin{enumerate}
+    \item \textbf{\ma{F-PT-16} đúng định nghĩa động năng, nhưng là ô chết:} Công thức $J_{\text{tải}} = \delta M_\Sigma k_{\text{qđ}}^2 = \num[group-digits=integer]{0.01061}\;\unit{kg\cdot m^2}$ (\excel{Phu_tai!D21}) không chia $\eta$ là \textbf{đúng định nghĩa bảo toàn động năng} ($\frac{1}{2} J \omega_m^2 = \delta \frac{1}{2} M v^2$). Tuy nhiên, cả \excel{Phu_tai!D21} lẫn \excel{D22} đều không được công thức nào phía sau tham chiếu.
+    \item \textbf{Cách dùng $\eta$ khi tăng tốc ở \ma{F-PT-25}:} Khi tính mô-men động tăng tốc tại \excel{Phu_tai!D32} (\ma{F-PT-25}, Chương~\ref{ch:c2}), Excel tính $M_{\text{đg}} = \dfrac{\delta M_\Sigma a^* k_{\text{qđ}}}{\eta} + \dfrac{J_B a^*}{k_{\text{qđ}}}$ (\textbf{có} chia $\eta$ phần tải vì công suất tăng tốc truyền xuôi qua hộp số), tương ứng quán tính hiệu dụng $J_{\text{tải}}/\eta + J_B = 0.010607/0.9 + 0.00262 \approx \num[group-digits=integer]{0.01441}\;\unit{kg\cdot m^2}$ (khớp tinh thần chia $\eta$ trong \cite{DINH-B3} tr.~6).
+    \item \textbf{Lệch số liệu trong \cite{CONTEXT}:} Dòng~104--105 của \cite{CONTEXT} viết công thức $J_{\text{tải}} = \delta M k^2 / \eta$ nhưng lại in con số $\qty{0.0132}{kg\cdot m^2}$ (thực chất là $0.01061 + 0.00262 = \num[group-digits=integer]{0.01323}\;\unit{kg\cdot m^2}$, tức chưa chia $\eta$). Khi nạp tham số vào mô phỏng cần ghi rõ có gộp $1/\eta$ vào $J$ hay tách hiệu suất hộp số riêng.
+  \end{enumerate}
+\end{canxemlai}
+
+% ====================================================================
+\section{Tóm tắt chương và bảng các đại lượng tính ra}
+\label{sec:c1-summary}
+% ====================================================================
+
+Chương~1 đã biến các thông số thô trên đề bài ($Q = \qty{12222}{kg}, v_{\max} = \qty{0.12}{m/s}$) cùng giả định công nghệ ($D_{bx} = \qty{0.25}{m}, w_0 = 0.015, \eta = 0.9, i = 155.34$) thành bộ thông số cơ học chuẩn hóa trên trục động cơ: $M_c = \qty{1.874}{N\cdot m}$, $M_{c,0} = \qty{0.266}{N\cdot m}$, $\omega_m = \qty{149.13}{rad/s}$ và kiểm tra an toàn bánh xe $k_{bx} = 1.218 \ge 1$. \Cref{tab:c1-results} tổng hợp toàn bộ 22 đại lượng được tính bằng công thức trong Chương~1 để bạn tra cứu khi bước sang Chương~\ref{ch:c2}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bảng tổng hợp các đại lượng tính ra trong Chương~1 ($x = 2$).}
+  \label{tab:c1-results}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l X r l l@{}}
+    \toprule
+    \textbf{Mã} & \textbf{Ký hiệu} & \textbf{Công thức} & \textbf{Giá trị} & \textbf{Đơn vị} & \textbf{Ô Excel} \\
+    \midrule
+    \ma{F-PA-04} & $M_\Sigma$ & $Q + m_{nh} + m_{xc}$ & \num{14244} & \unit{kg} & \excel{Params!D6} \\
+    \ma{F-PA-05} & $m_0$ & $m_{nh} + m_{xc}$ & \num{2022} & \unit{kg} & \excel{Params!D7} \\
+    \ma{F-PA-08} & $\omega_p$ & $\sqrt{g/h}$ & \num[group-digits=integer]{0.9042} & \unit{rad/s} & \excel{Params!D10} \\
+    \ma{F-PA-09} & $T_p$ & $2\pi/\omega_p$ & \num{6.949} & \unit{s} & \excel{Params!D11} \\
+    \ma{F-PA-22} & $F_c$ & $M_\Sigma g w_0$ & \num{2096.00} & \unit{N} & \excel{Params!D24} \\
+    \midrule
+    \ma{F-PT-01} & $\omega_{bx}$ & $2 v_{\max}/D_{bx}$ & \num{0.96} & \unit{rad/s} & \excel{Phu_tai!D3} \\
+    \ma{F-PT-02} & $n_{bx}$ & $60\omega_{bx}/(2\pi)$ & \num{9.167} & \unit{vg/ph} & \excel{Phu_tai!D4} \\
+    \ma{F-PT-03} & $F_c$ & $M_\Sigma g w_0$ & \num{2096.00} & \unit{N} & \excel{Phu_tai!D5} \\
+    \ma{F-PT-04} & $F_{c,0}$ & $m_0 g w_0$ & \num{297.54} & \unit{N} & \excel{Phu_tai!D6} \\
+    \ma{F-PT-05} & $P_{\text{tĩnh}}$ & $F_c v_{\max}/\eta$ & \num{279.47} & \unit{W} & \excel{Phu_tai!D7} \\
+    \ma{F-PT-06} & $F_{\text{bám}}$ & $\varphi k_{\text{dẫn}} M_\Sigma g$ & \num{13973.36} & \unit{N} & \excel{Phu_tai!D8} \\
+    \midrule
+    \ma{F-PT-07} & $R_{tb}$ & $M_\Sigma g / 4$ & \num{34933.41} & \unit{N} & \excel{Phu_tai!D10} \\
+    \ma{F-PT-08} & $R_{\max}$ & $[k_{\text{lệch}}(Q+m_{nh})+0.5m_{xc}]g/2$ & \num{41037.19} & \unit{N} & \excel{Phu_tai!D11} \\
+    \ma{F-PT-09} & $R_{cp}$ & $p_{cp}(1000 D_{bx})b_{hd}$ & \num{50000} & \unit{N} & \excel{Phu_tai!D12} \\
+    \ma{F-PT-10} & $k_{bx}$ & $R_{cp}/R_{\max}$ & \num[group-digits=integer]{1.2184} & -- & \excel{Phu_tai!D13} \\
+    \midrule
+    \ma{F-PT-11} & $k_{\text{qđ}}$ & $D_{bx}/(2i_{\text{thực}})$ & $8.047\times 10^{-4}$ & \unit{m/rad} & \excel{Phu_tai!D16} \\
+    \ma{F-PT-12} & $\omega_m$ & $v_{\max}/k_{\text{qđ}}$ & \num{149.13} & \unit{rad/s} & \excel{Phu_tai!D17} \\
+    \ma{F-PT-13} & $n_m$ & $60\omega_m/(2\pi)$ & \num{1424.05} & \unit{vg/ph} & \excel{Phu_tai!D18} \\
+    \ma{F-PT-14} & $M_c$ & $F_c k_{\text{qđ}}/\eta$ & \num[group-digits=integer]{1.8740} & \unit{N\cdot m} & \excel{Phu_tai!D19} \\
+    \ma{F-PT-15} & $M_{c,0}$ & $F_{c,0} k_{\text{qđ}}/\eta$ & \num[group-digits=integer]{0.2660} & \unit{N\cdot m} & \excel{Phu_tai!D20} \\
+    \ma{F-PT-16} & $J_{\text{tải}}$ & $\delta M_\Sigma k_{\text{qđ}}^2$ & \num[group-digits=integer]{0.01061} & \unit{kg\cdot m^2} & \excel{Phu_tai!D21} \\
+    \ma{F-PT-17} & $J_{\text{tải},0}$ & $\delta m_0 k_{\text{qđ}}^2$ & \num[group-digits=integer]{0.00151} & \unit{kg\cdot m^2} & \excel{Phu_tai!D22} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

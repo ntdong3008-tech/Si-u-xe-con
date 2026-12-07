@@ -1,0 +1,4540 @@
+=== page 1 ===
+
+
+=== page 2 ===
+EE4332 - Thiết kế truyền động điện
+HỆ ĐIỀU KHIỂN TRUYỀN ĐỘNG 
+ĐỘNG CƠ KHÔNG ĐỒNG BỘ 3 PHA
+Người biên soạn
+PGS.TS.  Bùi Quốc Khánh
+TS. Nguyễn Duy Đỉnh
+10/12/2021
+PGS Bùi quốc Khánh
+2
+
+=== page 3 ===
+10/12/2021
+PGS Bùi quốc Khánh
+3
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Nguyên lý cấu tạo
+•Sơ đồthay thếmột pha
+.
+.
+.
+.
+.
+Us
+Is
+Xμ
+Rμ
+Iμ
+, /
+r
+R
+s
+,
+r
+X
+s
+X
+s
+R
+,
+rI
+
+
+B
+U
+b
+U
+bI
+BI
+cI
+AI
+A
+U
+CI
+c
+U
+aI
+A
+U
+C
+U
+
+=== page 4 ===
+10/12/2021
+PGS Bùi quốc Khánh
+4
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình đặc tính cơ
+𝑀=
+2𝑀𝑡ℎ
+𝑠
+𝑠𝑡ℎ+ 𝑠𝑡ℎ
+𝑠
+trong đó: 
+𝑀𝑡ℎ
+: mô-men tới hạn
+𝑠𝑡ℎ
+: độ trượt tới hạn
+𝑀𝑡ℎ= 3𝑈𝑠2
+2𝜔𝑠
+×
+1
+𝑅𝑠+
+𝑅𝑠
+2 + 𝑋𝑛𝑚
+2
+𝑆𝑡ℎ=
+𝑅𝑟′
+𝑅𝑠2 + 𝑋𝑛𝑚
+2
+(1/ )s
+
+(
+)
+M Nm
+th
+S
+th
+M
+dm
+M
+dm
+
+mm
+M
+s
+
+Đồ thị đặc tính cơ
+
+=== page 5 ===
+10/12/2021
+PGS Bùi quốc Khánh
+5
+Ba phương pháp điều khiển truyền động động cơ IM
+(1/ )s
+
+(
+)
+M Nm
+th
+M
+s
+
+Điều khiển điện trở 
+mạch rotor
+R2f
+1
+2
+3
+M(Nm)
+(1/S)
+ω
+Mth
+Điều khiển điện áp
+.
+.
+.
+.
+Ps
+Id
+Pd
+Pc
+Udr
+Udn
+BĐ1
+*
+
+BĐ2
+M(Nm)
+TN
+β=π/2
+β=π/3
+β=π/6
+β=π/4
+s
+
+01
+s
+02
+s
+03
+s
+dt
+R
+2ba
+0
+i
+i
+2k
+U
+S
+Cos
+E
+
+
+=
+Điều khiển công suất trượt, theo 
+phương pháp nối tầng
+Vùng hạn chế 1 do góc mở tới hạn
+th
+
+Vùng  hạnchế 2 do công suất tổn thất
+ trên điện trở R2f
+Vùng han chế 3  giới hạn mô 
+men do quá  dòng điện 
+`
+`
+r
+rf
+`2
+gh
+rdm
+R
+R
+3
+M
+I
+2
+s
++
+=
+s
+dn
+d
+cL
+2ba
+d
+P
+U I
+k U
+cos .I
+
+=
+=
+`
+cL
+rk
+cL
+2ba
+d
+dt
+k sE
+k U
+cos
+I
+R
+
+−
+=
+c
+d
+s
+P
+P
+P
+=
+−
+2ba
+0 i
+i
+2k
+U
+S
+Cos
+E
+
+
+=
+
+=== page 6 ===
+10/12/2021
+PGS Bùi quốc Khánh
+6
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Điều khiển tần sốTĐ động cơ cảm ứng
+•Điều khiển vô hướng U/f
+•Điều khiển véc tơ định hướng trường rô to FOC: với Ba 
+cấu hình có sensor; không có sensor và U/f
+•Điều khiển trực tiếp mô men DTC với Ba cấu hình có
+sensor; không có sensor và U/f
+
+=== page 7 ===
+10/12/2021
+PGS Bùi quốc Khánh
+7
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Điều khiển tần sốTĐ động cơ cảm ứng U/f
+ω(1/s)
+M(Nm) 
+ωsdm
+Mth   
+..
+..
+PWM
+us
+fs
+Is.Rs
+f*s
++
+-
+Mc
+PID
+U*s
+Usdm
+Us2
+Us1
+Us0
+fs1
+fs2
+fsdm
+Us(V)
+fs (Hz
+fsmax
+•
+•
+•
+•
+•
+1
+3
+4
+2
+
+=== page 8 ===
+10/12/2021
+PGS Bùi quốc Khánh
+Phương trình cơ bản quá trình điện từcủa IM
+. Phương trình chung cho điện áp
+Từ thông và mô men có k cuộn
+dây
+𝑈𝑘= 𝑅𝑘Ԧ𝐼𝑘+ 𝑑Ψ𝑘
+𝑑𝑡
+Ψ𝑘= ෍
+𝑘
+𝐿𝑗𝑘. Ԧ𝐼𝑘
+𝑀= 𝑃𝑝
+2 ෍
+𝑘
+Ԧ𝐼𝑘. 𝑑Ψ𝑘
+𝑑𝑡
+8
+
+
+B
+U
+b
+U
+bI
+BI
+cI
+AI
+CI
+c
+U
+A
+U
+C
+U
+Ua
+Ia
+
+=== page 9 ===
+10/12/2021
+PGS Bùi quốc Khánh
+9
+Phương trình cơ bản trong tọa độba pha IM
+𝛹𝑎= 𝐿𝑎𝑎𝐼𝑎+ 𝐿𝑎𝑏𝐼𝑏+ 𝐿𝑎𝑐𝐼𝑐+ 𝐿𝑎𝑎𝐼𝐴+ 𝐿𝑎𝑏𝐼𝐵+ 𝐿𝑎𝑐𝐼𝐶
+𝐿𝑎𝑎= 𝐿𝑏𝑏=L𝑐𝑐=L𝑠1;
+𝐿𝐴𝐴= 𝐿𝐵𝐵=L𝐶𝐶=L𝑟1
+𝐿𝑎𝑎= 𝐿𝑎𝑐=L𝑏𝑐= −𝑀𝑠;
+𝐿𝐴𝐵= 𝐿𝐵𝐶=L𝐴𝐶= −𝑀𝑟
+𝐿𝑎𝐴= 𝐿𝐴𝑎= 𝐿𝑏𝐵= 𝐿𝐵𝑏=L𝑐𝐶= 𝐿𝐶𝑐= 𝑀𝑐𝑜𝑠𝜗
+𝐿𝑎𝐵= 𝐿𝐵𝑎= 𝐿𝑏𝐶= 𝐿𝐶𝑏=L𝑐𝐴= 𝐿𝐴𝑐= 𝑀𝑐𝑜𝑠( 𝜗+ 2 𝜋
+3)
+𝐿𝐴𝑏= 𝐿𝑏𝐴= 𝐿𝐵𝑐= 𝐿𝑐𝐵=L𝐶𝑎= 𝐿𝑎𝐶= 𝑀𝑐𝑜𝑠( 𝜗−2 𝜋
+3)
+
+
+B
+U
+b
+U
+bI
+BI
+cI
+AI
+CI
+c
+U
+A
+U
+C
+U
+Ua
+Ia
+
+=== page 10 ===
+10/12/2021
+PGS Bùi quốc Khánh
+10
+Phương trình cơ bản trong tọa độba pha IM
+
+
+B
+U
+b
+U
+bI
+BI
+cI
+AI
+CI
+c
+U
+A
+U
+C
+U
+Ua
+Ia
+𝐿𝜎𝑠=
+𝐿𝑠1
+𝑀𝑠
+−𝑀𝑠
+−𝑀𝑠
+𝐿𝑠1
+𝑀𝑠
+𝑀𝑠
+−𝑀𝑠
+𝐿𝑠1
+;
+𝐿𝜎𝑟=
+𝐿𝑟1
+𝑀𝑟
+−𝑀𝑟
+−𝑀𝑠
+𝐿𝑟1
+𝑀𝑟
+𝑀𝑟
+−𝑀𝑟
+𝐿𝑟1
+;
+𝐿𝑠= 𝐿𝜎𝑠+ 𝐿𝑚;
+𝐿𝑟= 𝐿𝜎𝑟+ 𝐿𝑚
+𝐿𝑚(𝜗) = 𝑀
+cos 𝜗
+cos( 𝜗+ 2𝜋
+3 )
+cos( 𝜗−2𝜋
+3 )
+cos( 𝜗−2𝜋
+3 )
+cos 𝜗
+cos( 𝜗+ 2𝜋
+3 )
+cos( 𝜗+ 2𝜋
+3 )
+cos( 𝜗−2𝜋
+3 )
+cos 𝜗
+
+=== page 11 ===
+10/12/2021
+PGS Bùi quốc Khánh
+11
+Phương trình cơ bản trong tọa độba pha IM
+s
+s
+s
+m
+T
+m
+r
+r
+r
+I
+L
+L (
+)
+L (
+)
+L
+I
+
+
+
+
+
+
+
+
+=
+=
+
+
+
+
+s
+s
+s
+s
+r
+r
+r
+r
+d
+U
+I R
+dt
+d
+U
+I R
+dt
+
+
+=
++
+=
++
+(
+)
+T
+s
+m
+r
+d
+M
+I
+L (
+)I
+d
+
+
+=
+a
+b
+c
+s
+A
+B
+C
+r
+R
+R
+R
+R ;R
+R
+R
+R
+=
+=
+=
+=
+=
+=
+
+
+B
+U
+b
+U
+bI
+BI
+cI
+AI
+CI
+c
+U
+A
+U
+C
+U
+Ua
+Ia
+
+=== page 12 ===
+10/12/2021
+PGS Bùi quốc Khánh
+12
+Biến đổi không gian véc tơ
+•Biến đổi véc tơ
+a
+
+
+b
+c
+
+X
+Y
+sI
+sI 
+sI 
+sx
+I
+sy
+I
+k
+
+ok
+
+s
+
+(
+)
+2
+3
+2
+2
+3
+j
+s
+a
+b
+I
+I
+aI
+a Ic ;a
+e
+
+=
++
++
+=
+s
+s
+s
+s
+s
+s
+s
+s
+s
+I
+I
+jI
+i
+I sin
+;i
+I cos
+
+
+
+
+
+
+=
++
+
+=
+=
+
+(
+)
+(
+)
+1
+1
+3
+3
+2
+2
+sa
+s
+sb
+s
+s
+sc
+s
+s
+i
+i ;i
+i
+i
+;i
+i
+i
+
+
+
+
+
+=
+=
+−
++
+=
+−
+−
+( a
+b
+c )
+(
+)
+
+
+−
+−
+
+−
+
+=== page 13 ===
+10/12/2021
+PGS Bùi quốc Khánh
+13
+Biến đổi không gian véc tơ
+•Biến đổi véc tơ
+0
+s
+s
+st
+
+
+
+=
++
+sX
+s
+s
+s
+s
+sY
+s
+s
+s
+s
+I
+I
+cos
+I
+sin
+I
+I
+sin
+I
+cos
+
+
+
+
+
+
+
+
+=
+−
+=
++
+s
+sX
+s
+sY
+s
+s
+sX
+s
+sY
+s
+I
+I
+cos
+I
+sin
+I
+I
+sin
+I
+cos
+
+
+
+
+
+
+=
++
+= −
++
+a
+
+
+b
+c
+
+X
+Y
+sI
+sI 
+sI 
+sx
+I
+sy
+I
+k
+
+ok
+
+s
+
+(
+)
+( X
+Y )
+
+
+−
+
+−
+
+=== page 14 ===
+10/12/2021
+PGS Bùi quốc Khánh
+14
+Biến đổi không gian véc tơ
+•Biến đổi véc tơ:       Tọa độtĩnh 𝛼−𝛽
+Tọa độquay Racs và Kovacs 
+𝜗𝑘= 𝜗𝑘0 + 𝜔𝑘𝑡
+Chọn góc ban đầu 𝜗𝑘0 đại lượng NC 
+và tốc độquay 𝜔𝑘
+Có các ký hiệu X-Y; U-V và d-q
+ký hiệu d-q là của Park cho máy
+xoay chiều đồng bộ
+a
+
+
+b
+c
+
+X
+Y
+sI
+sI 
+sI 
+sx
+I
+sy
+I
+k
+
+ok
+
+s
+
+
+=== page 15 ===
+10/12/2021
+PGS Bùi quốc Khánh
+15
+Mô tảtrong hệtọa độquay d-q
+•Tọa độquay d-q với
+0
+k
+s
+k
+r
+;
+d
+
+
+
+=
+→
+
+s
+smax
+I
+sqmax
+I
+sdN
+I
+sq
+I
+sl
+
+r
+
+d
+q
+s
+
+
+a 
+
+sI
+0s
+
+
+0
+rd
+r
+rq
+sl
+sl
+p
+e
+;
+;
+dt;
+p
+dt
+dt
+
+
+
+
+
+
+
+
+=
+=
+=
+=
+=
+
+
+
+s
+s
+s
+s
+s s
+r
+r
+sl
+r
+r r
+d
+u
+B
+R i
+dt
+d
+u
+B
+R i
+dt
+
+
+
+
+
+
+=
++
++
+=
++
++
+;
+;
+;
+;
+.
+.
+sd
+rd
+sd
+rd
+sd
+rd
+s
+r
+s
+r
+s
+r
+sq
+rq
+sq
+rq
+sq
+sr
+u
+u
+i
+i
+u
+u
+i
+i
+u
+u
+i
+i
+
+
+
+
+
+
+=
+=
+=
+=
+=
+=
+0
+0
+0
+1 ;
+;
+0
+0
+1
+0
+s
+r
+s
+r
+s
+r
+R
+R
+B
+R
+R
+R
+R
+−
+
+
+
+
+
+
+=
+=
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== page 16 ===
+10/12/2021
+PGS Bùi quốc Khánh
+16
+Mô tảtrong hệtọa độquay d-q
+Điện cảm toàn phần stato và rô to 
+s
+smax
+I
+sqmax
+I
+sdN
+I
+sq
+I
+sl
+
+r
+
+d
+q
+s
+
+
+a 
+
+sI
+0s
+
+
+(
+)
+(
+)
+s
+r
+s
+r
+r
+s
+s
+s s
+r
+sl
+r
+r r
+s
+r
+s
+r
+r
+e
+e
+s
+e
+s
+e
+r
+r
+r
+r
+r
+d
+d
+u
+K u
+B
+R i
+K
+B
+R i
+dt
+dt
+di
+d
+u
+K u
+L
+R
+BL i
+K B
+K A
+K
+dt
+dt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+−
+=
++
++
+−
++
++
+
+
+
+
+
+
+
+
+−
+=
++
++
++
+−
++
+0
+0
+0
+0
+;
+;
+;
+0
+0
+0
+0
+e
+e
+r
+r
+e
+e
+r
+r
+e
+e
+r
+r
+R
+L
+k
+R
+L
+K
+A
+R
+L
+k
+
+
+
+
+
+
+
+
+
+
+=
+=
+=
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2
+;
+;
+;
+m
+r
+r
+e
+s
+r
+r
+e
+s
+r
+r
+r
+m
+r
+m
+r
+L
+R
+k
+R
+R
+k R L
+L
+k L
+L
+L
+L
+L
+
+
+
+
+
+=
+=
++
+=
++
+=
++
++
+s
+s
+m
+r
+r
+m
+L
+L
+L ;L
+L
+L
+
+
+=
++
+=
++
+
+=== page 17 ===
+10/12/2021
+PGS Bùi quốc Khánh
+17
+Mô tảtrong hệtọa độquay d-q
+sd
+r
+r
+sd
+r
+rd
+e
+e sd
+s
+e sq
+r
+sq
+sq
+r
+rq
+e
+e sq
+s
+e sd
+r
+r
+e
+di
+k
+u
+k u
+L
+R i
+L i
+dt
+T
+di
+u
+k u
+L
+R i
+L i
+k
+dt
+
+
+
+
+
+−
+=
++
+−
+−
+
+
+−
+=
++
++
++
+
+;
+( , )
+0
+r
+r
+r
+m
+sd
+s
+e
+sl
+sq
+m
+sl
+r
+r
+e
+p
+d
+T
+L i
+dt
+i
+L
+T
+p
+Ur d q
+
+
+
+
+
+
+
+
+
++
+=
+=
++
+
+
+
+=
+
+
+=
+
+=
+
+s
+smax
+I
+sqmax
+I
+sdN
+I
+sq
+I
+sl
+
+r
+
+d
+q
+s
+
+
+a 
+
+sI
+0s
+
+
+
+=== page 18 ===
+10/12/2021
+PGS Bùi quốc Khánh
+18
+Mô tảtrong hệtọa độquay d-q
+;
+;
+;
+;
+0;
+0
+r
+r
+r
+r
+m
+sd
+r
+r
+sq
+m
+s
+e
+sl
+sl
+e
+p
+r
+r
+d
+L
+T
+L i T
+dt
+R
+i
+L
+p
+Urq
+Urd
+T
+
+
+
+
+
+
+
+
++
+=
+=
+=
++
+=
+=
+=
+=
+d q
+s
+e
+ds
+q d
+s
+e
+qs
+d
+r
+e
+r
+E
+L I ;E
+L I ;E
+k
+
+
+
+−
+−
+=
+=
+=
+s
+smax
+I
+sqmax
+I
+sdN
+I
+sq
+I
+sl
+
+r
+
+d
+q
+s
+
+
+a 
+
+sI
+0s
+
+
+sd
+sd
+e
+e sd
+q d
+m
+sq
+sq
+e
+e sq
+d q
+d
+di
+u
+L
+R i
+E
+E
+dt
+di
+u
+L
+R i
+E
+E
+dt
+−
+−
+
+=
++
+−
+−
+
+
+=
++
++
++
+
+
+=== page 19 ===
+10/12/2021
+PGS Bùi quốc Khánh
+19
+Mô hình động cơ trong tọa độquay d-q
+1
+( )
+(
+1)
+1
+( )
+(
+1)
+r
+r
+sd
+e
+sd
+s
+e
+sq
+e
+r
+sq
+e
+sq
+s
+e
+sd
+r
+r
+e
+e
+k
+U
+s
+T s
+I
+L I
+R
+T
+U
+s
+T s
+I
+L I
+k
+R
+
+
+
+
+
+=
++
+−
+−
+
+
+=
++
++
++
+
+
+;
+;
+1
+q d
+s
+e sq
+d q
+s
+e sd
+m
+r
+r
+m
+r
+sd
+r
+r
+r
+E
+L i
+E
+L i
+L
+k
+k
+E
+I
+T
+T
+sT
+
+
+
+−
+−
+=
+=
+=
+=
++
+
+
+
+
+
+
+
+
+
+1
+(1
+)
+e
+e
+R
+T s
++
+1
+(1
+)
+e
+e
+R
+T s
++
+1
+m
+r
+L
+T s
++
+c
+c
+k
+T s
+eL
+•
+•
+•
+•
+•
+•
+•
+1
+m
+r
+r
+r
+L
+k
+T
+T s
++
+m
+r
+L
+T
+3
+2
+r
+p
+k p
+sd
+U
+sq
+U
+q d
+E −
+m
+E
+dc
+E
+d q
+E −
+r
+
+sl
+
+
+sd
+I
+sq
+I
+s
+
++
++
++
+−
+−
+−
+rk
+c
+M
+
++
+3
+3
+.
+2
+2
+m
+dc
+p
+r
+r sq
+p
+r sq
+r
+L
+M
+p k
+i
+p
+i
+L
+
+
+=
+=
+;
+sq
+m
+s
+e
+sl
+sl
+r
+r
+i
+L
+T
+
+
+
+
+=
++
+=
+
+=== page 20 ===
+10/12/2021
+PGS Bùi quốc Khánh
+20
+Mô tảtoán trong tọa độquay d-q
+𝑢𝑠𝑑−𝑘𝑟𝑢𝑟𝑑= 𝐿𝑒
+𝑑𝑖𝑠𝑑
+𝑑𝑥+ 𝑅𝑒𝑖𝑠𝑑−𝜔𝑠𝐿𝑒𝑖𝑠𝑞−𝑘𝑟𝜓𝑟
+𝑇𝑟
+𝑢𝑠𝑞−𝑘𝑟𝑢𝑟𝑞= 𝐿𝑒
+𝑑𝑖𝑠𝑞
+𝑑𝑥+ 𝑅𝑒𝑖𝑠𝑞+ 𝜔𝑠𝐿𝑒𝑖𝑠𝑑+ 𝑘𝑟𝜓𝑟𝜔𝑒
+𝑑𝜓𝑟
+𝑑𝑡+ 𝛼𝑟𝜓𝑟= 𝑘𝑟𝑅𝑟𝑖𝑠𝑑
+𝑇𝑟
+𝑑𝜓𝑟
+𝑑𝑡+ 𝜓𝑟= 𝐿𝑚𝑖𝑠𝑑
+𝜔𝑠𝑙=
+1
+𝑘𝑟𝑅𝑟
+𝑖𝑠𝑞
+𝜓𝑟
+= 𝐿𝑚
+𝑇𝑟
+𝑖𝑠𝑞
+𝜓𝑟
+𝑀𝑑𝑐= 3
+2 𝑝𝑝𝑘𝑟. 𝜓𝑟𝑖𝑠𝑞= 3
+2 𝑝𝑝
+𝐿𝑚
+𝐿𝑟
+𝜓𝑟𝑖𝑠𝑞
+Trong đó:
+𝑘𝑟=
+𝐿𝑚
+𝐿𝑚+ 𝐿𝑟𝜎
+; 𝑅𝑒= 𝑅𝑠+ 𝑘𝑟2𝑅𝑟;
+𝐿𝑒= 𝐿𝑠𝜎+ 𝑘𝑟𝐿𝑟𝜎; 𝑇𝑟= 𝑙𝑟
+𝑅𝑟
+𝛼𝑟=
+𝑅𝑟
+𝐿𝑚+ 𝐿𝑟𝜎
+𝑢𝑟𝑑= 𝑢𝑟𝑞= 0
+
+=== page 21 ===
+10/12/2021
+PGS Bùi quốc Khánh
+21
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình vi phân động cơ IM theo FOC
+𝑑𝑖𝑠𝑑
+𝑑𝑡= −1
+𝑇𝑒
+𝑖𝑠𝑑+ 𝜔𝑒𝑖𝑠𝑞+ 𝐿𝑚
+𝑇𝑟
+𝑖𝑠𝑞
+2
+𝜓𝑟
++ 𝑘𝑟
+𝜓𝑟
+𝐿𝑒𝑇𝑟
++ 1
+𝐿𝑒
+𝑈𝑠𝑑
+𝑑𝑖𝑠𝑞
+𝑑𝑡= −1
+𝑇𝑒
+𝑖𝑠𝑞−𝜔𝑒𝑖𝑠𝑑−𝐿𝑚
+𝑇𝑟
+𝑖𝑠𝑞𝑖𝑠𝑑
+𝜓𝑟
+−1
+𝐿𝑒
+𝑘𝑟𝜓𝑟𝜔𝑒+ 1
+𝐿𝑒
+𝑈𝑠𝑞
+𝑑𝜓𝑟
+𝑑𝑡= −1
+𝑇𝑟
+𝜓𝑟+ 1
+𝑇𝑟
+𝐿𝑚𝑖𝑠𝑑
+𝑑𝜔𝑒
+𝑑𝑡= 3
+2 𝑝𝑝
+𝐿𝑚
+𝐽. 𝐿𝑟
+𝜓𝑟𝑖𝑠𝑞−1
+𝐽𝑀𝑐−1
+𝐽𝐵𝜔𝑒
+
+=== page 22 ===
+10/12/2021
+PGS Bùi quốc Khánh
+22
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình trạng thái động cơ IM theo FOC
+• Đặt biến trạng thái
+𝑥1 = 𝑖𝑠𝑑, 𝑥2 = 𝑖𝑠𝑞, 𝑥3 = 𝜓𝑟, 𝑥4 = 𝜔𝑒
+• Biến điều khiển
+𝑢1 = 𝑢𝑠𝑑, 𝑢2 = 𝑢𝑠𝑞
+• Biến ra
+𝑦= 𝑥4
+
+=== page 23 ===
+10/12/2021
+PGS Bùi quốc Khánh
+23
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình trạng thái động cơ IM theo FOC 
+𝑑
+𝑑𝑡𝑥1 = −1
+𝑇𝑒
+𝑥1 + 𝐿𝑚
+𝑇𝑟
+× 𝑥2
+2
+𝑥3
++ 𝑥4𝑥2
++ 𝑘𝑟
+𝐿𝑒𝑇𝑟
+𝑥3 + 𝑘𝑏𝑑𝑑
+𝐿𝑒
+𝑢1
+𝑑
+𝑑𝑡𝑥2 = −1
+𝑇𝑒
+𝑥2 −𝐿𝑚
+𝑇𝑟
+× 𝑥2𝑥1
+𝑥3
++ 𝑥4𝑥1
+−𝑘𝑟
+𝐿𝑒
+𝑥4𝑥3 + 𝑘𝑏𝑑𝑞
+𝐿𝑒
+𝑢2
+𝑑
+𝑑𝑡𝑥3 = 1
+𝑇𝑟
+−𝑥3 + 𝐿𝑚𝑥1
+𝑑
+𝑑𝑡𝑥4 = 1
+𝐽
+3
+2 𝑝𝑝× 𝐿𝑚
+𝐿𝑟
+𝑥3𝑥2 −𝑑−𝐵𝑥4
+
+=== page 24 ===
+10/12/2021
+PGS Bùi quốc Khánh
+24
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình trạng thái động cơ IM dạng chuẩn theo
+FOC     
+ቊሶ𝑥= 𝐴. 𝑥+ 𝐵. 𝑢+ 𝐷. 𝑑
+𝑦= 𝐶𝑥
+൞
+𝑥= (𝑥1, 𝑥2, 𝑥3, 𝑥4)𝑇
+𝑢= (𝑢1, 𝑢2, 0,0)𝑇
+𝑑= (𝑑1, 𝑑2, 𝑑3, 𝑑4)𝑇
+ሶ𝑥1
+ሶ𝑥2
+ሶ𝑥3
+ሶ𝑥4
+=
+𝑎11
+…
+𝑎14
+⋮
+⋱
+⋮
+𝑎41
+⋯
+𝑎44
+ሶ𝑥1
+ሶ𝑥2
+ሶ𝑥3
+ሶ𝑥4
++
+𝑏11
+…
+𝑏14
+⋮
+⋱
+⋮
+𝑏41
+⋯
+𝑏44
+𝑢1
+𝑢2
+𝑢3
+𝑢4
++
+1
+…
+0
+⋮
+⋱
+⋮
+0
+⋯
+1
+𝑑1
+𝑑2
+𝑑3
+𝑑4
+
+=== page 25 ===
+10/12/2021
+PGS Bùi quốc Khánh
+25
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Ví dụvềcách viết phương trình trạng thái cho hệTT & 
+phi tuyến.                                   A là ma trận hệthống
+•Ma trận A dừng
+Ma trận A không dừng
+2
+2
+1
+2
+2
+1
+2
+1 1
+1
+1
+2
+1
+2
+1
+2
+2
+2
+2
+2
+2
+2
+2
+1
+1
+1
+1
+1
+1
+2
+2
+2
+2
+1
+2
+2
+2
+2
+0
+0
+2
+dx
+x
+x
+( x x
+)
+k u
+dt
+x
+x
+dx
+x
+x x
+k u
+dt
+x
+x
+x
+( x
+)
+x
+x
+u
+k
+x
+x
+k
+x
+x
+u
+x
+x
+=
++
+−
++
+=
++
++
+
+
++
+−
+
+
+
+
+
+
+=
++ 
+
+
+
+
+
+
+
+
+
+x
+Ax
+Bu
+=
++
+1
+1
+2
+2
+1
+2
+2
+3
+5
+4
+2
+3
+5
+4
+dx
+x
+x
+dt
+dx
+x
+x
+dt
+A
+=
++
+=
++
+
+
+= 
+
+
+
+
+=== page 26 ===
+10/12/2021
+PGS Bùi quốc Khánh
+26
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình trạng thái động cơ IM dạng chuẩn theo
+FOC     𝑎11 = −1
+𝑇𝑒
+; 𝑎12 = 𝐿𝑚𝑥2
+2𝑇𝑟𝑥3
++ 𝑥4
+2 ; 𝑎13 =
+𝑘𝑟
+𝐿𝑒. 𝑇𝑟
++
+𝑥2
+2
+2𝐿𝑒𝑇𝑟𝑥3
+2 ; 𝑎14 = 𝑥2
+2
+𝑎21 = −𝑥4
+2 −𝐿𝑚𝑥2
+3𝑇𝑟𝑥3
+; 𝑎22 = −( 1
+𝑇𝑒
++ 𝐿𝑚𝑥1
+3𝑇𝑟𝑥3
+); 𝑎23 = −𝑘𝑟
+2𝐿𝑒
+𝑥4 −𝐿𝑚𝑥1𝑥2
+3𝑇𝑟𝑥3
+2 ; 𝑎24 = 𝑘𝑟
+2𝐿𝑒
+𝑥2
+𝑎31 = −𝐿𝑚
+𝑇𝑟
+; 𝑎32 = 0; 𝑎33 = −1
+𝑇𝑟
+; 𝑎34 = 0
+𝑎41 = 0; 𝑎42 = 3
+4𝐽𝑝𝑝
+𝐿𝑚
+𝐿𝑟
+𝑥3; 𝑎43 = 3
+4𝐽𝑝𝑝
+𝐿𝑚
+𝐿𝑟
+𝑥2; 𝑎44 = 𝐵
+𝐽
+𝑏11 = 𝑘𝑏𝑑𝑑
+𝐿𝑒
+; 𝑏12 = 0; 𝑏13 = 0; 𝑏14 = 0
+𝑏21 = 0; 𝑏22 = 𝑘𝑏𝑑𝑞
+𝐿𝑒
+; 𝑏23 = 0; 𝑏24 = 0
+𝑏31 = 0; 𝑏32 = 0; 𝑏33 = 0; 𝑏34 = 0
+𝑏41 = 0; 𝑏42 = 0; 𝑏43 = 0; 𝑏44 = 0
+൞
+𝑑1 = 𝑑2 = 𝑑3 = 0
+𝑑4 = −𝑀𝑐
+𝐽
+
+=== page 27 ===
+10/12/2021
+PGS Bùi quốc Khánh
+27
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình trạng thái động cơ IM dạng chuẩn theo
+FOC     
+𝑎11 = −1
+𝑇𝑒
+; 𝑎12 = 𝐿𝑚𝑥2
+2𝑇𝑟𝑥3
++ 𝑥4
+2 ; 𝑎13 =
+𝑘𝑟
+𝐿𝑒. 𝑇𝑟
++
+𝑥2
+2
+2𝐿𝑒𝑇𝑟𝑥3
+2 ; 𝑎14 = 𝑥2
+2
+𝑎21 = −𝑥4
+2 −𝐿𝑚𝑥2
+3𝑇𝑟𝑥3
+; 𝑎22 = −( 1
+𝑇𝑒
++ 𝐿𝑚𝑥1
+3𝑇𝑟𝑥3
+); 𝑎23 = −𝑘𝑟
+2𝐿𝑒
+𝑥4 −𝐿𝑚𝑥1𝑥2
+3𝑇𝑟𝑥3
+2 ; 𝑎24 = 𝑘𝑟
+2𝐿𝑒
+𝑥2
+𝑎31 = −𝐿𝑚
+𝑇𝑟
+; 𝑎32 = 0; 𝑎33 = −1
+𝑇𝑟
+; 𝑎34 = 0
+𝑎41 = 0; 𝑎42 = 3
+4𝐽𝑝𝑝
+𝐿𝑚
+𝐿𝑟
+𝑥3; 𝑎43 = 3
+4𝐽𝑝𝑝
+𝐿𝑚
+𝐿𝑟
+𝑥2; 𝑎44 = 𝐵
+𝐽
+𝑏11 = 𝑘𝑏𝑑𝑑
+𝐿𝑒
+; 𝑏12 = 0; 𝑏13 = 0; 𝑏14 = 0
+𝑏21 = 0; 𝑏22 = 𝑘𝑏𝑑𝑞
+𝐿𝑒
+; 𝑏23 = 0; 𝑏24 = 0
+𝑏31 = 0; 𝑏32 = 0; 𝑏33 = 0; 𝑏34 = 0
+𝑏41 = 0; 𝑏42 = 0; 𝑏43 = 0; 𝑏44 = 0
+൞
+𝑑1 = 𝑑2 = 𝑑3 = 0
+𝑑4 = −𝑀𝑐
+𝐽
+
+=== page 28 ===
+10/12/2021
+PGS Bùi quốc Khánh
+28
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+• Phương trình trạng thái động cơ IM theo FOC khi 𝜓𝑟= Ψ𝑟𝑁= ℎ𝑠
+Đặt biến trạng thái
+Phương trình trạng thái
+Dạng chuẩn
+𝑑𝑥1
+𝑑𝑡= −1
+𝑇𝑒
+𝑥1 + 𝑥2𝑥3 + 𝐿𝑚
+𝑇𝑟
+𝑥2
+2
+𝜓𝑟
++ 𝑘𝑟
+𝜓𝑟
+𝐿𝑒𝑇𝑟
++ 𝑘𝑏𝑑𝑑
+𝐿𝑒
+𝑢1
+𝑑𝑥2
+𝑑𝑡= −1
+𝑇𝑒
+𝑥2 −𝑥1𝑥3 −𝐿𝑚
+𝑇𝑟
+𝑥2𝑥1
+𝜓𝑟
+−1
+𝐿𝑒
+𝑘𝑟𝜓𝑟𝑥3 + 𝑘𝑏𝑑𝑞
+𝐿𝑒
+𝑢2
+𝑑𝑥3
+𝑑𝑡= 3
+2 𝑝𝑝
+𝐿𝑚
+𝐽. 𝐿𝑟
+𝜓𝑟𝑥2 −1
+𝐽𝑀𝑐−1
+𝐽𝐵𝑥3
+ሶ𝑥1
+ሶ𝑥2
+ሶ𝑥3
+=
+𝑎11
+𝑎12
+𝑎13
+𝑎21
+𝑎22
+𝑎23
+𝑎31
+𝑎32
+𝑎33
+𝑥1
+𝑥2
+𝑥3
++
+𝑏11
+𝑏12
+𝑏13
+𝑏21
+𝑏22
+𝑏23
+𝑏31
+𝑏32
+𝑏33
+𝑢1
+𝑢2
+0
++
+1
+0
+0
+0
+1
+0
+0
+0
+1
+𝑑1
+0
+𝑑3
+𝑥1 = 𝑖𝑠𝑑, 𝑥2 = 𝑖𝑠𝑞, 𝑥3 = 𝜔𝑒
+𝑢1 = 𝑢𝑠𝑑
+∗; 𝑢2 = 𝑢𝑠𝑞
+∗
+𝑦= 𝑥3
+𝑑1 = 𝑘𝑟
+𝜓𝑟
+𝑇𝑟𝐿𝑒
+; 𝑑2 = 0; 𝑑3 = −𝑀𝑐
+𝐽
+
+=== page 29 ===
+10/12/2021
+PGS Bùi quốc Khánh
+29
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Phương trình trạng thái động cơ IM theo FOC khi
+𝜓𝑟= Ψ𝑟𝑁= ℎ𝑠
+𝑎11 = −1
+𝑇𝑒
+; 𝑎12 = 1
+2 𝑥3 + 𝐿𝑚
+𝑇𝑟
+𝑥2
+𝜓𝑟
+; 𝑎13 = 1
+2 𝑥2
+𝑎21 = 1
+2 𝑥3 −𝐿𝑚
+2𝑇𝑟
+𝑥2
+𝜓𝑟
+; 𝑎22 = −1
+𝑇𝑒
+−𝐿𝑚
+2𝑇𝑟
+𝑥1
+𝜓𝑟
+; 𝑎23 = 1
+2 𝑥1 −1
+𝐿𝑒
+𝑘𝑟𝜓𝑟
+𝑎31 = 0; 𝑎32 = 3
+2 𝑝𝑝
+𝐿𝑚
+𝐽. 𝐿𝑟
+𝜓𝑟; 𝑎33 = 1
+𝐽𝐵
+൞𝑏11 = 𝑘𝑏𝑑𝑑
+𝐿𝑒
+, 𝑏12 = 0; 𝑏13 = 0; 𝑏21 = 0; 𝑏22 = 𝑘𝑏𝑑𝑞
+𝐿𝑒
+; 𝑏23 = 0
+𝑏31 = 0; 𝑏32 = 0; 𝑏33 = 0
+
+=== page 30 ===
+10/12/2021
+PGS Bùi quốc Khánh
+30
+Cấu trúc điều khiển FOC
+Udc
++
+_
+C
+Mô hình 
+động cơ
+Bộ điều 
+khiển
+Lượng đặt
+a
+c
+Phản hồi
+Phần điều khiển
+Biến đổi 
+tọa độ
+Phần lực của 
+truyền động 
+  Môi trường ảnh
+Phần mô hình
+b
+2
+3
+3
+2
+=   ~
+Thuận
+Ngược
+sa
+sb
+I .I
+s
+
+
+=== page 31 ===
+10/12/2021
+PGS Bùi quốc Khánh
+31
+Biến đổi tọa độ 
+Từ bộ
+ điều khiển
+Đến mô hình & 
+điều khiển
+Từ đo dòng
+ động cơ
+Đến PWM 
+biến tần
+sa
+I
+sb
+I
+*
+sa
+u
+*
+sb
+u
+*
+sc
+u
+a
+b
+c
+−
+−
+
+
+−
+
+
+−
+su 
+su 
+d
+q
+−
+sd
+u
+sq
+u
+sI 
+a
+b
+c
+−
+−
+
+
+−
+sI 
+
+
+−
+d
+q
+−
+sd
+I
+sq
+I
+s
+sin
+s
+cos
+Từ mô hình
+𝑖𝑠𝛼= 𝐼𝑠cos 𝜔𝑠𝑡= 𝑖𝑠𝑎
+𝑖𝑠𝛽= 𝐼𝑠sin 𝜔𝑠𝑡= 1
+3
+𝑖𝑠𝑏−𝑖𝑠𝑐
+= 1
+3
+𝑖𝑠𝑎+ 2𝑖𝑠𝑏
+𝑖𝑠𝑎= 𝑖𝑠𝛼
+𝑖𝑠𝑏= 1
+2 (−𝑖𝑠𝛼+
+3. 𝑖𝑠𝛽)
+𝑖𝑠𝑐= 1
+2 (−𝑖𝑠𝛼−
+3. 𝑖𝑠𝛽)
+𝑥𝑠𝑑
+𝑥𝑠𝑞= cos 𝜗𝑠
+−sin 𝜗𝑠
+sin 𝜗𝑠
+cos 𝜗𝑠
+.
+𝑥𝑠𝛼
+𝑥𝑠𝛽
+𝑥𝑠𝛼
+𝑥𝑠𝛽=
+cos 𝜗𝑠
+sin 𝜗𝑠
+−sin 𝜗𝑠
+cos 𝜗𝑠.
+𝑥𝑠𝑑
+𝑥𝑠𝑞
+
+=== page 32 ===
+10/12/2021
+PGS Bùi quốc Khánh
+32
+Cấu trúc điều khiển FOC
+M
+_
+_
+Mô hình
+ động cơ
+.
++
++
++
+_
+_
+~
++
++
+ 
+dN/dt
+
+*
+s c
+u
+*
+s b
+u
+*
+s a
+u
+
+−
+*
+su
+
+*
+su
+
+
+−
+R I
+F
+R
+F 
+s
+
+s
+
+
+−
+sI 
+sI
+
+
+−
+sl
+
+r
+
+*
+r
+
+
+*
+
+R
+F 
+
+•
+•
+•
+~
+*
+M
+BỘ BIẾN TẦN
+abc
+Isab
+Isd
+Isq
+Isq
+Isd
+abc
+I*sd
+I*sq
+d-q
+d-q
+*
+
+
+=== page 33 ===
+10/12/2021
+PGS Bùi quốc Khánh
+33
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Cấu trúc mạch vòng điều khiển dòng điện Stato theo
+FOC
++
++
++
+-
+.
+.
++
+X
+X
+-
+-
+-
++
++
+r
+r
+r
+k T
+
+s
+
+r
+r
+e
+k 
+*
+sd
+I
+*
+sq
+I
+sd
+I
+R
+s q
+I
+R
+*
+sd
+u
+*
+sq
+u
+bbd
+k
+bdq
+k
+sq
+U
+sd
+U
+sq
+I
+sd
+I
+1
+i
+i
+k
+s
++
+1
+i
+i
+k
+s
++
+1
+1
+e
+e
+R (
+sT )
++
+1
+1
+e
+e
+R (
+sT )
++
+eL
+eL
+
+e
+
+sl
+
+
++
+𝑇𝑒
+𝑑𝑖𝑠𝑑
+𝑑𝑡+ 𝑖𝑠= 1
+𝑅𝑒
+𝑈𝑠𝑑+ 𝐸𝑞−𝑑+ 𝐸𝑚
+𝑇𝑒
+𝑑𝑖𝑠𝑞
+𝑑𝑡+ 𝑖𝑠𝑞= 1
+𝑅𝑒
+𝑈𝑠𝑞−𝐸𝑑−𝑞−𝐸𝑑𝑐
+𝐸𝑞−𝑑= 𝜔𝑠𝐿𝑒𝑖𝑠𝑞
+𝐸𝑑−𝑞= 𝜔𝑠𝐿𝑒𝑖𝑠𝑑
+𝐸𝑚= 𝑘𝑟
+𝑇𝑟
+𝜓𝑟
+𝐸𝑑𝑐= 𝑘𝑟𝜓𝑟𝜔𝑒
+
+=== page 34 ===
+10/12/2021
+PGS Bùi quốc Khánh
+34
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Tính chất mạch vòng điều khiển dòng điện 𝐼𝑠theo FOC 
+𝑇𝑒
+𝑑𝑖𝑠𝑑
+𝑑𝑡+ 𝑖𝑠𝑑= 1
+𝑅𝑒
+𝑈𝑠𝑑+ 𝜔𝑠𝐿𝑒𝑖𝑠𝑞+ 𝑘𝑟
+𝜓𝑟
+𝑇𝑟
+𝑇𝑒
+𝑑𝑖𝑠𝑞
+𝑑𝑡+ 𝑖𝑠𝑞= 1
+𝑅𝑒
+𝑈𝑠𝑞−𝜔𝑠𝐿𝑒𝑖𝑠𝑑−𝑘𝑟𝜓𝑟𝜔𝑒
+Usq  
+Usq  
+ Rs
+ Rs
+ Rs
+ Rs
+ k2r. Rr
+ k2r. Rr
+ k2r. Rr
+ k2r. Rr
+Lsσ
+Lsσ
+Lsσ
+Lsσ
+kr.Lrσ
+kr.Lrσ
+kr.Lrσ
+kr.Lrσ
+  Isd
+  Isd
+ Isq
+ Isq
+a)
+b)  Chế độ máy phát
+Chế độ động cơ
+Usd
+Usd
+q d
+E −
+m
+U
+dc
+E
+d q
+E −
+q d
+E −
+m
+U
+dc
+E
+d q
+E −
+d
+q
+Usq
+Esq
+Usd
+Isq
+Isd
+Us
+ψr
+Is
+→
+→
+→
+Esd
+q
+Usq
+Esq
+Usd
+Isq
+Isd
+Us
+ψr
+Is
+→
+→
+→
+Esd
+d
+)
+a
+)
+b
+𝑇𝑒= 𝐿𝑠𝜎+ 𝑘𝑟𝐿𝑟𝜎
+𝑅𝑠+ 𝑘𝑟2𝑅𝑟
+
+=== page 35 ===
+10/12/2021
+PGS Bùi quốc Khánh
+35
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Tổng hợp mạch vòng điều khiển dòng điện 𝐼𝑠𝑑theo
+FOC
+.
++
++
++ -
++
++
+Usd
+Eq-d
+Isd
+U*sd
+I*sd
+-
+GFF
+Eq-d
+~
+Kbdd
++
+m
+I 
+m
+I
+( )
+m
+sd
+E I
+1
+(
+1)
+e
+e
+R T s +
+1
+(
+1)
+e
+e
+R T s +
+1
+i
+i
+k
+s
+
++
+isd
+R
+1
+m
+r
+r
+r
+L
+k
+T T s +
+
+=== page 36 ===
+10/12/2021
+PGS Bùi quốc Khánh
+36
+Đáp ứng dòng Isd
+Dạng đáp ứng mạch vòng dòng Isd
+.
++
++
++ -
++
++
+Usd
+Eq-d
+Isd
+I*sd
+~
+Kbdd
+m
+I 
+m
+I
+( )
+m
+sd
+E I
+1
+(
+1)
+e
+e
+R T s +
+1
+(
+1)
+e
+e
+R T s +
+1
+i
+i
+k
+s
+
++
+isd
+R
+1
+m
+r
+r
+r
+L
+k
+T T s +
+*
+sd
+I
+0
+=
+Isd(t)
+Usd(t)>0
+Quá trình 
+điện từ tản
+10-20ms
+Quá trình  từ hóa 
+tạo từ thông vài 
+trăm ms
+0
+
+0
+q d
+E −
+Usd(t)<0
+Quá trình điện từ phần
+ ứng và điện cơ đến giây
+Start-up
+
+=== page 37 ===
+10/12/2021
+PGS Bùi quốc Khánh
+37
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Tổng hợp mạch vòng điều khiển dòng điên 𝐼𝑠𝑞theo
+FOC
+1
+.
++
++ -
++
+Usq
+Eq-d
+Isd
+U*sq
+I*sq
+-
+GFF
+Kbdq
++
+Edc
+-
+isq
+R
+(
+1)
+e
+e
+R T s +
+1
+i
+i
+k
+s
+
++
+dc
+d q
+E
+E −
++
+
+=== page 38 ===
+10/12/2021
+PGS Bùi quốc Khánh
+38
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Cấu trúc mạch vòng điều khiển dòng điện Is trong
+biến tần công nghiệp theo FOC
+
+
+
+
+.
+(
+)
+FF
+q d
+s
+e
+sq
+G
+E
+L I
+
+−
+.
+(
+)
+(
+)
+FF
+d q
+s
+e
+sd
+dc
+r
+r
+e
+G
+E
+L I
+E
+k
+
+
+−
++
+sd
+RI
+sq
+RI
+Biến đổi
+ tọa độ
+a
+u
+bu
+cu
+sd
+u
+sq
+u
++
++
+−
++
++
++
+sd
+I 
+sq
+I 
+sd
+I
+sq
+I
+s
+
+−
+−
+
+=== page 39 ===
+10/12/2021
+PGS Bùi quốc Khánh
+39
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Cấu trúc mạch vòng điều khiển từthông rô to theo
+FOC
+_
+1
+ki
+ki
+k
+s
++
+1
+m
+r
+L
+T s
++
+r
+R
+*
+sd
+I
+sd
+I
+*
+r
+
+r
+
+
+=== page 40 ===
+10/12/2021
+PGS Bùi quốc Khánh
+40
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Cấu trúc mạch vòng điều khiển tốc độtheo FOC khi
+𝜓𝑟= Ψ𝑟𝑁
++
+-
+-
++
+
+U
+
+U
+R
+1
+m
+m
+k
+s
++
+1
+k
+s
+
+
+
++
+*
+m
+M
+c
+M
+c
+c
+k
+sT
+
+=== page 41 ===
+10/12/2021
+PGS Bùi quốc Khánh
+41
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Cấu trúc điều khiển mô men theo FOC 
+
+k r
+F 
+kisq
+F
+r
+
+sq
+I
+r
+
+sq
+I 
+
+
+3
+2
+p
+m
+r
+p L
+L
+1
+J s
+
+c
+M
+as
+m
+ter
+M
+slaver
+M
+•
+•
+•
++
++
+X
+−
+M
+
+Mạch vòng điều khiển mô men
+M 
+•
+
+r
+rN
+
+
+Truyền động chính
+
+=== page 42 ===
+10/12/2021
+PGS Bùi quốc Khánh
+42
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Nhận xét vềĐK biến tần FOC và ứng dụng
+1-Cấu trúc điều khiển phức tạp cần xác định vịtrí rô to
+2-Mạch vòng Is đa và xen kênh có tính phi tuyến khi ĐK 
+thay đổi từthông. Thông sốthay đổi như điện trởrô to
+3-Vùng ĐK rộng có thểđạt vài nghìn/1 nếu dùng
+encorder có >2048 xung/vòng
+4-Độ chính xác cao, phát huy mô men cỡ10ms
+5. Ứng dụng: Cho các hệservo trong rô bốt & máy CNC
+
+=== page 43 ===
+10/12/2021
+PGS Bùi quốc Khánh
+43
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Nguyên lý điều khiển trực tiếp mô men DTC 
+M= 3𝑝𝑝
+2
+𝐿𝑚
+𝐿𝑠𝐿𝑟−𝐿𝑚
+2 (Ψ𝑟∗Ψ𝑠) = 3𝑝𝑝
+2
+𝐿𝑚
+𝐿𝑠𝐿𝑟−𝐿𝑚
+2 ( Ψ𝑟. Ψ𝑠sin𝛿)
+s
+s
+
+
++ 
+s
+
+r
+
+s
+
+
+
+
+
+
+=== page 44 ===
+10/12/2021
+PGS Bùi quốc Khánh
+44
+Nguyên lý điều khiển trực tiếp mô men DTC
+-Điều khiển mô men thay đổi vịtrí véc tơ từthông góc
+biên độ
+chỉbiến thiên nhỏ
+-Phải xác định được biên độ
+và vịtrí của nó
+-Tính được giá trịmô men của động cơ
+M= 3𝑝𝑝
+2
+𝐿𝑚
+𝐿𝑠𝐿𝑟−𝐿𝑚
+2 ( Ψ𝑟. Ψ𝑠sin𝛿)
+
+s
+
+s
+
+
+=== page 45 ===
+10/12/2021
+PGS Bùi quốc Khánh
+45
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Xác định giá trịvà vịtrí
+Ψ𝑠= න(𝑈𝑠−𝐼𝑠𝑅𝑠)𝑑𝑡≈න𝑈𝑠𝑑𝑡
+൞𝑈𝑠= 2
+3 𝑈𝑑𝑐𝑠𝑎+ 𝑎. 𝑠𝑏+ 𝑎2𝑠𝑐
+𝑎= 𝑒𝑗2𝜋
+3
+s
+
+S1 S2
+S3 S4
+S5 S6
+S6
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
++
+1
+1
+1
+0
+0
+0
+Sa
+Sc
+Sb
+Ua
+Ub
+Uc
+-
+Udc
+
+=== page 46 ===
+10/12/2021
+46
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Xác định giá trịSabc
+A
+B
+C
+0
+V
+0
+0
+0
+1
+V
+2
+V
+4
+V
+5
+V
+2
+V
+6
+V
+7
+V
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+1
+Véc tơ
+1
+S1 S2
+S3 S4
+S5 S6
+S6
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+6 101
+V (
+)
+1 100
+V (
+)
+2 110
+V (
+)
+3 010
+V (
+)
+4 011
+V (
+)
+5 001
+V (
+)
+1S
+2
+S
+3
+S
+4
+S
+6
+S
+5
+S
+PGS Bùi quốc Khánh
+
+=== page 47 ===
+10/12/2021
+PGS Bùi quốc Khánh
+47
+Nguyên lý điều khiển trực tiếp mô men DTC 
+Hàm điều khiển ba vịtrí mô men
+-
+Mdc < Mc + ∆m ta có
+dm= 1
+(tăngM)
+-
+Mdc > Mc - ∆m ta có
+dm = -1 (giảm M)
+- Mdc - Mc∆m ta có dm = 0  (giữnguyên M)
+Hàm điều khiển hai vịtrí từthông
+1
+0
+*
+*
+d
+d
+
+
+
+
+
+
+
+−→
+=
+
++ →
+=
++
+-
+*
+
+
+d
++
+-
+*
+M
+M
+m
+d
+
+=== page 48 ===
+10/12/2021
+PGS Bùi quốc Khánh
+48
+Nguyên lý điều khiển trực tiếp mô men DTC 
+d
+m
+d
+1S
+2
+S
+3S
+4
+S
+5S
+6
+S
+1
+0
+1
++
+1
++
+0
+0
+1
+−
+1V
+2
+V
+3
+V
+4
+V
+5
+V
+6
+V
+1
+−
+0
+V
+0
+V
+0
+V
+7
+V
+7
+V
+7
+V
+6
+V
+2
+V
+1V
+3
+V
+5
+V
+4
+V
+4
+V
+3
+V
+5
+V
+5
+V
+6
+V
+1V
+2
+V
+6
+V
+1V
+2
+V
+3
+V
+4
+V
+7
+V
+7
+V
+7
+V
+0
+V
+0
+V
+0
+V
+Bảng đóng cắt
+6 101
+V (
+)
+1 100
+V (
+)
+2 110
+V (
+)
+3 010
+V (
+)
+4 011
+V (
+)
+5 001
+V (
+)
+1S
+2
+S
+3
+S
+4
+S
+6
+S
+5
+S
+
+=== page 49 ===
+10/12/2021
+PGS Bùi quốc Khánh
+49
+Nguyên lý điều khiển trực tiếp mô men DTC 
+Hàm điều khiển ba vịtrí mô men
+-
+Mdc < Mc + ∆m ta có
+dm= 1
+(tăngM)
+-
+Mdc > Mc - ∆m ta có
+dm = -1 (giảm M)
+- Mdc - Mc∆m ta có dm = 0  (giữnguyên M)
+Hàm điều khiển hai vịtrí từthông
+1
+0
+*
+*
+d
+d
+
+
+
+
+
+
+
+−→
+=
+
++ →
+=
++
+-
+*
+
+
+d
++
+-
+*
+M
+M
+m
+d
+
+=== page 50 ===
+10/12/2021
+PGS Bùi quốc Khánh
+50
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Nguyên lý điều khiển trực tiếp mô men DTC 
+3
+1
+s
+m
+V
+t
+d
+
+
+=
+
+=
+1S
+5
+1
+s
+m
+V
+t
+d
+
+
+=
+
+= −
+1
+V
+
++
+
+−
+2
+V
+3
+V
+4
+V
+5
+V
+6
+V
+−
++
+8
+s
+
+5
+S
+6
+S
+3
+S
+2
+S
+4
+S
++ δ   
+- δ 
+2
+1
+s
+m
+V
+t
+d
+
+
+=
+
+=
+6
+1
+s
+m
+V
+t
+d
+
+
+=
+
+= −
+1S
+6
+S
+*
+s
+
+5
+S
+4
+S
+3
+S
+2
+S
+−
++
+1
+V
+2
+V
+3
+V
+4
+V
+5
+V
+6
+V
+1
+b )d=
+0
+a )d=
+
+=== page 51 ===
+10/12/2021
+PGS Bùi quốc Khánh
+51
+Cấu trúc điều khiển trực tiếp mô men DTC 
++
+-
+Udc
+M
+.. .
+Mô hình
+ động cơ
++
++
+-
+-
+Rω
+sa
+sb
+I ,I
+abc
+
+sI 
+sI 
+dc
+U
+Sabc
+Sabc
+S
+d
+S
+
+
+m
+d
+s
+
+*
+s
+
+*
+M
+M
+*
+M
+*
+
+
++
+−
+BỘ BIẾN TẦN
+
+=== page 52 ===
+10/12/2021
+PGS Bùi quốc Khánh
+52
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+•Mô hình điều khiển trực tiếp mô men DTC
+-Đo 𝑈𝑑𝑐tính
+-Đo 𝐼𝑎, 𝐼𝑏
+𝜓𝑠𝛼= න𝑈𝑠𝛼𝑑𝑡
+𝜓𝑠𝛽= න𝑈𝑠𝛽𝑑𝑡
+𝑈𝑠𝛼= 𝑈𝑠𝑎
+𝑈𝑠𝛽= 1
+3
+𝑈𝑠𝑎+ 2𝑈𝑠𝑏
+൞
+𝑈𝑠𝑎= 𝑓𝑎𝑈𝑑𝑐
+𝑈𝑠𝑏= 𝑓𝑏𝑈𝑑𝑐
+𝑈𝑠𝑐= 𝑓𝑐𝑈𝑑𝑐
+𝑓𝑎= 2𝑆𝑎−𝑆𝑏+ 𝑆𝑐
+3
+𝑓𝑏= 2𝑆𝑏−𝑆𝑎+ 𝑆𝑐
+3
+𝑓𝑐= 2𝑆𝑐−𝑆𝑎+ 𝑆𝑏
+3
+Ψ𝑠=
+𝜓𝑠𝛼
+2 + 𝜓𝑠𝛽
+2
+
+
+
+
+=
+
+
+
+
+
+
+
+
+
+
+
+arccos
+s
+s
+s
+𝑀= 3𝑝𝑝
+2
+𝜓𝑠𝛼. 𝑖𝑠𝛽−𝜓𝑠𝛽. 𝑖𝑠𝛼
+
+=== page 53 ===
+10/12/2021
+PGS Bùi quốc Khánh
+53
+Điều khiển tốc độtheo DTC
++
+-
+-
++
+
+U
+
+U
+R
+1
+m
+m
+k
+s
++
+1
+k
+s
+
+
+
++
+*
+m
+M
+c
+M
+c
+c
+k
+sT
+
+=== page 54 ===
+10/12/2021
+PGS Bùi quốc Khánh
+54
+Nhận xét vềDTC
+1-Nguyên lý điều khiển đơn giản dùng tọa độtĩnh
+2-Phát huy mô men nhanh 2ms
+3-Nhược điểm mô men bịđập mạch gây dao động
+ABB khắc phục bới bảng đóng cắt tối ưu
+4-Ứng dụng cho các dây chuyền cán, xeo công suất
+trung bình và lớn
+
+
+−
+
+=== page 55 ===
+10/12/2021
+PGS Bùi quốc Khánh
+55
+Năng lượng hãm trong truyền động
+(1/ )s
+
+(
+)
+M Nm
+(1/ )s
+
+(
+)
+M Nm
+1
+
+2
+
+20
+
+A
+B
+1
+
+2
+
+( )
+m t
+( )t
+
+t
+)
+a
+
+( )
+m t
+( )t
+
+t
+)
+b
+)
+c
+
+)
+d
+ht
+ht
+h
+M
+h
+M
+B
+0
+0
+0
+hP
+hP
+
+h
+M
+A
+
+h
+M
+
+=== page 56 ===
+10/12/2021
+PGS Bùi quốc Khánh
+56
+Hãm trong truyền động
+Động năng
+Thếnăng
+Wℎ= 𝐽
+2 (𝜔𝑏𝑑
+2 −𝜔𝑘𝑡
+2 )
+𝑃ℎ= Wℎ
+𝑡ℎ
+= 𝑀ℎ. 𝜔(𝑡)
+𝑀ℎ= 𝐽𝑑𝜔
+𝑑𝑡+ 𝑀𝑐
+൞
+Wℎ= (𝑀𝑐+ 𝑀𝑔𝑡). 𝜔(𝑡). 𝑡𝑔𝑡+ 𝑀𝑐𝜔𝑙𝑣. 𝑡𝑙𝑣
+𝑀𝑔𝑡= 𝐽𝑑𝜔
+𝑑𝑡; 𝑃ℎ= Wℎ
+𝑡ℎ
+(1/ )s
+
+(
+)
+M Nm
+A
+B
+( )
+h
+M
+t
+( )t
+
+t
+l v
+t
+)
+a
+)
+b
+0
+0
+c
+M
+gt
+t
+c
+M
+( )
+hP t
+B
+
+B
+
+
+h
+M
+
+=== page 57 ===
+10/12/2021
+PGS Bùi quốc Khánh
+57
+Hãm trong truyền động động cơ IM
+a)
+)
+b
+sI
+sI
+S
+E
+S
+E
+s
+U
+s
+U
+m
+
+m
+
+
+
+aI
+aI
+m
+I
+m
+I
+
+=== page 58 ===
+10/12/2021
+PGS Bùi quốc Khánh
+58
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Hãm đưa vềmạch một chiều động cơ IM với biến tần
+do động năng
+Wℎ= 𝑃ℎ. 𝑡ℎ= 𝐶𝑈𝑑𝑐
+2 −𝑈𝑑𝑐0
+2
+2
+𝑅ℎ= 𝐶𝑈𝑑𝑐ℎ
+2
+−𝑈𝑑𝑐𝑘𝑡
+2
+2
+. 1
+𝐼ℎ
+2 . 1
+𝑡ℎ
+𝑃ℎ= 𝜂∑. 𝐽𝑞𝑑. 𝜔𝑏𝑑
+2
+2𝑡ℎ
+𝑃ℎ. 𝑡ℎ= 𝐶𝑈𝑑𝑐ℎ
+2
+−𝑈𝑑𝑐𝑘𝑡
+2
+2
+𝑡ℎ= 𝐶𝑈𝑑𝑐ℎ
+2
+−𝑈𝑑𝑐𝑘𝑡
+2
+2. 𝑃ℎ
++
++
+−
+−
+C
+rH
+T
+H
+R
+dc
+U
+H
+I
+CL
+NL
+
+=== page 59 ===
+10/12/2021
+PGS Bùi quốc Khánh
+59
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Hãm đưa vềmạch một chiêu động cơ IM với biến tần
+do thếnăng
+Wℎ= 𝜂∑(𝑀𝑐+ 𝑀𝑔𝑡). 𝜔(𝑡). 𝑡𝑔𝑡+ 𝑀𝑐𝜔𝑙𝑣. 𝑡𝑙𝑣
+Wℎ= 𝜂∑(𝑃𝑔𝑡. 𝑡𝑔𝑡+ 𝑃𝑙𝑣. 𝑡𝑙𝑣)
+𝑃𝑔𝑡= (𝑀𝑐+ 𝑀𝑔𝑡). 𝜔(𝑡)
+𝑃𝑙𝑣= 𝑀𝑐𝜔𝑙𝑣
+൞
+𝑅ℎ= Wℎ
+𝑡ℎ. 𝐼ℎ
+2
+𝑃𝑅ℎ= 𝐼ℎ
+2. 𝑅ℎ
++
++
+−
+−
+C
+rH
+T
+H
+R
+dc
+U
+H
+I
+CL
+NL
+
+=== page 60 ===
+10/12/2021
+PGS Bùi quốc Khánh
+60
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Hãm tái sinh động cơ IM với biến tần
+~
+~
+CL
+NL
++
+−
+C
+dc
+U
+dI
+
+=== page 61 ===
+10/12/2021
+PGS Bùi quốc Khánh
+61
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Hãm tái sinh động cơ IM với biến tần có chỉnh lưu
+tiristor
+dI
+1
+CL
+NL
+C
+1
+dI
+2
+dI
+2
+CL
+•
+•
+•
+•
+•
+ 
+•
+ 
+•
+ 
+•
+ 
+•
+ 
+1L
+2
+L
+3L
++
+−
+dNL
+U
+dCL
+U
+CC
+
+=== page 62 ===
+10/12/2021
+PGS Bùi quốc Khánh
+62
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Mạch lô gic hãm tái sinh động cơ IM với biến tần có
+chỉnh lưu tiristor
++
+−
+C
+dNL
+U
+1
+CL
+I
+hI
+1
+CL
+2
+CL
+• •
+•
+•
+*
+1
+CL
+u
+PI
+
+PI
+
+*
+dc
+u
+
++
++
+−
+−
+I
+K
+II
+K
+~
+dc
+u
+1L
+2
+L
+3L
+FX 1
+FX 2
+LOG
+
+=== page 63 ===
+10/12/2021
+PGS Bùi quốc Khánh
+63
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Mạch lô gic hãm tái
+sinh động cơ IM với
+biến tần có chỉnh
+lưu tiristor
+max
+dc
+U
+0
+dc
+U
+bd
+I
+dkCL
+u
+dcN
+U
+0
+0
+2
+L
+1L
+3L
+I
+K
+II
+K
+0
+1
+1
+0
+1
+1
+0
+0
+0
+0
+1
+0
+1
+1
+1
+1
+1
+0
+0
+0
+0
+1
++
+−
+1t
+2t
+3t
+4t
+5t
+0t
+
+=== page 64 ===
+10/12/2021
+PGS Bùi quốc Khánh
+64
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Mạch lô gic hãm tái sinh động cơ IM với biến tần có
+chỉnh lưu PWM
+d
+I
+CLTC
+NL
+C
+1L
+2
+L
+3L
+•
+•
+•
+•
+•
+•
+T
+P
+L
+P
+a
+b
+c
+L
+LI
+
+=== page 65 ===
+10/12/2021
+PGS Bùi quốc Khánh
+65
+Bài 2-3 Điều khiển truyền động động cơ cảm ứng
+Mạch lô gic
+hãm tái sinh
+động cơ IM 
+với biến tần
+có chỉnh lưu
+PWM
+1L
+2
+L
+3L
+Đo dòng điện và ước 
+lượng từ thông ảo
+La
+i
+Lb
+i
+
+
+−
+
+
+−
+d
+q
+−
+k
+
+−
+Li
+
+Li 
+L
+
+L
+
+sin
+L
+
+cos
+L
+
+cos
+L
+
+sin
+L
+
+W
+P
+M
+a
+S
+b
+S
+cS
+
+
+−
+d
+q
+−
+L
+u 
+L
+u 
+Ld
+u
+Lq
+u
+PI
+PI
+
+
+PI
+
+*
+0
+Ld
+i
+=
+*
+Lsq
+i
+*
+dc
+U
+dc
+U
+C
+
++
++
++
+−
+−
+−
+Ld
+i
+Lq
+i
+
+=== page 66 ===
+10/12/2021
+PGS Bùi quốc Khánh
+66
+THANK 
+FOR 
+ATTENTIONS!!!

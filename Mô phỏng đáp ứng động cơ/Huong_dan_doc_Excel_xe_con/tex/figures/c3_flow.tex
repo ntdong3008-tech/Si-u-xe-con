@@ -1,0 +1,33 @@
+% Sơ đồ luồng tính Chương 3 (Catalogue và Chon_DC)
+\begin{center}
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={
+    draw=hustblue, fill=hustblue!5, rounded corners=3pt,
+    minimum width=3.5cm, minimum height=1.25cm, align=center,
+    font=\small\sffamily, line width=0.7pt
+  },
+  inp/.style={
+    draw=gdgray, fill=codebg, rounded corners=3pt,
+    minimum width=3.2cm, minimum height=1.15cm, align=center,
+    font=\footnotesize\sffamily, line width=0.6pt
+  },
+  outbox/.style={
+    draw=ttgreen, fill=ttgreen!8, rounded corners=3pt,
+    minimum width=3.5cm, minimum height=1.25cm, align=center,
+    font=\small\sffamily\bfseries, line width=0.9pt
+  },
+  arr/.style={-{Stealth[length=5pt]}, thick, hustblue}
+]
+  \node[inp] (req) {\textbf{Từ Chương 2 (\excel{Phu\_tai})}\\$P_{N,\text{yc}} = 0.242\text{ kW}$\\$M_{N,\text{yc}} = 1.874\text{ N}\cdot\text{m}$\\$M_{K,\text{yc}} = 4.397\text{ N}\cdot\text{m}$};
+  \node[inp, below=8mm of req] (cat) {\textbf{Sheet \excel{Catalogue}}\\4 ứng viên SEW DRN\\($0.25$ đến $0.75\text{ kW}$)\\+ điện áp lưới $380\text{ V}\pm 10\%$};
+  \node[box, right=10mm of req, yshift=-9mm] (chk) {\textbf{\excel{Chon\_DC} Mục A}\\Tính $M_K(-10\%)$\\Kiểm tra 3 điều kiện\\$\rightarrow$ \textbf{DRN71M4} ($0.37\text{ kW}$)};
+  \node[outbox, right=10mm of chk, yshift=9mm] (res) {\textbf{Hệ số dự trữ}\\$k_{\text{dt}}, k_\lambda, M_c/M_N, i_{\text{yc}}$\\$\rightarrow$ Chương 4 \& 5};
+  \node[box, right=10mm of chk, yshift=-9mm] (sens) {\textbf{\excel{Chon\_DC} Mục B}\\Quét $a^* \in [0.06;\ 0.45]$\\Chứng minh chọn $a^* = 0.10$};
+
+  \draw[arr] (req.east) -- ++(4mm,0) |- (chk.west);
+  \draw[arr] (cat.east) -- ++(4mm,0) |- (chk.west);
+  \draw[arr] (chk.east) -- ++(4mm,0) |- (res.west);
+  \draw[arr] (chk.east) -- ++(4mm,0) |- (sens.west);
+\end{tikzpicture}
+\end{center}

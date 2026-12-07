@@ -1,0 +1,792 @@
+=== page 1 ===
+Journal of Physics: Conference Series
+PAPER • OPEN ACCESS
+Simulation of Crane Trolley Motion Control to
+Reduce Load Sway
+To cite this article: A A Reutov 2021 J. Phys.: Conf. Ser. 2096 012004
+ 
+View the article online for updates and enhancements.
+You may also like
+Maintenance of working capacity of
+movement mechanism of load trolley with
+linear traction electric drive of bridge type
+crane.
+K A Goncharov and I A Denisov
+-
+Electrically Operated Multipurpose Trolley
+Al Sult Al Kharusi, Dinesh Keloth kaithari,
+Muhammad Mumtaz Mirza et al.
+-
+Design of automatization of trolley cover
+based on microcontroller AT Mega 8535
+as a learning media at ATKP Medan
+S D Novalina, A Panjaitan, R P
+Simanjuntak et al.
+-
+This content was downloaded from IP address 185.246.173.121 on 24/11/2021 at 05:34
+=== page 2 ===
+Content from this work may be used under the terms of the Creative Commons Attribution 3.0 licence. Any further distribution
+of this work must maintain attribution to the author(s) and the title of the work, journal citation and DOI.
+Published under licence by IOP Publishing Ltd
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+1
+Simulation of Crane Trolley Motion Control to Reduce Load 
+Sway 
+A A Reutov1 
+1Bryansk State Technical University, Bryansk, Russia 
+ 
+E-mail: aareutov@yandex.ru 
+Abstract. the work aims to develop a method for controlling a crane trolley, providing a 
+decrease in the swinging of the load on the rope at a given positioning accuracy and minimum 
+time for moving the load. 
+Computer simulation of the trolley controlled movement with a load on a rope was carried out 
+within the "Universal Mechanism" software. 
+The 2D computer model includes a trolley with a pulley, a rope with a hook, and a load. T-
+force represents the wind force effect. 
+The control system (CS) contains three blocks that ensure the movement of the trolley with 
+limited speed and acceleration, the positioning accuracy of the trolley, limiting the deviation 
+and acceleration of a load. List of requirements for the crane CS comprises six issues.  
+The simulation results illustrate the satisfactory performance of the proposed method. The 
+swing angle and trolley positioning accuracy can be controlled within the acceptable range and 
+the external wind disturbance on the load can be successfully suppressed. The optimal 
+parameters of the proportional-differential corrective control, which ensure the minimum travel 
+time of the trolley with limited oscillation of the load, have been determined. The optimal 
+values of the control parameters depend on the inertial characteristics of the load. The 
+maximum permissible values of speed, acceleration, and positioning errors of the trolley limit 
+from above the optimal values of the control parameters. 
+1.  Introduction  
+Over the past 20 years, a lot of research has been carried out on the creation of systems and methods 
+for controlling various types of cranes, which ensure a decrease in load swaying, an increase in 
+productivity and positioning accuracy [1]. Many companies have developed systems to damp the 
+vibrations of the load moved by cranes. These systems are aimed at reducing transportation time and 
+reducing the burden on the operator. Thus, SIMOCRANE Sway Control is a control system (CS) from 
+SIEMENS [2]. It uses a mathematical model of load swaying. The model uses signals from optical 
+sensors that determine the height of the load and the angles of deflection of the ropes. The CS reduces 
+the load swaying in one or two directions simultaneously and increases the positioning accuracy. 
+SIMOCRANE system can also operate without signals from optical sensors as an open-loop CS. 
+The CS of the KONECRANES Company [3] provides accurate load movement and increases the 
+efficiency of the crane. To reduce the swaying of the load, the CS calculates the optimal acceleration 
+of the crane using information about the movement of the load and the operator's commands. The CS 
+also reduces the likelihood of collision of cargo with walls and surrounding equipment. 
+=== page 3 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+2
+The CS includes the following options: swing control and prevention of load impact, hook 
+centering, tracking movement, lifting synchronization, extended set of speeds, microspeed mode. 
+The Antisway Complete CS developed by SmartCraneLLC [4]. It provides automatic movement of 
+the crane to 25 programmed positions or semi-automatic operation of the crane with limited swaying 
+of the load. CS translates operator commands into carefully planned acceleration versus time 
+dependencies. These dependencies differ slightly from the operator's commands, but they eliminate 
+the swaying of the load. 
+When developing direct control of the movement of crane mechanisms, the researchers determined 
+the type of control signals that ensure the required movement of the load. A controller with a 
+trajectory design based on S-curve was proposed for trajectory tracking and payload sway decrease of 
+a 2D crane with payload hoisting [5]. 
+The open-loop CSs used for this aim do not take into account random factors of the environment 
+and production processes [6]. An open-loop technique cannot be used for position tracking and 
+disturbance rejection. 
+Several feedback control methods were also investigated for control of crane systems. These 
+include nonlinear quasi-PID control [7], sliding mode control [8-9], nonlinear control [10-11], robust 
+control [12], adaptive control [13], energy based control [14] and fuzzy logic control [15]. 
+Closed-loop CSs take into account the actual movement of the crane and can implement methods 
+of adaptive control that take into account unplanned force effects and other uncertainties. CS for 
+cranes using PID and PD controllers are considered in [16-17]. The disadvantage of closed-loop CSs 
+is errors and noises generated by feedback sensors. 
+Combined CSs include direct control of the movement of crane mechanisms and feedback elements 
+that take into account the actual movement of the crane. 
+To simplify the CSs, a linearized model with partial feedback is considered in [18]. To take into 
+account uncertainties in the operation of crane mechanisms, an adaptive control method was proposed 
+in [19]. 
+To achieve both the precise positioning and low load sway, several combined control techniques 
+have also been studied. These techniques improve the crane performance that could not be obtained by 
+using a single controller. These hybrid controllers include a combined sliding mode control with 
+partial feedback linearization for an overhead crane [20], input shaping via adaptive sliding mode 
+control [21] and with optimal PID control [22]. Input shaping has also been combined with a feedback 
+controller in [23] and with a damper in [24].  
+To assess the effectiveness of the proposed methods and CSs, researchers mainly use analytical 
+models of the movement of cranes, including those implemented in the Matlab/Simulink environment. 
+This article presents a methodology for evaluating the effectiveness and determining the parameters of 
+the crane movement control method using the "Universal Mechanism" (UM) software. 
+The aim of the work is to develop a method for controlling a crane trolley, providing a decrease in 
+the swinging of the load on the rope at a given positioning accuracy and minimum time for moving the 
+load. 
+The method of carrying out the work is computer simulation of the controlled movement of a 
+trolley with a load on a rope using the UM software. 
+The novelty of the work is in the use of a computer dynamic model of a crane trolley instead of an 
+analytical one; in the formulation of a set of requirements for a crane CS; in the development of the 3-
+block method for the trolley movement control; in determining the optimal values of control 
+parameters by means of a computational experiment. 
+2.  Requirements for the CS of the crane 
+The CS of the crane when moving the load must ensure the following restrictions: 
+Trolley positioning accuracy does not exceed ±Dc for a limited time. 
+Trolley speed does not exceed Vcart. 
+Acceleration of the trolley does not exceed аcart. 
+=== page 4 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+3
+Horizontal displacement of the center of mass (CM) of the load relative to the trolley d1 does not 
+exceed D1 during movement. 
+Horizontal displacement of the CM of the load relative to the given position d2 does not exceed D2 
+after stopping the trolley. Instead of restrictions d1 and d2, it is possible to use restrictions on the angle 
+of deviation of the ropes from the vertical Q1 during movement and Q2 after stopping the trolley (Q1 ≥ 
+Q2). 
+Horizontal component of the load acceleration does not exceed aload. 
+Time of load movement is minimal. 
+3.  Description of the computer model 
+To simulate the movement of a trolley with a load, a 2D computer model was created in the UM 
+environment (Fig. 1). 
+ 
+Figure 1. Computer model of a trolley with a load. 
+ 
+The computer model includes a trolley with a pulley, a rope with a hook, and a load. Model bodies 
+move in the vertical YZ plane. Forces and displacements of bodies in the direction of the X axis are not 
+considered. 
+The trolley moves along the Y axis under the action of the traction force Fh. The force of resistance 
+to the movement of the trolley is given by the formula 
+. 
+Here mcart, mhook, and mload are the masses of the trolley, a hook and a load. b0 and b1 are the 
+resistance coefficients to the trolley movement, vy is the projection of the trolley speed on the Y axis. 
+The model of the block pulley mechanism for lifting the load [25] includes a block with a hook 
+suspension, rotational and translational hinges. The change in the height of the load is given by the 
+hinge coordinate. The load is suspended on the hook with two slings. 
+The moment of resistance to the rotation of the rope with relative to the pulley is given by the 
+formula 
+. 
+Here wp is the angular velocity of the rope deflection from the vertical, b2 is the drag coefficient. 
+The force effect of the wind on the load is represented in the model by the T-force. 
+A computer model in the UM environment allows a more detailed description of crane mechanisms 
+in comparison with analytical models. 
+ 
+ 
+ 
+ 
+)
+)
+sgn(
+)(
+(
+1
+0
+y
+y
+load
+hook
+cart
+cart
+v
+v
+m
+m
+m
+F
+b
+b
++
++
++
+-
+=
+p
+load
+hook
+pol
+m
+m
+M
+w
+b2
+)
+(
++
+-
+=
+=== page 5 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+4
+4.  Trolley motion control method 
+In accordance with the listed requirements, the CS contains three blocks that ensure the movement of 
+the trolley with limited speed and acceleration, the positioning accuracy of the trolley, limiting the 
+deviation and acceleration of CM of the load. 
+Block 1. For smooth movement of the load, one- and multi-stage dependences of the preset trolley 
+speed V on time t are used. For example, with a one-stage dependence 
+, 
+where Vm is the maximum preset speed of the trolley, T0 is the estimated time of movement of the 
+trolley. 
+Block 2: If, after the estimated time T0, the required accuracy of the trolley position is not reached, 
+then the trolley will continue to move under the action of a corrective force 
+,
+. 
+Here g20 is the constant component of the corrective force, g2 is the coefficient of proportionality, L0 
+is the calculated displacement of the trolley, y is the coordinate of the trolley. 
+Block 3. It is possible to reduce the load swaying on the rope by adjusting the preset trolley speed. 
+To do this, the CS includes a proportional-differential controller (PD-controller) that calculates the 
+speed of regulation 
+. 
+Here, V1 and V2 are the regulation coefficients, Q is the angle of deviation of the hoist ropes from 
+the vertical, 
+, [Q] and [Q¢] are the regulation parameters.  
+To move the trolley at a given speed V, the force of the trolley movement mechanism Fh is given 
+by the formula 
+, 
+(1) 
+where g0 is the component of the force Fh, g1 is the proportionality coefficient. 
+The current speed of the trolley can exceed the specified speed if g0 > Fc, where Fc is the projection 
+of the main vector of resistance and inertia forces of the trolley with a load on the Y axis. The current 
+speed can be less than the specified speed if g0 < Fc. In this case, the time for moving the load 
+increases. 
+The component g0 has the form:  
+ for tÎ [0, t0), 
+ for tÎ [t0, T0], 
+ for t > T0. 
+Here Fh0 and FhL are the values of the force Fh required for the movement of the trolley at t = t0 and 
+t = T0; t0 is the duration of the soft start, that is, the duration of the increase in the force Fh from 0 to 
+Fh0. 
+Equation (1) corresponds to PD-control, since it takes into account the actual speed of the trolley, 
+the sway angle and the sway angular velocity.  
+The movement of the load is considered complete if the trolley has reached a given position
+, the horizontal deviations of the CM of the load d2 do not exceed D2 and the 
+projection of the CM speed of the load on the Y axis does not exceed D¢. The time corresponding to 
+these conditions is designated as the actual time of movement of the load TR.  
+The CS model of a crane trolley, which implements the described control method, was created 
+using the UM structural diagram editor. 
+ 
+ 
+ 
+)
+/
+sin(
+0
+T
+t
+V
+V
+m
+p
+=
+)
+(
+)
+sgn(
+0
+2
+0
+20
+y
+L
+y
+L
+Fcorr
+-
++
+-
+=
+g
+g
+c
+c
+L
+y
+or
+L
+y
+if
+D
++
+>
+D
+-
+<
+0
+0
+otherwise
+Fcorr
+0
+=
+]
+[
+]
+[
+2
+1
+Q¢
+>
++
+Q
+>
+Q
+Q
+=
+p
+p
+PD
+if
+if
+v
+w
+w
+V
+V
+dt
+d
+p
+/
+Q
+=
+w
+)
+(
+1
+0
+PD
+y
+h
+v
+v
+V
+F
+-
+-
++
+=
+g
+g
+))
+2
+/
+sin(
+0
+0
+0
+t
+t
+Fh
+p
+g
+=
+0
+0
+0
+0
+/
+)
+(
+T
+t
+F
+F
+F
+h
+hL
+h
+-
++
+=
+g
+0
+0 =
+g
+]
+,
+[
+0
+0
+c
+c L
+L
+y
+D
++
+D
+-
+Î
+=== page 6 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+5
+5.  Optimization of control parameters 
+The actual travel time of the load TR depends on the unplanned force effects on the trolley and the 
+load. For example, the increase in the trolley movement resistance when the ambient temperature 
+drops and the wind disturbance.  
+The purpose of optimization is to determine the values of the control parameters that provide the 
+minimum time for moving the load, i.e. 
+.  
+Let us determine the optimal values of the control parameters V1, V2, [Q], [Q¢], g20, g2 under the 
+constraints indicated above by scanning the space of admissible values of the parameters 
+, 
+, 
+, 
+, 
+, 
+. Here 
+, g is the 
+acceleration of gravity, lp is the minimum length of the rope for the problem under consideration. 
+If for 
+ 
+ and 
+, then we assume 
+ and 
+. 
+6.  Simulation results 
+Simulation of the compact load movement is carried out under the wind force acting on the load and 
+the following initial data: mcart = 200, mhook = 0, mload= 600, Vm = 0.3, speed of lifting the load vload = 
+0.1, the initial length of the rope lp0 = 4, T0 = 10, t0 = 0.5, L0 = 1.9099, g2= 1.0e5, Fh0 =100, FhL= 80, 
+Fc0 = 80, Fc1 = 9000, b0 = 0.1, b1 = 0.015, b2 = 0.01. Wind impulse in the time interval tÎ [5, 6.5] 
+equals 100. Compact load lifted directly by the hook without slings. 
+Variable constraints include values: Vcart = 0.36, аcart = 0.3, aload = 0.26, Dc = 0.02, D1 = 0.1, D2 = 
+0.045, D¢ = 0.03. Its correspond to the angles of deflection of the ropes from the vertical Q1= 0.025 
+and Q2 = 0.015 at a distance from the axis of the rope pulley to the CM of the load of 4 ... 3 m. 
+Numerical values of all quantities are given in units of the international system.  
+Simulation shows that minimum value TR = 15.84 s corresponds to the parameter values V1 = 1.5, V2 
+= 1.5, [Q] = 0, [Q¢] = 0, g20 = 50, g2 = 9000. Close to the minimum, values TR = 16.73… 16.24 s take 
+place when V1 = 2, V2 = 1.5 … 2, [Q] = 0, [Q¢] = 0, g20 = 50, g2 = 7000 … 9000. 
+Fig. 2 shows the dependences of the angle of ropes Q on time t with and without wind force acting 
+on the load and without regulation (V1 = V2 = g20 = g2 = 0) in both cases. 
+ 
+ 
+Figure 2. Dependences of Q on t under the action of the wind force on the load (blue marked line) and 
+without the wind force (bard unmarked line) in the absence of regulation. 
+ 
+An impulse of wind force of 100 Ns increased the amplitude of the angle Q by 3.16 times from 
+0.011 to 0.0348 rad at t > 10 s.  
+Fig. 3 shows the dependences of the angle of ropes Q on the time t when the wind force acts on the 
+load and optimal regulation, as well as in the absence of regulation but the presence of a correcting 
+force (V1 = V2 = 0, g20 = 50, g2 = 9000). 
+Without the use of a PD-controller, the amplitude of the sway angle Q is 0.035 rad at tÎ [10, 20]. 
+The PD-controller with optimal parameters reduced the amplitude of the angle Q from 0.02 rad at t = 
+6.8 s to 0.004 rad at t = 18.8 s. The use of the optimal PD-controller reduced the maximum amplitude 
+of the angle Q by 1.6 times at tÎ [0, 10] and by 8.75 times at tÎ [18, 20].  
+)
+min( R
+T
+]
+10
+,0
+[
+1Î
+V
+]
+10
+,0
+[
+2 Î
+V
+]
+,0
+[
+]
+[
+1
+Q
+Î
+Q
+]
+,0
+[
+]
+[
+max
+w
+Î
+Q¢
+]
+,0
+[
+0
+20
+c
+F
+Î
+g
+]
+,0
+[
+1
+2
+c
+F
+Î
+g
+]
+/
+1
+max
+p
+l
+g
+Q
+=
+w
+c
+L
+y
+D
++
+=
+0
+cart
+y
+V
+v =
+cart
+corr
+F
+F
+»
+0
+0
+)
+(
+b
+load
+hook
+cart
+c
+m
+m
+m
+F
++
++
+=
+)
+/
+)
+(
+1
+1
+c
+cart
+load
+hook
+cart
+c
+V
+m
+m
+m
+F
+D
++
++
+=
+b
+=== page 7 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+6
+Modeling has shown that an increase in the values of V1 and V2 reduces the load swaying. The upper 
+permissible values of V1 and V2 are generally determined by the restrictions listed in the part 2. For the 
+considered example, the upper limits of V1 and V2 are determined by the values Vcart, аcart, and Dс. 
+The optimal values of the parameters [Q] and [Q¢], which determine the moment of switching on 
+the speed of regulation vPD, are equal to zero, since at [Q]> 0 and [Q¢]> 0 jerks appear in the 
+movement of the trolley. 
+Simulation the movement of a large-sized cargo is carried out with cylindrical hollow body with a 
+diameter of 0.7 m and a length of 2 m. The cargo lifted by two slings with a length of 1.47 m, 
+connected to a hook.  
+This example differs from the previous one by the inertial characteristics of the load being moved 
+mhook = 76, mload= 524, moments of inertia of the load relative to the central axes Jxx = Jzz = 374.6, Jyy = 
+220.2. That is, the mass of the load with  
+ 
+Figure 3. Dependences of Q on t under the action of wind force on the load and optimal regulation 
+(bard unmarked line), as well as in the absence of regulation, but the presence of a corrective force 
+(blue marked line). 
+ 
+The hook, the distance from the axis of the rope pulley to the CM of the load remained the same. 
+Simulation shows that minimum value TR = 15.7 s corresponds to the values of the parameters V1 = 
+1.5, V2 = 1.0, [Q] = 0, [Q¢] = 0, g2 = 9000. Values close to the minimum TR = 16.51… 16.26 s take 
+place at V1 = 2, V2 = 1.0, [Q] = 0, [Q¢] = 0, g2 = 7000 ... 9000. The actual travel time of a large-sized 
+cargo is longer than that of a compact cargo with the same restrictions. 
+Fig. 4 shows the dependences of the angle of ropes Q on time t when moving compact and large-
+sized loads with load hoisting, wind disturbance and optimal regulation. At t > 6 s, the amplitude of 
+the sway angle Q for a compact load is 1.051 ... 1.054 times greater than that of a large-sized one.  
+Fig. 5 shows the dependences of the large-sized cargo CM displacement relative to the trolley d1, 
+the displacement of the trolley relative to the given position dcart versus time t when the wind force 
+acts on the load and optimal regulation. 
+. 
+Comparison of the d1 values in Fig. 5 at the moments of time t = 10.5 s and t = 18.7 s shows that 
+the PD-control reduced the load swaying amplitude by 3.59 times due 8.26 s. The oscillation period of 
+d1 is 4.13 s, the oscillation decrement of d1 is 1.43. 
+ 
+Figure 4. Dependences of Q on t when moving compact load (blue marked line) and large-sized (bard 
+unmarked line) cargo under the influence of wind force and optimal regulation. 
+0
+L
+y
+cart
+-
+=
+d
+=== page 8 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+7
+ 
+Figure 5. Dependences of the relative displacement of a large-sized cargo d1 (blue line), the 
+displacement of the trolley relative to the given position dcart (brown line) on time t under the action of 
+wind force and optimal regulation. 
+ 
+The proposed technique for evaluating the effectiveness of the crane trolley control includes:  
+Creation of a computer dynamic model of the crane in the environment of the UM, MSC ADAMS, 
+etc.  
+Formulation of requirements for the CS, for the movement of the crane and load.  
+Creation of a CS model representing the investigated method of crane movement control, planning 
+and conducting a computational experiment to determine the criteria for the effectiveness of the 
+control method.  
+Determination of optimal or recommended values of control parameters based on the results of a 
+computational experiment. 
+This technique can be used for all mechanisms and types of cranes. 
+7.  Conclusion 
+A computer model of the crane trolley controlled movement has been developed, including a multi-
+mass dynamic model and a control module. A combined control of the trolley movement sets the 
+trolley movement speed as a function of time and corrective control, taking into account the actual 
+position of the trolley and the load. 
+Requirements for the controlled movement of the crane trolley are formulated, taking into account 
+the permissible speed and acceleration of the trolley, the positioning accuracy of the trolley, the 
+limitation of the deviation and acceleration of the CM of the load. 
+The simulation results illustrate the satisfactory performance of the proposed method. The swing 
+angle and trolley positioning accuracy can be controlled within the acceptable range and the external 
+wind disturbance on the load can be successfully suppressed. The optimal parameters of the 
+proportional-differential corrective control, which ensure the minimum travel time of the trolley with 
+limited oscillation of the load, have been determined. It is shown that the optimal values of the control 
+parameters depend on the inertial characteristics of the load. The maximum permissible values of 
+speed, acceleration and positioning errors of the trolley limit from above the optimal values of the 
+control coefficients V1 and V2. 
+8.  References 
+[1] 
+Ramli L, Mohamed Z, Abdullahi A M, Jaafarb H I, Lazim I M 2017 Control strategies for crane 
+systems: A comprehensive review Mech. Syst. Sig. Process. vol. 95 pp 1–23 DOI: 
+10.1016/j.ymssp.2017.03.015 
+[2] 
+https://new.siemens.com/global/en/markets/cranes/industry-cranes/ sway-control.html (accessed 
+05.03.2021) 
+[3] 
+https://www.konecranes.com/en-us/equipment/overhead-cranes/safe-features-for-overhead-
+cranes/sway-control (accessed 05.03.2021) 
+[4] 
+http://www.smartcrane.com/SmartCrane/AntiswayComplete.html (accessed 05.03.2021) 
+=== page 9 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+8
+[5] 
+Miranda-Colorado R, Aguilar L T 2019 A family of anti-swing motion controllers for 2D-
+cranes with load hoisting/lowering Mech. Syst. Sig. Process vol. 133 pp 1–19 DOI: 
+10.1016/j.ymssp.2019.106253 
+[6] 
+Fujioka D, Singhose W 2015 Input-shaped model reference control of a nonlinear time-varying 
+double-pendulum crane 10th Asian Control Conf., (IEEE, Sabah, Malaysia) pp 1-6 DOI: 
+10.1109/ASCC.2015.7244565 
+[7] 
+Sun N, Yang T, Fang Y, Wu Y, Chen H 2019 Transportation control of double-pendulum 
+cranes with a nonlinear quasi-PID scheme: Design and experiments IEEE Trans. Syst. Man 
+Cybernat. Syst. vol 49 pp 1408–1418 DOI: 10.1109/TSMC.2018.2871627 
+[8] 
+Tuan L A, Lee S G 2018 Modeling and advanced sliding mode controls of crawler cranes 
+considering wire rope elasticity and complicated operations Mech. Syst. Sig. Process. vol. 103 
+pp 250–263 DOI: 10.1016/j.ymssp.2017.09.045 
+[9] 
+Zhang M, Zhang Y, Chen H, Cheng X 2019 Model-independent PD-SMC method with payload 
+swing suppression for 3D overhead crane systems Mech. Syst. Sig. Process. vol. 129 pp 381–
+393. DOI: 10.1016/j.ymssp.2019.04.046 
+[10] Sun N, Yang T, Fang Y, Lu B, Qian Y 2018 Nonlinear motion control of underactuated three-
+dimensional boom cranes with hardware experiments IEEE Trans. Ind. Inform. vol. 14 pp 887–
+897. DOI: 10.1109/TII.2017.2754540 
+[11] Wu X, Xu K, He X 2020 Disturbance-observer-based nonlinear control for overhead cranes 
+subject to uncertain disturbances Mech. Syst. Sig. Process. vol. 139 106631 DOI: 
+10.1016/j.ymssp.2020.106631 
+[12] Golovin I, Palis S 2019 Robust control for active damping of elastic gantry crane vibrations 
+Mech. Syst. Sig. Process. vol. 121 pp 264–278 DOI: 10.1016/j.ymssp.2018.11.005 
+[13] Chen H, Fang Y, Sun N 2019 An adaptive tracking control methods with swing suppression for 
+4-DOF tower crane systems Mech. Syst. Sig. Process. vol. 123 pp 426–442 DOI: 
+10.1016/j.ymssp.2018.11.018 
+[14] Zhang M, Zhang Y, Ji B, Ma C, Cheng X 2020 Modeling and energy-based sway reduction 
+control for tower crane systems with double-pendulum and spherical-pendulum effects 
+Measure. Control. vol. 53 pp 141–150 DOI: 10.1177/0020294019877492 
+[15] Ramli L, Lazim I M, Jaafar H I, Mohamed Z 2020 Modelling and fuzzy logic control of an 
+underactuated tower crane system Appl. Modell. Simulat. vol. 4 pp 1–11 DOI: 
+10.1109/TFUZZ.2016.2586970 
+[16] Ahmad M A, Ramli M S, Zawawi M A, Ismail R M 2010 Hybrid collocated PD with non-
+collocated PID for sway control of a lab-scaled rotary crane 5th IEEE Conf. Ind. Electron. 
+Appl., Taichung, Taiwan. pp 707–711 DOI: 10.1109/ICIEA.2010.5516968 
+[17] Lee S G, Le A T, Moon S C 2014 Partial Feedback Linearization and Sliding Mode Techniques 
+for 
+2D 
+CraneControl 
+Trans. 
+Inst. 
+Meas. 
+Control 
+vol 
+36 
+pp 
+78–87 
+DOI: 
+10.1177/0142331213492369 
+[18] Dong H Q, Lee S G, Ba P D 2017 Double-loop control with proportional-integral and partial 
+feedbacklinearization for a 3D gantry crane Proceedings of the 17th International Conference on 
+Control, 
+Automation 
+and 
+Systems 
+(ICCAS) 
+Ramada 
+Plaza 
+(Jeju, 
+Korea) 
+DOI: 
+10.23919/ICCAS.2017.8204411 
+[19] Sun N, Fang Y, Chen H, He B 2015 Adaptive nonlinear crane control with load 
+hoisting/loweringand unknown parameters Design and Experiments. IEEE/ASME Trans. 
+Mechatron. vol. 20 pp 2107–2119 DOI: 10.1109/TMECH.2014.2364308 
+[20] Tuan L A, Soon-Geul L, Moon S C 2014 Partial feedback linearization and sliding mode 
+techniques for 2D crane control Trans. Inst. Meas. Control vol. 36 pp 78–87 DOI: 
+10.1177/0142331213492369 
+[21] Pai M C 2012 Closed-loop input shaping control of vibration in flexible structures via adaptive 
+sliding mode control Shock Vib. vol. 19 pp 221–233 DOI: 10.3233/SAV-2011-0625 
+=== page 10 ===
+International Conference on Automatics and Energy (ICAE 2021)
+Journal of Physics: Conference Series
+2096 (2021) 012004
+IOP Publishing
+doi:10.1088/1742-6596/2096/1/012004
+9
+[22] Maghsoudi M J, Mohamed Z, Husain A R, Tokhi M O 2016 An optimal performance control 
+scheme for a 3D gantry crane Mech. Syst. Sig. Process. vol. 66–67 pp 756–768 DOI: 
+10.1016/j.ymssp.2015.05.020 
+[23] Mar R, Goyal A, Nguyen V, Yang T, Singhose W 2017 Combined input shaping and feedback 
+control for double-pendulum systems Mech. Syst. Sig. Process. vol. 85 pp 267–277 DOI: 
+10.1016/j.ymssp.2016.08.012 
+[24] Duc V, Trong K 2019 Combination of input shaping and radial spring-damper to reduce 
+tridirectional vibration of crane payload Mech. Syst. Sig. Process. vol. 116 pp 310–321 DOI: 
+10.1016/j.ymssp.2018.06.056 
+[25] Reutov A A, Kobischanov V V, Sakalo V I 2016 Dynamic modeling of lift hoisting mechanism 
+block pulley International Conference on Industrial Engineering ICIE 2016 Procedia 
+Engineering 150 pp 1303 – 1310 DOI: 10.1016/j.proeng.2016.07.300 
