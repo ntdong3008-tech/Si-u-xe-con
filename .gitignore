@@ -1,0 +1,15 @@
+# Microsoft Office temporary lock files
+~$*
+*.tmp
+*.bak
+
+# MATLAB / Simulink cache & autosave files
+slprj/
+*.slxc
+*.autosave
+*.asv
+
+# OS generated metadata
+Thumbs.db
+desktop.ini
+.DS_Store
