@@ -1,0 +1,17 @@
+//------------Load-------------------
+k=8.047e-4;
+ep=1e-4;
+Mc_0=0.266;//khong tai
+Mc_1=1.874;//day tai
+Mc=Mc_0;
+J_load_0=0.00167;
+J_load_1=0.01179;
+J_load=J_load_0;
+//-------------- Motor -----------------
+Rs = 5.40420625        // stator resistance, in Ohm
+Lls = 0.05881248       // stator leakage inductance, in H
+Rr = 5.27863103        // rotor resistance, in Ohm
+Llr = 0.04195381       // rotor leakage inductance, in H
+Lm = 0.66671061        // magnetizing inductance, in H
+P = 4                 // number of poles
+J =0.00262                 // motor moment of inertia, in kg*m*m

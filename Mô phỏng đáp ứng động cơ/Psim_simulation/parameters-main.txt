@@ -1,0 +1,114 @@
+// Note: The parameter file needs to be regenerated from the Design Suite
+//       when the following parameters are changed:
+//
+//       - motor parameters:              P, Rs, Lls, Rr, Llr, Lm, nm_rated, f
+//       - motor controller parameters:   fsam, fsam_w, fcr_i, fcr_w, Ib, Wmb, Tb, Vtri
+//       - inverter and dc bus parameter: Vdc_min
+
+//********************************************
+//
+//     Parameters from User Input
+//
+//********************************************
+
+//-------------- DC Bus -----------------
+Vdc = 600             // operating dc bus voltage, in V
+
+//-------------- Inverter -----------------
+fsw = 20000             //switching frequency, in Hz
+
+
+//-------------- Motor -----------------
+Rs = 5.40420625        // stator resistance, in Ohm
+Lls = 0.05881248       // stator leakage inductance, in H
+Rr = 5.27863103        // rotor resistance, in Ohm
+Llr = 0.04195381       // rotor leakage inductance, in H
+Lm = 0.66671061        // magnetizing inductance, in H
+
+P = 4                 // number of poles
+J =0.00262                 // motor moment of inertia, in kg*m*m
+nm_rated = 1440   // rated motor speed, in rpm
+
+Tr=(Llr+Lm)/Rr;
+
+f = 50					// stator synchronous frequency, in Hz
+Vll_rms = 400    // rated ac source voltage (line-line rms), in V
+
+//------Load---------
+k=8.04686494e-4;
+ep=2e-10;
+Mc_0=0.26602694;//khong tai
+Mc_1=1.87402955;//day tai
+Mc=Mc_1;
+J_load_0=0.00150568;
+J_load_1=0.01060677;
+J_load=J_load_1;
+i=155.34;
+d=0.25;
+
+//-------------- Motor Controller -----------------
+
+fsam = 20000            // current loop sampling Freq
+fsam_w = 2000          // speed loop sampling Freq
+
+//Current loop Control parameters entered
+fcr_i = 2000          // current loop crossover frequency, in Hz
+
+//Speed loop Control parameters entered
+fcr_w = 200          // speed loop crossover frequency, in Hz
+
+v_xe_ref=0.12  // crane trolley speed, im m/s
+
+J_tong=J+J_load;
+
+//********************************************
+//
+//     Parameters from Calculation
+//
+//********************************************
+
+//-------------- Motor Controller -----------------
+
+Is_max = 5.5155        // maximum motor current (peak), in A
+Ids =1.26194295           // d-axis current reference, in A
+Iq_max = sqrt(Is_max^2 - Ids^2)   // q-axis current limit
+
+We_base = 314.159265   // threshold speed, in rad/sec, for field weakening control
+
+//-------------- Motor -----------------
+Ls = Lls + Lm;
+Lr = Llr + Lm;
+sigma = 1 - (Lm * Lm) / (Ls * Lr);
+sigma_Ls = sigma * Ls;
+R=Rs+Rr*(Lm/Lr)^2;
+KT = 1.5 * (P / 2.0) * (Lm * Lm / Lr) * Ids; // Torque constant, in N*m/A
+
+//Current control loop (Slide 25)
+// First-order lag plant: k = 1/R, T = sigma_Ls/R
+T_PWM = 1.0 / fsw;                        // PWM switching period (s)
+n_i = 5.0;                                // Choose T* = n_i * T_PWM (n_i ranges from 5 to 10)[cite: 62]
+
+T_d = sigma_Ls / R;                       // Time constant T[cite: 61, 63]
+K_d = T_d / ((1.0 / R) * n_i * T_PWM);     // Kp_i = T / (k * n * T_PWM)[cite: 63]
+K_ad = 1.0 / K_d;                         // Anti-windup gain
+
+//Speed control loop (Slide 28)
+xi = 0.7;                                 // Damping ratio xi = 0.7
+T0_w = 5.0 * (n_i * T_PWM);              // Natural oscillation period T0_w chosen 5-10 times T0_i
+
+K_w = (2.0 * xi * J_tong) / (KT * T0_w);        // Kp_w = (2 * xi * J) / (KT * T0_w)
+T_w = 2.0 * xi * T0_w;                     // Ti_w = 2 * xi * T0_w[cite: 66]
+K_aw = 1.0 / K_w;                         // Anti-windup gain
+
+
+
+//Current control loop
+//T_d = sigma_Ls / R;
+//K_d = (2 * 3.14159 * fcr_i * sigma_Ls ) ;
+//K_ad=1/K_d;
+
+//Speed control loop
+//K_w = 2 * 3.14159 * fcr_w * J/KT;
+//T_w = 5 / (2 * 3.14159 * fcr_w);
+//K_aw=1/K_w;
+
