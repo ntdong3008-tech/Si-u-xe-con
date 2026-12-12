@@ -1,0 +1,27 @@
+//------------Load-------------------
+k=8.047e-4;
+ep=0.05;               // S?a t? 1e-4 -> 0.05 rad/s (th?ng nh?t don v? rad/s)
+ks=1.5;                // Thêm: H? s? b?t kh?i Stribeck (Mkd = 1.5 * Mc)
+ws=1.24;               // Thêm: Ngu?ng t?c d? chuy?n ngh? -> d?ng [rad/s]
+Mc_0=0.266;            // Không t?i (d?nh b?t kh?i = 0.399 N.m)
+Mc_1=1.874;            // Ð?y t?i (d?nh b?t kh?i = 2.811 N.m)
+Mc=Mc_0;               // Ð?i thành Mc_1 khi ch?y test Ð?y t?i
+J_load_0=0.001506;     // S?a t? 0.00167 (b? chia th?a 0.9)
+J_load_1=0.010607;     // S?a t? 0.01179 (b? chia th?a 0.9)
+J_load=J_load_0;       // Ð?i thành J_load_1 khi ch?y test Ð?y t?i
+
+//-------------- Motor -----------------
+
+Rs = 5.40420625 // stator resistance, in Ohm
+
+Lls = 0.05881248 // stator leakage inductance, in H
+
+Rr = 5.27863103 // rotor resistance, in Ohm
+
+Llr = 0.04195381 // rotor leakage inductance, in H
+
+Lm = 0.66671061 // magnetizing inductance, in H
+
+P = 4 // number of poles
+
+J =0.00262 // motor moment of inertia, in kg*m*m

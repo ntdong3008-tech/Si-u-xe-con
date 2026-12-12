@@ -1,0 +1,113 @@
+//*****************************************************************************
+// FILE THAM SO MO PHONG HE THONG TRUYEN DONG DIEN (SEW DRN80M4 - 0.75 kW)
+// Luu y: Dong bo lai file nay khi thay doi tham so dong co hoac bo dieu khien
+//*****************************************************************************
+
+
+//=============================================================================
+// PHAN 1: THONG SO DAU VAO TU NGUOI DUNG (USER INPUT)
+//=============================================================================
+
+//-------------- 1.1. Nguon luoi, Mach luc DC-link & Ham tai sinh --------------
+Vdc = 600;                 // Dien ap DC bus danh dinh ban dau [V] (giu de tuong thich khoi cu)
+Vll_rms = 400;             // Dien ap day luoi danh dinh [Vrms]
+Vll_grid = 400.0;          // Dien ap day luoi kich ban [Vrms]: Normal=400 | WCA-10%=360 | WCA+10%=440
+C_dc = 330e-6;             // Tu dien DC-link [F] (Dat Initial Voltage = 540 V trong khoi tu)
+Rh = 210.0;                // Dien tro xa ham tai sinh Danotherm CBH 360 [Ohm]
+V_chop_on = 700.0;         // Nguong dien ap bat IGBT chopper xa ham [V]
+V_chop_off = 680.0;        // Nguong dien ap tat tre (hysteresis) chopper [V]
+
+//-------------- 1.2. Bo nghich luu (Inverter) ---------------------------------
+fsw = 20000;               // Tan so dong cat PWM [Hz]
+
+//-------------- 1.3. Thong so dong co SEW DRN80M4 (Bo 14 CT Cot D) -----------
+Rs = 5.40420625;           // Dien tro stator [Ohm]
+Lls = 0.05881248;          // Dien cam tan stator [H]
+Rr = 5.27863103;           // Dien tro rotor quy doi [Ohm]
+Llr = 0.04195381;          // Dien cam tan rotor quy doi [H]
+Lm = 0.66671061;           // Dien cam tu hoa [H]
+P = 4;                     // So cuc tu (2p = 4)
+J = 0.00262;               // Momen quan tinh cua rieng dong co [kg*m^2]
+nm_rated = 1440;           // Toc do quay dinh muc dong co [rpm]
+f = 50;                    // Tan so dong bo luoi dien [Hz]
+
+//-------------- 1.4. Thong so tai co khi, Ma sat Stribeck & Phanh BE1 --------
+i = 155.34;                // Ty so truyen hop giam toc
+d = 0.25;                  // Duong kinh banh xe di chuyen xe con [m]
+k = 8.04686494e-4;         // He so quy doi van toc goc sang van toc dai (d / (2 * i))
+v_xe_ref = 0.12;           // Van toc di chuyen xe con dinh muc [m/s]
+
+ep = 0.05;                 // Nua do rong vung bao hoa tuyen tinh quanh 0 [rad/s] (chong gai so)
+ks = 1.5;                  // He so but khoi Stribeck (Mkd = 1.5 * Mc)
+ws_brk = 1.24;             // Nguong toc do chuyen tiep ma sat nghi sang dong [rad/s]
+
+Mc_0 = 0.26602694;         // Momen can ma sat lan khi khong tai [N*m]
+Mc_1 = 1.87402955;         // Momen can ma sat lan khi day tai [N*m]
+Mc = Mc_1;                 // Chon che do tai hien tai (Mc_1 = Day tai | Mc_0 = Khong tai)
+
+J_load_0 = 0.00150568;     // Momen quan tinh tai quy doi khi khong tai [kg*m^2]
+J_load_1 = 0.01060677;     // Momen quan tinh tai quy doi khi day tai [kg*m^2]
+J_load = J_load_1;         // Chon quan tinh tai hien tai (J_load_1 = Day tai | J_load_0 = Khong tai)
+
+M_brake = 7.0;             // Momen phanh co giu truc SEW BE1 (dung cho TC-F01 E-Stop) [N*m]
+
+//-------------- 1.5. Tham so lay mau, Quy dao & Loc dat ----------------------
+fsam = 20000;              // Tan so lay mau mach vong dong dien [Hz]
+fsam_w = 2000;             // Tan so lay mau mach vong toc do [Hz]
+fcr_i = 2000;              // Tan so cat mong muon mach vong dong dien [Hz]
+fcr_w = 200;               // Tan so cat mong muon mach vong toc do [Hz]
+
+Tf_w = 0.015;              // Hang so thoi gian bo loc Pre-filter bac 1 [s] (fc = 10.61 Hz)
+T_preflux = 0.4;           // Thoi gian nap tu thong truoc khi khoi dong [s] (Psi_r dat ~95%)
+
+
+//=============================================================================
+// PHAN 2: THONG SO TINH TOAN TU DONG (PARAMETERS FROM CALCULATION)
+//=============================================================================
+
+//-------------- 2.1. Tinh toan thong so dien tu & co khi dong co -------------
+Tr = (Llr + Lm) / Rr;                     // Hang so thoi gian mach rotor [s]
+Ls = Lls + Lm;                            // Dien cam toan phan stator [H]
+Lr = Llr + Lm;                            // Dien cam toan phan rotor [H]
+sigma = 1 - (Lm * Lm) / (Ls * Lr);        // He so tieu tan tu thong Blondel
+sigma_Ls = sigma * Ls;                    // Dien cam qua do stator [H]
+R = Rs + Rr * (Lm / Lr)^2;                // Dien tro tuong duong mach stator [Ohm]
+J_tong = J + J_load;                      // Tong momen quan tinh quy doi ve truc dong co [kg*m^2]
+
+//-------------- 2.2. Gioi han dong dien, Tu thong & He so momen --------------
+Is_max = 5.5155;                          // Bien do dong dien pha cuc dai (dinh) [A]
+Ids = 1.26194295;                         // Dong dien tao tu thong truc d dat [A]
+Iq_max = sqrt(Is_max^2 - Ids^2);          // Gioi han dong dien sinh momen truc q [A]
+We_base = 314.159265;                     // Toc do goc dien co ban (vung suy giam tu thong) [rad/s]
+KT = 1.5 * (P / 2.0) * (Lm * Lm / Lr) * Ids; // He so momen dien tu [N*m/A]
+
+//-------------- 2.3. Bo dieu khien PI mach vong dong dien (Slide 25) ---------
+// Doi tuong quan tinh bac nhat: k = 1/R, T = sigma_Ls/R
+T_PWM = 1.0 / fsw;                        // Chu ky dong cat PWM [s]
+n_i = 5.0;                                // He so chon hang so thoi gian dap ung T* = n_i * T_PWM (5..10)
+
+T_d = sigma_Ls / R;                       // Hang so thoi gian tich phan bo PI dong [s]
+K_d = T_d / ((1.0 / R) * n_i * T_PWM);    // He so khuech dai ty le Kp_i
+K_ad = 1.0 / K_d;                         // He so chong bao hoa tich phan (Anti-windup)
+
+//-------------- 2.4. Bo dieu khien PI mach vong toc do (Slide 28) ------------
+xi = 0.7;                                 // He so tat dan chuan xi = 0.7
+T0_w = 5.0 * (n_i * T_PWM);               // Chu ky dao dong tu nhien T0_w (chon gap 5-10 lan T0_i)
+
+K_w = (2.0 * xi * J_tong) / (KT * T0_w);  // He so khuech dai ty le Kp_w
+T_w = 2.0 * xi * T0_w;                    // Hang so thoi gian tich phan Ti_w [s]
+K_aw = 1.0 / K_w;                         // He so chong bao hoa tich phan (Anti-windup)
+
+
+//=============================================================================
+// PHAN 3: CONG THUC THAM CHIEU CU (GIU LAI DE DOI CHIEU - KHONG KICH HOAT)
+//=============================================================================
+// Current control loop (phuong phap tan so cat cu):
+// T_d = sigma_Ls / R;
+// K_d = (2 * 3.14159 * fcr_i * sigma_Ls);
+// K_ad = 1 / K_d;
+
+// Speed control loop (phuong phap tan so cat cu):
+// K_w = 2 * 3.14159 * fcr_w * J / KT;
+// T_w = 5 / (2 * 3.14159 * fcr_w);
+// K_aw = 1 / K_w;

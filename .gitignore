@@ -13,3 +13,7 @@ slprj/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# PSIM simulation output waveform files (regenerated on run)
+*.smv
+
